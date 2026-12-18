@@ -210,9 +210,12 @@ header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-
 .tag.cat{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tags.soft .tag{background:#E0D7C8;border-color:#E0D7C8;font-weight:500}
 .sh-body h2{font-size:2.3rem;font-weight:900;letter-spacing:-.045em;line-height:.98;margin-top:6px}
-.facts div{background:var(--board);border:0;border-radius:4px;color:var(--board-muted);text-align:left;padding:10px}
-.facts b{font-family:var(--mono);color:var(--board-ink);font-size:.95rem}
-.facts b.open{color:var(--amber-l)}.facts b.closed,.facts b.unk{color:var(--board-ink)}
+/* quick facts: a light data strip, not a board (the dark board is kept for Beer only) */
+.facts{gap:0;margin-top:16px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.facts div{background:transparent;border:0;border-radius:0;border-left:1px solid var(--line);color:var(--muted);text-align:left;padding:10px 12px;font-size:.75rem}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{font-family:var(--mono);color:var(--ink);font-size:.95rem;margin-bottom:2px}
+.facts b.open{color:#8A5410}.facts b.open::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:6px;vertical-align:1px}.facts b.closed,.facts b.unk{color:var(--ink)}
 .sec h3,.rel h3{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;margin:0 0 10px;border-bottom:1.5px solid var(--rosa)}
 .sec.board{background:var(--board);color:var(--board-ink);border-radius:4px;padding:14px 16px}
 .sec.board h3{color:var(--board-ink)}
@@ -682,7 +685,7 @@ function sheetHtml(v){
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>Summary</h3><p>'+esc(SUM[v.n]||v.note)+'</p></div>'}
   if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
-    +(near(v)?'<div><b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+'\u00a0min walk</div>':'')
+    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+'\u00a0min walk':userPos?'<b>–</b>You are not in Barcelona':'<b>–</b>Tap Near me')+'</div>'
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
