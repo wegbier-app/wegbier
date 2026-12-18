@@ -218,6 +218,8 @@ header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-
 .sec.board{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;margin-top:18px}
 .sec.board h3{color:var(--ink);font-weight:700}
 .sec.board p{font-size:1.02rem}
+.sec.board .part+.part{margin-top:16px}
+.sec.board .src{white-space:nowrap}
 .good{background:#F3DAD5;border:0;border-left:4px solid var(--rosa);border-radius:4px;padding:12px 14px}
 .good h3{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;color:var(--ink)}
 .btn{border-radius:3px;min-height:50px;font-weight:800;background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
@@ -687,9 +689,10 @@ function sheetHtml(v){
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
-  h+='<div class="sec board"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
-  if(v.food&&FOODTXT[v.n])h+='<div class="sec"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
-  if(!v.food&&ALSOTXT[v.n])h+='<div class="sec"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
+  h+='<div class="sec board"><div class="part"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
+  if(v.food&&FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
+  if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
+  h+='</div>';
   if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
   h+='<div class="acts"><a class="btn primary" href="'+directions(v)+'" target="_blank" rel="noopener">Directions</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">View on Untappd</a></div>';
   h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'<a href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Open in Google Maps (photos and reviews)</a></div>';
