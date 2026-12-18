@@ -2,7 +2,7 @@ Barcelona Craft Beer Map
 ========================
 
 Live page (open on your phone):
-https://yvesitz.github.io/Beerieeee/
+https://wegbier-app.github.io/wegbier/
 
 How to use
 - Scan "QR code.png" with your phone camera, or open the link above.
@@ -14,4 +14,4 @@ How to use
 Notes
 - 38 venues from the printed Barcelona craft beer brochure.
 - Map: OpenStreetMap. Hours, ratings and contact come from Google Maps (Dec 2026), so check before going.
-- Source code: https://github.com/yvesitz/Beerieeee
+- Source code: https://github.com/wegbier-app/wegbier

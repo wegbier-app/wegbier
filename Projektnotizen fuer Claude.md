@@ -8,7 +8,7 @@ Lade diesen Ordner in einen neuen Claude-Chat (oder ein Claude-Projekt) hoch und
 - 38 Lokale aus einem gedruckten Barcelona-Craft-Beer-Prospekt, nummeriert wie im Prospekt:
   Bar-Restaurant 1–20, Brewpub 21–24, Taproom 25–28, Brauerei 29–30, Shop 31–38.
 - Pro Lokal: Adresse, Zapfhähne, Flaschen, Öffnungszeiten, Bierstile, Essen und Extras, Bewertung, Telefon, Web, Links zu Untappd und RateBeer.
-- Live-Seite: https://yvesitz.github.io/Beerieeee/ (GitHub Pages, Repo `yvesitz/Beerieeee`).
+- Live-Seite: https://wegbier-app.github.io/wegbier/ (GitHub Pages, Repo `wegbier-app/wegbier`, Organisation von Carol und Yves). Ursprünglich: https://yvesitz.github.io/Beerieeee/ (Repo `yvesitz/Beerieeee`).
 
 ## Funktionen
 - Karte oben, Liste darunter (auf großen Bildschirmen nebeneinander).
