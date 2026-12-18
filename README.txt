@@ -1,5 +1,5 @@
-Barcelona Craft Beer Map
-========================
+Wegbier · Barcelona craft beer map
+==================================
 
 Live page (open on your phone):
 https://wegbier-app.github.io/wegbier/
@@ -7,11 +7,17 @@ https://wegbier-app.github.io/wegbier/
 How to use
 - Scan "QR code.png" with your phone camera, or open the link above.
 - Or open "index.html" in your browser (needs internet for the map).
-- Tap a pin or a list entry for hours, beer styles, food, tap lists and photos.
 - "Near me" shows your position as a beer glass and sorts by distance.
-  Allow location in the browser when asked.
+  The page asks for your location when it opens; allow it in the browser.
+- "Open now" shows only places open right now (Barcelona time).
+- "Filters": type of place, serves food, Google rating 4.5+.
+- Tap a pin or a list entry for the place page: summary with its source,
+  distance, open now, Google rating, beer, food, directions and Untappd.
+- "My crawl": tap the star to save places. Saved in a cookie on your device.
 
 Notes
-- 38 venues from the printed Barcelona craft beer brochure.
+- 36 places (bars, brewpubs, taprooms, breweries, bottle shops). Places Google
+  shows as permanently closed were removed; temporarily closed ones show a warning.
+- Images: our own illustration per type of place, our own photos where we have them.
 - Map: OpenStreetMap. Hours, ratings and contact come from Google Maps (Dec 2026), so check before going.
 - Source code: https://github.com/wegbier-app/wegbier
