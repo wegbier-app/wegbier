@@ -258,7 +258,10 @@ VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k
 var TEMP_CLOSED={21:1,38:1};
 
 /* Beer brewed by the place itself (brewpubs, taprooms, breweries, brewery-run bars). */
-var HOUSE={1:'Barna Brew',2:'Cerveses Pardes',11:'Espiga',34:'Espiga',35:'Espiga',21:'brewed on site',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery (#1 Munich Helles, #2 Märzen)',29:'Galactic Bear',30:'La Cervesera del Poblenou'};
+var HOUSE={1:'Barna Brew',2:'Cerveses Pardes',11:'Espiga',21:'their own beer',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery',29:'Galactic Bear',30:'La Cervesera del Poblenou',34:'Espiga',35:'Espiga'};
+/* Places where the beer is brewed on the premises; the rest belong to a brewery. */
+var BREWED_HERE={21:1,23:1,24:1,29:1,30:1};
+function houseLabel(v){return BREWED_HERE[v.n]?'Brewed here':'Brewery'}
 
 /* Places that serve food (from the Google Maps and public info notes). */
 var FOOD={1:1,2:1,3:1,4:1,5:1,6:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,18:1,19:1,20:1,22:1,23:1,24:1,26:1,27:1,28:1};
@@ -499,7 +502,7 @@ function renderList(fit){
       +'<div class="meta">'+meta+'</div>'
       +((SUM[v.n]||v.note)?'<div class="sum">'+esc(shortNote(v))+'</div>':'')
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+esc(o.label)+'</span>'
-      +(v.house?'<span class="house">House beer: '+esc(v.house)+'</span>':'')
+      +(v.house?'<span class="house">'+houseLabel(v)+': '+esc(v.house)+'</span>':'')
       +'<button class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove from':'Add to')+' my crawl">'+(on?'★':'☆')+'</button></div>'
       +'</div>';
   }).join('');
@@ -534,7 +537,7 @@ function sheetHtml(v){
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'?':'Closed')+'</b>'+esc(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Hours not confirmed$/,'hours unclear'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>Google · Dec 2026':'<b>–</b>no rating')+'</div>'
     +'</div>';
-  h+='<div class="sec"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>House beer:</b> '+esc(v.house)+'</p>':'')+'</div>';
+  h+='<div class="sec"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(v.food&&FOODTXT[v.n])h+='<div class="sec"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
   if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
   h+='<div class="acts"><a class="btn primary" href="'+directions(v)+'" target="_blank" rel="noopener">Directions</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">View on Untappd</a></div>';
