@@ -106,6 +106,14 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 .sh-body .hood2{color:var(--muted);font-size:.9rem;margin-top:2px}
 .warn{font-size:.84rem;color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:10px;padding:8px 10px;margin:10px 0}
 .sec{margin-top:16px}
+.rel{margin-top:18px}.rel h3{margin:0 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rel-sub{margin:10px 0 6px;font-size:.82rem;color:var(--muted)}
+.rel-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.rel-card{flex:0 0 150px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.rel-card:hover,.rel-card:focus-visible{border-color:var(--accent)}
+.rel-card b{font-size:.92rem;line-height:1.25}
+.rel-card span{font-size:.78rem;color:var(--muted)}
+.rel-card i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
 .good{margin-top:16px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
 .good h3{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 .good p{margin:0}
@@ -545,8 +553,30 @@ function sheetHtml(v){
   if(v.flag.indexOf('addr')>-1)h+='<div class="src">The address is partly unclear, so the pin is a rough guess.</div>';
   if(br||bz)h+='<p class="src" style="margin-top:10px">'+esc([br,bz].filter(Boolean).join(' · '))+'</p>';
   if(v.h)h+='<details><summary>Opening hours</summary><p class="hrs">'+esc(v.h).replace(/ · /g,'<br>')+'</p></details>';
+  h+=relatedHtml(v);
   h+='<p class="src" style="margin-top:14px">Hours and rating from Google. Checked Dec 2026.</p></div>';
   return h;
+}
+/* Related places: other places of the same brewery first, then similar places nearby. */
+function relatedOf(v){
+  var same=[],seen={};seen[v.n]=1;
+  var hv=HOUSE[v.n];
+  if(hv&&hv!=='their own beer')VENUES.forEach(function(o){if(!seen[o.n]&&HOUSE[o.n]===hv){same.push(o);seen[o.n]=1}});
+  var here=[v.lat,v.lng];
+  var rest=VENUES.filter(function(o){return !seen[o.n]&&km(here,[o.lat,o.lng])<2.5})
+    .sort(function(a,b){var sa=(a.cat===v.cat?0:1),sb=(b.cat===v.cat?0:1);return sa-sb||km(here,[a.lat,a.lng])-km(here,[b.lat,b.lng])}).slice(0,3);
+  return {brand:hv,same:same,near:rest};
+}
+function relCard(v,from){
+  var d=km([from.lat,from.lng],[v.lat,v.lng]);var c=CATS[v.cat];
+  return '<button type="button" class="rel-card" data-rel="'+v.n+'"><b>'+esc(v.name)+'</b><span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span><span>'+esc(v.hood)+' · '+fmtKm(d)+' away</span></button>';
+}
+function relatedHtml(v){
+  var r=relatedOf(v);if(!r.same.length&&!r.near.length)return '';
+  var h='<div class="rel"><h3>Related</h3>';
+  if(r.same.length)h+='<p class="rel-sub">More from '+esc(r.brand)+'</p><div class="rel-row">'+r.same.map(function(o){return relCard(o,v)}).join('')+'</div>';
+  if(r.near.length)h+='<p class="rel-sub">Nearby, for your next round</p><div class="rel-row">'+r.near.map(function(o){return relCard(o,v)}).join('')+'</div>';
+  return h+'</div>';
 }
 function openSheet(n,fly){
   var v=BYN[n];if(!v)return;
@@ -612,6 +642,7 @@ document.getElementById('list').addEventListener('click',function(e){
 document.getElementById('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('item')){e.preventDefault();openSheet(Number(e.target.dataset.n),true)}});
 document.getElementById('sheet').addEventListener('click',function(e){
   if(e.target.closest('[data-close]')){closeSheet();return}
+  var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
   var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
 });
