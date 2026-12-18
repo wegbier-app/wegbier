@@ -255,7 +255,7 @@ VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k
 var TEMP_CLOSED={21:1,38:1};
 
 /* Beer brewed by the place itself (brewpubs, taprooms, breweries, brewery-run bars). */
-var HOUSE={1:'Barna Brew',21:'brewed on site',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery (#1 Helles, #2 Märzen)',29:'Galactic Bear',30:'La Cervesera del Poblenou'};
+var HOUSE={1:'Barna Brew',11:'Espiga',34:'Espiga',35:'Espiga',21:'brewed on site',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery (#1 Helles, #2 Märzen)',29:'Galactic Bear',30:'La Cervesera del Poblenou'};
 
 /* Places that serve food (from the Google Maps and public info notes). */
 var FOOD={1:1,2:1,3:1,4:1,5:1,6:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,18:1,19:1,20:1,22:1,23:1,24:1,26:1,27:1,28:1};
@@ -289,14 +289,14 @@ var SUM={
 1:'Barna Brew pours its own beer here, a few steps off Via Laietana: Belgian-style blonds and witbier with a local, seasonal twist, the dark Moreneta series, a crisp Pils and an East Coast IPA. Award-winning at the Brussels Beer Challenge. Ten taps, an industrial room with a mural, and proper food to go with it.',
 2:'A warm neighbourhood bar up on the hill above Gràcia, the little sibling of La Rovira (#14). Eleven taps of craft beer, vermouth and small plates with table service. A cosy spot for an evening pint among locals.',
 3:'Thirty taps, the most on this map, and some 690 bottles, run by people who know their beer. Local and international craft side by side; look out for the Black IPA, a regular favourite. Comfort food and tapas, and it fills up Thursday to Saturday evenings.',
-4:'An intimate Barceloneta bodega with counter seats and a sunny terrace. Seven taps and about 70 bottles of craft beer next to the house vermouth, with traditional tapas like banderillas and grilled artichoke. Drop in and grab a spot at the counter.',
+4:'An intimate Barceloneta bodega with counter seats and a terrace. Seven taps and about 70 bottles of craft beer next to the house vermouth, with traditional tapas like banderillas and grilled artichoke. Drop in and grab a spot at the counter.',
 5:'An all-vegan bar-restaurant in the Gothic Quarter with cats on the walls and a piano in the room (Google lists it as Vegan Cat Bar). Nine taps of craft beer to pair with the food. Kitchen opens at 18:30.',
-6:'The legendary Modernist café from 1897, once the meeting place of Barcelona\'s artists. A beer here comes with a slice of history: a carefully chosen bottle list, live piano and classic Catalan cooking in one of the city\'s most beautiful rooms.',
+6:'The legendary Modernist café from 1897, once the meeting place of Barcelona\'s artists. A beer here comes with a slice of history: a carefully chosen bottle list, live piano and classic Catalan cooking in a beautiful Modernist room.',
 8:'A charming little Gothic Quarter street hides ten taps and a 100-bottle fridge of Spanish craft beer. Burgers, live music on the right night, and you can book. Open every day except Tuesday.',
 9:'Twelve taps of craft and local beer in a welcoming café-style bar in Les Corts. The tapas are creative, with plenty for vegans and vegetarians, there is a terrace and dogs are welcome. Open for lunch and again for dinner.',
 10:'Draft only: seven craft taps, no bottles, and a serious tapas menu (fried egg with Iberian shoulder, croquettes, bravas). Just walk in: no bookings needed.',
-11:'Espiga\'s bar in Sants, from the people behind the two Espiga shops (#34, #35). Six taps and around 40 bottles, croquetas, patatas la europea and beetroot hummus. Dog friendly.',
-12:'Fourteen taps in buzzing Poblenou, one of the city\'s most creative neighbourhoods. A big draft selection, burgers and bravas to soak it up, and a terrace. You can book a table.',
+11:'La Europea is the Sants bar of Espiga, the craft brewery from Sant Llorenç d\'Hortons in the Penedès. Espiga beer on tap and vermouth, with croquetas, patatas la europea and beetroot hummus to go with them. A friendly, dog-friendly local.',
+12:'Fourteen taps in Poblenou. A big draft selection, burgers and bravas to soak it up, and a terrace. You can book a table.',
 13:'Twelve taps of ales and a broad craft list in a ground-floor bar on Còrsega, open since the early 2010s. Bar snacks with vegan and organic options and live performances. Busy on Tuesday and Friday evenings.',
 14:'Eighteen taps and 100 bottles, a seriously deep list for a neighbourhood bar on the hill above Gràcia. Open from breakfast with all-day tapas, a terrace, and dogs welcome. Book for dinner.',
 15:'A cosy Sants tavern pouring beer with Mediterranean tapas since 1985. Seven taps and a generous 70-bottle list, and it stays open late: until 02:00 most nights, 03:00 at weekends.',
@@ -304,7 +304,7 @@ var SUM={
 17:'A brick-walled, women-owned bar in Gràcia with eleven taps of craft beer from around the world, some house brews and cocktails. Lively on Friday and Saturday nights.',
 18:'Beer brewed in Sants, poured in Sants: ten taps and about 100 bottles. Bravas, bar games and live performances, LGBTQ+ friendly and dog friendly. You can book.',
 19:'Fourteen taps including its own Noumades IPA, smash burgers and a good vegetarian option. A vintage room with a fireplace and vinyl on the deck. Happy hour Monday to Thursday until 19:30, open Monday to Saturday.',
-20:'A Polish restobar near the Sagrada Família: pierogi, bigos, żurek and schnitzel with eight taps of national and international craft beer. Take your glass up to the rooftop terrace for the basilica views.',
+20:'A Polish restobar near the Sagrada Família: pierogi, bigos, żurek and schnitzel with eight taps of national and international craft beer. There is a rooftop terrace with views of the basilica.',
 21:'A Poble-sec brewpub on Carrer de Margarit, often with live music. The legendary Cerveseria Jazz (since 1992) is a few doors down for a second round.',
 22:'Where Garage Beer Co began in 2015, next to Plaça Universitat, and still home to its mixed-fermentation beers. Twelve taps of modern IPAs, hazies, sours and collabs. Sit on the sofas next to the tanks with a beer-and-ham focaccia.',
 23:'One of the city\'s brewing pioneers, at it since 1996. Seventeen taps of English-style beers brewed with local twists like mint, spice, orange and even mushrooms, with the brass kettles in full view. Homemade tapas, live music and guided tastings.',
@@ -314,16 +314,16 @@ var SUM={
 28:'Maresme Brewery from Montgat (since 2017) runs this Sant Antoni taproom. Fifteen rotating taps: start with the Munich Helles (#1) and Märzen (#2), then hazies and pale ales, and end on Antracita, the bourbon-barrel stout. Burgers and tapas from its own kitchen.',
 29:'Galactic Bear\'s brewery and shop near the Sagrada Família, brewing West Coast styles: ales, lagers and hazy IPA. Order a flight, buy straight from the brewery, or book a grain-to-glass tour in English, Spanish or Italian.',
 30:'A cooperative of member brewers in Poblenou with more than 15 beers between them. The way in is a guided tour with tastings and food pairing on set evenings, so book ahead.',
-31:'A Gràcia shop and bar with about 200 labels and four taps, and staff who will steer you to the right bottle. Relaxed enough to stay for a pint.',
+31:'A Gràcia shop and bar with about 200 labels and four taps, with a carefully curated selection. A relaxed bar-and-shop where you can stay for a pint.',
 32:'A big shop: about 600 labels of international, Belgian and craft beer, six rotating taps for tasting on the spot, and home-brewing gear if you want to make your own. Open mornings and afternoons, with a lunch break.',
 33:'An online shop for Belgian beer, strong on traditional lambics, with about 700 labels. Same address as Lambicus Shop (#36).',
-34:'Espiga\'s Eixample shop: about 200 labels of Spanish and Catalan craft beer and IPAs, three taps, and tables to taste before you buy. Open mornings and afternoons, with a lunch break.',
-35:'Espiga\'s second shop, near the Sagrada Família: four taps for a quick pint and fridges of craft beer in cans to take home, plus natural wines. Espiga Tropical won silver at the European Beer Star 2026 (New-Style Lager). Open mornings and afternoons, with a lunch break.',
-36:'The city\'s address for Belgian beer and lambics, with about 600 labels and the right glass for each. The shop side of Lambicus Bar (#16).',
+34:'Rosses i Torrades, Espiga\'s first Barcelona shop (since 2010). Espiga\'s own beers on tap and in bottles, beers from guest brewers, alcohol-free options and natural wines, in a roomy space with good music. They also host beer and cheese tastings and events with other brewers.',
+35:'Espiga\'s shop and bar near the Sagrada Família. The full Espiga range on tap, in cans and in bottles, plus a selection of Spanish and international beers, natural wines and craft ciders. Every Friday they launch a new Espiga beer, and they run tastings, pairings and workshops.',
+36:'The city\'s address for Belgian beer and lambics, with about 600 labels and specialty glassware. The shop side of Lambicus Bar (#16).',
 37:'About 300 labels of international craft beer and six rotating taps behind exposed brick in the central Eixample. Tastings in store, and they deliver.',
 38:'The deepest cellar on this map, about 1,200 bottles of domestic and imported craft beer, including Polish varieties. A treasure trove for curious drinkers.'
 };
-var SUMSRC={1:'Barna Brew, Birrapedia',3:'BierCaB',22:'garagebeer.co, Good Beer Hunting',23:'lacervesera.net',24:'Orient Street Brewery',26:'garagebeer.co, Time Out',27:'Galactic Bear, Time Out',28:'Maresme Brewery',29:'Galactic Bear',30:'cervesers.cat',35:'Espiga, our own photos'};
+var SUMSRC={1:'Barna Brew, Birrapedia',11:'espiga.cat',34:'espiga.cat, Time Out',3:'BierCaB',22:'garagebeer.co, Good Beer Hunting',23:'lacervesera.net',24:'Orient Street Brewery',26:'garagebeer.co, Time Out',27:'Galactic Bear, Time Out',28:'Maresme Brewery',29:'Galactic Bear',30:'cervesers.cat',35:'espiga.cat, our own photos'};
 
 /* Tags from the Google Maps details (Dec 2026). */
 var TAGRULES=[['Terrace',/outdoor seating|terrace|rooftop/i],['Dogs welcome',/dog/i],['Vegan options',/vegan/i],['Takes reservations',/takes reservations|reserve for|reservations recommended|book via/i],['Walk-ins welcome',/no reservations|no bookings/i],['Live music',/live music|live performances|live piano/i],['Wheelchair accessible',/wheelchair/i],['Tastings',/tasting/i],['Delivery',/delivery/i]];
