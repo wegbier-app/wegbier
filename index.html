@@ -371,8 +371,51 @@ var css=function(n){return getComputedStyle(document.documentElement).getPropert
 var map=L.map('map',{zoomControl:true,minZoom:12,maxZoom:18,zoomSnap:.5,attributionControl:true,preferCanvas:false});
 map.setView([41.3925,2.1690],13);map.attributionControl.setPrefix(false);
 var tileOk=false;
-var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
-tiles.on('tileload',function(){tileOk=true});
+/* ---------- base map: OpenFreeMap vector tiles painted in the 01b colours; plain OSM tiles as a fallback ---------- */
+var OSM_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+var baseLayer=null;
+function loadJs(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function paint01b(style){
+  style.layers.forEach(function(l){
+    var id=l.id,p=l.paint=l.paint||{};
+    if(l.type==='background'){p['background-color']='#EDE6DA';return}
+    if(/water/.test(id)&&l.type==='fill'){p['fill-color']='#D2CDC4';return}
+    if(/water/.test(id)&&l.type==='line'){p['line-color']='#D2CDC4';return}
+    if(/park|wood|grass|landcover|nature/.test(id)&&l.type==='fill'){p['fill-color']='#E1DBCB';p['fill-opacity']=1;return}
+    if(/landuse|residential/.test(id)&&l.type==='fill'){p['fill-color']='#E9E2D6';return}
+    if(/building/.test(id)&&l.type==='fill'){p['fill-color']='#E2DACD';if('fill-outline-color' in p)p['fill-outline-color']='#D8CFC1';return}
+    if(/rail|transit/.test(id)&&l.type==='line'){p['line-color']='#C7BFB2';return}
+    if(/boundary|admin/.test(id)&&l.type==='line'){p['line-color']='#8C8782';return}
+    if(l.type==='line'&&/casing/.test(id)){p['line-color']='#DCD3C5';return}
+    if(l.type==='line'&&/motorway|trunk|primary|major/.test(id)){p['line-color']='#FFFFFF';return}
+    if(l.type==='line'&&/highway|road|street|minor|secondary|tertiary|path|service/.test(id)){p['line-color']='#F7F3EC';return}
+    if(l.type==='symbol'){p['text-color']=/place|city|town|suburb|neighbourhood/.test(id)?'#2B2927':'#6E6A66';p['text-halo-color']='#EDE6DA';p['text-halo-width']=1.2}
+  });
+  return style;
+}
+function useOsm(){
+  if(baseLayer){map.removeLayer(baseLayer);baseLayer=null}
+  baseLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM_ATTR}).addTo(map);
+  baseLayer.on('tileload',function(){tileOk=true});
+}
+function hasWebGL(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+(function(){
+  if(!hasWebGL()){useOsm();return}
+  var done=false,fail=function(){if(!done){done=true;useOsm()}};
+  tileOk=true; /* this loader has its own fallback */
+  var guard,arm=function(){guard=setTimeout(function(){if(document.hidden)arm();else fail()},15000)};arm();
+  var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(css);
+  Promise.all([
+    loadJs('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js').then(function(){return loadJs('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js')}),
+    fetch('https://tiles.openfreemap.org/styles/positron').then(function(r){if(!r.ok)throw 0;return r.json()})
+  ]).then(function(res){
+    if(done)return;
+    baseLayer=L.maplibreGL({style:paint01b(res[1]),attribution:OSM_ATTR+' &copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>'}).addTo(map);
+    var gl=baseLayer.getMaplibreMap();
+    gl.once('load',function(){if(!done){done=true;clearTimeout(guard);tileOk=true}});
+    gl.on('error',function(){if(!gl.loaded())fail()});
+  }).catch(fail);
+})();
 setTimeout(function(){if(!tileOk){try{addSchematic()}catch(e){}}},4000);
 var schem=false;
 function addSchematic(){
