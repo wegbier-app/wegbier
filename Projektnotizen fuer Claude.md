@@ -5,30 +5,30 @@ Lade diesen Ordner in einen neuen Claude-Chat (oder ein Claude-Projekt) hoch und
 
 ## Was es ist
 - Eine einzelne HTML-Datei (`index.html`) mit Leaflet und OpenStreetMap.
-- 38 Lokale aus einem gedruckten Barcelona-Craft-Beer-Prospekt, nummeriert wie im Prospekt:
+- 36 Lokale aus einem gedruckten Barcelona-Craft-Beer-Prospekt, nummeriert wie im Prospekt:
   Bar-Restaurant 1–20, Brewpub 21–24, Taproom 25–28, Brauerei 29–30, Shop 31–38.
-- Pro Lokal: Adresse, Zapfhähne, Flaschen, Öffnungszeiten, Bierstile, Essen und Extras, Bewertung, Telefon, Web, Links zu Untappd und RateBeer.
+  #7 und #25 wurden entfernt (laut Google dauerhaft geschlossen). #21 und #38 sind vorübergehend geschlossen und zeigen einen Hinweis.
+- Pro Lokal: Adresse, Zapfhähne, Flaschen, Öffnungszeiten, Bierstile, Essen und Extras, Bewertung, Telefon, Web, Link zu Untappd (RateBeer ist 2025 geschlossen, Links entfernt).
 - Live-Seite: https://wegbier-app.github.io/wegbier/ (GitHub Pages, Repo `wegbier-app/wegbier`, Organisation von Carol und Yves). Ursprünglich: https://yvesitz.github.io/Beerieeee/ (Repo `yvesitz/Beerieeee`).
 
-## Funktionen
+## Funktionen (MVP, Dez 2026, nach dem Canvas "Wegbier: MVP wireframes")
 - Karte oben, Liste darunter (auf großen Bildschirmen nebeneinander).
-- Filter nach Kategorie, Suche, Sortierung (auch "Nearest").
-- "Near me": Standort als kleines Bierglas 🍺, wird live aktualisiert.
-- "My crawl": Favoriten mit Stern, Liste zum Kopieren.
-- Info-Karten bleiben offen, bis man das x oder die Karte antippt.
-- Espiga #35: Fotos (antippen zum Vergrößern) und Zapfliste.
+- Oben: "Near me" (fragt beim Öffnen nach dem Standort), "Open now", "Filters" (Typ, Essen, Google 4.5+), "My crawl", Suche.
+- "Open now" wird aus den Google-Öffnungszeiten berechnet (Zeitzone Europe/Madrid). Geschlossene Lokale sind auf der Karte grau.
+- Lokalseite: Illustration je Typ (oder eigene Fotos, z. B. Espiga #35), Zusammenfassung mit Quelle, Entfernung, offen/geschlossen, Google-Bewertung mit Datum, Bier, "House beer", Essen, "Directions", "View on Untappd".
+- "My crawl": Favoriten mit Stern, im Cookie `wegbier_crawl` gespeichert (kein Login).
+- Daten für "House beer" (HOUSE), "Serves food" (FOOD) und vorübergehend geschlossen (TEMP_CLOSED) stehen oben im Script.
 
 ## Wichtige technische Punkte
 - Pin-Positionen starten als Schätzung und werden im Browser über Nominatim (OpenStreetMap) an die Adresse angepasst, Ergebnisse im localStorage (`bcn-beer-geo-v2`).
 - In der Claude-Artefakt-Vorschau sind Bilder von außen blockiert: dort erscheint eine gezeichnete Ersatzkarte. Die echte OSM-Karte gibt es nur in der heruntergeladenen Datei oder auf der Live-Seite.
 - Öffnungszeiten, Bewertungen und Kontakt stammen von Google Maps (Dez 2026), Bierstile von Untappd, RateBeer und anderen. Vor einem Besuch prüfen.
 - Koordinaten sollen nur aus OpenStreetMap kommen (Entscheidung des Nutzers).
-- Einige Lokale sind evtl. geschlossen (#7, #25, #21, #38), siehe Warnhinweise in den Info-Karten.
 - #29 und #30: Zapfhähne und Flaschen waren im Druck nicht lesbar.
 
 ## Arbeitsregel
 Nichts auf GitHub hochladen, ohne vorher zu fragen.
 
-## Offene Ideen
-- Filter "Jetzt geöffnet".
-- Mehr Fotos und Zapflisten für weitere Lokale.
+## Offene Ideen (Phase 2)
+- Fotos der Bars (Google Places Photos API), Login, eigene Bewertungen, Zapflisten.
+- Mehr eigene Fotos für weitere Lokale.
