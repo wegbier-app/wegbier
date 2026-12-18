@@ -350,6 +350,7 @@ var userPos=null,userMarker=null;
 function km(a,b){var r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function dist(v){return km(userPos,[v.lat,v.lng])}
 function fmtKm(d){return d<1?Math.round(d*1000/10)*10+' m':d.toFixed(1)+' km'}
+function near(v){return userPos&&dist(v)<30} /* only show distances when the user is in or near Barcelona */
 function walkMin(d){return Math.max(1,Math.round(d*1.3/0.08))} /* straight line × 1.3, 80 m per minute */
 function setStatus(t){document.getElementById('status').textContent=t}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -426,12 +427,12 @@ function renderList(fit){
     markers[v.n].setIcon(mkIcon(v,state.sel===v.n));
     if(want[v.n]&&!on)layer.addLayer(markers[v.n]);else if(!want[v.n]&&on)layer.removeLayer(markers[v.n]);
   });
-  var lbl=a.length+(a.length===1?' place':' places')+(userPos&&state.sort==='near'?' near you':'')+(state.crawl?' in my crawl':'');
+  var lbl=a.length+(a.length===1?' place':' places')+(userPos&&state.sort==='near'&&a.length&&near(a[0])?' near you':'')+(state.crawl?' in my crawl':'');
   document.getElementById('count').textContent=lbl;
   if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'No stars yet. Open a place and tap ☆ to add it to your crawl.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
-    var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(userPos?' · '+fmtKm(dist(v)):'');
+    var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(near(v)?' · '+fmtKm(dist(v)):'');
     return '<div class="item'+(state.sel===v.n?' active':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
       +'<div class="nm"><span class="dot" style="background:'+c.color+'" aria-hidden="true"></span>'+esc(v.name)+'</div>'
       +(v.r?'<div class="rt">★ '+esc(v.r.split(' ')[0])+' <span class="unk">Google</span></div>':'<div></div>')
@@ -467,7 +468,7 @@ function sheetHtml(v){
   if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(v.status)+'</div>';
   if(v.note){h+='<div class="sec"><h3>Summary</h3><p>'+esc(v.note)+'</p><div class="src">Source: '+(v.src?esc(v.src)+', ':'')+'Google Maps and public info</div></div>'}
   h+='<div class="facts">'
-    +'<div>'+(userPos?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+' min walk':'<b>–</b>Tap Near me')+'</div>'
+    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+' min walk':userPos?'<b>–</b>You are not in Barcelona':'<b>–</b>Tap Near me')+'</div>'
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'?':'Closed')+'</b>'+esc(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Hours not confirmed$/,'hours unclear'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>Google · Dec 2026':'<b>–</b>no rating')+'</div>'
     +'</div>';
