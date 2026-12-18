@@ -6,6 +6,9 @@
 <title>Wegbier · Barcelona craft beer map</title>
 <meta name="description" content="Craft beer bars, brewpubs, taprooms, breweries and bottle shops in Barcelona on one map. See what is near you and open now.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700;800;900&family=Chivo+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf6ef;--card:#fff;--ink:#2a211b;--muted:#6f5f51;--line:#e6dccd;--accent:#b8650f;--accent-ink:#fff;--land:#efe6d6;--sea:#bcd4dc;--green:#d3dfbb;--road:#e0d3bd;--ok:#2f7a3d;--closed:#8a8178;--warn:#a8480f;--shadow:0 2px 10px rgba(60,40,20,.12)}
 @media(prefers-color-scheme:dark){:root{--bg:#1b1612;--card:#262019;--ink:#f1e8da;--muted:#b3a495;--line:#3a3128;--accent:#e8953a;--accent-ink:#1b1612;--land:#2b2520;--sea:#1f3340;--green:#2f3b2a;--road:#3a3128;--ok:#7cc48a;--closed:#8f857b;--warn:#f0a36b;--shadow:0 2px 10px rgba(0,0,0,.5)}}
@@ -154,11 +157,91 @@ legend{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(
 .dlg .show{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 
 #lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px}#lb.show{display:flex}#lb img{max-width:100%;max-height:85vh;border-radius:10px}#lb span{color:#fff;font-size:.9rem}
+
+/* ===== Identity 01b · Rosa i pedra (Chivo, stone, charcoal, amber; pink only as a detail) ===== */
+:root,:root{--bg:#EDE6DA;--card:#F6F1E8;--ink:#2B2927;--muted:#6E6A66;--line:#D6CEC1;--accent:#2B2927;--accent-ink:#EDE6DA;--land:#E4DCCD;--ok:#8A5410;--closed:#6E6A66;--warn:#9A4A10;--amber:#D98A2B;--amber-l:#F0B25E;--rosa:#E3A7A1;--board:#2B2927;--board-ink:#EDE6DA;--board-muted:#B5AEA6;--board-line:#3A3735;--mono:'Chivo Mono',ui-monospace,monospace;--shadow:0 1px 0 rgba(43,41,39,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#EDE6DA;--card:#F6F1E8;--ink:#2B2927;--muted:#6E6A66;--line:#D6CEC1;--accent:#2B2927;--accent-ink:#EDE6DA;--land:#E4DCCD;--ok:#8A5410;--closed:#6E6A66;--warn:#9A4A10;--shadow:0 1px 0 rgba(43,41,39,.06)}}
+html,body{font-family:Chivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+header h1{font-size:1.9rem;font-weight:900;letter-spacing:-.045em;line-height:1}
+.brand-dot{color:var(--rosa)}
+header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.chip{border:0;border-radius:3px;font-weight:700;font-size:.85rem;min-height:40px;background:var(--card)}
+.chip .n{background:var(--amber);color:var(--ink);border-radius:3px;font-family:var(--mono)}
+.chip[aria-pressed="true"] .n{background:var(--rosa)}
+.search{border:0;border-radius:4px;min-height:44px;box-shadow:var(--shadow)}
+.status{font-family:var(--mono);font-size:.72rem}
+/* the list is the dark tap board */
+.panel{background:var(--board);color:var(--board-ink);border-radius:6px;padding:12px 16px 10px}
+.listhead{margin:0 0 4px;padding-bottom:8px;border-bottom:1.5px solid var(--rosa)}
+.listhead b{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.listhead select{background:var(--board);color:var(--board-muted);border:1px solid var(--board-line);border-radius:3px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+.list{gap:0}
+.item{background:transparent;border:0;border-bottom:1px solid var(--board-line);border-radius:0;padding:12px 2px;color:var(--board-ink)}
+.item:hover,.item:focus-visible{background:#332F2D;border-color:var(--board-line)}
+.item.active{background:#3A3735;box-shadow:none;border-color:var(--board-line)}
+.item .nm{font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+.item .num{font-family:var(--mono);font-size:.75rem;font-weight:500;color:var(--rosa);margin-right:8px;letter-spacing:0}
+.item .rt{font-family:var(--mono);font-weight:500}
+.item .rt .unk{color:var(--board-muted)}
+.item .meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--board-muted)}
+.item .sum{color:var(--board-ink);opacity:.85;font-size:.82rem}
+.item .house{color:var(--board-muted)}
+.item .open{color:var(--amber-l)}.item .closed{color:var(--board-muted)}.item .unk{color:var(--board-muted)}
+.panel .star{color:var(--board-muted)}.star.on,.panel .star.on{color:var(--rosa)}
+.empty{border:1px dashed var(--board-line);border-radius:4px;color:var(--board-muted)}
+.picks{background:#3A3735;border:0;border-radius:4px;color:var(--board-ink)}
+.picks button{background:var(--board);color:var(--board-ink);border:1px solid var(--board-line);border-radius:3px}
+.picks textarea{background:var(--board);color:var(--board-ink);border-color:var(--board-line);border-radius:3px}
+.panel .note{color:var(--board-muted)}
+.panel .note a{color:var(--board-ink)}
+/* map */
+.mapbox{border-radius:6px;border:0;box-shadow:none}
+.legend{border:0;border-radius:4px;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink)}
+.pin span{background:var(--amber);color:var(--ink);border:2px solid #F6F1E8;font:700 11px/1 'Chivo Mono',ui-monospace,monospace;box-shadow:0 1px 4px rgba(43,41,39,.35)}
+.pin.off span{background:#A59D94!important;color:#fff!important}
+.pin.sel span{box-shadow:0 0 0 4px rgba(227,167,161,.6),0 1px 4px rgba(43,41,39,.4)}
+.hood span{font-family:var(--mono);font-weight:500}
+/* place page */
+@media(min-width:900px){#sheet{border:0;border-radius:6px;box-shadow:0 8px 30px rgba(43,41,39,.25)}}
+.sh-bar button{border-radius:4px;border:0;background:var(--card);box-shadow:var(--shadow)}
+.sh-bar .star.on{background:var(--rosa);color:var(--ink)}
+.sh-title{font-weight:800}
+.tag{border-radius:3px;font-size:.75rem;font-weight:700;letter-spacing:0;padding:4px 10px;background:transparent;border:1.5px solid var(--ink)}
+.tag.cat{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tags.soft .tag{background:#E0D7C8;border-color:#E0D7C8;font-weight:500}
+.sh-body h2{font-size:2.3rem;font-weight:900;letter-spacing:-.045em;line-height:.98;margin-top:6px}
+.facts div{background:var(--board);border:0;border-radius:4px;color:var(--board-muted);text-align:left;padding:10px}
+.facts b{font-family:var(--mono);color:var(--board-ink);font-size:.95rem}
+.facts b.open{color:var(--amber-l)}.facts b.closed,.facts b.unk{color:var(--board-ink)}
+.sec h3,.rel h3{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;margin:0 0 10px;border-bottom:1.5px solid var(--rosa)}
+.sec.board{background:var(--board);color:var(--board-ink);border-radius:4px;padding:14px 16px}
+.sec.board h3{color:var(--board-ink)}
+.sec.board b{color:var(--board-ink)}
+.good{background:#F3DAD5;border:0;border-left:4px solid var(--rosa);border-radius:4px;padding:12px 14px}
+.good h3{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;color:var(--ink)}
+.btn{border-radius:3px;min-height:50px;font-weight:800;background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.contact a{color:var(--ink)}
+.rel-card{background:var(--card);border:0;border-radius:4px}
+.rel-card:hover,.rel-card:focus-visible{outline:1.5px solid var(--ink)}
+.rel-card i{display:none}
+.src{color:var(--muted)}
+/* filters: dark board too */
+dialog{background:var(--board);color:var(--board-ink);border-radius:6px}
+.dlg-head{border-bottom:1.5px solid var(--rosa);padding-bottom:8px}
+.dlg-head h2{font-size:1.7rem;font-weight:900;letter-spacing:-.04em}
+.linkbtn{color:var(--board-muted);font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+legend{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:var(--board-muted)}
+.opt{border-bottom:1px solid var(--board-line)}
+.opt input{accent-color:var(--amber)}
+.opt small{color:var(--board-muted);font-family:var(--mono)}
+.opt .sw{display:none}
+.dlg .show{background:var(--amber);color:var(--ink);border-radius:3px;font-weight:800;min-height:52px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Wegbier</h1><span class="city">Barcelona</span>
+  <h1>wegbier<span class="brand-dot">.</span></h1><span class="city">Barcelona</span>
 </header>
 
 <div class="top">
@@ -463,7 +546,7 @@ state.picks=readPicks();
 
 function mkIcon(v,sel){
   var c=CATS[v.cat],off=state.open?false:openState(v).state!=='open';
-  return L.divIcon({className:'pin'+(sel?' sel':'')+(v.geo?'':' approx')+(off?' off':''),html:'<span style="background:'+c.color+';color:'+c.fg+'">'+v.n+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
+  return L.divIcon({className:'pin'+(sel?' sel':'')+(v.geo?'':' approx')+(off?' off':''),html:'<span>'+v.n+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
 }
 function directions(v){
   var dest=v.flag.indexOf('addr')>-1?v.name+', Barcelona':v.name+', '+v.addr+', Barcelona';
@@ -517,7 +600,7 @@ function renderList(fit){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
     var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(near(v)?' · '+fmtKm(dist(v)):'');
     return '<div class="item'+(state.sel===v.n?' active':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
-      +'<div class="nm"><span class="dot" style="background:'+c.color+'" aria-hidden="true"></span>'+esc(v.name)+'</div>'
+      +'<div class="nm"><span class="num" aria-hidden="true">'+(v.n<10?'0':'')+v.n+'</span>'+esc(v.name)+'</div>'
       +(v.r?'<div class="rt">★ '+esc(v.r.split(' ')[0])+' <span class="unk">Google</span></div>':'<div></div>')
       +'<div class="meta">'+meta+'</div>'
       +((SUM[v.n]||v.note)?'<div class="sum">'+esc(shortNote(v))+'</div>':'')
@@ -546,18 +629,18 @@ function sheetHtml(v){
   if(PHOTOS[v.n]&&PHOTOS[v.n].length){
     h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(p.c)+'" data-ph="'+v.n+'-'+i+'">'}).join('')+'</div><span class="cap">'+PHOTOS[v.n].length+' photos · swipe · Photo: Wegbier</span></div>';
   }else h+='<div class="hero">'+illustration(v.cat)+'</div>';
-  h+='<div class="sh-body"><div class="tags"><span class="tag" style="background:'+c.color+';color:'+c.fg+';border-color:'+c.color+'">'+c.label+'</span>'+(v.food?'<span class="tag">Serves food</span>':'')+(v.taps?'<span class="tag">'+v.taps+' taps</span>':'')+'</div>';
+  h+='<div class="sh-body"><div class="tags"><span class="tag cat">'+c.label+'</span>'+(v.food?'<span class="tag">Serves food</span>':'')+(v.taps?'<span class="tag">'+v.taps+' taps</span>':'')+'</div>';
   h+='<h2 id="sh-title">'+esc(v.name)+'</h2><div class="hood2">'+esc(v.hood)+'</div>';
   if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(v.status)+'</div>';
   var tg=tagsOf(v),bz=busyOf(v),br=breakToday(v);
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>Summary</h3><p>'+esc(SUM[v.n]||v.note)+'</p></div>'}
-  if(tg.length)h+='<div class="tags" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
+  if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
     +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+'\u00a0min walk':userPos?'<b>–</b>You are not in Barcelona':'<b>–</b>Tap Near me')+'</div>'
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open now · /,'').replace(/^Closed · (opens )?/,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check hours'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
-  h+='<div class="sec"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
+  h+='<div class="sec board"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(v.food&&FOODTXT[v.n])h+='<div class="sec"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
   if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
   h+='<div class="acts"><a class="btn primary" href="'+directions(v)+'" target="_blank" rel="noopener">Directions</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">View on Untappd</a></div>';
@@ -672,7 +755,7 @@ document.getElementById('picks').addEventListener('click',function(e){
   function fallback(){ta.hidden=false;ta.value=txt;ta.focus();ta.select()}
   try{navigator.clipboard.writeText(txt).then(function(){e.target.textContent='Copied'},fallback)}catch(err){fallback()}
 });
-document.getElementById('legend').innerHTML=ALLCATS.map(function(k){return'<span><i style="background:'+CATS[k].color+'"></i>'+CATS[k].label+'</span> '}).join('')+'<span><i style="background:#a59d94"></i>Closed now</span>';
+document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open now</span> <span><i style="background:#A59D94"></i>Closed now</span>';
 
 /* ---------- near me ---------- */
 var watchId=null,accCircle=null,lastUp=0;
