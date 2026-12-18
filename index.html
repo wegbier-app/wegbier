@@ -49,10 +49,12 @@ header .city{color:var(--muted);font-weight:600}
 .item .rt{font-size:.82rem;font-weight:600;white-space:nowrap}
 .item .meta,.item .sum{grid-column:1/3;font-size:.8rem;color:var(--muted)}
 .item .sum{color:var(--ink)}
-.item .foot{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:.78rem;margin-top:2px}
+.item .foot{grid-column:1/3;display:flex;flex-wrap:nowrap;gap:4px 12px;align-items:center;font-size:.78rem;margin-top:2px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .open{color:var(--ok);font-weight:600}.closed{color:var(--closed);font-weight:600}.unk{color:var(--muted)}
 .house{color:var(--muted)}
+.item .house{grid-column:1/3;font-size:.78rem;margin-top:2px}
+.item .foot .star{margin-left:auto}
 .star{background:none;border:0;cursor:pointer;font-size:1.2rem;line-height:1;padding:6px;margin:-6px -6px -6px auto;color:var(--muted);min-width:36px;min-height:36px}
 .star.on{color:#d99a00}
 .empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
@@ -93,6 +95,11 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 .sh-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:10px;pointer-events:none}
 .sh-bar button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.2rem;line-height:1;display:grid;place-items:center;box-shadow:var(--shadow)}
 .sh-bar .star.on{color:#d99a00}
+.sh-bar{align-items:center;gap:10px}
+.sh-title{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}
+.sh-bar.stuck{background:var(--bg);border-bottom:1px solid var(--line);pointer-events:auto}
+.sh-bar.stuck .sh-title{opacity:1}
+.sh-bar.stuck button{box-shadow:none}
 .hero{margin-top:-62px;height:200px;display:grid;place-items:center;overflow:hidden}
 .hero svg{width:100%;height:100%}
 .gallery{margin-top:-62px;position:relative}
@@ -108,8 +115,9 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 .sec{margin-top:16px}
 .rel{margin-top:18px}.rel h3{margin:0 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .rel-sub{margin:10px 0 6px;font-size:.82rem;color:var(--muted)}
-.rel-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
-.rel-card{flex:0 0 150px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.rel-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+.rel-row::-webkit-scrollbar{display:none}
+.rel-card{flex:0 0 160px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .rel-card:hover,.rel-card:focus-visible{border-color:var(--accent)}
 .rel-card b{font-size:.92rem;line-height:1.25}
 .rel-card span{font-size:.78rem;color:var(--muted)}
@@ -395,7 +403,7 @@ function hhmm(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart
 /* returns {state:'open'|'closed'|'unknown'|'temp', label} */
 function openState(v){
   if(TEMP_CLOSED[v.n])return{state:'temp',label:'Temporarily closed'};
-  if(!v.week)return{state:'unknown',label:'Hours not confirmed'};
+  if(!v.week)return{state:'unknown',label:'Check hours before you go'};
   var t=nowBcn(),w=v.week,prev=(t.d+6)%7,i,r;
   for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return{state:'open',label:'Open now · until '+hhmm(r[1])}}
   for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return{state:'open',label:'Open now · until '+hhmm(r[1])}}
@@ -422,7 +430,9 @@ var layer=L.layerGroup().addTo(map);
 var userPos=null,userMarker=null;
 function km(a,b){var r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function dist(v){return km(userPos,[v.lat,v.lng])}
-function fmtKm(d){return d<1?Math.round(d*1000/10)*10+' m':d.toFixed(1)+' km'}
+function fmtKm(d){return d<1?Math.round(d*1000/10)*10+'\u00a0m':d.toFixed(1)+'\u00a0km'}
+/* keep numbers with their units and times with their day on one line */
+function nb(t){return String(t).replace(/(\d) (m|km|min)\b/g,'$1\u00a0$2').replace(/ (\d{1,2}:\d\d)/g,'\u00a0$1').replace(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun|tomorrow|today) /g,'$1\u00a0')}
 function near(v){return userPos&&dist(v)<30} /* only show distances when the user is in or near Barcelona */
 function walkMin(d){return Math.max(1,Math.round(d*1.3/0.08))} /* straight line × 1.3, 80 m per minute */
 function setStatus(t){document.getElementById('status').textContent=t}
@@ -511,8 +521,8 @@ function renderList(fit){
       +(v.r?'<div class="rt">★ '+esc(v.r.split(' ')[0])+' <span class="unk">Google</span></div>':'<div></div>')
       +'<div class="meta">'+meta+'</div>'
       +((SUM[v.n]||v.note)?'<div class="sum">'+esc(shortNote(v))+'</div>':'')
-      +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+esc(o.label)+'</span>'
-      +(v.house?'<span class="house">'+houseLabel(v)+': '+esc(v.house)+'</span>':'')
+      +(v.house?'<div class="house">'+houseLabel(v)+': '+esc(v.house)+'</div>':'')
+      +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span>'
       +'<button class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove from':'Add to')+' my crawl">'+(on?'★':'☆')+'</button></div>'
       +'</div>';
   }).join('');
@@ -532,7 +542,7 @@ function renderPicks(){
 var lastFocus=null;
 function sheetHtml(v){
   var c=CATS[v.cat],on=state.picks[v.n],o=openState(v),h='';
-  h+='<div class="sh-bar"><button type="button" data-close aria-label="Close">←</button><button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove from':'Add to')+' my crawl">'+(on?'★':'☆')+'</button></div>';
+  h+='<div class="sh-bar"><button type="button" data-close aria-label="Close">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span><button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove from':'Add to')+' my crawl">'+(on?'★':'☆')+'</button></div>';
   if(PHOTOS[v.n]&&PHOTOS[v.n].length){
     h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(p.c)+'" data-ph="'+v.n+'-'+i+'">'}).join('')+'</div><span class="cap">'+PHOTOS[v.n].length+' photos · swipe · Photo: Wegbier</span></div>';
   }else h+='<div class="hero">'+illustration(v.cat)+'</div>';
@@ -543,9 +553,9 @@ function sheetHtml(v){
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>Summary</h3><p>'+esc(SUM[v.n]||v.note)+'</p></div>'}
   if(tg.length)h+='<div class="tags" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
-    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+' min walk':userPos?'<b>–</b>You are not in Barcelona':'<b>–</b>Tap Near me')+'</div>'
-    +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'?':'Closed')+'</b>'+esc(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Hours not confirmed$/,'hours unclear'))+'</div>'
-    +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>Google · Dec 2026':'<b>–</b>no rating')+'</div>'
+    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+'\u00a0min walk':userPos?'<b>–</b>You are not in Barcelona':'<b>–</b>Tap Near me')+'</div>'
+    +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open now · /,'').replace(/^Closed · (opens )?/,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check hours'))+'</div>'
+    +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
   h+='<div class="sec"><h3>Beer</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(v.food&&FOODTXT[v.n])h+='<div class="sec"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
@@ -571,7 +581,7 @@ function relatedOf(v){
 }
 function relCard(v,from){
   var d=km([from.lat,from.lng],[v.lat,v.lng]);var c=CATS[v.cat];
-  return '<button type="button" class="rel-card" data-rel="'+v.n+'"><b>'+esc(v.name)+'</b><span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span><span>'+esc(v.hood)+' · '+fmtKm(d)+' away</span></button>';
+  return '<button type="button" class="rel-card" data-rel="'+v.n+'"><b>'+esc(v.name)+'</b><span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span><span>'+esc(v.hood)+'</span><span>'+fmtKm(d)+'\u00a0away</span></button>';
 }
 function relatedHtml(v){
   var r=relatedOf(v);if(!r.same.length&&!r.near.length)return '';
@@ -642,6 +652,7 @@ document.getElementById('list').addEventListener('click',function(e){
   var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}
   var it=e.target.closest('.item');if(it)openSheet(Number(it.dataset.n),true)});
 document.getElementById('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('item')){e.preventDefault();openSheet(Number(e.target.dataset.n),true)}});
+document.getElementById('sheet').addEventListener('scroll',function(){var b=this.querySelector('.sh-bar');if(b)b.classList.toggle('stuck',this.scrollTop>150)},{passive:true});
 document.getElementById('sheet').addEventListener('click',function(e){
   if(e.target.closest('[data-close]')){closeSheet();return}
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
@@ -679,7 +690,7 @@ function setUser(p,center){
   if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;sh.innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
   if(center){
     var near=filtered()[0],d=near?dist(near):null;
-    if(near&&d<30){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+' away.')}
+    if(near&&d<30){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
     else{map.setView([41.3925,2.1690],13);setStatus('You seem to be outside Barcelona, so the map shows the city.')}
   }
 }
@@ -713,24 +724,24 @@ function parseAddr(a){
 }
 async function refine(){
   var todo=VENUES.filter(function(v){return !v.geo});
-  if(!todo.length){setStatus('All '+VENUES.length+' pins are matched to OpenStreetMap.');return}
+  if(!todo.length){setStatus('');return}
   var fails=0;
   for(var i=0;i<todo.length;i++){
     var v=todo[i],hit=null,tries=[];
-    setStatus('Matching places on OpenStreetMap… '+(i+1)+'/'+todo.length);
+    setStatus('Placing pins on the map…');
     if(v.flag.indexOf('addr')<0){var pa=parseAddr(v.addr);tries.push('street='+encodeURIComponent((pa.num?pa.num+' ':'')+pa.street)+'&city=Barcelona')}
     tries.push('q='+encodeURIComponent(v.name.replace(/[“”]/g,'')+', Barcelona'));
     for(var t=0;t<tries.length&&!hit;t++){
       try{
         var j=await nom(tries[t]);fails=0;
         if(j&&j[0]){var ll=[+j[0].lat,+j[0].lon];if(km(ll,[v.lat,v.lng])<6)hit=ll}
-      }catch(e){fails++;if(fails>=2){setStatus('OpenStreetMap search is not reachable here, so pins stay approximate (dashed).');return}}
+      }catch(e){fails++;if(fails>=2){setStatus('Some pins are approximate (dashed).');return}}
       await sleep(1100);
     }
     if(hit){geo[v.n]=hit;applyGeo(v,hit);try{localStorage.setItem(GEO_KEY,JSON.stringify(geo))}catch(e){}}
   }
   var n=Object.keys(geo).length;
-  setStatus(n+' of '+VENUES.length+' pins matched to OpenStreetMap.'+(n<VENUES.length?' Dashed pins are still approximate.':''));
+  setStatus(n<VENUES.length?'Some pins are approximate (dashed).':'');
   renderList(false);
 }
 
