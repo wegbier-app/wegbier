@@ -305,6 +305,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   .handle{display:block;align-self:center;width:40px;height:4px;border-radius:2px;background:#5A5653;margin-bottom:4px}
   .wrap{gap:0}
 }
+footer{padding-top:20px;font-family:var(--mono);font-size:.7rem;line-height:1.6}
+footer p{margin:0 0 8px;max-width:760px}
+footer a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -345,10 +348,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
     <div class="picks" id="picks"></div>
     <div class="list" id="list"></div>
     <div class="acts crawlfoot" id="crawlfoot"></div>
-    <p class="note">Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before going. Summaries are written in our own words from the places’ own websites and Google Maps. Map data © OpenStreetMap contributors.</p>
   </section>
 </main>
-<footer>Wegbier · a curated map of craft beer in Barcelona. My crawl is saved in a cookie on this device only. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></footer>
+<footer><p>wegbier. · a curated map of craft beer in Barcelona. My crawl is saved in a cookie on this device only. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before going. Summaries are written in our own words from the places’ own websites and Google Maps. Map data © OpenStreetMap contributors and OpenFreeMap.</p></footer>
 
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"></aside>
 
@@ -713,7 +715,7 @@ function renderList(fit){
   if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'Nothing saved yet. Open a place and tap the heart to add it to your crawl.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
-    var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+' taps':'');
+    var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
     var right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(v.r.split(' ')[0]):'');
     var leg=(state.crawl&&i>0)?'<div class="leg"><span></span>'+fmtKm(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng])).toUpperCase()+' · '+walkMin(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng]))+'\u00a0MIN WALK</div>':'';
     return leg+'<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
@@ -766,7 +768,7 @@ function sheetHtml(v){
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
-  h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+' taps</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
+  h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(v.food&&FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
   h+='</div>';
