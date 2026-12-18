@@ -210,16 +210,14 @@ header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-
 .tag.cat{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tags.soft .tag{background:#E0D7C8;border-color:#E0D7C8;font-weight:500}
 .sh-body h2{font-size:2.3rem;font-weight:900;letter-spacing:-.045em;line-height:.98;margin-top:6px}
-/* quick facts: a light data strip, not a board (the dark board is kept for Beer only) */
-.facts{gap:0;margin-top:16px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.facts div{background:transparent;border:0;border-radius:0;border-left:1px solid var(--line);color:var(--muted);text-align:left;padding:10px 12px;font-size:.75rem}
-.facts div:first-child{border-left:0;padding-left:0}
-.facts b{font-family:var(--mono);color:var(--ink);font-size:.95rem;margin-bottom:2px}
-.facts b.open{color:#8A5410}.facts b.open::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:6px;vertical-align:1px}.facts b.closed,.facts b.unk{color:var(--ink)}
+.facts div{background:var(--board);border:0;border-radius:4px;color:var(--board-muted);text-align:left;padding:10px}
+.facts b{font-family:var(--mono);color:var(--board-ink);font-size:.95rem}
+.facts b.open{color:var(--amber-l)}.facts b.closed,.facts b.unk{color:var(--board-ink)}
 .sec h3,.rel h3{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;margin:0 0 10px;border-bottom:1.5px solid var(--rosa)}
-.sec.board{background:var(--board);color:var(--board-ink);border-radius:4px;padding:14px 16px}
-.sec.board h3{color:var(--board-ink)}
-.sec.board b{color:var(--board-ink)}
+/* Beer: light editorial card, so it does not compete with the dark quick-fact boxes */
+.sec.board{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;margin-top:18px}
+.sec.board h3{color:var(--ink);font-weight:700}
+.sec.board p{font-size:1.02rem}
 .good{background:#F3DAD5;border:0;border-left:4px solid var(--rosa);border-radius:4px;padding:12px 14px}
 .good h3{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;color:var(--ink)}
 .btn{border-radius:3px;min-height:50px;font-weight:800;background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
