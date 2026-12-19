@@ -1092,8 +1092,14 @@ function openSheet(n,fly){
 }
 function closeSheet(){
   var sh=document.getElementById('sheet');if(!sh.classList.contains('show'))return;
+  var wasMob=mobMap.on;
   sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  if(wasMob){
+    /* phone: back to the start screen, the whole city on the map with the list below */
+    window.scrollTo(0,0);
+    var a=filtered();if(a.length)map.fitBounds(L.latLngBounds(a.map(function(v){return[v.lat,v.lng]})),{padding:[34,34],maxZoom:15,animate:false});
+    if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}
+  }else if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 function togglePick(n){
   if(state.picks[n])delete state.picks[n];else state.picks[n]=1;
