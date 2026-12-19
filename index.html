@@ -402,9 +402,9 @@ V(5,'HiB HierBier','shop','Kölner Str. 40','Stadtmitte',null,null,51.22606,6.79
 V(6,'Strandhase Craftbeer','fabrica','Birkenstraße 143','Flingern',null,null,51.22691,6.81059,'Düsseldorf’s smallest brewery, as it calls itself. Visits by booking only.')
 ],
 info:{
-1:{r:'4.6 (1,060)',tel:'+49 211 30049600',web:'https://www.holycraft.de',h:'Mon–Thu 17:00–00:00 · Fri 17:00–01:00 · Sat 13:00–01:00',st:'Twelve rotating taps of craft beer from small breweries, mainly from the US, Scandinavia, Belgium and the Netherlands, plus German ones; over 60 cans and bottles.',fx:'Snacks. Beer garden with outdoor seating in summer. Takes reservations. Tap takeovers and tastings.',src:'holycraft.de, visitduesseldorf.de, Google Maps, Untappd'},
+1:{r:'4.6 (1,060)',tel:'+49 211 30049600',web:'https://www.holycraft.de',h:'Mon–Thu 17:00–00:00 · Fri 17:00–01:00 · Sat 13:00–01:00',st:'Twelve rotating taps of craft beer from small breweries, mainly from the US, Scandinavia, Belgium and the Netherlands, plus German ones; over 60 cans and bottles.',fx:'Snacks. Beer garden with outdoor seating in the warmer months. Takes reservations. Tap takeovers and tastings.',src:'holycraft.de, visitduesseldorf.de, Google Maps, Untappd'},
 2:{r:'4.8 (396)',tel:'+49 211 88928003',web:'https://brauart-duesseldorf.de/',h:'Wed 16:00–22:00 · Thu–Sat 14:00–22:00 · Sun 14:00–21:00',st:'More than 400 craft beers, ciders and meads from Germany and abroad.',fx:'Outdoor seating. Beer tastings for groups and companies.',src:'brauart-duesseldorf.de, Google Maps, Untappd'},
-3:{r:'4.5 (575)',web:'https://hitchcoq.de/',h:'Tue–Fri 17:00–23:00 · Sat 16:00–23:00',st:'Two house beers on tap plus eight rotating craft taps.',fx:'Nashville hot chicken. Outdoor seating. Takes reservations.',src:'hitchcoq.de, Google Maps, Untappd'},
+3:{r:'4.5 (575)',web:'https://hitchcoq.de/',h:'Tue–Fri 17:00–23:00 · Sat 16:00–23:00',st:'Two house beers on tap plus eight rotating craft taps.',fx:'Nashville hot chicken. Outdoor seating in the warmer months. Takes reservations.',src:'hitchcoq.de, Google Maps, Untappd'},
 4:{r:'4.5 (249)',tel:'+49 211 93899399',web:'https://bierzuliebe-düsseldorf.de/',h:'Tue–Thu 16:00–00:00 · Fri–Sat 16:00–02:00 · Sun 14:00–23:00',st:'About 30 beers on tap and 49 in all.',fx:'Full kitchen and daily brunch. Outdoor seating. Takes reservations by phone.',src:'bierzuliebe-düsseldorf.de, Google Maps, Untappd'},
 5:{r:'4.9 (216)',tel:'+49 1520 8086226',web:'http://hier-bier.de/',h:'Mon–Thu 12:00–20:00 · Fri–Sat 12:00–22:00 · Sun 12:00–19:00',st:'German, Czech and Ukrainian beers, draft beer to go and kegs.',fx:'Snacks. Online ordering and pickup.',src:'hier-bier.de, Google Maps, Untappd'},
 6:{r:'5.0 (3)',web:'https://www.strandhase-craftbeer.com/',st:'Organic beers: American Pale Ale, Helles, Pils, Weizen, Alt, Maibock and alcohol-free versions.',fx:'Tastings, brewing courses and food-pairing evenings, by booking.',src:'strandhase-craftbeer.com, Untappd'}
@@ -715,7 +715,7 @@ var FOODTXT={"1": "Veggie burgers, croquetes, pastrami bocadillos and homemade d
 var GOODTXT={"3": "Kitchen open until 23:00.", "5": "Book online at catbar.cat. Kitchen open 18:30–22:30.", "6": "Reservations recommended.", "8": "Book a table online.", "14": "Book ahead for dinner.", "16": "Guided tastings for groups.", "19": "Happy hour Monday to Thursday, 17:00–19:30.", "23": "Tastings and pairings with the master brewer for 2 to 8 people, from €25.", "24": "Groups of more than eight: book via WhatsApp.", "27": "Adults only (18+).", "29": "Pick-up orders on Monday and Tuesday.", "30": "Tours and tastings on set evenings: book ahead.", "33": "Online shop: collect at Lambicus Shop (Rocafort 9) or get delivery in 48 hours on the mainland.", "36": "Custom tastings for groups.", "37": "Ships across Spain, Portugal and Andorra.", "38": "Delivery available."};
 var ALSOTXT={"31": "A relaxed bar-and-shop where you can stay for a pint.", "32": "Home-brewing kits, ingredients and equipment, plus beer glassware.", "34": "Natural wines, plus beer-and-cheese tastings and events with other brewers.", "35": "Natural wines and craft ciders, plus tastings, pairings and workshops."};
 /* Tags from the Google Maps details (Dec 2026). */
-var TAGRULES=[['Terrace',/outdoor seating|terrace|rooftop/i],['Dogs welcome',/dog/i],['Vegan options',/vegan/i],['Takes reservations',/takes reservations|reserve for|reservations recommended|book via/i],['Walk-ins welcome',/no reservations|no bookings/i],['Live music',/live music|live performances|live piano/i],['Wheelchair accessible',/wheelchair/i],['Tastings',/tasting/i],['Delivery',/delivery/i]];
+var TAGRULES=[['Terrace (warmer months)',/warmer months/i],['Terrace',/^(?![\s\S]*warmer months)[\s\S]*(outdoor seating|terrace|rooftop)/i],['Dogs welcome',/dog/i],['Vegan options',/vegan/i],['Takes reservations',/takes reservations|reserve for|reservations recommended|book via/i],['Walk-ins welcome',/no reservations|no bookings/i],['Live music',/live music|live performances|live piano/i],['Wheelchair accessible',/wheelchair/i],['Tastings',/tasting/i],['Delivery',/delivery/i]];
 function tagsOf(v){var t=(v.fx||'')+' '+(v.st||'')+' '+(SUM[v.n]||'');return TAGRULES.filter(function(r){return r[1].test(t)}).map(function(r){return r[0]})}
 function busyOf(v){var m=(v.fx||'').match(/(Busiest|Busy on)\s+([^.]*)/i);return m?'Busiest '+m[2].replace(/^on /,''):''}
 /* Today's midday break, e.g. "Closed 15:00–16:30 today". */
@@ -768,14 +768,14 @@ function openState(v){
   if(TEMP_CLOSED[v.n])return{state:'temp',label:'Temporarily closed'};
   if(!v.week)return{state:'unknown',label:'Check hours before you go'};
   var t=nowBcn(),w=v.week,prev=(t.d+6)%7,i,r;
-  for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return{state:'open',label:'Open now · '+untilLbl(r)}}
-  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return{state:'open',label:'Open now · '+untilLbl(r)}}
+  for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return{state:'open',label:'Open · '+untilLbl(r)}}
+  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return{state:'open',label:'Open · '+untilLbl(r)}}
   for(var k=0;k<7;k++){
     var d=(t.d+k)%7,best=null;
     (w[d]||[]).forEach(function(r){if((k>0||r[0]>t.m)&&(best==null||r[0]<best))best=r[0]});
     if(best!=null)return{state:'closed',label:'Closed · opens '+(k===0?'':k===1?'tomorrow ':DAYS[d]+' ')+hhmm(best)};
   }
-  return{state:'closed',label:'Closed now'};
+  return{state:'closed',label:'Closed'};
 }
 
 /* ---------- illustrations by type of place ---------- */
@@ -831,7 +831,7 @@ function mkIcon(v,sel){
 }
 function directions(v){
   var dest=v.flag.indexOf('addr')>-1?v.name+', '+CITY.name:v.name+', '+v.addr+', '+CITY.name;
-  return'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(dest);
+  return'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);
 }
 VENUES.forEach(function(v){
   var m=L.marker([v.lat,v.lng],{icon:mkIcon(v,false),title:v.name,riseOnHover:true,alt:v.name});
@@ -876,13 +876,13 @@ function renderList(fit){
   });
   var hd=document.getElementById('count');
   if(state.crawl){hd.innerHTML='Tonight’s route <span class="cnt">'+a.length+(a.length===1?' stop':' stops')+'</span>';a=crawlOrder(a)}
-  else hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'On tap near you':'On tap in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
+  else hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'Craft beer near you':'Craft beer in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
   if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'Nothing saved yet. Open a place and tap the heart to add it to your crawl.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
     var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
     var right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(v.r.split(' ')[0]):'');
-    var leg=(state.crawl&&i>0)?'<div class="leg"><span></span>'+fmtKm(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng])).toUpperCase()+' · '+walkMin(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng]))+'\u00a0MIN WALK</div>':'';
+    var leg=(state.crawl&&i>0)?'<div class="leg"><span></span>'+fmtKm(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng])).toUpperCase()+' TO THE NEXT STOP</div>':'';
     return leg+'<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
       +'<span class="num" aria-hidden="true">'+(state.crawl?(i<9?'0':'')+(i+1):(v.num<10?'0':'')+v.num)+'</span>'
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
@@ -908,7 +908,7 @@ function renderPicks(){
   document.querySelector('.panel').classList.toggle('crawling',state.crawl);
   if(!state.crawl){el.className='picks';el.innerHTML='';ft.innerHTML='';return}
   el.className='picks show';
-  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop.':n+' stops, in walking order.')+' Tap a heart to take a place off the list.':'Tap the heart on any place to start your route.')+'</p>';
+  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop.':n+' stops, nearest next.')+' Tap a heart to take a place off the list.':'Tap the heart on any place to start your route.')+'</p>';
   var a=crawlOrder(filtered());
   ft.innerHTML=a.length?'<a class="btn primary" href="'+directions(a[0])+'" target="_blank" rel="noopener">Directions to stop 01</a><button type="button" class="btn" id="share">Share</button><textarea id="pta" hidden readonly aria-label="Crawl list"></textarea>':'';
 }
@@ -929,8 +929,8 @@ function sheetHtml(v){
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>Summary</h3><p>'+esc(SUM[v.n]||v.note)+'</p></div>'}
   if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
-    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+walkMin(dist(v))+'\u00a0min walk':userPos?'<b>–</b>You are not in '+CITY.name:'<b>–</b>Tap Near me')+'</div>'
-    +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open now · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
+    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>away':userPos?'<b>–</b>You are not in '+CITY.name:'<b>–</b>Tap Near me')+'</div>'
+    +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
   h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
@@ -953,7 +953,7 @@ function relatedOf(v){
   var hv=HOUSE[v.n];
   if(hv&&hv!=='their own beer')VENUES.forEach(function(o){if(!seen[o.n]&&HOUSE[o.n]===hv){same.push(o);seen[o.n]=1}});
   var here=[v.lat,v.lng];
-  var rest=VENUES.filter(function(o){return !seen[o.n]&&km(here,[o.lat,o.lng])<2.5})
+  var rest=VENUES.filter(function(o){return !seen[o.n]&&km(here,[o.lat,o.lng])<=1})
     .sort(function(a,b){var sa=(a.cat===v.cat?0:1),sb=(b.cat===v.cat?0:1);return sa-sb||km(here,[a.lat,a.lng])-km(here,[b.lat,b.lng])}).slice(0,3);
   return {brand:hv,same:same,near:rest};
 }
@@ -1067,7 +1067,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
     var fp=document.querySelector('footer p');if(fp&&fp.firstChild)fp.firstChild.nodeValue=fp.firstChild.nodeValue.replace('Barcelona',CITY.name);
   }
 })();
-document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open now</span> <span><i style="background:#A59D94"></i>Closed now</span>';
+document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open</span> <span><i style="background:#A59D94"></i>Closed</span>';
 
 /* ---------- near me ---------- */
 var userInCity=false,watchId=null,accCircle=null,lastUp=0;
