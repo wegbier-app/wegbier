@@ -32,3 +32,5 @@ Numbering: in each city the places are numbered 1, 2, 3… by distance from the 
 Duisburg (?city=dui): 2 places, Bierbude Duisburg and Finkenkrug. Zero point: Burgplatz (Rathaus). Left out: Hafensturm (beer garden, Köpi only), Webster Brauhaus, Walsumer Brauhaus Urfels and the König Pilsener houses (traditional), Lupus Bierspezialitäten (a distributor depot), Triple Seven (in Dinslaken, not Duisburg).
 
 Wording: list header reads "Craft beer in <city>"; open state reads Open / Closed; "Nearby, for your next round" shows places within 1 km only; no walking times, and Google Maps picks the transport.
+
+Berlin (ber): 14 places, zero point Brandenburger Tor. Thu/Fri hours for Biererei Bar and Muted Horn inferred from the rest of the week (Google showed only Christmas holiday hours).
