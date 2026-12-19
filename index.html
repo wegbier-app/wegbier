@@ -399,6 +399,20 @@ footer a{color:var(--ink)}
 .in-foot b{display:block;font-family:Chivo,sans-serif;font-size:15px;color:var(--amber-l);margin-bottom:6px}
 .in-foot p{margin:0 0 10px}
 body.intro-open{overflow:hidden}
+#cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+#cdlg::backdrop{background:rgba(43,41,39,.55)}
+.cd-in{padding:18px 20px 16px}
+.cd-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--board-muted)}
+.cd-head b{font-weight:400;letter-spacing:.12em;color:#EDE6DA}
+#cdlg h2{margin:16px 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+#cdlg p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--board-muted)}
+#cdlg-list a{display:flex;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid var(--board-line);color:#EDE6DA;text-decoration:none;min-height:44px}
+#cdlg-list a b{font-size:18px;font-weight:800}
+#cdlg-list a i{flex:1;border-bottom:1.5px dotted #5A5653}
+#cdlg-list a span{font-family:var(--mono);font-size:12px;color:var(--amber-l)}
+#cdlg-list a:hover b,#cdlg-list a:focus b{color:var(--amber-l)}
+.cd-stay{display:block;width:100%;margin-top:12px;background:none;border:0;padding:12px;font:700 15px Chivo,sans-serif;color:#EDE6DA;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
 .in-tri{display:none}
 @media(min-width:900px){
   #intro{background:var(--bg)}
@@ -489,6 +503,13 @@ footer .tdc{color:var(--ink);font-weight:700}
 
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
 
+<dialog id="cdlg" aria-labelledby="cdlg-t"><div class="cd-in">
+ <div class="cd-head"><b>NOT POURING HERE YET</b><span>PICK A CITY</span></div>
+ <h2 id="cdlg-t">We're not in your area yet.</h2>
+ <p>Pick a city to explore, closest first. More cities are on the way.</p>
+ <nav id="cdlg-list" aria-label="Cities"></nav>
+ <form method="dialog"><button class="cd-stay" id="cdlg-stay">Stay here</button></form>
+</div></dialog>
 <dialog id="fdlg" aria-labelledby="f-title">
   <form method="dialog" class="dlg" id="fform">
     <div class="dlg-head"><h2 id="f-title">Filters</h2><button type="button" class="linkbtn" id="fclear">Clear</button></div>
@@ -1412,8 +1433,9 @@ var userInCity=false,watchId=null,accCircle=null,lastUp=0;
 function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
   var bb=CITY.vb.split(',').map(Number);userInCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
-  if(center&&!CITY_IN_URL){var best=CITY,bd=km(userPos,CITY.center);Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});
-    if(best.id!==CITY.id){try{localStorage.setItem('wegbier_city',best.id)}catch(e){}location.replace('?city='+best.id);return}}
+  if(center&&!CITY_IN_URL&&!userInCity){var here=cityAt(userPos);
+    if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.replace('?city='+here.id);return}
+    if(center==='auto'){var seen=false;try{seen=sessionStorage.getItem('wegbier_citylist')}catch(e){}if(!seen){try{sessionStorage.setItem('wegbier_citylist','1')}catch(e){}showCityList()}}}
   var acc=p.coords.accuracy||50;
   if(!userMarker){
     userMarker=L.marker(userPos,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:2000,keyboard:false}).addTo(map).bindTooltip('You are here');
@@ -1426,10 +1448,21 @@ function setUser(p,center){
   if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
   if(center==='click')zoomToMe();
 }
+/* The city the person is in (inside its map box), or null. */
+function cityAt(pos){var hit=null;Object.keys(CITIES).forEach(function(k){var bb=CITIES[k].vb.split(',').map(Number);if(!hit&&pos[1]>=bb[0]&&pos[1]<=bb[2]&&pos[0]<=bb[1]&&pos[0]>=bb[3])hit=CITIES[k]});return hit}
+/* Outside all our cities: show the list, closest first, instead of jumping. */
+function showCityList(){
+  var d=document.getElementById('cdlg');if(!d)return;
+  var ks=Object.keys(CITIES).sort(function(a,b){return km(userPos,CITIES[a].center)-km(userPos,CITIES[b].center)});
+  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var c=CITIES[k],dd=km(userPos,c.center);return'<a href="?city='+k+'"><b>'+esc(c.name)+'</b><i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span></a>'}).join('');
+  document.getElementById('cdlg-stay').textContent='Stay in '+CITY.name;
+  try{d.showModal()}catch(e){d.setAttribute('open','')}
+}
 function nearestCity(){var best=CITY,bd=Infinity;Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});return best}
 function zoomToMe(){
-  if(!userInCity){var best=nearestCity();
-    if(best.id!==CITY.id){setStatus('Taking you to '+best.name+', the closest city on our map.');try{localStorage.setItem('wegbier_city',best.id)}catch(e){}location.href='?city='+best.id+'&near=1';return}}
+  if(!userInCity){var here=cityAt(userPos);
+    if(here&&here.id!==CITY.id){setStatus('Taking you to '+here.name+'.');try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.href='?city='+here.id+'&near=1';return}
+    if(!here){showCityList();map.setView(CITY.center,CITY.zoom);return}}
   {
     var near=filtered()[0],d=near?dist(near):null;
     if(near&&userInCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
