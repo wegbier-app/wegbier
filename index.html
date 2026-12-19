@@ -1055,7 +1055,8 @@ function setUser(p,center){
   if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;sh.innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
   if(center){
     var near=filtered()[0],d=near?dist(near):null;
-    if(near&&d<30){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
+    var bb=CITY.vb.split(',').map(Number),inCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
+    if(near&&inCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
     else{map.setView(CITY.center,CITY.zoom);setStatus('You seem to be outside '+CITY.name+', so the map shows the city.')}
   }
 }
