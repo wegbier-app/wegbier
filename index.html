@@ -399,6 +399,7 @@ footer a{color:var(--ink)}
 .in-foot b{display:block;font-family:Chivo,sans-serif;font-size:15px;color:var(--amber-l);margin-bottom:6px}
 .in-foot p{margin:0 0 10px}
 body.intro-open{overflow:hidden}
+header h1 a{color:inherit;text-decoration:none}
 #cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
 #cdlg::backdrop{background:rgba(43,41,39,.55)}
 .cd-in{padding:18px 20px 16px}
@@ -460,7 +461,7 @@ footer .tdc{color:var(--ink);font-weight:700}
  </div>
 </section>
 <header>
-  <h1>wegbier<span class="brand-dot">.</span></h1>
+  <h1><a href="./" id="homelink" aria-label="wegbier home">wegbier<span class="brand-dot">.</span></a></h1>
   <div class="hdr-r"><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button></div>
 </header>
 
@@ -1524,6 +1525,8 @@ renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
 /* First visit: show the intro board once. After that the app opens straight on the map and asks for the location. */
+/* Logo always goes home: the current city's map, from the top. */
+document.getElementById('homelink').setAttribute('href','?city='+CITY.id);
 var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
 try{SHOW_INTRO=!localStorage.getItem(INTRO_KEY)&&!NEAR_ON_LOAD}catch(e){SHOW_INTRO=false}
 function closeIntro(){try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
