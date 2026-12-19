@@ -1034,13 +1034,15 @@ function renderTrad(){
       return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'"><i class="tr-dot'+(o.state==='open'?'':' off')+'"></i><b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span></div>'}).join('');
   renderLegend();
 }
+/* the map keeps showing the whole city: craft places plus, when on, the houses */
+function fitCity(){var pts=filtered().map(function(v){return[v.lat,v.lng]});if(TRAD&&state.trad)TRAD.list.forEach(function(t){pts.push([t.lat,t.lng])});if(pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[34,34],maxZoom:15})}
 function tradGo(i){
   if(!state.trad){state.trad=true;renderTrad()}
   var t=TRAD.list[i];
   if(window.innerWidth<900)document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'start'});
-  map.setView([t.lat,t.lng],16);setTimeout(function(){tradMk[i].openPopup()},350);
+  setTimeout(function(){tradMk[i].openPopup()},350);
 }
-document.getElementById('trad').addEventListener('change',function(e){if(e.target.id==='trsw'){state.trad=e.target.checked;renderTrad();if(state.trad)map.fitBounds(L.latLngBounds(TRAD.list.map(function(t){return[t.lat,t.lng]})).pad(.15),{maxZoom:16})}});
+document.getElementById('trad').addEventListener('change',function(e){if(e.target.id==='trsw'){state.trad=e.target.checked;renderTrad();if(state.trad)fitCity()}});
 document.getElementById('trad').addEventListener('click',function(e){var r=e.target.closest('.tr-row');if(r)tradGo(+r.dataset.t)});
 document.getElementById('trad').addEventListener('keydown',function(e){var r=e.target.closest('.tr-row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tradGo(+r.dataset.t)}});
 
