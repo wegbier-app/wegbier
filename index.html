@@ -384,6 +384,7 @@ var CITIES={
   dus:{id:'dus',name:'Düsseldorf',tz:'Europe/Berlin',center:[51.2200,6.7880],zoom:13,cc:'de',vb:'6.68,51.33,6.94,51.12'},
   koe:{id:'koe',name:'Köln',tz:'Europe/Berlin',center:[50.9380,6.9450],zoom:13,cc:'de',vb:'6.77,51.09,7.16,50.83'}
 };
+var CITY_IN_URL=/[?&]city=\w+/.test(location.search);
 var CITY=(function(){
   var q=(location.search.match(/[?&]city=(\w+)/)||[])[1];
   if(q&&CITIES[q]){try{localStorage.setItem('wegbier_city',q)}catch(e){}return CITIES[q]}
@@ -905,8 +906,8 @@ function sheetHtml(v){
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
   h+='</div>';
   if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
-  h+='<div class="acts"><a class="btn primary" href="'+directions(v)+'" target="_blank" rel="noopener">Directions</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">View on Untappd</a></div>';
-  h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'<a href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Open in Google Maps (photos and reviews)</a></div>';
+  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">View on Untappd</a></div>';
+  h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
   if(v.flag.indexOf('addr')>-1)h+='<div class="src">The address is partly unclear, so the pin is a rough guess.</div>';
   if(br||bz)h+='<p class="src" style="margin-top:10px">'+esc([br,bz].filter(Boolean).join(' · '))+'</p>';
   if(v.h)h+='<details><summary>Opening hours</summary><p class="hrs">'+esc(v.h).replace(/ · /g,'<br>')+'</p></details>';
@@ -1040,6 +1041,8 @@ document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"
 var watchId=null,accCircle=null,lastUp=0;
 function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
+  if(center&&!CITY_IN_URL){var best=CITY,bd=km(userPos,CITY.center);Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});
+    if(best.id!==CITY.id){try{localStorage.setItem('wegbier_city',best.id)}catch(e){}location.replace('?city='+best.id);return}}
   var acc=p.coords.accuracy||50;
   if(!userMarker){
     userMarker=L.marker(userPos,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:2000,keyboard:false}).addTo(map).bindTooltip('You are here');
