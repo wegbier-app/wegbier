@@ -906,7 +906,7 @@ var layer=L.layerGroup().addTo(map);
 var userPos=null,userMarker=null;
 function km(a,b){var r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function dist(v){return km(userPos,[v.lat,v.lng])}
-function fmtKm(d){return d<1?Math.round(d*1000/10)*10+'\u00a0m':d.toFixed(1)+'\u00a0km'}
+function fmtKm(d){var m=Math.round(d*1000/10)*10;return m<1000?m+'\u00a0m':d.toFixed(1)+'\u00a0km'}
 /* keep numbers with their units and times with their day on one line */
 function nb(t){return String(t).replace(/(\d) (m|km|min)\b/g,'$1\u00a0$2').replace(/ (\d{1,2}:\d\d)/g,'\u00a0$1').replace(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun|tomorrow|today) /g,'$1\u00a0')}
 function near(v){return userPos&&dist(v)<30} /* only show distances when the user is in or near Barcelona */
