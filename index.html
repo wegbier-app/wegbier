@@ -417,7 +417,7 @@ brewed:{},
 food:{1:1,3:1,4:1},
 sum:{
 1:'The craft beer bar of the Altstadt, open since 2017 in a former pub by the Düssel. Twelve taps that keep rotating, with small breweries from the US, Scandinavia, Belgium and the Netherlands next to German ones, plus 60-odd cans and bottles. Order 0.1 L glasses or a five-beer flight and taste your way through, and watch for the tap takeovers with visiting breweries.',
-2:'A beer shop you can sit down in, near the Volksgarten. More than 400 beers, ciders and meads from Germany and abroad, with a soft spot for small British breweries, plus beer on tap to drink on the spot. The crew are lovely and the music is always spot on. No kitchen, but bring your own food or order in. Take a mixed pack home or book one of their tastings.',
+2:'A beer shop you can sit down in, near the Volksgarten. More than 400 beers, ciders and meads from Germany and abroad, with a soft spot for small British breweries, plus beer on tap to drink on the spot. The crew are lovely and the music is always spot on. Take a mixed pack home or book one of their tastings.',
 3:'Nashville hot chicken with a serious tap list. Two house beers, the ALTfred and a Czech-style lager called Czech Mate, pour only here, next to eight rotating craft taps: mostly IPAs and pale ales, with sours, smoothies and stouts in the mix. The live list is on Untappd.',
 4:'A beer bar on a Bilk street corner with about 30 beers on tap and 49 in all. Mostly German classics, from Helles to Hefeweizen, with a few craft picks like Uiltje and some Belgian and Trappist bottles. Big terrace under parasols, proper food and brunch every morning.',
 5:'A bottle shop near the main station with draft beer to go, kegs and a fridge full of German, Czech and Ukrainian beers, plus the odd craft import. Ask the staff for a tip and for the right snack to go with it.',
@@ -432,8 +432,8 @@ beer:{
 5:'German, Czech and Ukrainian beers, draft beer to take away and kegs to order.',
 6:'Organic house beers: American Pale Ale, Helles, Pils, Weizen, Alt and a Maibock, plus alcohol-free versions.'
 },
-foodtxt:{1:'Snacks to go with the beer.',3:'Nashville hot chicken and wings.',4:'A full kitchen, plus a Mediterranean brunch every day 10:00–14:00 (€28).'},
-good:{1:'Tap takeovers with visiting breweries; beer garden in summer.',2:'No kitchen: bring your own food or order in. Great people and always good music. Closed Monday and Tuesday.',4:'Card payment only. Book by phone.',6:'No taproom: visits only by booking a tasting or a course.'},
+foodtxt:{1:'Snacks to go with the beer.',2:'No kitchen, but you are welcome to bring your own food or order in.',3:'Nashville hot chicken and wings.',4:'A full kitchen, plus a Mediterranean brunch every day 10:00–14:00 (€28).'},
+good:{1:'Tap takeovers with visiting breweries; beer garden in summer.',2:'Closed Monday and Tuesday.',4:'Card payment only. Book by phone.',6:'No taproom: visits only by booking a tasting or a course.'},
 also:{2:'Ciders and mead, mixed packs to take home, and beer tastings for groups.',5:'Snacks for beer: dried fish, jerky, cheese and crayfish. Order online and pick up.',6:'Tastings, brewing courses, food pairings and a beer truck for events.'}
 };
 /* Köln: craft beer places checked Dec 2026 on Google Maps, the places' own sites and Untappd. Traditional Kölsch houses are left out on purpose. */
@@ -902,7 +902,7 @@ function sheetHtml(v){
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
   h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
-  if(v.food&&FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
+  if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
   h+='</div>';
   if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
