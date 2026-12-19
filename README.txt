@@ -14,7 +14,11 @@ How to use
 - Tap a pin or a list entry for the place page: summary with its source,
   distance, open now, Google rating, beer, food, Google Maps and Untappd (Untappd links to a verified venue page, or to the brewery page with its beers when the place makes its own; otherwise no button).
 - The page opens on the city nearest to you when location is allowed.
-- "My crawl": tap the star to save places. Saved in a cookie on your device.
+- "My crawl": tap the heart to save places (cookie on your device). The crawl is drawn as a route
+  on our map (OSM routing by FOSSGIS, walk or bike), each stop timed against its hours from a start
+  time you pick, with a Best order button, drag to reorder, and time at each stop. Google Maps opens
+  one walk at a time. In Köln the walks bend past sights picked automatically from Wikidata
+  (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-koe-text.json).
 
 Notes
 - Düsseldorf: tap the city name at the top, or open https://wegbier-app.github.io/wegbier/?city=dus
@@ -31,7 +35,7 @@ Numbering: in each city the places are numbered 1, 2, 3… by distance from the 
 
 Duisburg (?city=dui): 2 places, Bierbude Duisburg and Finkenkrug. Zero point: Burgplatz (Rathaus). Left out: Hafensturm (beer garden, Köpi only), Webster Brauhaus, Walsumer Brauhaus Urfels and the König Pilsener houses (traditional), Lupus Bierspezialitäten (a distributor depot), Triple Seven (in Dinslaken, not Duisburg).
 
-Wording: list header reads "Craft beer in <city>"; open state reads Open / Closed; "Nearby, for your next round" shows places within 1 km only; no walking times, and Google Maps picks the transport.
+Wording: list header reads "Craft beer in <city>"; open state reads Open / Closed; "Nearby, for your next round" shows places within 1 km only; walking times only inside My crawl.
 
 Berlin (ber): 14 places, zero point Brandenburger Tor. Thu/Fri hours for Biererei Bar and Muted Horn inferred from the rest of the week (Google showed only Christmas holiday hours).
 

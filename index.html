@@ -363,6 +363,63 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   .handle{display:block;align-self:center;width:40px;height:4px;border-radius:2px;background:#5A5653;margin-bottom:4px}
   .wrap{gap:0}
 }
+/* My crawl: our own route */
+.cr-plan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.picks .cr-plan button{min-height:56px;border-radius:3px;border:1.5px solid #5A5653;background:none;color:var(--board-ink);padding:8px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;font-family:Chivo,sans-serif}
+.cr-plan small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--board-muted)}
+.cr-plan b{font-size:.95rem;font-weight:800;display:flex;justify-content:space-between;gap:6px}
+.cr-plan i{font-style:normal;color:var(--board-muted)}
+.picks .cr-best{width:100%;margin-top:8px;min-height:48px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 .95rem Chivo,sans-serif;cursor:pointer}
+.picks .cr-best.done{background:#3A3735;color:var(--board-ink);cursor:default}
+.cr-alert{margin-top:12px;border:1.5px solid var(--rosa);border-radius:4px;padding:10px 12px;font-size:.88rem;line-height:1.45}
+.cr-sum{margin:8px 0 2px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--board-muted)}
+.cstop{grid-template-columns:34px minmax(0,1fr) 44px!important;padding:12px 0!important;touch-action:pan-y}
+.cstop>.num{grid-column:1;grid-row:1/7}
+.cstop>.arr,.cstop>.nm,.cstop>.meta,.cstop>.foot,.cstop>.cn{grid-column:2!important}
+.cstop>.ctl{grid-column:3;grid-row:1/7;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cstop .ctl .star{margin:0}
+.cstop .arr{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--board-ink)}
+.cstop .stay{background:none;border:0;padding:4px 0;color:var(--board-ink);font:inherit;letter-spacing:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.cstop .nm b{white-space:normal!important}
+.cstop .foot .closed{display:inline-flex;align-items:center;gap:7px}
+.cstop .foot .closed::before{content:'';width:8px;height:8px;border-radius:50%;background:#8C8782}
+.cn{font-size:.82rem;line-height:1.4;margin-top:4px}
+.cn-bad{color:var(--rosa)}.cn-warn{color:var(--amber-l)}.cn-ok{color:var(--board-muted)}
+.grip{width:44px;height:40px;border:0;background:none;color:#8C8782;display:grid;place-items:center;cursor:grab;touch-action:none}
+.grip svg{width:18px;height:18px}
+.cstop.dragging{position:relative;z-index:5;background:#3A3735;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.chap{position:relative;display:flex;flex-direction:column;gap:12px;padding:10px 0 12px}
+.ch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ch-h span{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);letter-spacing:.08em}
+.ch-h b{font-size:.68rem;font-weight:500;color:var(--board-ink)}
+.ch-h small{font-size:.64rem;color:var(--board-muted)}
+.ch-h a{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:.68rem;color:var(--board-ink);text-decoration:none;min-height:36px;flex:none}
+.ch-h a svg,.pchip svg{width:13px;height:13px}
+.ch-s{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.ch-s>span:last-child{display:flex;flex-direction:column;gap:2px}
+.ch-s b{font-size:.95rem;font-weight:800}
+.ch-s span span{font-size:.82rem;line-height:1.45;color:var(--board-muted)}
+.si{width:28px;height:28px;border-radius:50%;border:2px solid var(--rosa);background:#F6F1E8;color:var(--ink);display:grid;place-items:center;box-sizing:border-box}
+.si svg{width:14px;height:14px}
+.ch-o{margin-left:38px;border:1.5px dashed var(--rosa);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.ch-o small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--rosa)}
+.ch-o b{font-size:.95rem;font-weight:800}
+.ch-o span{font-size:.82rem;line-height:1.45;color:var(--board-muted)}
+.ch-o button{align-self:flex-start;margin-top:6px;min-height:40px;padding:0 14px;border-radius:3px;border:0;background:var(--rosa);color:var(--ink);font:800 .82rem Chivo,sans-serif;cursor:pointer}
+.ch-btn{align-self:flex-start;margin-left:38px;min-height:36px;padding:0 12px;border-radius:3px;border:1.5px solid #5A5653;background:none;color:var(--board-ink);font:800 .82rem Chivo,sans-serif;cursor:pointer}
+.lastcall{flex-basis:100%;margin-bottom:10px;padding:12px 14px;border-radius:4px;background:#3A3735;font-size:.9rem;line-height:1.45}
+.lastcall small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--rosa);margin-bottom:4px}
+.cr-note{flex-basis:100%;margin:8px 0 0;font-size:.78rem;line-height:1.45;color:var(--board-muted)}
+.sight{background:none;border:0}
+.sight span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F6F1E8;border:2px solid var(--rosa);color:var(--ink);box-sizing:border-box;box-shadow:0 1px 4px rgba(43,41,39,.3)}
+.sight svg{width:13px;height:13px}
+.sight.off span{opacity:.8;border-style:dashed}
+.pdlg .pd-sub{margin:10px 0 0;color:var(--board-muted);font-size:.9rem;line-height:1.45}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pchip{min-height:44px;padding:0 14px;border-radius:3px;border:1.5px solid #5A5653;background:none;color:var(--board-ink);font:800 .85rem Chivo,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none}
+.pchip[aria-pressed="true"]{background:var(--board-ink);border-color:var(--board-ink);color:var(--ink)}
+.pd-note{margin:8px 0 0;font-size:.8rem;line-height:1.45;color:var(--board-muted)}
+.pdlg .dlg-head form{margin:0}
 footer{padding-top:20px;font-family:var(--mono);font-size:.7rem;line-height:1.6}
 footer p{margin:0 0 8px;max-width:760px}
 footer a{color:var(--ink)}
@@ -523,6 +580,18 @@ footer .tdc{color:var(--ink);font-weight:700}
     </fieldset>
     <button class="show" id="fshow" value="ok">Show places</button>
   </form>
+</dialog>
+
+<dialog id="pdlg" aria-labelledby="pd-title">
+  <div class="dlg pdlg">
+    <div class="dlg-head"><h2 id="pd-title">Plan the evening<span class="brand-dot">.</span></h2><form method="dialog"><button class="linkbtn" aria-label="Close">Done</button></form></div>
+    <p class="pd-sub">Tell us when you head out. We’ll time every stop against its hours.</p>
+    <fieldset><legend>Day</legend><div class="pchips" id="pd-day"></div></fieldset>
+    <fieldset><legend>Start</legend><div class="pchips" id="pd-start"></div></fieldset>
+    <fieldset><legend>Time at each stop</legend><div class="pchips" id="pd-stay"></div><p class="pd-note">Want longer somewhere? Tap STAY on that stop.</p></fieldset>
+    <fieldset><legend>Getting around</legend><div class="pchips" id="pd-mode"></div><p class="pd-note">Walk and bike are drawn on our map. Transit opens in Google Maps, which knows the timetables. No car here: taste, don’t chase.</p></fieldset>
+    <form method="dialog"><button class="show">Done</button></form>
+  </div>
 </dialog>
 
 <div id="lb" role="dialog" aria-label="Photo"><img alt=""><span></span></div>
@@ -1181,15 +1250,17 @@ function renderList(fit){
     if(want[v.n]&&!on)layer.addLayer(markers[v.n]);else if(!want[v.n]&&on)layer.removeLayer(markers[v.n]);
   });
   var hd=document.getElementById('count');
-  if(state.crawl){hd.innerHTML='Tonight’s route <span class="cnt">'+a.length+(a.length===1?' stop':' stops')+'</span>';a=crawlOrder(a)}
-  else hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'Craft beer near you':'Craft beer in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
+  if(state.crawl){hd.innerHTML='Tonight’s route <span class="cnt">'+a.length+(a.length===1?' stop':' stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;
+    if(fit&&a.length){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,{padding:[34,34],maxZoom:15})}
+    renderTop();renderTrad();return}
+  routeLayer.clearLayers();renderLegend();
+  hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'Craft beer near you':'Craft beer in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
   if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'Nothing saved yet. Open a place and tap the heart to add it to your crawl.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
     var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
     var right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(v.r.split(' ')[0]):'');
-    var leg=(state.crawl&&i>0)?'<div class="leg"><span></span>'+fmtKm(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng])).toUpperCase()+' TO THE NEXT STOP</div>':'';
-    return leg+'<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
+    return '<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
       +'<span class="num" aria-hidden="true">'+(state.crawl?(i<9?'0':'')+(i+1):(v.num<10?'0':'')+v.num)+'</span>'
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
       +'<div class="meta">'+meta+'</div>'
@@ -1214,10 +1285,331 @@ function renderPicks(){
   document.querySelector('.panel').classList.toggle('crawling',state.crawl);
   if(!state.crawl){el.className='picks';el.innerHTML='';ft.innerHTML='';return}
   el.className='picks show';
-  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop.':n+' stops, nearest next.')+' Tap a heart to take a place off the list.':'Tap the heart on any place to start your route.')+'</p>';
-  var a=crawlOrder(filtered());
-  ft.innerHTML=a.length?'<a class="btn primary" href="'+directions(a[0])+'" target="_blank" rel="noopener">Directions to stop 01</a><button type="button" class="btn" id="share">Share</button><textarea id="pta" hidden readonly aria-label="Crawl list"></textarea>':'';
+  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop. Add another and we’ll plan the walk between them.':(n<=7?NUMW[n].charAt(0).toUpperCase()+NUMW[n].slice(1):n)+' stops, timed against their hours'+(SIGHTS.length?', with the sights on the way':'')+'. Drag the dots to change the order.'):'Tap the heart on any place to start your route.')+'</p><div id="crplan"></div>';
 }
+
+/* Walking-tour sights for Köln: picked from Wikidata by tools/sights.py (see data/), text in our own words */
+var SIGHTS_KOE=[["Cologne Cathedral",50.94139,6.95833,86,"Gothic giant, 632 years in the making. Look up, then look up again."],["Hohenzollern Bridge",50.94139,6.96556,27,"Trains over the Rhine and a fence heavy with lovers’ padlocks."],["Wallraf–Richartz Museum",50.9375,6.95861,25,"Old masters to the Impressionists, a few steps from the Rathaus."],["Cologne Central Mosque",50.94556,6.92833,23,"Paul Böhm’s concrete-and-glass domes, Ehrenfeld’s modern landmark."],["Museum Ludwig",50.94083,6.96028,22,"Pop art and Picasso, right behind the Dom."],["Romano-Germanic Museum",50.94054,6.95893,19,"Built around the Dionysus mosaic, a Roman floor found in 1941."],["Roonstraße Synagogue",50.93212,6.93668,17,"Cologne’s synagogue, rebuilt in 1959 on its old site."],["St. Gereon",50.94322,6.94597,17,"Romanesque church with a ten-sided dome, one of Cologne’s twelve."],["St. Pantaleon",50.92861,6.94806,16,"One of the twelve Romanesque churches. Empress Theophanu rests here."],["Colonius",50.94722,6.93194,15,"The 266 m TV tower that pins Cologne’s skyline to the west."],["Chocolate Museum",50.9322,6.96427,15,"On a Rhine peninsula, with a chocolate fountain inside."],["St. Maria im Kapitol",50.93464,6.95861,15,"Romanesque church where the Romans once had their Capitol temple."],["Holy Apostles",50.93652,6.94523,14,"Romanesque basilica on Neumarkt, its clover-leaf choir facing the square."],["Great St. Martin",50.93849,6.96184,13,"Its square tower frames the old-town riverfront."],["St. Kunibert",50.94668,6.96272,12,"The youngest of the twelve, consecrated in 1247, right by the Rhine."],["St. Andreas",50.94187,6.95491,12,"Albertus Magnus, the great medieval scholar, lies in its crypt."],["Cologne Tower",50.9481,6.9431,12,"Jean Nouvel’s glass tower above the MediaPark lake."],["St. Cecilia · Schnütgen Museum",50.93464,6.95174,12,"Romanesque church that now holds medieval art."],["St. Severin",50.92348,6.95972,11,"Basilica at the end of Severinstraße, the heart of the Südstadt."],["Cologne Zoo",50.95833,6.97333,10,"One of Germany’s oldest zoos, open since 1860."],["St. Maria Lyskirchen",50.93296,6.96273,10,"The smallest of the twelve, once the boatmen’s church."],["Cologne Opera",50.93806,6.95167,10,"Wilhelm Riphahn’s 1950s opera house on Offenbachplatz."],["EL-DE Haus",50.94062,6.95018,9,"The former Gestapo headquarters, now the NS Documentation Centre."],["St. Georg",50.93184,6.95687,9,"Romanesque church on the Waidmarkt, one of the twelve."],["Cologne City Hall",50.938,6.9593,9,"One of Germany’s oldest town halls, with a Renaissance loggia."],["Colonia-Haus",50.96056,6.9825,9,"Riverside tower in Riehl, once Germany’s tallest home block."],["Kolumba",50.93842,6.95428,9,"Peter Zumthor’s museum, built into the ruins of a Gothic church."],["Deutz Abbey",50.93806,6.9697,8,"Former Benedictine abbey on the Deutz bank, facing the Dom."],["Flora",50.95932,6.97194,8,"Botanical garden and a glass palace next to the zoo."],["Pink Triangle memorial",50.9409,6.96262,8,"Pink granite on the Rhine, below the Hohenzollern Bridge."],["Glockengasse Synagogue site",50.9382,6.9528,7,"Where the synagogue stood until 1938, marked at Offenbachplatz."],["MAKK",50.93976,6.95484,7,"Design and applied arts, from medieval silver to Bauhaus chairs."],["Severin Bridge",50.93081,6.96789,7,"A single A-shaped pylon holds the road over the Rhine."],["Museum of East Asian Art",50.9352,6.92554,7,"Asian art with a garden courtyard, on the Aachener Weiher."],["Crane Houses",50.92639,6.96639,7,"Three office blocks shaped like harbour cranes on the Rheinauhafen."],["Hansahochhaus",50.9489,6.95139,6,"Brick high-rise from 1925, once Europe’s tallest office building."],["St. Mariä Himmelfahrt",50.94307,6.95614,6,"Baroque Jesuit church near the Dom, rare in Romanesque Cologne."],["South Bridge",50.91706,6.97322,6,"Railway bridge over the Rhine, the Südstadt’s quiet crossing."],["KölnTriangle",50.9404,6.97167,6,"Glass tower in Deutz with a rooftop deck and the best view of the Dom."],["Cologne Charterhouse",50.9245,6.95563,5,"Former Carthusian monastery in the Südstadt."],["MediaPark",50.948,6.94428,5,"Lake, lawns and media offices around the Cologne Tower."],["Käthe Kollwitz Museum",50.93665,6.94672,5,"The world’s largest Kollwitz collection, above the Neumarkt."],["Volkstheater Millowitsch",50.93639,6.93694,5,"The Millowitsch family’s theatre, plays in Kölsch dialect."],["Rheinpark",50.94917,6.97556,5,"Riverside park on the Deutz bank, with the cable car overhead."],["St. Agnes",50.955,6.95736,5,"Neo-Gothic giant that gave the Agnesviertel its name."],["Messeturm",50.9444,6.96972,5,"The 1920s trade-fair tower in Deutz, brick and upright."],["Christi Auferstehung",50.9352,6.91652,5,"Gottfried Böhm’s brick-and-concrete church in Lindenthal."],["Schauspiel Köln",50.9374,6.9505,5,"Riphahn’s theatre beside the opera on Offenbachplatz."],["Minoritenkirche",50.9392,6.95528,5,"13th-century Franciscan church where Adolph Kolping is buried."]];
+/* ---------- My crawl: a route of our own ----------
+   The route is drawn on our map with open OSM routing (FOSSGIS servers at routing.openstreetmap.de).
+   Every stop is timed against its hours. Between stops the walk bends past sights from Wikidata
+   (tools/sights.py), when it costs only a few minutes; city icons further off are offered as a detour.
+   Google Maps is only used for one walk at a time, if the person wants turn-by-turn. */
+var SIGHT_DATA={koe:typeof SIGHTS_KOE!=='undefined'?SIGHTS_KOE:null}[CITY.id]||[];
+var SIGHTS=SIGHT_DATA.map(function(s,i){return{id:'s'+i,name:s[0],lat:s[1],lng:s[2],links:s[3],line:s[4],icon:s[3]>=20}});
+var AUTO_MIN=6,DETOUR_MIN=15,MAX_SIGHTS=3;
+var PLANKEY='wegbier_plan_'+CITY.id;
+var plan=(function(){var p={};try{p=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch(e){}
+  return{order:Array.isArray(p.order)?p.order:[],day:p.day===1?1:0,start:/^\d\d:\d\d$/.test(p.start)?p.start:null,stay:[30,45,60,90].indexOf(p.stay)>-1?p.stay:60,stays:p.stays&&typeof p.stays==='object'?p.stays:{},mode:p.mode==='bike'?'bike':'foot',add:p.add&&typeof p.add==='object'?p.add:{},direct:p.direct&&typeof p.direct==='object'?p.direct:{}}})();
+function savePlan(){try{localStorage.setItem(PLANKEY,JSON.stringify(plan))}catch(e){}}
+function mPerMin(){return plan.mode==='bike'?250:80}
+function estMin(kmStraight){return Math.max(1,Math.round(kmStraight*1.3*1000/mPerMin()))}
+function hm(m){return hhmm(Math.round(m))}
+function durTxt(m){m=Math.round(m);return m<60?m+' MIN':Math.floor(m/60)+' H'+(m%60?' '+(m%60)+' MIN':'')}
+function stayTxt(m){return m%60?(m>60?Math.floor(m/60)+' H '+(m%60):m)+' MIN':(m/60)+' H'}
+var NUMW=['zero','one','two','three','four','five','six'];
+
+/* the start of the evening: a day (0 = today, 1 = tomorrow) and minutes */
+function startAt(){
+  var t=nowBcn();
+  if(plan.day===1)return{d:(t.d+1)%7,m:toMin(plan.start||'17:00'),now:false};
+  if(plan.start)return{d:t.d,m:toMin(plan.start),now:false};
+  return{d:t.d,m:Math.ceil(t.m/5)*5,now:true};
+}
+/* a place at day d, minute m (m can run past midnight): open with minutes left, or closed with minutes to wait */
+function stateAt(v,d,m){
+  if(TEMP_CLOSED[v.n])return{s:'temp'};
+  if(!v.week)return{s:'unknown'};
+  var dd=(d+Math.floor(m/1440))%7,mm=((m%1440)+1440)%1440,w=v.week,prev=(dd+6)%7,i,r;
+  for(i=0;w[dd]&&i<w[dd].length;i++){r=w[dd][i];if(mm>=r[0]&&mm<r[1])return{s:'open',left:r[1]-mm}}
+  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&mm<r[1]-1440)return{s:'open',left:r[1]-1440-mm}}
+  for(var k=0;k<2;k++){var day=(dd+k)%7,best=null;(w[day]||[]).forEach(function(r){if((k>0||r[0]>mm)&&(best==null||r[0]<best))best=r[0]});if(best!=null)return{s:'closed',wait:best+k*1440-mm}}
+  return{s:'closed',wait:null};
+}
+
+/* ---------- routing (cached) ---------- */
+var ROUTES={},ROUTE_WAIT={},routeFail=false;
+try{ROUTES=JSON.parse(sessionStorage.getItem('wegbier-routes')||'{}')||{}}catch(e){}
+function routeKey(pts){return plan.mode+':'+pts.map(function(p){return p[1].toFixed(5)+','+p[0].toFixed(5)}).join(';')}
+function getRoute(pts){
+  var k=routeKey(pts);
+  if(ROUTES[k])return ROUTES[k];
+  if(!ROUTE_WAIT[k]&&!routeFail){
+    ROUTE_WAIT[k]=1;
+    fetch('https://routing.openstreetmap.de/routed-'+plan.mode+'/route/v1/driving/'+k.split(':')[1]+'?overview=full&geometries=geojson')
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){
+        if(!j.routes||!j.routes[0])throw 0;
+        var ro=j.routes[0];
+        ROUTES[k]={km:ro.distance/1000,min:ro.duration/60,geo:ro.geometry.coordinates.map(function(c){return[+c[1].toFixed(5),+c[0].toFixed(5)]})};
+        try{sessionStorage.setItem('wegbier-routes',JSON.stringify(ROUTES))}catch(e){}
+        routeSoon();
+      })
+      .catch(function(){routeFail=true;routeSoon()});
+  }
+  return null;
+}
+var routeTimer=null;
+function routeSoon(){clearTimeout(routeTimer);routeTimer=setTimeout(function(){if(state.crawl)renderList(false)},120)}
+
+/* ---------- one walk between two stops ---------- */
+/* sights woven in: best known first, while the whole bend costs at most AUTO_MIN extra minutes */
+function pathKm(pts){var d=0;for(var i=1;i<pts.length;i++)d+=km(pts[i-1],pts[i]);return d}
+function exMin(kmExtra){return Math.round(kmExtra*1.3*1000/mPerMin())}
+function pickSights(a,b,used,forced){
+  var ab=km(a,b),pick=[];
+  function along(s){return km(a,[s.lat,s.lng])}
+  function cost(list){var o=list.slice().sort(function(x,y){return along(x)-along(y)});return exMin(pathKm([a].concat(o.map(function(s){return[s.lat,s.lng]})).concat([b]))-ab)}
+  if(forced)pick.push(forced);
+  SIGHTS.filter(function(s){return!used[s.id]&&s!==forced}).sort(function(x,y){return y.links-x.links}).forEach(function(s){
+    if(pick.length>=MAX_SIGHTS)return;
+    if(exMin(km(a,[s.lat,s.lng])+km([s.lat,s.lng],b)-ab)>AUTO_MIN)return;
+    if(cost(pick.concat([s]))<=AUTO_MIN+(forced?exMin(km(a,[forced.lat,forced.lng])+km([forced.lat,forced.lng],b)-ab):0))pick.push(s);
+  });
+  return pick.sort(function(x,y){return along(x)-along(y)});
+}
+function legOf(A,B,used,quick){
+  var a=[A.lat,A.lng],b=[B.lat,B.lng],ab=km(a,b),key=A.n+'-'+B.n,direct=!!plan.direct[key];
+  var leg={a:A,b:B,key:key,direct:direct,sights:[],offers:[]};
+  if(!quick&&SIGHTS.length){
+    var forced=null;SIGHTS.forEach(function(s){if(plan.add[key]===s.id&&!used[s.id])forced=s});
+    var auto=pickSights(a,b,used,forced);
+    leg.hasSights=auto.length>0;
+    if(!direct)leg.sights=auto;
+  }
+  function ptsOf(){return[a].concat(leg.sights.map(function(s){return[s.lat,s.lng]})).concat([b])}
+  var pts=ptsOf(),r=quick?null:getRoute(pts),r0=(!quick&&leg.sights.length)?getRoute([a,b]):null;
+  /* the real streets can make a bend dearer than the straight-line guess: drop the least known sight until it fits */
+  while(r&&r0&&leg.sights.length&&r.min-r0.min>AUTO_MIN+4+(forced&&leg.sights.indexOf(forced)>-1?DETOUR_MIN:0)){
+    var drop=leg.sights.filter(function(s){return s!==forced}).sort(function(x,y){return x.links-y.links})[0];
+    if(!drop)break;
+    leg.sights.splice(leg.sights.indexOf(drop),1);pts=ptsOf();r=leg.sights.length?getRoute(pts):r0;
+  }
+  leg.sights.forEach(function(s){used[s.id]=1});
+  leg.pts=pts;
+  var est=estMin(pathKm(pts)),est0=estMin(ab);
+  leg.km=r?r.km:pathKm(pts)*1.3;
+  leg.min=r?r.min:est;
+  leg.geo=r?r.geo:null;
+  leg.directMin=leg.sights.length?(r0?r0.min:est0):leg.min;
+  leg.extra=leg.sights.length?Math.max(1,Math.round(leg.min-leg.directMin)):0;
+  return leg;
+}
+/* city icons a little further off: offered, never added by themselves. Each sight shows up once per evening. */
+function legOffers(leg,used){
+  if(leg.direct)return;
+  var a=[leg.a.lat,leg.a.lng],b=[leg.b.lat,leg.b.lng],ab=km(a,b);
+  var c=SIGHTS.filter(function(s){var x=exMin(km(a,[s.lat,s.lng])+km([s.lat,s.lng],b)-ab);return s.icon&&!used[s.id]&&x>AUTO_MIN&&x<=DETOUR_MIN}).sort(function(x,y){return y.links-x.links}).slice(0,1);
+  leg.offers=c.map(function(s){used[s.id]=1;var ro=getRoute([a,[s.lat,s.lng],b]),rd=getRoute([a,b]);
+    return{s:s,ex:ro&&rd?Math.max(1,Math.round(ro.min-rd.min)):exMin(km(a,[s.lat,s.lng])+km([s.lat,s.lng],b)-ab),geo:ro?ro.geo:null}});
+}
+/* the whole evening */
+function planOf(stops,quick){
+  var t0=startAt(),t=t0.m,rows=[],legs=[],used={};
+  stops.forEach(function(v,i){
+    if(i>0){var L=legOf(stops[i-1],v,used,quick);legs.push(L);t+=L.min}
+    var stay=plan.stays[v.n]||plan.stay;
+    rows.push({v:v,arr:t,st:stateAt(v,t0.d,t),stay:stay});t+=stay;
+  });
+  if(!quick&&SIGHTS.length)legs.forEach(function(l){legOffers(l,used)});
+  return{t0:t0,rows:rows,legs:legs,end:t};
+}
+function scoreOf(p){
+  var s=0;p.rows.forEach(function(r){if(r.st.s==='closed')s+=1000;else if(r.st.s==='open'&&r.st.left<r.stay)s+=(r.stay-r.st.left)*3});
+  p.legs.forEach(function(l){s+=l.min});return s;
+}
+function permute(a){if(a.length<2)return[a];var out=[];a.forEach(function(x,i){permute(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){out.push([x].concat(p))})});return out}
+function bestOrder(stops){
+  if(stops.length<2)return stops;
+  if(stops.length>7)return crawlOrder(stops);
+  var best=null,bs=1e9;
+  permute(stops).forEach(function(o){var s=scoreOf(planOf(o,true));if(s<bs-0.01){bs=s;best=o}});
+  return best;
+}
+function crawlStops(a){
+  var by={};a.forEach(function(v){by[v.n]=v});
+  var out=plan.order.filter(function(n){return by[n]}).map(function(n){return by[n]});
+  if(!out.length)return crawlOrder(a);
+  return out.concat(crawlOrder(a.filter(function(v){return plan.order.indexOf(v.n)<0})));
+}
+
+/* ---------- map ---------- */
+var routeLayer=L.layerGroup().addTo(map);
+var LAND_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z"/></svg>';
+function drawRoute(p){
+  routeLayer.clearLayers();
+  if(!state.crawl)return;
+  p.legs.forEach(function(l){
+    l.offers.forEach(function(o){
+      var g=o.geo||[[l.a.lat,l.a.lng],[o.s.lat,o.s.lng],[l.b.lat,l.b.lng]];
+      L.polyline(g,{color:'#E3A7A1',weight:3,dashArray:'6 7',opacity:.95,interactive:false}).addTo(routeLayer);
+      sightMarker(o.s,true);
+    });
+    var g=l.geo||l.pts;
+    L.polyline(g,{color:'#F6F1E8',weight:8,opacity:.9,interactive:false}).addTo(routeLayer);
+    L.polyline(g,{color:'#2B2927',weight:4,opacity:1,dashArray:l.geo?null:'2 8',interactive:false}).addTo(routeLayer);
+    l.sights.forEach(function(s){sightMarker(s,false)});
+  });
+}
+function sightMarker(s,off){
+  var m=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'sight'+(off?' off':''),html:'<span>'+LAND_SVG+'</span>',iconSize:[26,26],iconAnchor:[13,13]}),title:s.name,alt:s.name,keyboard:false});
+  m.bindPopup('<div class="tp"><span class="tp-k">'+(off?'Worth the detour':'On the way')+'</span><b>'+esc(s.name)+'</b><p>'+esc(s.line)+'</p></div>',{className:'tpop',maxWidth:240});
+  m.addTo(routeLayer);
+}
+
+/* ---------- the list: stops and the walks between them ---------- */
+var GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+var OUT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>';
+var lastPlan=null,lastBest=null;
+function gmapsLeg(l){
+  var u='https://www.google.com/maps/dir/?api=1&origin='+l.a.lat+','+l.a.lng+'&destination='+l.b.lat+','+l.b.lng+'&travelmode='+(plan.mode==='bike'?'bicycling':'walking');
+  if(l.sights.length)u+='&waypoints='+l.sights.map(function(s){return s.lat+','+s.lng}).join('%7C');
+  return u;
+}
+function stopHtml(r,i,n,inBest,end){
+  var v=r.v,c=CATS[v.cat],st=r.st,until=st.s==='open'?r.arr+st.left:null;
+  var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
+  var lab=st.s==='open'?'Open · until '+(until%1440===0?'midnight':hm(until)):st.s==='closed'?'Closed at '+hm(r.arr):st.s==='temp'?'Temporarily closed':'Check hours before you go';
+  var note='';
+  if(st.s==='closed')note='<span class="cn cn-bad">'+(st.wait!=null&&st.wait<=480?'Shut when you get there. Doors open at '+hm(r.arr+st.wait)+'.':'Shut when you get there.')+'</span>';
+  else if(st.s==='temp')note='<span class="cn cn-bad">Google lists it as temporarily closed.</span>';
+  else if(st.s==='open'&&st.left<r.stay)note='<span class="cn cn-warn">Closes at '+hm(until)+', you get '+Math.max(0,st.left)+' min.</span>';
+  else if(st.s==='open'&&inBest&&i<n-1&&until<end)note='<span class="cn cn-warn">Closes early, so it comes '+(i===0?'first':'early')+'.</span>';
+  else if(st.s==='open'&&i===n-1&&n>1&&st.left>=r.stay+60)note='<span class="cn cn-ok">Open late, a good last stop.</span>';
+  return'<div class="item stop cstop" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
+    +'<span class="num" aria-hidden="true">'+(i<9?'0':'')+(i+1)+'</span>'
+    +'<div class="arr">ARRIVE '+hm(r.arr)+' · <button type="button" class="stay" data-stay="'+v.n+'" aria-label="Time at this stop: '+stayTxt(r.stay).toLowerCase()+'. Tap to change">STAY '+stayTxt(r.stay)+'</button></div>'
+    +'<div class="nm"><b>'+esc(v.name)+'</b></div>'
+    +'<div class="meta">'+meta+'</div>'
+    +'<div class="foot"><span class="'+(st.s==='open'?'open':'closed')+'">'+lab+'</span></div>'+note
+    +'<span class="ctl"><button class="star on" data-star="'+v.n+'" aria-pressed="true" aria-label="Remove from my crawl">'+HEART_FILL+'</button>'
+    +(n>1?'<button type="button" class="grip" data-grip="'+v.n+'" aria-label="Move '+esc(v.name)+'. Drag, or use the arrow keys">'+GRIP+'</button>':'')+'</span>'
+    +'</div>';
+}
+function legHtml(l){
+  var walk=plan.mode==='bike'?'THE RIDE':'THE WALK';
+  var sub=l.sights.length?'+'+l.extra+' MIN FOR '+NUMW[l.sights.length].toUpperCase()+(l.sights.length===1?' SIGHT':' SIGHTS'):(l.direct&&l.hasSights?'THE SHORTEST WAY':'');
+  var h='<div class="chap"><div class="ch-h"><span><b>'+walk+' · '+fmtKm(l.km).toUpperCase()+' · '+durTxt(l.min)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'
+    +'<a href="'+gmapsLeg(l)+'" target="_blank" rel="noopener">Directions '+OUT_SVG+'</a></div>';
+  l.sights.forEach(function(s){h+='<div class="ch-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(s.name)+'</b><span>'+esc(s.line)+'</span></span></div>'});
+  l.offers.forEach(function(o){h+='<div class="ch-o"><small>WORTH THE DETOUR · +'+o.ex+' MIN</small><b>'+esc(o.s.name)+'</b><span>'+esc(o.s.line)+'</span><button type="button" data-add="'+l.key+'" data-sight="'+o.s.id+'">+ Add to the walk</button></div>'});
+  if(l.sights.length)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">Shortest way · '+Math.round(l.directMin)+' min</button>';
+  else if(l.direct&&l.hasSights)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">Walk past the sights</button>';
+  return h+'</div>';
+}
+function renderCrawl(a,list){
+  var stops=crawlStops(a);
+  var p=planOf(stops,false);lastPlan=p;
+  var best=bestOrder(stops),inBest=stops.length<2||scoreOf(planOf(stops,true))<=scoreOf(planOf(best,true))+0.01;lastBest=best;
+  drawRoute(p);renderLegend();
+  stops.forEach(function(v,i){markers[v.n].setIcon(L.divIcon({className:'pin'+(p.rows[i].st.s==='open'||p.rows[i].st.s==='unknown'?'':' off'),html:'<span>'+(i+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]}))});
+  if(!stops.length){list.innerHTML='<div class="empty">Nothing saved yet. Open a place and tap the heart to add it to your crawl.</div>';renderPlanBar(null,true);return}
+  var kmT=0,minT=0,nS=0;p.legs.forEach(function(l){kmT+=l.km;minT+=l.min;nS+=l.sights.length});
+  var sum=stops.length>1?fmtKm(kmT).toUpperCase()+' · '+durTxt(minT)+(plan.mode==='bike'?' BY BIKE':' ON FOOT')+(nS?' · '+nS+(nS===1?' SIGHT':' SIGHTS'):'')+' · OUT BY '+hm(p.end):'OUT BY '+hm(p.end);
+  var h='<p class="cr-sum">'+sum+'</p>';
+  p.rows.forEach(function(r,i){if(i>0)h+=legHtml(p.legs[i-1]);h+=stopHtml(r,i,stops.length,inBest&&stops.length>1,p.end)});
+  list.innerHTML=h;
+  renderPlanBar(p,inBest);
+}
+function renderPlanBar(p,inBest){
+  var el=document.getElementById('crplan');if(!el)return;
+  var t0=startAt(),n=p?p.rows.length:0;
+  var when=(plan.day===1?'Tomorrow ':t0.now?'Now · ':'Today ')+hm(t0.m);
+  var h='<div class="cr-plan"><button type="button" data-plan><small>START</small><b>'+when+' <i aria-hidden="true">▾</i></b></button>'
+    +'<button type="button" data-plan><small>GETTING AROUND</small><b>'+(plan.mode==='bike'?'Bike':'Walk')+' <i aria-hidden="true">▾</i></b></button></div>';
+  if(n>1)h+=inBest?'<button type="button" class="cr-best done" disabled>✓ In best order</button>':'<button type="button" class="cr-best" id="crbest">Best order</button>';
+  var bad=p?p.rows.filter(function(r){return r.st.s==='closed'}):[];
+  if(bad.length&&n>1){
+    var i=p.rows.indexOf(bad[0]),bs=scoreOf(planOf(lastBest,true)),fix=!inBest&&bs<1000*bad.length,all=bs<1000;
+    h+='<div class="cr-alert" role="status"><b>Stop '+(i<9?'0':'')+(i+1)+' is shut when you get there.</b> '+(fix?(all?'Best order finds every door open.':'Best order opens more of them.'):'Try another start time.')+'</div>';
+  }
+  el.innerHTML=h;
+}
+function renderCrawlFoot(){
+  var ft=document.getElementById('crawlfoot'),p=lastPlan;
+  if(!p||!p.rows.length){ft.innerHTML='';return}
+  ft.innerHTML='<div class="lastcall"><small>LAST CALL</small>Out by '+hm(p.end)+'. <b>Taste, don’t chase:</b> '+(p.rows.length>1?'the walks are the water break.':'one good pour beats three quick ones.')+'</div>'
+    +'<a class="btn primary" href="'+directions(p.rows[0].v)+'" target="_blank" rel="noopener">Go to stop 01</a><button type="button" class="btn" id="share">Share</button><textarea id="pta" hidden readonly aria-label="Crawl list"></textarea>'
+    +'<p class="cr-note">Directions open Google Maps, one walk at a time. Route data © OpenStreetMap, routing by FOSSGIS.</p>';
+}
+function setOrder(stops){plan.order=stops.map(function(v){return v.n});savePlan()}
+
+/* ---------- plan the evening ---------- */
+var pdlg=document.getElementById('pdlg');
+function chipRow(name,items,cur){return items.map(function(it){return'<button type="button" class="pchip" data-k="'+name+'" data-v="'+it[0]+'" aria-pressed="'+(String(cur)===String(it[0]))+'">'+it[1]+'</button>'}).join('')}
+function renderPlanDlg(){
+  var t0=startAt(),times=[['now','Now']];for(var h=12;h<=22;h++)times.push([(h<10?'0':'')+h+':00',(h<10?'0':'')+h+':00']);
+  var cur=plan.day===1?(plan.start||'17:00'):(plan.start||'now');
+  if(plan.day===1)times.shift();
+  document.getElementById('pd-day').innerHTML=chipRow('day',[[0,'Today'],[1,'Tomorrow']],plan.day);
+  document.getElementById('pd-start').innerHTML=chipRow('start',times,cur);
+  document.getElementById('pd-stay').innerHTML=chipRow('stay',[[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1 h 30']],plan.stay);
+  var first=lastPlan&&lastPlan.rows[0]?lastPlan.rows[0].v:null;
+  document.getElementById('pd-mode').innerHTML=chipRow('mode',[['foot','Walk'],['bike','Bike']],plan.mode)
+    +(first?'<a class="pchip" href="https://www.google.com/maps/dir/?api=1&destination='+first.lat+','+first.lng+'&travelmode=transit" target="_blank" rel="noopener">Transit '+OUT_SVG+'</a>':'');
+}
+document.getElementById('pdlg').addEventListener('click',function(e){
+  if(e.target===pdlg){pdlg.close();return}
+  var b=e.target.closest('button.pchip');if(!b)return;
+  var k=b.dataset.k,v=b.dataset.v;
+  if(k==='day'){plan.day=+v;if(plan.day===1&&!plan.start)plan.start='17:00'}
+  if(k==='start')plan.start=v==='now'?null:v;
+  if(k==='stay'){plan.stay=+v;plan.stays={}}
+  if(k==='mode'){plan.mode=v==='bike'?'bike':'foot'}
+  savePlan();renderPlanDlg();renderList(false);
+});
+pdlg.addEventListener('close',function(){renderList(true)});
+function openPlan(){renderPlanDlg();pdlg.showModal()}
+
+/* ---------- crawl events ---------- */
+document.getElementById('picks').addEventListener('click',function(e){
+  if(e.target.closest('[data-plan]')){openPlan();return}
+  if(e.target.closest('#crbest')&&lastBest){setOrder(lastBest);renderList(true)}
+});
+document.getElementById('list').addEventListener('click',function(e){
+  if(!state.crawl)return;
+  var b=e.target.closest('[data-direct],[data-add],[data-stay],.grip,.ch-h a');
+  if(!b)return;
+  e.stopPropagation();
+  if(b.matches('.ch-h a'))return;
+  if(b.dataset.direct){var k=b.dataset.direct;if(plan.direct[k])delete plan.direct[k];else plan.direct[k]=1}
+  else if(b.dataset.add){plan.add[b.dataset.add]=b.dataset.sight;delete plan.direct[b.dataset.add]}
+  else if(b.dataset.stay){var n=b.dataset.stay,o=[30,45,60,90],c=plan.stays[n]||plan.stay;plan.stays[n]=o[(o.indexOf(c)+1)%o.length]}
+  else return;
+  savePlan();renderList(false);
+},true);
+/* reorder: drag the grip, or focus it and use the arrow keys */
+(function(){
+  var list=document.getElementById('list'),drag=null;
+  function stopsNow(){return lastPlan?lastPlan.rows.map(function(r){return r.v}):[]}
+  function move(n,to){var s=stopsNow(),i=s.findIndex(function(v){return v.n===n});if(i<0||to<0||to>=s.length||to===i)return false;var v=s.splice(i,1)[0];s.splice(to,0,v);setOrder(s);return true}
+  list.addEventListener('keydown',function(e){
+    var g=e.target.closest('.grip');if(!g||!state.crawl)return;
+    if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+    e.preventDefault();e.stopPropagation();
+    var n=+g.dataset.grip,s=stopsNow(),i=s.findIndex(function(v){return v.n===n});
+    if(move(n,i+(e.key==='ArrowUp'?-1:1))){renderList(false);var ng=list.querySelector('[data-grip="'+n+'"]');if(ng)ng.focus();setStatus('Moved to stop '+(i+(e.key==='ArrowUp'?0:2)))}
+  },true);
+  list.addEventListener('pointerdown',function(e){
+    var g=e.target.closest('.grip');if(!g||!state.crawl)return;
+    e.preventDefault();
+    var it=g.closest('.cstop');drag={n:+g.dataset.grip,el:it,y0:e.clientY,id:e.pointerId};
+    it.classList.add('dragging');g.setPointerCapture(e.pointerId);
+  });
+  list.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    drag.el.style.transform='translateY('+(e.clientY-drag.y0)+'px)';
+  });
+  function end(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var d=drag;drag=null;d.el.classList.remove('dragging');d.el.style.transform='';
+    var items=[].slice.call(list.querySelectorAll('.cstop')),from=items.indexOf(d.el),to=0;
+    items.forEach(function(el){if(el===d.el)return;var r=el.getBoundingClientRect();if(e.clientY>r.top+r.height/2)to++});
+    if(to!==from&&move(d.n,to))renderList(false);
+  }
+  list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+  list.addEventListener('click',function(e){if(e.target.closest('.grip'))e.stopPropagation()},true);
+})();
 
 /* ---------- place details sheet ---------- */
 var lastFocus=null;
@@ -1405,7 +1797,7 @@ document.getElementById('lb').addEventListener('click',function(){this.classList
 document.getElementById('picks').addEventListener('click',function(e){if(e.target.id==='crback'){state.crawl=false;renderList(true)}});
 document.getElementById('crawlfoot').addEventListener('click',function(e){
   if(e.target.id!=='share')return;
-  var txt='My crawl · wegbier.\n'+crawlOrder(filtered()).map(function(v,i){return(i+1)+'. '+v.name+' – '+v.addr+', '+CITY.name}).join('\n');
+  var txt='My crawl · wegbier.\n'+(lastPlan?lastPlan.rows:[]).map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CITY.name}).join('\n');
   if(navigator.share){navigator.share({title:'My crawl',text:txt}).catch(function(){});return}
   var ta=document.getElementById('pta');
   function fallback(){ta.hidden=false;ta.value=txt;ta.focus();ta.select()}
@@ -1426,7 +1818,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
     /* footer text is the same for every city */
   }
 })();
-function renderLegend(){document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open</span> <span><i style="background:#A59D94"></i>Closed</span>'+(TRAD&&state.trad?' <span><i class="tr"></i>'+TRAD.kind+' house</span>':'')}
+function renderLegend(){document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open</span> <span><i style="background:#A59D94"></i>Closed</span>'+(TRAD&&state.trad&&!state.crawl?' <span><i class="tr"></i>'+TRAD.kind+' house</span>':'')+(state.crawl&&SIGHTS.length?' <span><i class="tr"></i>Sight</span>':'')}
 renderLegend();
 
 /* ---------- near me ---------- */
