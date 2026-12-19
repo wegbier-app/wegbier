@@ -94,7 +94,9 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 #sheet{position:fixed;inset:0;z-index:2000;background:var(--bg);overflow:auto;display:none;overscroll-behavior:contain}
 #sheet.show{display:block}
 #shmap,#shpeek{display:none}
-#sheet.mob #shmap{display:block;position:fixed;top:0;left:0;right:0;z-index:3;overflow:hidden;border-bottom:2px solid var(--ink)}
+#sheet.mob #shmap{display:block;position:fixed;top:0;left:0;right:0;z-index:3;overflow:hidden}
+#sheet.mob #shmap::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--bg);border-radius:6px 24px 0 0;z-index:1000;box-shadow:0 -1px 0 rgba(43,41,39,.10);pointer-events:none}
+#sheet.mob .leaflet-bottom{bottom:22px}
 #sheet.mob #shmap #map{height:100%!important;min-height:0;border-radius:0;margin:0}
 #sheet.mob #shc{padding-top:var(--mtop,36vh);position:relative}
 #sheet.mob .sh-bar{position:fixed;top:0;left:0;right:0;z-index:5;background:none!important;border:0!important;pointer-events:none}
@@ -103,7 +105,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 #sheet.mob .hero.tbd{display:none}
 #sheet.mob .leaflet-control-zoom{display:none}
 #sheet.mob .sh-body,#sheet.mob .gallery{background:var(--bg);position:relative}
-#sheet.mob .sh-body{min-height:calc(100vh - 64px)}
+#sheet.mob .sh-body{min-height:calc(100vh - 84px)}
 #sheet.full{overflow:hidden}
 #sheet.full #shc{padding-top:0}
 #sheet.full #shc>*:not(.sh-bar){display:none}
@@ -1157,7 +1159,7 @@ function mobMapIn(v){
 }
 function mobMapSize(now){
   var go=function(){mobMap.raf=0;var sh=document.getElementById('sheet'),full=sh.classList.contains('full');
-    var h=full?window.innerHeight-88:Math.max(64,mobTop()-sh.scrollTop);
+    var h=full?window.innerHeight-88:Math.max(84,mobTop()-sh.scrollTop);
     if(h===mobMap.h)return;mobMap.h=h;document.getElementById('shmap').style.height=h+'px';
     var v=BYN[state.sel];map.invalidateSize({pan:false});if(v)map.panTo([v.lat,v.lng],{animate:false})};
   if(now)go();else if(!mobMap.raf)mobMap.raf=requestAnimationFrame(go);
