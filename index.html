@@ -465,7 +465,7 @@ info:{
 11:{r:'4.3 (279)',tel:'+49 221 17099784',web:'http://tapschneider.de/',h:'Mon 08:00–17:00 · Tue–Sat 08:00–19:00',st:'More than 1,300 drinks, with a big beer range and many regional specialities; craft beers on the shelves.',fx:'Drinks market, shop only. Chilled drinks delivered for parties.',src:'Google Maps, tapschneider.de'}
 },
 unt:{1:'craftbeer-corner/5540016',3:'bierlager/3255742',4:'gott-erhalts-bierladen/10716106'},
-untOther:{7:'https://untappd.com/LieberWaldi'},
+untOther:{5:'https://untappd.com/brewery/6213',7:'https://untappd.com/LieberWaldi'},
 temp:{},
 house:{5:'Braustelle',7:'Lieber Waldi'},
 brewed:{5:1},
@@ -511,7 +511,7 @@ var CATS={
 };
 function V(n,name,cat,addr,hood,taps,bottles,lat,lng,note,flag,src){return{n:n,name:name,cat:cat,addr:addr,hood:hood,taps:taps,bottles:bottles,lat:lat,lng:lng,note:note||'',flag:flag||'',src:src||''}}
 /* Untappd venue pages (checked Dec 2026); others fall back to a venue search. */
-var UNTAPPD={"1": "ale-hop/12973173", "8": "crown-cerveza/12160350", "16": "lambicus-bar/1783113", "19": "noumades/12318534", "37": "okasional-beer/6757376", "38": "sol-de-gracia/7300029"};
+var UNTAPPD={"1": "ale-hop/12973173", "2": "https://untappd.com/brewery/573722", "8": "crown-cerveza/12160350", "11": "https://untappd.com/brewery/28328", "16": "lambicus-bar/1783113", "18": "https://untappd.com/brewery/452202", "19": "noumades/12318534", "22": "https://untappd.com/brewery/182609", "23": "https://untappd.com/brewery/10653", "24": "https://untappd.com/brewery/122924", "26": "https://untappd.com/brewery/182609", "27": "https://untappd.com/brewery/574551", "28": "https://untappd.com/brewery/380184", "29": "https://untappd.com/brewery/574551", "30": "https://untappd.com/brewery/520619", "34": "https://untappd.com/brewery/28328", "35": "https://untappd.com/brewery/28328", "37": "okasional-beer/6757376", "38": "sol-de-gracia/7300029"};
 var VENUES=[
 V(1,'Barna Brew Born','bar','Basses de Sant Pere, 10','Born / Sant Pere',10,15,41.3883,2.1768,'Brewery-run bar in the old town, a few steps from Via Laietana.'),
 V(2,'Bèsties Pardes','bar','Carrer Congost, 29','Guinardó / Carmel',11,25,41.4140,2.1670,'A neighbourhood bar well outside the tourist core, on the hillside north of Gràcia.'),
@@ -557,7 +557,7 @@ var PHOTOS={"35":[{"u": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 var TAPLIST={"35":"Tap board (photo, Dec 2026): Pure Culture, Lager 6% · XPA, Pale Ale 5.5% · Sun Kingdom, WC IPA 7% · Moon Odissey, TIPA 10%. Poster: Espiga Tropical won silver at European Beer Star 2026 (New-Style Lager)."};
 var CD={dus:DUS,koe:KOE}[CITY.id];
 if(CD){VENUES=CD.venues;INFO=CD.info;UNTAPPD=CD.unt;PHOTOS={};TAPLIST={}}
-VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k){v[k]=i[k]});v.unt=UNTAPPD[v.n]?'https://untappd.com/v/'+UNTAPPD[v.n]:''});
+VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k){v[k]=i[k]});v.unt=!UNTAPPD[v.n]?'':/^https:/.test(UNTAPPD[v.n])?UNTAPPD[v.n]:'https://untappd.com/v/'+UNTAPPD[v.n]});
 
 /* Places Google shows as permanently closed were removed (#7, #25). Temporarily closed ones stay, with a warning. */
 var TEMP_CLOSED={21:1,38:1};
