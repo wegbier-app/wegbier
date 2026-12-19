@@ -941,7 +941,7 @@ function sheetHtml(v){
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
   h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
-  if(awardsOf(v).length)h+='<div class="part"><h3>Awards</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(w.m)+'</span><span class="aw-t"><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(w.style):'')+'<small>'+esc(w.comp)+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
+  if(awardsOf(v).length)h+='<div class="part"><h3>Awards</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(w.m)+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(w.style):'')+'</span><small>'+esc(w.comp)+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
   if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
   h+='</div>';
