@@ -1177,7 +1177,13 @@ function setUser(p,center){
   if(center){document.getElementById('sort').value='near';state.sort='near'}
   renderList(false);
   if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;sh.innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
-  if(center){
+  if(center==='click')zoomToMe();
+}
+function nearestCity(){var best=CITY,bd=Infinity;Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});return best}
+function zoomToMe(){
+  if(!userInCity){var best=nearestCity();
+    if(best.id!==CITY.id){setStatus('Taking you to '+best.name+', the closest city on our map.');try{localStorage.setItem('wegbier_city',best.id)}catch(e){}location.href='?city='+best.id+'&near=1';return}}
+  {
     var near=filtered()[0],d=near?dist(near):null;
     if(near&&userInCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
     else{map.setView(CITY.center,CITY.zoom);setStatus('You seem to be outside '+CITY.name+', so the map shows the city.')}
@@ -1185,11 +1191,11 @@ function setUser(p,center){
 }
 function locate(quiet){
   if(!navigator.geolocation){if(!quiet)setStatus('Location is not available in this browser.');return}
-  if(userPos&&userMarker){map.setView(userPos,Math.max(map.getZoom(),15));return}
+  if(userPos&&userMarker){if(!quiet)zoomToMe();return}
   if(!quiet)setStatus('Locating you…');
   try{
     navigator.geolocation.getCurrentPosition(function(p){
-      setUser(p,true);
+      setUser(p,quiet?'auto':'click');
       try{watchId=navigator.geolocation.watchPosition(function(q){var now=Date.now();if(userPos&&km(userPos,[q.coords.latitude,q.coords.longitude])<0.02&&now-lastUp<30000)return;lastUp=now;setUser(q,false)},function(){},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}
     },function(err){setStatus(quiet?'':'Could not get your location ('+((err&&err.message)||'blocked')+'). Check that location is allowed for this site in your browser settings.')},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
   }catch(e){if(!quiet)setStatus('Could not get your location.')}
@@ -1236,7 +1242,8 @@ async function refine(){
 
 renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
-setTimeout(function(){locate(true)},400);
+var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
+setTimeout(function(){locate(!NEAR_ON_LOAD)},400);
 setTimeout(refine,1500);
 setTimeout(function(){map.invalidateSize()},200);
 window.addEventListener('resize',function(){map.invalidateSize()});
