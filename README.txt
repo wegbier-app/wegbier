@@ -17,8 +17,9 @@ How to use
 - "My crawl": tap the heart to save places (cookie on your device). The crawl is drawn as a route
   on our map (OSM routing by FOSSGIS, walk or bike), each stop timed against its hours from a start
   time you pick, with a Best order button, drag to reorder, and time at each stop. Google Maps opens
-  one walk at a time. In Köln the walks bend past sights picked automatically from Wikidata
-  (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-koe-text.json).
+  one walk at a time. In Köln and Düsseldorf the walks bend past sights picked automatically from Wikidata
+  (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-<city>-text.json).
+  Live in Köln and Düsseldorf. The detour a sight may cost depends on its fame within its city.
   "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
   coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.
 

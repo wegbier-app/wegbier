@@ -1,0 +1,274 @@
+[
+ {
+  "q": "Q679491",
+  "name": "Rheinturm",
+  "lat": 51.21778,
+  "lng": 6.76167,
+  "links": 17,
+  "desc": "TV tower in Düsseldorf, Germany"
+ },
+ {
+  "q": "Q461277",
+  "name": "Museum Kunstpalast",
+  "lat": 51.2343,
+  "lng": 6.77333,
+  "links": 13,
+  "desc": "art museum in Düsseldorf"
+ },
+ {
+  "q": "Q324658",
+  "name": "Kunsthalle Düsseldorf",
+  "lat": 51.2276,
+  "lng": 6.77594,
+  "links": 10,
+  "desc": "museum in Germany"
+ },
+ {
+  "q": "Q175400",
+  "name": "Schloss Jägerhof",
+  "lat": 51.231,
+  "lng": 6.78778,
+  "links": 9,
+  "desc": "historic palace, home of the Goethe Museum in Dusseldorf, Germany"
+ },
+ {
+  "q": "Q876885",
+  "name": "St. Lambertus",
+  "lat": 51.22806,
+  "lng": 6.77139,
+  "links": 9,
+  "desc": "roman catholic church in Düsseldorf-Altstadt, Germany"
+ },
+ {
+  "q": "Q296392",
+  "name": "Arag-Tower",
+  "lat": 51.25,
+  "lng": 6.80056,
+  "links": 8,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q1698830",
+  "name": "Johanneskirche",
+  "lat": 51.2245,
+  "lng": 6.78244,
+  "links": 8,
+  "desc": "church in Düsseldorf-Stadtmitte, Germany"
+ },
+ {
+  "q": "Q1272393",
+  "name": "Düsseldorfer Schloss",
+  "lat": 51.2275,
+  "lng": 6.77111,
+  "links": 7,
+  "desc": "German castle in Düsseldorf"
+ },
+ {
+  "q": "Q2147862",
+  "name": "Rheinknie Bridge",
+  "lat": 51.22083,
+  "lng": 6.76417,
+  "links": 6,
+  "desc": "bridge"
+ },
+ {
+  "q": "Q823014",
+  "name": "New Synagogue, Düsseldorf",
+  "lat": 51.24306,
+  "lng": 6.77861,
+  "links": 6,
+  "desc": "synagogue in Düsseldorf"
+ },
+ {
+  "q": "Q251582",
+  "name": "Dreischeibenhaus",
+  "lat": 51.22778,
+  "lng": 6.78222,
+  "links": 5,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q139206",
+  "name": "Tonhalle Düsseldorf",
+  "lat": 51.2319,
+  "lng": 6.77278,
+  "links": 5,
+  "desc": "concert hall in Düsseldorf, Germany"
+ },
+ {
+  "q": "Q2047225",
+  "name": "Palais Wittgenstein",
+  "lat": 51.2224,
+  "lng": 6.77263,
+  "links": 5,
+  "desc": "theatre in Düsseldorf, North Rhine-Westphalia, Germany"
+ },
+ {
+  "q": "Q1623080",
+  "name": "Hofgarten",
+  "lat": 51.22944,
+  "lng": 6.78,
+  "links": 5,
+  "desc": "public park in Düsseldorf"
+ },
+ {
+  "q": "Q881790",
+  "name": "Stadttor",
+  "lat": 51.21554,
+  "lng": 6.76122,
+  "links": 5,
+  "desc": "tower block"
+ },
+ {
+  "q": "Q876943",
+  "name": "Theodor Heuss Bridge",
+  "lat": 51.24694,
+  "lng": 6.75972,
+  "links": 5,
+  "desc": "bridge"
+ },
+ {
+  "q": "Q905565",
+  "name": "Breidenbacher Hof",
+  "lat": 51.2254,
+  "lng": 6.77786,
+  "links": 5,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q433292",
+  "name": "Alt St. Martin",
+  "lat": 51.2074,
+  "lng": 6.76525,
+  "links": 4,
+  "desc": "church in Düsseldorf-Bilk, Germany"
+ },
+ {
+  "q": "Q1034700",
+  "name": "Capitol Theater",
+  "lat": 51.2236,
+  "lng": 6.79939,
+  "links": 4,
+  "desc": "theatre in Flingern, Düsseldorf, North Rhine-Westphalia, Germany"
+ },
+ {
+  "q": "Q1353766",
+  "name": "LVA-Hauptgebäude",
+  "lat": 51.2178,
+  "lng": 6.7778,
+  "links": 4,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q1761741",
+  "name": "St. Elisabeth",
+  "lat": 51.2263,
+  "lng": 6.79819,
+  "links": 4,
+  "desc": "church in Düsseldorf-Stadtmitte, Germany"
+ },
+ {
+  "q": "Q1973070",
+  "name": "Neanderkirche",
+  "lat": 51.2267,
+  "lng": 6.7745,
+  "links": 4,
+  "desc": "church in Düsseldorf-Altstadt, Germany"
+ },
+ {
+  "q": "Q1914284",
+  "name": "St. Maximilian",
+  "lat": 51.2233,
+  "lng": 6.77145,
+  "links": 4,
+  "desc": "church in Düsseldorf-Carlstadt, Germany"
+ },
+ {
+  "q": "Q2026671",
+  "name": "Opernhaus Düsseldorf",
+  "lat": 51.2274,
+  "lng": 6.77728,
+  "links": 4,
+  "desc": "opera house in Düsseldorf, Germany"
+ },
+ {
+  "q": "Q1550875",
+  "name": "Grupello-Haus",
+  "lat": 51.2256,
+  "lng": 6.77169,
+  "links": 4,
+  "desc": "House built in 1706 for Gabriel Grupello"
+ },
+ {
+  "q": "Q1595042",
+  "name": "Holy-Trinity-Church",
+  "lat": 51.2429,
+  "lng": 6.789,
+  "links": 4,
+  "desc": "church in Düsseldorf-Derendorf, Germany"
+ },
+ {
+  "q": "Q1692367",
+  "name": "Vater Rhein und seine Töchter",
+  "lat": 51.2169,
+  "lng": 6.77403,
+  "links": 4,
+  "desc": "monument in Düsseldorf, Germany"
+ },
+ {
+  "q": "Q2571528",
+  "name": "Wilhelm Marx House",
+  "lat": 51.225,
+  "lng": 6.77667,
+  "links": 4,
+  "desc": "building in Dusseldorf"
+ },
+ {
+  "q": "Q2316838",
+  "name": "St. Adolfus",
+  "lat": 51.2392,
+  "lng": 6.77635,
+  "links": 4,
+  "desc": "church in Düsseldorf, Germany"
+ },
+ {
+  "q": "Q2522677",
+  "name": "Victoria House",
+  "lat": 51.23639,
+  "lng": 6.77444,
+  "links": 4,
+  "desc": "building in Düsseldorf"
+ },
+ {
+  "q": "Q2327666",
+  "name": "Stadtmuseum Düsseldorf",
+  "lat": 51.2221,
+  "lng": 6.76948,
+  "links": 4,
+  "desc": "museum in Düsseldorf"
+ },
+ {
+  "q": "Q2320940",
+  "name": "St. Mariä Empfängnis",
+  "lat": 51.22555,
+  "lng": 6.78936,
+  "links": 4,
+  "desc": "church in Düsseldorf-Stadtmitte, Germany"
+ },
+ {
+  "q": "Q876228",
+  "name": "Oberkasseler Brücke",
+  "lat": 51.23139,
+  "lng": 6.7675,
+  "links": 4,
+  "desc": ""
+ },
+ {
+  "q": "Q1786148",
+  "name": "Lausward power station",
+  "lat": 51.2214,
+  "lng": 6.73111,
+  "links": 4,
+  "desc": ""
+ }
+]
