@@ -16,6 +16,8 @@ How to use
 - "My crawl": tap the star to save places. Saved in a cookie on your device.
 
 Notes
+- Düsseldorf: tap the city name at the top, or open https://wegbier-app.github.io/wegbier/?city=dus
+  6 craft beer places (Altbier houses left out on purpose). The app remembers the last city.
 - 36 places (bars, brewpubs, taprooms, breweries, bottle shops). Places Google
   shows as permanently closed were removed; temporarily closed ones show a warning.
 - Images: our own illustration per type of place, our own photos where we have them.
