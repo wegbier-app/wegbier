@@ -34,3 +34,5 @@ Duisburg (?city=dui): 2 places, Bierbude Duisburg and Finkenkrug. Zero point: Bu
 Wording: list header reads "Craft beer in <city>"; open state reads Open / Closed; "Nearby, for your next round" shows places within 1 km only; no walking times, and Google Maps picks the transport.
 
 Berlin (ber): 14 places, zero point Brandenburger Tor. Thu/Fri hours for Biererei Bar and Muted Horn inferred from the rest of the week (Google showed only Christmas holiday hours).
+
+Traditional houses (Köln: Kölsch, Düsseldorf: Alt): listed in their own section below the craft list, with an "On map" toggle (off by default). Pins are round with a pink border and the letter K or A, no number; yellow open, grey closed. Data in trad:{} of each city block; hours from Google Maps (Dec 2026). Where Google only showed Christmas hours for Thu/Fri, the usual weekday pattern was used.
