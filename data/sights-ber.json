@@ -1,0 +1,402 @@
+[
+ {
+  "q": "Q82425",
+  "name": "Brandenburg Gate",
+  "lat": 52.51627,
+  "lng": 13.37772,
+  "links": 86,
+  "desc": "triumphal arch in Berlin, Germany"
+ },
+ {
+  "q": "Q151897",
+  "name": "Reichstag building",
+  "lat": 52.51861,
+  "lng": 13.37611,
+  "links": 75,
+  "desc": "seat of the German Bundestag and, before 1945, the eponymous parliament of the Weimar Republic"
+ },
+ {
+  "q": "Q151356",
+  "name": "Fernsehturm Berlin",
+  "lat": 52.52083,
+  "lng": 13.40944,
+  "links": 58,
+  "desc": "television tower in Berlin"
+ },
+ {
+  "q": "Q154828",
+  "name": "Berlin Zoo",
+  "lat": 52.50833,
+  "lng": 13.3375,
+  "links": 52,
+  "desc": "zoo in Germany"
+ },
+ {
+  "q": "Q154563",
+  "name": "Berlin Cathedral",
+  "lat": 52.51917,
+  "lng": 13.40111,
+  "links": 51,
+  "desc": "main lutheran church in Berlin"
+ },
+ {
+  "q": "Q152252",
+  "name": "Potsdamer Platz",
+  "lat": 52.50894,
+  "lng": 13.37633,
+  "links": 50,
+  "desc": "square in Berlin, Germany"
+ },
+ {
+  "q": "Q152783",
+  "name": "Alexanderplatz",
+  "lat": 52.52167,
+  "lng": 13.41361,
+  "links": 49,
+  "desc": "square in Berlin, Germany"
+ },
+ {
+  "q": "Q160700",
+  "name": "Memorial to the Murdered Jews of Europe",
+  "lat": 52.51389,
+  "lng": 13.37889,
+  "links": 42,
+  "desc": "Memorial in Berlin for the Jews murdered under the National Socialist regime"
+ },
+ {
+  "q": "Q155210",
+  "name": "Red Town Hall",
+  "lat": 52.51861,
+  "lng": 13.40833,
+  "links": 40,
+  "desc": "city hall of Berlin, Germany"
+ },
+ {
+  "q": "Q157003",
+  "name": "Jewish Museum Berlin",
+  "lat": 52.50231,
+  "lng": 13.39545,
+  "links": 39,
+  "desc": "museum in Berlin"
+ },
+ {
+  "q": "Q158058",
+  "name": "Pergamon Altar",
+  "lat": 52.52111,
+  "lng": 13.39694,
+  "links": 38,
+  "desc": "ancient Greek building from Pergamon, today in the Antikensammlung Berlin"
+ },
+ {
+  "q": "Q312576",
+  "name": "Berlin State Opera",
+  "lat": 52.51667,
+  "lng": 13.39472,
+  "links": 37,
+  "desc": "German opera house in Berlin"
+ },
+ {
+  "q": "Q317091",
+  "name": "Bellevue Palace",
+  "lat": 52.5175,
+  "lng": 13.35333,
+  "links": 37,
+  "desc": "official residence in Berlin for the President of the Federal Republic of Germany"
+ },
+ {
+  "q": "Q694020",
+  "name": "Großer Tiergarten",
+  "lat": 52.51667,
+  "lng": 13.36667,
+  "links": 36,
+  "desc": "park in Berlin, Germany"
+ },
+ {
+  "q": "Q170123",
+  "name": "St. Hedwig's Cathedral",
+  "lat": 52.51583,
+  "lng": 13.39472,
+  "links": 35,
+  "desc": "Roman Catholic cathedral in Berlin, Germany"
+ },
+ {
+  "q": "Q156716",
+  "name": "Pariser Platz",
+  "lat": 52.51639,
+  "lng": 13.37889,
+  "links": 34,
+  "desc": "town square in Berlin, Germany"
+ },
+ {
+  "q": "Q233098",
+  "name": "Museum für Naturkunde - Leibniz Institute for Evolution and Biodiversity Science",
+  "lat": 52.5302,
+  "lng": 13.3792,
+  "links": 33,
+  "desc": "natural history museum in Berlin, Germany"
+ },
+ {
+  "q": "Q48441",
+  "name": "Soviet War Memorial",
+  "lat": 52.48611,
+  "lng": 13.47167,
+  "links": 32,
+  "desc": "war memorial and military cemetery in Berlin's Treptower Park, Germany"
+ },
+ {
+  "q": "Q170103",
+  "name": "Gendarmenmarkt",
+  "lat": 52.51361,
+  "lng": 13.39278,
+  "links": 31,
+  "desc": "square in Berlin, Germany"
+ },
+ {
+  "q": "Q246474",
+  "name": "New Synagogue Berlin",
+  "lat": 52.52472,
+  "lng": 13.39444,
+  "links": 31,
+  "desc": "synagoge in Berlin"
+ },
+ {
+  "q": "Q679101",
+  "name": "Marienkirche (Berlin-Mitte)",
+  "lat": 52.52056,
+  "lng": 13.40667,
+  "links": 30,
+  "desc": "church in Berlin"
+ },
+ {
+  "q": "Q688335",
+  "name": "Deutsches Historisches Museum",
+  "lat": 52.51806,
+  "lng": 13.39694,
+  "links": 29,
+  "desc": "museum of German history in Berlin"
+ },
+ {
+  "q": "Q706530",
+  "name": "German Museum of Technology",
+  "lat": 52.49861,
+  "lng": 13.3775,
+  "links": 28,
+  "desc": "museum in Berlin, Germany"
+ },
+ {
+  "q": "Q315694",
+  "name": "French Cathedral",
+  "lat": 52.51444,
+  "lng": 13.39222,
+  "links": 28,
+  "desc": "church in Berlin, Germany"
+ },
+ {
+  "q": "Q698950",
+  "name": "Berlin Observatory",
+  "lat": 52.50389,
+  "lng": 13.39417,
+  "links": 27,
+  "desc": "astronomical observatory"
+ },
+ {
+  "q": "Q695082",
+  "name": "Oberbaum Bridge",
+  "lat": 52.50194,
+  "lng": 13.44556,
+  "links": 27,
+  "desc": "Bridge crossing Berlin's River Spree, links Friedrichshain and Kreuzberg"
+ },
+ {
+  "q": "Q313746",
+  "name": "East Side Gallery",
+  "lat": 52.50306,
+  "lng": 13.44472,
+  "links": 27,
+  "desc": "art museum"
+ },
+ {
+  "q": "Q20196262",
+  "name": "Humboldt Forum",
+  "lat": 52.5175,
+  "lng": 13.40278,
+  "links": 27,
+  "desc": "museum in Berlin, Germany"
+ },
+ {
+  "q": "Q32653910",
+  "name": "Berliner Philharmonie",
+  "lat": 52.51,
+  "lng": 13.37,
+  "links": 27,
+  "desc": "concert hall in Berlin, Germany"
+ },
+ {
+  "q": "Q152341",
+  "name": "Neue Wache",
+  "lat": 52.5175,
+  "lng": 13.39556,
+  "links": 26,
+  "desc": "historical building in Berlin, Germany"
+ },
+ {
+  "q": "Q702512",
+  "name": "Lustgarten",
+  "lat": 52.51861,
+  "lng": 13.39972,
+  "links": 26,
+  "desc": "square in Berlin"
+ },
+ {
+  "q": "Q315644",
+  "name": "Deutscher Dom",
+  "lat": 52.51276,
+  "lng": 13.39251,
+  "links": 26,
+  "desc": "church building in Mitte, Germany"
+ },
+ {
+  "q": "Q687694",
+  "name": "Komische Oper Berlin",
+  "lat": 52.51583,
+  "lng": 13.38694,
+  "links": 25,
+  "desc": "opera house"
+ },
+ {
+  "q": "Q700216",
+  "name": "Staatliche Museen zu Berlin",
+  "lat": 52.50929,
+  "lng": 13.3645,
+  "links": 25,
+  "desc": "group of institutions in Berlin, Germany"
+ },
+ {
+  "q": "Q699504",
+  "name": "Bebelplatz",
+  "lat": 52.5164,
+  "lng": 13.3939,
+  "links": 25,
+  "desc": "square in Berlin, Germany"
+ },
+ {
+  "q": "Q414110",
+  "name": "Academy of Arts, Berlin",
+  "lat": 52.515,
+  "lng": 13.37944,
+  "links": 25,
+  "desc": "national German academic institution for the advancement of the arts; created in 1993 through the merger of the West and East German academies"
+ },
+ {
+  "q": "Q686011",
+  "name": "Kaufhaus des Westens",
+  "lat": 52.50167,
+  "lng": 13.34111,
+  "links": 24,
+  "desc": "department store in Berlin"
+ },
+ {
+  "q": "Q136975",
+  "name": "Berghain",
+  "lat": 52.5111,
+  "lng": 13.4431,
+  "links": 23,
+  "desc": "nightclub in Berlin"
+ },
+ {
+  "q": "Q641108",
+  "name": "Sony Center",
+  "lat": 52.51,
+  "lng": 13.37361,
+  "links": 23,
+  "desc": "ensemble of buildings in Berlin, Germany"
+ },
+ {
+  "q": "Q685162",
+  "name": "Schwules Museum",
+  "lat": 52.5043,
+  "lng": 13.3579,
+  "links": 23,
+  "desc": "museum of LGBTQ history in Berlin, Germany"
+ },
+ {
+  "q": "Q565670",
+  "name": "Friedrichstadt-Palast",
+  "lat": 52.52393,
+  "lng": 13.3881,
+  "links": 23,
+  "desc": "revue theatre in Berlin"
+ },
+ {
+  "q": "Q819081",
+  "name": "Topography of Terror",
+  "lat": 52.5064,
+  "lng": 13.3837,
+  "links": 23,
+  "desc": "military museum"
+ },
+ {
+  "q": "Q32660126",
+  "name": "Soviet War Memorial",
+  "lat": 52.5166,
+  "lng": 13.37193,
+  "links": 23,
+  "desc": "war memorial in Berlin-Tiergarten, Germany"
+ },
+ {
+  "q": "Q666937",
+  "name": "Treptower Park",
+  "lat": 52.49028,
+  "lng": 13.47,
+  "links": 22,
+  "desc": "park in Berlin, Germany"
+ },
+ {
+  "q": "Q650657",
+  "name": "Neptunbrunnen",
+  "lat": 52.51961,
+  "lng": 13.40686,
+  "links": 22,
+  "desc": "fountain in Berlin, Germany"
+ },
+ {
+  "q": "Q698370",
+  "name": "Breitscheidplatz",
+  "lat": 52.50483,
+  "lng": 13.33617,
+  "links": 22,
+  "desc": "square in Berlin"
+ },
+ {
+  "q": "Q695194",
+  "name": "Rathaus Schöneberg",
+  "lat": 52.485,
+  "lng": 13.34417,
+  "links": 22,
+  "desc": "city hall of the Berlin district of Tempelhof-Schöneberg"
+ },
+ {
+  "q": "Q671428",
+  "name": "Landwehr Canal",
+  "lat": 52.4978,
+  "lng": 13.3925,
+  "links": 21,
+  "desc": "canal in Berlin, Germany"
+ },
+ {
+  "q": "Q700222",
+  "name": "Berlinische Galerie",
+  "lat": 52.5039,
+  "lng": 13.3981,
+  "links": 21,
+  "desc": "museum of modern art, photography and architecture in Berlin's Kreuzberg district"
+ },
+ {
+  "q": "Q811389",
+  "name": "Bauhaus-Archiv",
+  "lat": 52.50634,
+  "lng": 13.35383,
+  "links": 21,
+  "desc": "museum and archive in Berlin"
+ }
+]
