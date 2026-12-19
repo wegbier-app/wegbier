@@ -1525,17 +1525,18 @@ renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
 /* First visit: show the intro board once. After that the app opens straight on the map and asks for the location. */
-/* Logo always goes home: the current city's map, from the top. */
-document.getElementById('homelink').setAttribute('href','?city='+CITY.id);
+/* First visit: show the intro board once. After that the app opens straight on the map and asks for the location.
+   The logo always brings the intro board (our home) back. */
 var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
 try{SHOW_INTRO=!localStorage.getItem(INTRO_KEY)&&!NEAR_ON_LOAD}catch(e){SHOW_INTRO=false}
+function openIntro(){introEl.hidden=false;introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
 function closeIntro(){try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
+document.getElementById('in-go').addEventListener('click',function(){closeIntro();locate(false)});
+document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
+introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
+document.getElementById('homelink').addEventListener('click',function(e){e.preventDefault();openIntro()});
 if(SHOW_INTRO){
-  introEl.hidden=false;document.body.classList.add('intro-open');
-  document.getElementById('in-go').addEventListener('click',function(){closeIntro();locate(false)});
-  document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
-  introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro();locate(true)}});
-  setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100);
+  openIntro();
 }else{
   setTimeout(function(){locate(!NEAR_ON_LOAD)},400);
 }
