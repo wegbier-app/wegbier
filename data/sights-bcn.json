@@ -1,0 +1,402 @@
+[
+ {
+  "q": "Q48435",
+  "name": "Basilica and Expiatory Church of the Holy Family",
+  "lat": 41.40369,
+  "lng": 2.17433,
+  "links": 110,
+  "desc": "basilica under construction since 1882 in Barcelona, Spain"
+ },
+ {
+  "q": "Q207870",
+  "name": "Casa Milà",
+  "lat": 41.39528,
+  "lng": 2.16167,
+  "links": 52,
+  "desc": "apartment building in Barcelona, designed by Antoni Gaudí"
+ },
+ {
+  "q": "Q461371",
+  "name": "Casa Batlló",
+  "lat": 41.39158,
+  "lng": 2.16492,
+  "links": 51,
+  "desc": "modernist building in Barcelona"
+ },
+ {
+  "q": "Q327940",
+  "name": "Palau de la Música Catalana",
+  "lat": 41.38767,
+  "lng": 2.17528,
+  "links": 44,
+  "desc": "concert hall in Barcelona, Spain"
+ },
+ {
+  "q": "Q17155",
+  "name": "Cathedral of the Holy Cross and Saint Eulalia",
+  "lat": 41.38389,
+  "lng": 2.17639,
+  "links": 44,
+  "desc": "Gothic cathedral and seat of the Archbishop of Barcelona, Spain"
+ },
+ {
+  "q": "Q275715",
+  "name": "Lluís Companys Olympic Stadium",
+  "lat": 41.36472,
+  "lng": 2.15556,
+  "links": 41,
+  "desc": "olympic stadium at Montjuïc, Barcelona, Catalonia, Spain"
+ },
+ {
+  "q": "Q336246",
+  "name": "Torre Glòries",
+  "lat": 41.40349,
+  "lng": 2.18952,
+  "links": 40,
+  "desc": "38-story skyscraper in Barcelona"
+ },
+ {
+  "q": "Q507282",
+  "name": "Hospital de Sant Pau",
+  "lat": 41.41278,
+  "lng": 2.17444,
+  "links": 37,
+  "desc": "cultural property in Barcelona, Spain"
+ },
+ {
+  "q": "Q822881",
+  "name": "Plaça de Catalunya",
+  "lat": 41.38703,
+  "lng": 2.17008,
+  "links": 37,
+  "desc": "historical public square in Barcelona, Catalonia, Spain"
+ },
+ {
+  "q": "Q746333",
+  "name": "Casa Vicens",
+  "lat": 41.40349,
+  "lng": 2.15064,
+  "links": 33,
+  "desc": "family residence in Barcelona (Catalonia, Spain), designed by Antoni Gaudí"
+ },
+ {
+  "q": "Q597051",
+  "name": "Palau Güell",
+  "lat": 41.37882,
+  "lng": 2.17439,
+  "links": 33,
+  "desc": "mansion in Barcelona, Spain, designed by Antoni Gaudi"
+ },
+ {
+  "q": "Q861252",
+  "name": "Museu Nacional d'Art de Catalunya",
+  "lat": 41.36833,
+  "lng": 2.15331,
+  "links": 31,
+  "desc": "art museum in Barcelona, Catalonia"
+ },
+ {
+  "q": "Q867072",
+  "name": "Fundació Joan Miró",
+  "lat": 41.36861,
+  "lng": 2.16,
+  "links": 30,
+  "desc": "museum of modern art about Joan Miró located in Barcelona (Spain)"
+ },
+ {
+  "q": "Q1050032",
+  "name": "Museu Picasso",
+  "lat": 41.38522,
+  "lng": 2.18089,
+  "links": 30,
+  "desc": "art museum in Barcelona, Spain"
+ },
+ {
+  "q": "Q908802",
+  "name": "Basilica of Our Lady of the Sea",
+  "lat": 41.38361,
+  "lng": 2.18194,
+  "links": 30,
+  "desc": "basilica in Barcelona, Spain"
+ },
+ {
+  "q": "Q631075",
+  "name": "Arc de Triomf",
+  "lat": 41.39111,
+  "lng": 2.18056,
+  "links": 28,
+  "desc": "triumphal arch in Barcelona, Spain"
+ },
+ {
+  "q": "Q616238",
+  "name": "FC Barcelona Museum",
+  "lat": 41.38039,
+  "lng": 2.12064,
+  "links": 27,
+  "desc": "sports museum in Camp Nou, Barcelona"
+ },
+ {
+  "q": "Q1067140",
+  "name": "Barcelona Museum of Contemporary Art",
+  "lat": 41.38311,
+  "lng": 2.16679,
+  "links": 27,
+  "desc": "contemporary art museum in Barcelona, Spain"
+ },
+ {
+  "q": "Q1349796",
+  "name": "Port of Barcelona",
+  "lat": 41.35,
+  "lng": 2.16667,
+  "links": 27,
+  "desc": "seaport in Spain"
+ },
+ {
+  "q": "Q1334899",
+  "name": "La Boqueria",
+  "lat": 41.3818,
+  "lng": 2.17155,
+  "links": 26,
+  "desc": "public market in Barcelona, Spain"
+ },
+ {
+  "q": "Q1130050",
+  "name": "Liceu",
+  "lat": 41.38028,
+  "lng": 2.17361,
+  "links": 26,
+  "desc": "opera house in Barcelona, Spain"
+ },
+ {
+  "q": "Q301135",
+  "name": "Parc de la Ciutadella",
+  "lat": 41.38811,
+  "lng": 2.18752,
+  "links": 25,
+  "desc": "urban park in Barcelona"
+ },
+ {
+  "q": "Q220013",
+  "name": "Barcelona Zoo",
+  "lat": 41.38788,
+  "lng": 2.19119,
+  "links": 25,
+  "desc": "zoo in Spain"
+ },
+ {
+  "q": "Q172892",
+  "name": "Montjuïc circuit",
+  "lat": 41.36611,
+  "lng": 2.15194,
+  "links": 24,
+  "desc": "former street circuit located on the Montjuïc mountain in Barcelona, Catalonia, Spain"
+ },
+ {
+  "q": "Q1414600",
+  "name": "Magic Fountain of Montjuïc",
+  "lat": 41.37114,
+  "lng": 2.15173,
+  "links": 24,
+  "desc": "fountain in Barcelona, Spain"
+ },
+ {
+  "q": "Q2288815",
+  "name": "Columbus Monument",
+  "lat": 41.3758,
+  "lng": 2.17776,
+  "links": 24,
+  "desc": "monument in Barcelona"
+ },
+ {
+  "q": "Q172898",
+  "name": "Pedralbes Circuit",
+  "lat": 41.38966,
+  "lng": 2.11965,
+  "links": 23,
+  "desc": "Motorsport venue"
+ },
+ {
+  "q": "Q1373728",
+  "name": "Fabra Observatory",
+  "lat": 41.41841,
+  "lng": 2.12405,
+  "links": 23,
+  "desc": "observatory in Barcelona, Spain"
+ },
+ {
+  "q": "Q2013874",
+  "name": "Plaça d'Espanya",
+  "lat": 41.37504,
+  "lng": 2.14911,
+  "links": 23,
+  "desc": "square in Barcelona, Spain"
+ },
+ {
+  "q": "Q1333395",
+  "name": "Els Quatre Gats",
+  "lat": 41.38578,
+  "lng": 2.17367,
+  "links": 22,
+  "desc": "restaurant"
+ },
+ {
+  "q": "Q1200948",
+  "name": "Aquarium Barcelona",
+  "lat": 41.37667,
+  "lng": 2.18417,
+  "links": 21,
+  "desc": "aquarium located in Port Vell, a harbor in Barcelona, Catalonia, Spain"
+ },
+ {
+  "q": "Q3571337",
+  "name": "Museu d'Història de Barcelona",
+  "lat": 41.3839,
+  "lng": 2.17769,
+  "links": 20,
+  "desc": "History museum in Barcelona, Spain"
+ },
+ {
+  "q": "Q202530",
+  "name": "Montjuïc Communications Tower",
+  "lat": 41.36417,
+  "lng": 2.15056,
+  "links": 20,
+  "desc": "communication tower in Barcelona, Spain"
+ },
+ {
+  "q": "Q1046405",
+  "name": "Casa Calvet",
+  "lat": 41.39083,
+  "lng": 2.17306,
+  "links": 20,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q388195",
+  "name": "Funicular de Montjuïc",
+  "lat": 41.375,
+  "lng": 2.1686,
+  "links": 19,
+  "desc": "funicular"
+ },
+ {
+  "q": "Q1030045",
+  "name": "Camp del Carrer Indústria",
+  "lat": 41.3903,
+  "lng": 2.1483,
+  "links": 19,
+  "desc": "football stadium in Barcelona, Spain"
+ },
+ {
+  "q": "Q2293331",
+  "name": "Basilica of Our Lady of the Pine Tree",
+  "lat": 41.38222,
+  "lng": 2.17389,
+  "links": 18,
+  "desc": "cultural property in Barcelona, Spain"
+ },
+ {
+  "q": "Q2500125",
+  "name": "Montjuïc Castle",
+  "lat": 41.36342,
+  "lng": 2.16617,
+  "links": 17,
+  "desc": "cultural property in Barcelona, Spain (European Union)"
+ },
+ {
+  "q": "Q568353",
+  "name": "Torre Mapfre",
+  "lat": 41.38778,
+  "lng": 2.1975,
+  "links": 17,
+  "desc": "tower block"
+ },
+ {
+  "q": "Q815935",
+  "name": "Bellesguard",
+  "lat": 41.40956,
+  "lng": 2.12686,
+  "links": 17,
+  "desc": "manor house"
+ },
+ {
+  "q": "Q2890127",
+  "name": "Museu de la Xocolata",
+  "lat": 41.38706,
+  "lng": 2.18182,
+  "links": 17,
+  "desc": "Chocolate museum in Barcelona, Spain"
+ },
+ {
+  "q": "Q1519964",
+  "name": "Royal Square",
+  "lat": 41.38,
+  "lng": 2.175,
+  "links": 17,
+  "desc": "square in Barcelona, Spain"
+ },
+ {
+  "q": "Q2330791",
+  "name": "Casa Lleó Morera",
+  "lat": 41.39124,
+  "lng": 2.16553,
+  "links": 17,
+  "desc": "Modernisme townhouse in Barcelona"
+ },
+ {
+  "q": "Q1048705",
+  "name": "Castle of the Three Dragons",
+  "lat": 41.38807,
+  "lng": 2.18339,
+  "links": 16,
+  "desc": "building in Barcelona, Catalonia, Spain"
+ },
+ {
+  "q": "Q1321526",
+  "name": "Monastery of Pedralbes",
+  "lat": 41.39556,
+  "lng": 2.11222,
+  "links": 16,
+  "desc": "monastery located in Barcelona (Spain)"
+ },
+ {
+  "q": "Q1286354",
+  "name": "Maritime Museum of Barcelona",
+  "lat": 41.37503,
+  "lng": 2.17637,
+  "links": 16,
+  "desc": "museum"
+ },
+ {
+  "q": "Q1474299",
+  "name": "Funicular del Tibidabo",
+  "lat": 41.41639,
+  "lng": 2.13083,
+  "links": 16,
+  "desc": "Railway in Barcelona, Catalonia, Spain"
+ },
+ {
+  "q": "Q2625747",
+  "name": "CosmoCaixa Barcelona",
+  "lat": 41.41306,
+  "lng": 2.13111,
+  "links": 15,
+  "desc": "science museum in Catalonia, Spain"
+ },
+ {
+  "q": "Q1968399",
+  "name": "Gaudi House Museum",
+  "lat": 41.41445,
+  "lng": 2.15357,
+  "links": 15,
+  "desc": "historic home museum in Barcelona, Spain"
+ },
+ {
+  "q": "Q2561516",
+  "name": "Casa de les Punxes",
+  "lat": 41.39798,
+  "lng": 2.16378,
+  "links": 14,
+  "desc": "cultural property in Barcelona, Spain"
+ }
+]

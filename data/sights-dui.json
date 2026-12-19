@@ -1,0 +1,202 @@
+[
+ {
+  "q": "Q220029",
+  "name": "Duisburg Zoo",
+  "lat": 51.4353,
+  "lng": 6.80528,
+  "links": 10,
+  "desc": "zoo in Duisburg, North Rhine-Westphalia, Germany"
+ },
+ {
+  "q": "Q1264245",
+  "name": "Port of Duisburg",
+  "lat": 51.4525,
+  "lng": 6.76,
+  "links": 8,
+  "desc": "Largest inlandport in the World"
+ },
+ {
+  "q": "Q316118",
+  "name": "Church of Our Saviour",
+  "lat": 51.43584,
+  "lng": 6.76112,
+  "links": 8,
+  "desc": "church in Duisburg, Germany"
+ },
+ {
+  "q": "Q768242",
+  "name": "Museum Küppersmühle",
+  "lat": 51.4411,
+  "lng": 6.775,
+  "links": 8,
+  "desc": "museum in Germany"
+ },
+ {
+  "q": "Q315753",
+  "name": "Lehmbruck Museum",
+  "lat": 51.43,
+  "lng": 6.76583,
+  "links": 8,
+  "desc": "art museum in Duisburg, Germany"
+ },
+ {
+  "q": "Q1618570",
+  "name": "Theater Duisburg",
+  "lat": 51.43486,
+  "lng": 6.77073,
+  "links": 7,
+  "desc": "opera house in Duisburg, one of the venues of the Deutsche Oper am Rhein"
+ },
+ {
+  "q": "Q785787",
+  "name": "Kreuz Kaiserberg",
+  "lat": 51.4421,
+  "lng": 6.80511,
+  "links": 5,
+  "desc": "interchange"
+ },
+ {
+  "q": "Q583999",
+  "name": "Ruhrschleuse Duisburg",
+  "lat": 51.4459,
+  "lng": 6.75747,
+  "links": 5,
+  "desc": ""
+ },
+ {
+  "q": "Q1257819",
+  "name": "Dreigiebelhaus",
+  "lat": 51.4369,
+  "lng": 6.76419,
+  "links": 4,
+  "desc": "house in Duisburg, Germany"
+ },
+ {
+  "q": "Q894642",
+  "name": "Duissern Botanical Garden",
+  "lat": 51.4358,
+  "lng": 6.79725,
+  "links": 4,
+  "desc": "botanical garden in Duisburg, Germany"
+ },
+ {
+  "q": "Q2253091",
+  "name": "Schwanentorbrücke",
+  "lat": 51.43628,
+  "lng": 6.75769,
+  "links": 4,
+  "desc": "Bridge in Germany"
+ },
+ {
+  "q": "Q2239492",
+  "name": "Schleuse Meiderich",
+  "lat": 51.4511,
+  "lng": 6.77562,
+  "links": 4,
+  "desc": ""
+ },
+ {
+  "q": "Q1431277",
+  "name": "Kultur- und Stadthistorisches Museum Duisburg",
+  "lat": 51.4372,
+  "lng": 6.76139,
+  "links": 3,
+  "desc": "museum in Germany"
+ },
+ {
+  "q": "Q1264278",
+  "name": "Duisburger Stadtwald",
+  "lat": 51.4228,
+  "lng": 6.81049,
+  "links": 3,
+  "desc": "forest in Duisburg, Germany"
+ },
+ {
+  "q": "Q1216625",
+  "name": "Die Säule",
+  "lat": 51.4306,
+  "lng": 6.76056,
+  "links": 3,
+  "desc": "Die Säule is a theatre in Duisburg, North Rhine-Westphalia, Germany."
+ },
+ {
+  "q": "Q26822151",
+  "name": "St. Ludger",
+  "lat": 51.43019,
+  "lng": 6.78272,
+  "links": 3,
+  "desc": "church building in Duisburg, Germany"
+ },
+ {
+  "q": "Q1734072",
+  "name": "Karmelkirche",
+  "lat": 51.4365,
+  "lng": 6.76125,
+  "links": 3,
+  "desc": "church building in Duisburg, Germany"
+ },
+ {
+  "q": "Q2137249",
+  "name": "Wedau Regatta Course",
+  "lat": 51.41028,
+  "lng": 6.78778,
+  "links": 3,
+  "desc": "rowing venue in Duisburg, Germany"
+ },
+ {
+  "q": "Q2328671",
+  "name": "Stadtwerketurm",
+  "lat": 51.4299,
+  "lng": 6.75308,
+  "links": 3,
+  "desc": "chimney in Duisburg"
+ },
+ {
+  "q": "Q2416023",
+  "name": "Theater am Marientor",
+  "lat": 51.4291,
+  "lng": 6.75702,
+  "links": 3,
+  "desc": "theatre in Duisburg, Germany"
+ },
+ {
+  "q": "Q2308553",
+  "name": "Speicher Allgemeine",
+  "lat": 51.4401,
+  "lng": 6.7684,
+  "links": 3,
+  "desc": "a former granary now used for office space and parking facilities"
+ },
+ {
+  "q": "Q2375028",
+  "name": "Synagoge Duisburg",
+  "lat": 51.4383,
+  "lng": 6.76583,
+  "links": 3,
+  "desc": "synagogue in Duisburg-Mitte, Germany"
+ },
+ {
+  "q": "Q1439187",
+  "name": "Forum Duisburg",
+  "lat": 51.4321,
+  "lng": 6.76885,
+  "links": 3,
+  "desc": ""
+ },
+ {
+  "q": "Q1544909",
+  "name": "Portsmouth Damm",
+  "lat": 51.4407,
+  "lng": 6.76805,
+  "links": 3,
+  "desc": ""
+ },
+ {
+  "q": "Q779605",
+  "name": "Werhahnmühle",
+  "lat": 51.4407,
+  "lng": 6.77212,
+  "links": 3,
+  "desc": ""
+ }
+]
