@@ -1,0 +1,5 @@
+{"_note":"Hand-picked extras the Wikidata script misses (streets and districts). Inserted by rank position into SIGHTS_DUS.",
+"extras":[
+ {"pos":1,"name":"Königsallee","lat":51.2225,"lng":6.7797,"links":17,"line":"The Kö: a tree-lined canal, swans, and the most expensive shop windows in town."},
+ {"pos":3,"name":"MedienHafen","lat":51.2155,"lng":6.7535,"links":13,"line":"The old harbour gone bold: Frank Gehry’s crooked towers by the water."}
+]}

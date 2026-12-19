@@ -9,7 +9,8 @@ Rule, the same for every city:
 - not a settlement, station, stadium, road or airport, not closed down,
   and not just a part of another candidate (a window of a cathedral);
 - ranked by how many Wikipedias have an article on it (sitelinks),
-  which keeps the landmarks and drops the noise. 5+ sitelinks to enter,
+  which keeps the landmarks and drops the noise. 5+ sitelinks to enter
+  (4 or 3 in a city less covered by Wikipedia, so there are still ~30 to walk past),
   20+ makes it a city icon (worth a longer detour).
 The one-line text for each sight is written in our own voice afterwards.
 """
@@ -21,7 +22,7 @@ SELECT DISTINCT ?item ?itemLabel ?coord ?links ?desc ?whole WHERE {
   SERVICE wikibase:around { ?item wdt:P625 ?coord .
     bd:serviceParam wikibase:center "Point(%s %s)"^^geo:wktLiteral .
     bd:serviceParam wikibase:radius "%s" . }
-  ?item wikibase:sitelinks ?links . FILTER(?links >= 5)
+  ?item wikibase:sitelinks ?links . FILTER(?links >= 3)
   VALUES ?cls { wd:Q811979 wd:Q33506 wd:Q22698 wd:Q174782 wd:Q4989906 wd:Q839954 wd:Q1107656 wd:Q41176 wd:Q330284 }
   ?item wdt:P31/wdt:P279* ?cls .
   MINUS { ?item wdt:P31/wdt:P279* wd:Q486972 }   # settlement
@@ -48,11 +49,14 @@ for r in rows:
 import math, re
 def m(a, b): return 111000 * math.hypot(a['lat'] - b['lat'], (a['lng'] - b['lng']) * math.cos(math.radians(a['lat'])))
 # not something you walk past and look at: networks, motorways, tracks, old airfields, and breweries (our beer list covers those)
-SKIP = re.compile(r'\b(system|freeway|motorway|racecourse|racing track|race track|airport|airbase|brewery)\b', re.I)
+SKIP = re.compile(r'\b(system|freeway|motorway|racecourse|racing track|race track|airport|airbase|brewery|station|subway|tunnel|hospital|railway bridge|hotel|shopping)\b', re.I)
 out = [v for q, v in items.items() if not (parts.get(q, set()) & set(items)) and not SKIP.search(v['desc'])]
 out.sort(key=lambda v: -v['links'])
 keep = []
 for v in out:  # two entries for one spot (a church and the museum inside it): keep the better known
     if all(m(v, k) > 60 for k in keep): keep.append(v)
 out = keep
+for floor in (5, 4, 3):  # the highest bar that still leaves ~30 sights
+    if sum(v['links'] >= floor for v in out) >= 30 or floor == 3: break
+out = [v for v in out if v['links'] >= floor]
 json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
