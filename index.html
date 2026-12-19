@@ -363,6 +363,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   .handle{display:block;align-self:center;width:40px;height:4px;border-radius:2px;background:#5A5653;margin-bottom:4px}
   .wrap{gap:0}
 }
+/* desktop: the whole board scrolls, so the list never gets squeezed to nothing by the Kölsch/Alt section or the crawl planner */
+@media(min-width:900px){.panel{overflow:auto}.panel .list{flex:none;overflow:visible}}
 /* My crawl: our own route */
 .cr-plan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .picks .cr-plan button{min-height:56px;border-radius:3px;border:1.5px solid #5A5653;background:none;color:var(--board-ink);padding:8px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;font-family:Chivo,sans-serif}
