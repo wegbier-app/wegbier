@@ -241,6 +241,7 @@ header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-
 .tr-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--board-line);cursor:pointer}
 .tr-row:hover,.tr-row:focus-visible{background:#332F2D;outline:none}
 .tr-row b{font-weight:700;flex:1;min-width:0}
+.tr-row .star{flex:none;width:40px;height:36px;margin:-6px -4px -6px 0;border:0;background:none;color:var(--board-muted);display:grid;place-items:center;cursor:pointer}.tr-row .star.on{color:var(--rosa)}.tr-row .star svg{width:18px;height:18px}
 .tr-row span{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--board-muted);white-space:nowrap}
 .tr-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--rosa)}
 .tr-dot.off{background:#B9B1A6}
@@ -1194,7 +1195,18 @@ function savePicks(){
 }
 
 if(CD){TEMP_CLOSED=CD.temp;HOUSE=CD.house;BREWED_HERE=CD.brewed;FOOD=CD.food;SUM=CD.sum;SUMSRC=CD.sumsrc;BEERTXT=CD.beer;FOODTXT=CD.foodtxt;GOODTXT=CD.good;ALSOTXT=CD.also;VENUES.forEach(function(v){if(CD.untOther[v.n])v.unt=CD.untOther[v.n]})}
-VENUES.forEach(function(v){v.week=parseHours(v.h);v.house=HOUSE[v.n]||'';v.food=!!FOOD[v.n]});
+/* The Kölsch / Alt houses are places too: a page of their own and a heart for My crawl.
+   They keep their own section under the craft list and never take a number there (n from 900 up). */
+var TRAD_SUM={"Uerige": "The “grumpy one” has brewed on Berger Straße since 1862: a hoppy, bitter Alt, poured straight from the barrel across a maze of dark wooden rooms. On a warm evening the crowd spills out onto the street.", "Füchschen": "Family brewery on Ratinger Straße since 1848. A lively Alt, long tables in a bright, tiled hall and a Schweinshaxe locals swear by.", "Brauerei Schumacher": "The oldest Alt in town, brewed on Oststraße since 1838. Mild and malty from the wooden barrel, in a hall that has barely changed in a century.", "Im Goldenen Kessel": "Schumacher’s outpost in the old town: the same mild Alt from the barrel, right on Bolkerstraße among the pubs of the “longest bar in the world”.", "Zum Schlüssel": "Brewing on Bolkerstraße since 1850. Its own Alt, rounder and softer than its neighbours’, served in a classic old-town Brauhaus.", "Brauerei Kürzer": "The young one: brewing its own Alt in the old town since 2010, with the copper kettles in sight of the bar. Open late on weekends.", "Früh am Dom": "Cologne’s classic Brauhaus in the shadow of the cathedral, since 1904. Room after wood-panelled room, Früh Kölsch from the barrel, and a Köbes who keeps the Stangen coming.", "Gaffel am Dom": "The big Brauhaus right outside the main station, Gaffel’s own house and the first Kölsch for many who step off the train.", "Peters Brauhaus": "Wood panelling, stained glass and Peters Kölsch from the barrel in a handsome old-town house a few steps from the Rhine.", "Brauhaus Sünner im Walfisch": "A gabled house from 1626 in the old town, pouring Sünner, brewed in Cologne since 1830.", "Brauerei zur Malzmühle": "Home of Mühlen Kölsch on the Heumarkt, family-run since 1858. A small brewery with a big local following and a softer, malty Kölsch.", "Brauhaus Sion": "A busy old-town Brauhaus by the Rathaus: Sion Kölsch from the barrel and hearty Cologne plates.", "Brauhaus Reissdorf": "Reissdorf’s own Brauhaus, a little off the tourist trail, where locals drink one of the city’s favourite Kölsch.", "Päffgen": "Brewing on Friesenstraße since 1883 and only ever poured from the barrel, in a handful of places. Beer garden in summer.", "Brauhaus zum Pfaffen": "Pfaffen Kölsch, brewed by a branch of the Malzmühle family, poured on the Heumarkt."};
+if(CD&&CD.trad){
+  CATS.trad={label:CD.trad.kind+' house',es:CD.trad.kind,color:'#E3A7A1',fg:'#2B2927',desc:'Traditional '+CD.trad.kind+' brewery tap'};
+  CD.trad.list.sort(function(a,b){return km(CITY.zero,[a.lat,a.lng])-km(CITY.zero,[b.lat,b.lng])});
+  CD.trad.list.forEach(function(t,i){
+    var v={n:900+i,name:t.name,cat:'trad',addr:t.addr,hood:t.hood,taps:null,bottles:null,lat:t.lat,lng:t.lng,note:TRAD_SUM[t.name]||t.note,flag:'',src:'',h:t.h,r:t.r,web:t.web,num:CD.trad.letter,trad:true,geo:true,unt:''};
+    t.vn=v.n;BEERTXT[v.n]=t.note;VENUES.push(v);
+  });
+}
+VENUES.forEach(function(v){v.week=parseHours(v.h);v.house=HOUSE[v.n]||'';v.food=!!FOOD[v.n]||!!v.trad});
 var BYN={};VENUES.forEach(function(v){BYN[v.n]=v});
 state.picks=readPicks();
 
@@ -1219,7 +1231,7 @@ if(TRAD){
   TRAD.list.sort(function(a,b){return a.d0-b.d0});
   TRAD.list.forEach(function(t,i){
     var m=L.marker([t.lat,t.lng],{icon:tradIcon(t),title:t.name,alt:t.name,riseOnHover:true});
-    m.bindPopup(function(){return tradPop(t)},{className:'tpop',maxWidth:260});
+    m.on('click',function(){openSheet(t.vn,false)});
     tradMk.push(m);tradLayer.addLayer(m);
   });
 }
@@ -1243,7 +1255,9 @@ function renderTrad(){
     +'<label class="tr-sw"><span>On map</span><input type="checkbox" id="trsw"'+(state.trad?' checked':'')+'><i aria-hidden="true"></i></label></div>'
     +'<p class="tr-note">'+esc(TRAD.intro)+'</p>'
     +TRAD.list.map(function(t,i){var o=openState(t);
-      return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'"><i class="tr-dot'+(o.state==='open'?'':' off')+'"></i><b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span></div>'}).join('');
+      var on=!!state.picks[t.vn];
+      return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'"><i class="tr-dot'+(o.state==='open'?'':' off')+'"></i><b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span>'
+        +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(t.name)+' from':'Add '+esc(t.name)+' to')+' my crawl">'+(on?HEART_FILL:HEART)+'</button></div>'}).join('');
   renderLegend();
 }
 /* the map keeps showing the whole city: craft places plus, when on, the houses */
@@ -1252,10 +1266,10 @@ function tradGo(i){
   if(!state.trad){state.trad=true;renderTrad()}
   var t=TRAD.list[i];
   if(window.innerWidth<900)document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'start'});
-  setTimeout(function(){tradMk[i].openPopup()},350);
+  openSheet(t.vn,true);
 }
 document.getElementById('trad').addEventListener('change',function(e){if(e.target.id==='trsw'){state.trad=e.target.checked;renderTrad();if(state.trad)fitCity()}});
-document.getElementById('trad').addEventListener('click',function(e){var r=e.target.closest('.tr-row');if(r)tradGo(+r.dataset.t)});
+document.getElementById('trad').addEventListener('click',function(e){var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}var r=e.target.closest('.tr-row');if(r)tradGo(+r.dataset.t)});
 document.getElementById('trad').addEventListener('keydown',function(e){var r=e.target.closest('.tr-row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tradGo(+r.dataset.t)}});
 
 /* ---------- filtering ---------- */
@@ -1264,7 +1278,8 @@ function filtered(){
   var q=state.q.trim().toLowerCase();
   var a=VENUES.filter(function(v){
     if(state.crawl&&!state.picks[v.n])return false;
-    if(state.types.indexOf(v.cat)<0)return false;
+    if(v.trad&&!state.crawl)return false;
+    if(!v.trad&&state.types.indexOf(v.cat)<0)return false;
     if(state.open&&openState(v).state!=='open')return false;
     if(state.food&&!v.food)return false;
     if(state.top&&rating(v)<4.5)return false;
@@ -1680,10 +1695,10 @@ function renderWalk(){
     var hrs=st.s==='open'?'Open · until '+(until%1440===0?'midnight':hm(until))+' · stay '+stayTxt(stay).toLowerCase():st.s==='closed'?'Closed right now'+(st.wait!=null&&st.wait<=480?' · doors open at '+hm(tin+st.wait):''):'Check the hours at the door';
     var h='<div class="w-h"><span class="w-k">STOP '+NN(i)+' OF '+n+' · YOU’RE HERE</span><span class="w-t">'+hm(tin)+'</span></div>'
       +'<h2>'+esc(v.name)+'</h2><p class="w-hrs'+(st.s==='open'?'':' off')+'">'+hrs+'</p>'
-      +'<p class="w-tdc"><b>Taste, don’t chase.</b> '+(i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.')+'</p>';
+      +'<p class="w-tdc"><b>Taste, don’t chase.</b> '+(v.trad?(TRAD.kind==='Kölsch'?'One Stange, then on. ':'One Alt, then on. ')+'Put your beer mat on the glass when you’re done, or the Köbes keeps pouring.':i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.')+'</p>';
     if(i<n-1){
       var nx=p.rows[i+1].v,lg=p.legs[i],leave=tin+stay;
-      h+='<div class="w-next"><small>NEXT · STOP '+NN(i+1)+' · LEAVE BY '+hm(leave)+'</small><b>'+esc(nx.name)+'</b><span>'+Math.round(lg.min)+' min '+(plan.mode==='bike'?'ride':'walk')+(lg.sights.length?', past '+esc(lg.sights.map(function(s){return s.name}).join(' and ')):'')+'.</span></div>'
+      h+='<div class="w-next"><small>NEXT · STOP '+NN(i+1)+' · LEAVE BY '+hm(leave)+'</small><b>'+esc(nx.name)+'</b><span>'+Math.round(lg.min)+' min '+(plan.mode==='bike'?'ride':'walk')+(lg.sights.length?', past '+esc(andList(lg.sights.map(function(s){return s.name}))):'')+'.</span></div>'
         +'<div class="w-btns"><button type="button" class="w-go" data-w="next">Next stop</button><button type="button" class="w-end" data-w="end">End</button></div>';
     }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">End the crawl</button></div>';
     el.innerHTML=h;
@@ -1732,6 +1747,7 @@ function renderWalk(){
   /* close enough: check in by itself */
   if(userPos&&km(userPos,[v.lat,v.lng])<0.03&&walk.auto!==i){walk.auto=i;walkArrive()}
 }
+function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function walkArrive(){walk.at=true;walk.t=nowMin();saveWalk();walkFollow=true;renderWalk()}
 function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&walkOn())keepAwake()});
@@ -1854,7 +1870,8 @@ function sheetHtml(v){
   if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
   h+='</div>';
-  if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
+  if(v.trad)h+='<div class="good"><h3>Taste, don’t chase</h3><p>'+(TRAD.kind==='Kölsch'?'One Stange, then on. The Köbes, the waiter in the blue apron, keeps refilling until you put your beer mat on top of the glass.':'One Alt, then on. The Köbes, the waiter in the blue apron, keeps bringing fresh glasses until you put your beer mat on top.')+'</p></div>';
+  else if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
   h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.unt?'<a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a>':'')+'</div>';
   h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
   if(v.flag.indexOf('addr')>-1)h+='<div class="src">The address is partly unclear, so the pin is a rough guess.</div>';
@@ -1879,6 +1896,8 @@ function relCard(v,from){
   return '<button type="button" class="rel-card" data-rel="'+v.n+'"><b>'+esc(v.name)+'</b><span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span><span>'+esc(v.hood)+'</span><span>'+fmtKm(d)+'\u00a0away</span></button>';
 }
 function relatedHtml(v){
+  if(v.trad){var here=[v.lat,v.lng],o=VENUES.filter(function(x){return x.trad&&x.n!==v.n}).sort(function(a,b){return km(here,[a.lat,a.lng])-km(here,[b.lat,b.lng])}).slice(0,3);
+    return o.length?'<div class="rel"><h3>More '+esc(TRAD.kind)+' houses</h3><p class="rel-sub">Nearby, for the next '+(TRAD.kind==='Kölsch'?'Stange':'Alt')+'</p><div class="rel-row">'+o.map(function(x){return relCard(x,v)}).join('')+'</div></div>':''}
   var r=relatedOf(v);if(!r.same.length&&!r.near.length)return '';
   var h='<div class="rel"><h3>Related</h3>';
   if(r.same.length)h+='<p class="rel-sub">More from '+esc(r.brand)+'</p><div class="rel-row">'+r.same.map(function(o){return relCard(o,v)}).join('')+'</div>';
