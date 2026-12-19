@@ -906,7 +906,7 @@ function sheetHtml(v){
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
   h+='</div>';
   if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
-  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">View on Untappd</a></div>';
+  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a><a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a></div>';
   h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
   if(v.flag.indexOf('addr')>-1)h+='<div class="src">The address is partly unclear, so the pin is a rough guess.</div>';
   if(br||bz)h+='<p class="src" style="margin-top:10px">'+esc([br,bz].filter(Boolean).join(' · '))+'</p>';
