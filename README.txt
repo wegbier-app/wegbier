@@ -28,3 +28,5 @@ Notes
 - Source code: https://github.com/wegbier-app/wegbier
 
 Numbering: in each city the places are numbered 1, 2, 3… by distance from the city's zero point (Barcelona: Plaça de Catalunya; Düsseldorf: Burgplatz; Köln: Kölner Dom). New places slot in automatically. The internal id (n) stays the same, so saved crawls and links keep working.
+
+Duisburg (?city=dui): 2 places, Bierbude Duisburg and Finkenkrug. Zero point: Burgplatz (Rathaus). Left out: Hafensturm (beer garden, Köpi only), Webster Brauhaus, Walsumer Brauhaus Urfels and the König Pilsener houses (traditional), Lupus Bierspezialitäten (a distributor depot), Triple Seven (in Dinslaken, not Duisburg).
