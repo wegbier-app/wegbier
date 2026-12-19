@@ -12,7 +12,7 @@ How to use
 - "Open now" shows only places open right now (Barcelona time).
 - "Filters": type of place, serves food, Google rating 4.5+.
 - Tap a pin or a list entry for the place page: summary with its source,
-  distance, open now, Google rating, beer, food, Google Maps and Untappd (Untappd only when the place has a page there).
+  distance, open now, Google rating, beer, food, Google Maps and Untappd (Untappd only when the place has a verified venue page there, or for a brewery, its brewery page).
 - The page opens on the city nearest to you when location is allowed.
 - "My crawl": tap the star to save places. Saved in a cookie on your device.
 
