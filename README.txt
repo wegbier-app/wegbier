@@ -26,3 +26,5 @@ Notes
 - Images: our own illustration per type of place, our own photos where we have them.
 - Map: OpenStreetMap. Hours, ratings and contact come from Google Maps (Dec 2026), so check before going.
 - Source code: https://github.com/wegbier-app/wegbier
+
+Numbering: in each city the places are numbered 1, 2, 3… by distance from the city's zero point (Barcelona: Plaça de Catalunya; Düsseldorf: Burgplatz; Köln: Kölner Dom). New places slot in automatically. The internal id (n) stays the same, so saved crawls and links keep working.
