@@ -450,7 +450,7 @@ var CITY=(function(){
 /* Düsseldorf: craft beer places checked Dec 2026 on Google Maps, the places' own sites and Untappd. Altbier houses are left out on purpose. */
 function T(name,addr,hood,lat,lng,h,r,web,note){return{name:name,addr:addr,hood:hood,lat:lat,lng:lng,h:h,r:r,web:web,note:note}}
 var DUS={
-trad:{kind:'Alt',letter:'A',list:[
+trad:{kind:'Altbier',letter:'A',intro:'Schumacher, the city’s oldest brewery, has poured it since 1838. Copper-coloured, malty and drawn straight from the barrel: Altbier is Düsseldorf in a glass. Every beer lover should raise one here.',list:[
 T('Uerige','Berger Str. 1','Altstadt',51.22500,6.77225,'Daily 10:00–00:00','4.3 (12,983)','http://www.uerige.de/','Pours Uerige Alt.'),
 T('Füchschen','Ratinger Str. 28','Altstadt',51.22953,6.77525,'Mon 11:00–23:00 · Tue–Sat 11:00–00:00 · Sun 11:00–22:00','4.3 (3,527)','http://www.fuechschen.de/','Pours Füchschen Alt.'),
 T('Brauerei Schumacher','Oststraße 123','Stadtmitte',51.22155,6.78528,'Mon–Tue 15:00–00:00 · Wed–Sat 11:00–00:00 · Sun 11:00–21:30','4.3 (3,242)','http://www.brauerei-schumacher.de/','Pours Schumacher Alt.'),
@@ -503,7 +503,7 @@ also:{2:'Ciders and mead, mixed packs to take home, and beer tastings for groups
 };
 /* Köln: craft beer places checked Dec 2026 on Google Maps, the places' own sites and Untappd. Traditional Kölsch houses are left out on purpose. */
 var KOE={
-trad:{kind:'Kölsch',letter:'K',list:[
+trad:{kind:'Kölsch',letter:'K',intro:'Brewed in Cologne for centuries and named Kölsch in 1918. Crisp, golden and served in slim 0.2 L Stangen: Cologne in a glass. Every beer lover should raise one here.',list:[
 T('Früh am Dom','Am Hof 12-18','Altstadt-Nord',50.93987,6.95694,'Mon–Thu 11:00–23:00 · Fri 11:00–00:00 · Sat 10:00–00:00 · Sun 10:00–23:00','4.2 (2,813)','https://www.frueh-am-dom.de/brauhaus.html','Pours Früh Kölsch, a few steps from the cathedral.'),
 T('Gaffel am Dom','Bahnhofsvorplatz 1','Altstadt-Nord',50.94191,6.95689,'Mon–Thu 10:00–00:00 · Fri–Sat 10:00–02:00 · Sun 10:00–00:00','4.3 (10,443)','https://www.gaffelamdom.de/','Pours Gaffel Kölsch, right by the main station.'),
 T('Peters Brauhaus','Mühlengasse 1','Altstadt',50.93925,6.96063,'Mon–Thu 11:30–23:00 · Fri–Sat 11:30–00:00 · Sun 11:30–21:30','4.4 (9,037)','https://peters-brauhaus.de/','Pours Peters Kölsch.'),
@@ -1029,7 +1029,7 @@ function renderTrad(){
   if(!state.trad&&map.hasLayer(tradLayer))map.removeLayer(tradLayer);
   el.innerHTML='<div class="tr-head"><b>'+esc(TRAD.kind)+' houses <span class="cnt">'+TRAD.list.length+'</span></b>'
     +'<label class="tr-sw"><span>On map</span><input type="checkbox" id="trsw"'+(state.trad?' checked':'')+'><i aria-hidden="true"></i></label></div>'
-    +'<p class="tr-note">The local tradition. Not craft, so they stay off the map unless you switch them on.</p>'
+    +'<p class="tr-note">'+esc(TRAD.intro)+'</p>'
     +TRAD.list.map(function(t,i){var o=openState(t);
       return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'"><i class="tr-dot'+(o.state==='open'?'':' off')+'"></i><b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span></div>'}).join('');
   renderLegend();
