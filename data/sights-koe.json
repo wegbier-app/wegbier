@@ -1,0 +1,410 @@
+[
+ {
+  "q": "Q4176",
+  "name": "Cologne Cathedral",
+  "lat": 50.94139,
+  "lng": 6.95833,
+  "links": 86,
+  "desc": "Roman-Catholic cathedral in Cologne, Germany"
+ },
+ {
+  "q": "Q696762",
+  "name": "Hohenzollern Bridge",
+  "lat": 50.94139,
+  "lng": 6.96556,
+  "links": 27,
+  "desc": "bridge in Cologne, Germany"
+ },
+ {
+  "q": "Q700959",
+  "name": "Wallraf–Richartz Museum",
+  "lat": 50.9375,
+  "lng": 6.95861,
+  "links": 25,
+  "desc": "art museum in Cologne, Germany"
+ },
+ {
+  "q": "Q836059",
+  "name": "Cologne Central Mosque",
+  "lat": 50.94556,
+  "lng": 6.92833,
+  "links": 23,
+  "desc": "mosque"
+ },
+ {
+  "q": "Q703640",
+  "name": "Museum Ludwig",
+  "lat": 50.94083,
+  "lng": 6.96028,
+  "links": 22,
+  "desc": "museum in Cologne, Germany"
+ },
+ {
+  "q": "Q707955",
+  "name": "Romano-Germanic Museum",
+  "lat": 50.94054,
+  "lng": 6.95893,
+  "links": 19,
+  "desc": "archaeological museum of ancient roman and germanic cultures in Cologne, Germany"
+ },
+ {
+  "q": "Q544285",
+  "name": "Roonstrasse Synagogue",
+  "lat": 50.93212,
+  "lng": 6.93668,
+  "links": 17,
+  "desc": "synagogue in Cologne"
+ },
+ {
+  "q": "Q682188",
+  "name": "St. Gereon's Basilica",
+  "lat": 50.94322,
+  "lng": 6.94597,
+  "links": 17,
+  "desc": "church in Cologne"
+ },
+ {
+  "q": "Q565187",
+  "name": "St. Pantaleon's Church",
+  "lat": 50.92861,
+  "lng": 6.94806,
+  "links": 16,
+  "desc": "church in Cologne"
+ },
+ {
+  "q": "Q153646",
+  "name": "Colonius",
+  "lat": 50.94722,
+  "lng": 6.93194,
+  "links": 15,
+  "desc": "tower in Cologne"
+ },
+ {
+  "q": "Q55399",
+  "name": "Schokoladenmuseum Köln",
+  "lat": 50.9322,
+  "lng": 6.96427,
+  "links": 15,
+  "desc": "museum in Cologne, Germany"
+ },
+ {
+  "q": "Q598352",
+  "name": "St. Maria im Kapitol",
+  "lat": 50.93464,
+  "lng": 6.95861,
+  "links": 15,
+  "desc": "romanesque church in Cologne, Germany"
+ },
+ {
+  "q": "Q526047",
+  "name": "Basilica of the Holy Apostles",
+  "lat": 50.93652,
+  "lng": 6.94523,
+  "links": 14,
+  "desc": "church in Cologne-Altstadt-Nord, Germany"
+ },
+ {
+  "q": "Q564520",
+  "name": "Great St. Martin Church",
+  "lat": 50.93849,
+  "lng": 6.96184,
+  "links": 13,
+  "desc": "church in Cologne, Germany"
+ },
+ {
+  "q": "Q457665",
+  "name": "St. Kunibert's Church",
+  "lat": 50.94668,
+  "lng": 6.96272,
+  "links": 12,
+  "desc": "church in Cologne, Germany"
+ },
+ {
+  "q": "Q564898",
+  "name": "St. Andreas Church",
+  "lat": 50.94187,
+  "lng": 6.95491,
+  "links": 12,
+  "desc": "church in Köln-Altstadt-Nord, Germany"
+ },
+ {
+  "q": "Q555142",
+  "name": "Cologne Tower",
+  "lat": 50.9481,
+  "lng": 6.9431,
+  "links": 12,
+  "desc": "office building in Germany, designed by Jean Nouvel (1998-2001)"
+ },
+ {
+  "q": "Q1389",
+  "name": "St. Cecilia's Church",
+  "lat": 50.93464,
+  "lng": 6.95174,
+  "links": 12,
+  "desc": "Romanesque church in Cologne, Germany"
+ },
+ {
+  "q": "Q457659",
+  "name": "Basilica of St. Severin",
+  "lat": 50.92348,
+  "lng": 6.95972,
+  "links": 11,
+  "desc": "church building in Altstadt-Süd, Germany"
+ },
+ {
+  "q": "Q529586",
+  "name": "Cologne Zoological Garden",
+  "lat": 50.95833,
+  "lng": 6.97333,
+  "links": 10,
+  "desc": "zoo"
+ },
+ {
+  "q": "Q323845",
+  "name": "St. Maria Lyskirchen, Cologne",
+  "lat": 50.93296,
+  "lng": 6.96273,
+  "links": 10,
+  "desc": "Romanesque church in Cologne"
+ },
+ {
+  "q": "Q869662",
+  "name": "Cologne Opera",
+  "lat": 50.93806,
+  "lng": 6.95167,
+  "links": 10,
+  "desc": "building in North Rhine-Westphalia, Germany"
+ },
+ {
+  "q": "Q560033",
+  "name": "NS Documentation Centre of the City of Cologne",
+  "lat": 50.94062,
+  "lng": 6.95018,
+  "links": 9,
+  "desc": "NS Documentation Centre - Cologne"
+ },
+ {
+  "q": "Q316362",
+  "name": "St. George's Church",
+  "lat": 50.93184,
+  "lng": 6.95687,
+  "links": 9,
+  "desc": "one of twelve Romanesque churches in the city of Cologne, Germany"
+ },
+ {
+  "q": "Q323556",
+  "name": "Cologne City Hall",
+  "lat": 50.938,
+  "lng": 6.9593,
+  "links": 9,
+  "desc": "historical building in Cologne, western Germany"
+ },
+ {
+  "q": "Q328512",
+  "name": "Colonia-Haus",
+  "lat": 50.96056,
+  "lng": 6.9825,
+  "links": 9,
+  "desc": "building in Cologne"
+ },
+ {
+  "q": "Q1621165",
+  "name": "Kolumba",
+  "lat": 50.93842,
+  "lng": 6.95428,
+  "links": 9,
+  "desc": "art museum"
+ },
+ {
+  "q": "Q333893",
+  "name": "Deutz Abbey",
+  "lat": 50.93806,
+  "lng": 6.9697,
+  "links": 8,
+  "desc": "former monastery in Cologne, Germany"
+ },
+ {
+  "q": "Q320082",
+  "name": "Flora und Botanischer Garten Köln",
+  "lat": 50.95932,
+  "lng": 6.97194,
+  "links": 8,
+  "desc": "Cologne Botanical Garden"
+ },
+ {
+  "q": "Q325162",
+  "name": "memorial to gay and lesbian victims of National Socialism",
+  "lat": 50.9409,
+  "lng": 6.96262,
+  "links": 8,
+  "desc": "memorial in Koln"
+ },
+ {
+  "q": "Q259675",
+  "name": "Glockengasse Synagogue",
+  "lat": 50.9382,
+  "lng": 6.9528,
+  "links": 7,
+  "desc": "synagogue in Cologne"
+ },
+ {
+  "q": "Q877567",
+  "name": "Museum für Angewandte Kunst",
+  "lat": 50.93976,
+  "lng": 6.95484,
+  "links": 7,
+  "desc": "applied art museum in Cologne, Germany"
+ },
+ {
+  "q": "Q2275296",
+  "name": "Severinsbrücke",
+  "lat": 50.93081,
+  "lng": 6.96789,
+  "links": 7,
+  "desc": "bridge in Cologne"
+ },
+ {
+  "q": "Q884204",
+  "name": "Museum of East-Asian Art",
+  "lat": 50.9352,
+  "lng": 6.92554,
+  "links": 7,
+  "desc": "museum in Cologne"
+ },
+ {
+  "q": "Q1568423",
+  "name": "Kranhaus",
+  "lat": 50.92639,
+  "lng": 6.96639,
+  "links": 7,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q281051",
+  "name": "Hansahochhaus",
+  "lat": 50.9489,
+  "lng": 6.95139,
+  "links": 6,
+  "desc": "skyscraper in Cologne"
+ },
+ {
+  "q": "Q880674",
+  "name": "St. Mariä Himmelfahrt",
+  "lat": 50.94307,
+  "lng": 6.95614,
+  "links": 6,
+  "desc": "church building in Cologne, Germany"
+ },
+ {
+  "q": "Q884146",
+  "name": "South Bridge (Cologne)",
+  "lat": 50.91706,
+  "lng": 6.97322,
+  "links": 6,
+  "desc": "German railway bridge"
+ },
+ {
+  "q": "Q1795892",
+  "name": "KölnTriangle",
+  "lat": 50.9404,
+  "lng": 6.97167,
+  "links": 6,
+  "desc": "103.2 metres (339 ft) tall building in Deutz, Cologne"
+ },
+ {
+  "q": "Q291014",
+  "name": "Cologne Charterhouse",
+  "lat": 50.9245,
+  "lng": 6.95563,
+  "links": 5,
+  "desc": "monastery in Cologne, Germany"
+ },
+ {
+  "q": "Q316233",
+  "name": "MediaPark",
+  "lat": 50.948,
+  "lng": 6.94428,
+  "links": 5,
+  "desc": "urban regeneration neighborhood in Cologne, Germany"
+ },
+ {
+  "q": "Q319255",
+  "name": "Käthe Kollwitz Museum Köln",
+  "lat": 50.93665,
+  "lng": 6.94672,
+  "links": 5,
+  "desc": "museum in Cologne"
+ },
+ {
+  "q": "Q151236",
+  "name": "Volkstheater Millowitsch",
+  "lat": 50.93639,
+  "lng": 6.93694,
+  "links": 5,
+  "desc": "theatre"
+ },
+ {
+  "q": "Q879411",
+  "name": "Rheinpark",
+  "lat": 50.94917,
+  "lng": 6.97556,
+  "links": 5,
+  "desc": "park in Cologne, North Rhine-Westphalia, Germany"
+ },
+ {
+  "q": "Q2380756",
+  "name": "Cologne Southern Cemetery",
+  "lat": 50.8981,
+  "lng": 6.93889,
+  "links": 5,
+  "desc": "cemetery in Zollstock, quarter of Cologne, Cologne Government Region, North Rhine-Westphalia Germany"
+ },
+ {
+  "q": "Q879297",
+  "name": "St. Agnes",
+  "lat": 50.955,
+  "lng": 6.95736,
+  "links": 5,
+  "desc": "church in Cologne-Neustadt-Nord, Germany"
+ },
+ {
+  "q": "Q881186",
+  "name": "Messeturm Köln",
+  "lat": 50.9444,
+  "lng": 6.96972,
+  "links": 5,
+  "desc": "building in Cologne, Germany"
+ },
+ {
+  "q": "Q881214",
+  "name": "Cologne’s Municipal Museum",
+  "lat": 50.939,
+  "lng": 6.95428,
+  "links": 5,
+  "desc": "museum in Cologne"
+ },
+ {
+  "q": "Q1078598",
+  "name": "Christi Auferstehung",
+  "lat": 50.9352,
+  "lng": 6.91652,
+  "links": 5,
+  "desc": "catholic church in Cologne by architect Gottfried Böhm"
+ },
+ {
+  "q": "Q832079",
+  "name": "Schauspiel Köln",
+  "lat": 50.9374,
+  "lng": 6.9505,
+  "links": 5,
+  "desc": "municipal drama theatre in Cologne, Germany"
+ },
+ {
+  "q": "Q1937497",
+  "name": "Church of the Immaculate Conception of the Blessed Virgin Mary in Cologne",
+  "lat": 50.9392,
+  "lng": 6.95528,
+  "links": 5,
+  "desc": "Franciscan church from the 13th century"
+ }
+]
