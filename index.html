@@ -93,6 +93,24 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 /* place details sheet */
 #sheet{position:fixed;inset:0;z-index:2000;background:var(--bg);overflow:auto;display:none;overscroll-behavior:contain}
 #sheet.show{display:block}
+#shmap,#shpeek{display:none}
+#sheet.mob #shmap{display:block;position:fixed;top:0;left:0;right:0;z-index:3;overflow:hidden;border-bottom:2px solid var(--ink)}
+#sheet.mob #shmap #map{height:100%!important;min-height:0;border-radius:0;margin:0}
+#sheet.mob #shc{padding-top:var(--mtop,36vh);position:relative}
+#sheet.mob .sh-bar{position:fixed;top:0;left:0;right:0;z-index:5;background:none!important;border:0!important;pointer-events:none}
+#sheet.mob .sh-bar .sh-title{display:none}
+#sheet.mob .sh-bar button{pointer-events:auto}
+#sheet.mob .hero.tbd{display:none}
+#sheet.mob .leaflet-control-zoom{display:none}
+#sheet.mob .sh-body,#sheet.mob .gallery{background:var(--bg);position:relative}
+#sheet.mob .sh-body{min-height:calc(100vh - 64px)}
+#sheet.full{overflow:hidden}
+#sheet.full #shc{padding-top:0}
+#sheet.full #shc>*:not(.sh-bar){display:none}
+#sheet.full .sh-bar{display:flex}
+#sheet.full #shpeek{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:fixed;left:0;right:0;bottom:0;height:88px;z-index:4;border:0;border-top:2px solid var(--ink);border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);padding:8px 20px 14px;text-align:left;font:inherit;cursor:pointer}
+#shpeek .grab{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--muted);margin-bottom:6px}
+#shpeek b{font-size:1.05rem}#shpeek span{font-size:.75rem;color:var(--muted);letter-spacing:.04em}
 @media(min-width:900px){#sheet{inset:16px auto 16px max(16px,calc(50vw - 624px));width:420px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}}
 .sh-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:10px;pointer-events:none}
 .sh-bar button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.2rem;line-height:1;display:grid;place-items:center;box-shadow:var(--shadow)}
@@ -358,7 +376,7 @@ footer a{color:var(--ink)}
 </main>
 <footer><p>wegbier. · a curated map of craft beer in Barcelona. My crawl is saved in a cookie on this device only. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before going. Summaries are written in our own words from the places’ own websites and Google Maps. Map data © OpenStreetMap contributors and OpenFreeMap.</p></footer>
 
-<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"></aside>
+<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
 
 <dialog id="fdlg" aria-labelledby="f-title">
   <form method="dialog" class="dlg" id="fform">
@@ -1063,23 +1081,23 @@ function openSheet(n,fly){
   state.sel=n;
   var sh=document.getElementById('sheet');
   if(!sh.classList.contains('show'))lastFocus=document.activeElement;
-  sh.innerHTML=sheetHtml(v);sh.classList.add('show');sh.scrollTop=0;
+  document.getElementById('shc').innerHTML=sheetHtml(v);sh.classList.add('show');sh.classList.remove('full');sh.scrollTop=0;mobMapIn(v);
   document.body.style.overflow=window.matchMedia('(min-width:900px)').matches?'':'hidden';
   Object.keys(markers).forEach(function(k){markers[k].setIcon(mkIcon(BYN[k],Number(k)===n))});
   document.querySelectorAll('.item').forEach(function(e){e.classList.toggle('active',Number(e.dataset.n)===n)});
-  if(fly){if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);map.flyTo([v.lat,v.lng],Math.max(map.getZoom(),15.5),{duration:.6})}
+  if(fly&&!mobMap.on){if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);map.flyTo([v.lat,v.lng],Math.max(map.getZoom(),15.5),{duration:.6})}
   var b=sh.querySelector('[data-close]');if(b)b.focus();
 }
 function closeSheet(){
   var sh=document.getElementById('sheet');if(!sh.classList.contains('show'))return;
-  sh.classList.remove('show');document.body.style.overflow='';
+  sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 function togglePick(n){
   if(state.picks[n])delete state.picks[n];else state.picks[n]=1;
   savePicks();renderList(false);
   var sh=document.getElementById('sheet');
-  if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;sh.innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-bar [data-star]');if(s)s.focus()}
+  if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-bar [data-star]');if(s)s.focus()}
 }
 
 /* ---------- filters dialog ---------- */
@@ -1121,7 +1139,46 @@ document.getElementById('list').addEventListener('click',function(e){
   var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}
   var it=e.target.closest('.item');if(it)openSheet(Number(it.dataset.n),true)});
 document.getElementById('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('item')){e.preventDefault();openSheet(Number(e.target.dataset.n),true)}});
-document.getElementById('sheet').addEventListener('scroll',function(){var b=this.querySelector('.sh-bar');if(b)b.classList.toggle('stuck',this.scrollTop>150)},{passive:true});
+document.getElementById('sheet').addEventListener('scroll',function(){var b=this.querySelector('.sh-bar');if(b)b.classList.toggle('stuck',!mobMap.on&&this.scrollTop>150);if(mobMap.on)mobMapSize()},{passive:true});
+/* ---------- phone: the map rides along in the place sheet. Big on open, a thin strip when you scroll, full screen when you tap it ---------- */
+var mobMap={on:false,raf:0,h:-1};
+function isPhone(){return !window.matchMedia('(min-width:900px)').matches}
+function mobTop(){return Math.round(window.innerHeight*0.36)}
+function mobMapIn(v){
+  if(!isPhone())return;
+  var sh=document.getElementById('sheet'),slot=document.getElementById('shmap'),m=document.getElementById('map');
+  sh.classList.add('mob');sh.style.setProperty('--mtop',mobTop()+'px');
+  if(m.parentNode!==slot){mobMap.home=m.parentNode;mobMap.next=m.nextSibling;slot.appendChild(m)}
+  mobMap.on=true;mobMap.h=-1;mobMapSize(true);
+  if(!layer.hasLayer(markers[v.n]))layer.addLayer(markers[v.n]);
+  map.stop();map.setView([v.lat,v.lng],14.5,{animate:false});
+  var c=CATS[v.cat],o=openState(v);
+  document.getElementById('shpeek').innerHTML='<span class="grab"></span><b>'+esc(v.name)+'</b><span>'+esc(c.label)+(v.r?' · ★ '+esc(v.r.split(' ')[0]):'')+' · '+esc(o.label)+'</span>';
+}
+function mobMapSize(now){
+  var go=function(){mobMap.raf=0;var sh=document.getElementById('sheet'),full=sh.classList.contains('full');
+    var h=full?window.innerHeight-88:Math.max(64,mobTop()-sh.scrollTop);
+    if(h===mobMap.h)return;mobMap.h=h;document.getElementById('shmap').style.height=h+'px';
+    var v=BYN[state.sel];map.invalidateSize({pan:false});if(v)map.panTo([v.lat,v.lng],{animate:false})};
+  if(now)go();else if(!mobMap.raf)mobMap.raf=requestAnimationFrame(go);
+}
+function mobMapOut(){
+  var sh=document.getElementById('sheet');sh.classList.remove('mob','full');
+  if(!mobMap.on)return;mobMap.on=false;
+  var m=document.getElementById('map');if(mobMap.home){mobMap.home.insertBefore(m,mobMap.next||null)}
+  document.getElementById('shmap').style.height='';map.invalidateSize({pan:false});
+}
+function mobFull(on){
+  var sh=document.getElementById('sheet');if(!mobMap.on)return;
+  sh.classList.toggle('full',on);if(!on)sh.scrollTop=0;mobMap.h=-1;mobMapSize(true);
+}
+map.on('click',function(){if(mobMap.on&&!document.getElementById('sheet').classList.contains('full'))mobFull(true)});
+(function(){var pk=document.getElementById('shpeek'),y0=null;
+  pk.addEventListener('click',function(){mobFull(false)});
+  pk.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
+  pk.addEventListener('touchend',function(e){if(y0!=null&&e.changedTouches[0].clientY-y0<-30)mobFull(false);y0=null});
+})();
+window.addEventListener('resize',function(){if(mobMap.on){if(!isPhone()){mobMapOut()}else{document.getElementById('sheet').style.setProperty('--mtop',mobTop()+'px');mobMap.h=-1;mobMapSize()}}});
 document.getElementById('sheet').addEventListener('click',function(e){
   if(e.target.closest('[data-close]')){closeSheet();return}
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
@@ -1176,7 +1233,7 @@ function setUser(p,center){
   document.getElementById('loc').setAttribute('aria-pressed','true');
   if(center){document.getElementById('sort').value='near';state.sort='near'}
   renderList(false);
-  if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;sh.innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
+  if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
   if(center==='click')zoomToMe();
 }
 function nearestCity(){var best=CITY,bd=Infinity;Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});return best}
