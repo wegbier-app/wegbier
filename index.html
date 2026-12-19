@@ -380,9 +380,9 @@ footer a{color:var(--ink)}
 (function(){
 /* ---------- cities ---------- */
 var CITIES={
-  bcn:{id:'bcn',name:'Barcelona',tz:'Europe/Madrid',center:[41.3925,2.1690],zoom:13,cc:'es',vb:'2.05,41.47,2.25,41.32'},
-  dus:{id:'dus',name:'Düsseldorf',tz:'Europe/Berlin',center:[51.2200,6.7880],zoom:13,cc:'de',vb:'6.68,51.33,6.94,51.12'},
-  koe:{id:'koe',name:'Köln',tz:'Europe/Berlin',center:[50.9380,6.9450],zoom:13,cc:'de',vb:'6.77,51.09,7.16,50.83'}
+  bcn:{id:'bcn',name:'Barcelona',tz:'Europe/Madrid',center:[41.3925,2.1690],zoom:13,zero:[41.3870,2.1700],zeroName:'Plaça de Catalunya',cc:'es',vb:'2.05,41.47,2.25,41.32'},
+  dus:{id:'dus',name:'Düsseldorf',tz:'Europe/Berlin',center:[51.2200,6.7880],zoom:13,zero:[51.2277,6.7724],zeroName:'Burgplatz',cc:'de',vb:'6.68,51.33,6.94,51.12'},
+  koe:{id:'koe',name:'Köln',tz:'Europe/Berlin',center:[50.9380,6.9450],zoom:13,zero:[50.9413,6.9583],zeroName:'Kölner Dom',cc:'de',vb:'6.77,51.09,7.16,50.83'}
 };
 var CITY_IN_URL=/[?&]city=\w+/.test(location.search);
 var CITY=(function(){
@@ -558,6 +558,8 @@ var TAPLIST={"35":"Tap board (photo, Dec 2026): Pure Culture, Lager 6% · XPA, P
 var CD={dus:DUS,koe:KOE}[CITY.id];
 if(CD){VENUES=CD.venues;INFO=CD.info;UNTAPPD=CD.unt;PHOTOS={};TAPLIST={}}
 VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k){v[k]=i[k]});v.unt=!UNTAPPD[v.n]?'':/^https:/.test(UNTAPPD[v.n])?UNTAPPD[v.n]:'https://untappd.com/v/'+UNTAPPD[v.n]});
+/* Display numbers: 1, 2, 3… by straight-line distance from the city's zero point (CITY.zero). v.n stays the stable id for the crawl cookie, links and storage. */
+(function(){var z=CITY.zero;function dd(v){var a=(v.lat-z[0])*111.32,b=(v.lng-z[1])*111.32*Math.cos(z[0]*Math.PI/180);return a*a+b*b}VENUES.slice().sort(function(a,b){return dd(a)-dd(b)||a.n-b.n}).forEach(function(v,i){v.num=i+1})})();
 
 /* Places Google shows as permanently closed were removed (#7, #25). Temporarily closed ones stay, with a warning. */
 var TEMP_CLOSED={21:1,38:1};
@@ -795,7 +797,7 @@ state.picks=readPicks();
 
 function mkIcon(v,sel){
   var c=CATS[v.cat],off=state.open?false:openState(v).state!=='open';
-  return L.divIcon({className:'pin'+(sel?' sel':'')+(v.geo?'':' approx')+(off?' off':''),html:'<span>'+v.n+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
+  return L.divIcon({className:'pin'+(sel?' sel':'')+(v.geo?'':' approx')+(off?' off':''),html:'<span>'+v.num+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
 }
 function directions(v){
   var dest=v.flag.indexOf('addr')>-1?v.name+', '+CITY.name:v.name+', '+v.addr+', '+CITY.name;
@@ -817,7 +819,7 @@ function filtered(){
     if(state.open&&openState(v).state!=='open')return false;
     if(state.food&&!v.food)return false;
     if(state.top&&rating(v)<4.5)return false;
-    if(q&&(v.name+' '+v.addr+' '+v.hood+' '+CATS[v.cat].label+' '+(v.house||'')+' '+v.n).toLowerCase().indexOf(q)<0)return false;
+    if(q&&(v.name+' '+v.addr+' '+v.hood+' '+CATS[v.cat].label+' '+(v.house||'')+' '+v.num).toLowerCase().indexOf(q)<0)return false;
     return true});
   var s=state.sort;
   a.sort(function(x,y){
@@ -852,7 +854,7 @@ function renderList(fit){
     var right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(v.r.split(' ')[0]):'');
     var leg=(state.crawl&&i>0)?'<div class="leg"><span></span>'+fmtKm(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng])).toUpperCase()+' · '+walkMin(km([a[i-1].lat,a[i-1].lng],[v.lat,v.lng]))+'\u00a0MIN WALK</div>':'';
     return leg+'<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
-      +'<span class="num" aria-hidden="true">'+(state.crawl?(i<9?'0':'')+(i+1):(v.n<10?'0':'')+v.n)+'</span>'
+      +'<span class="num" aria-hidden="true">'+(state.crawl?(i<9?'0':'')+(i+1):(v.num<10?'0':'')+v.num)+'</span>'
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
       +'<div class="meta">'+meta+'</div>'
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
