@@ -83,7 +83,6 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 .me{background:none;border:0}.me span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #1a73e8;font-size:22px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .pin{background:none;border:0}
 .pin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #fff;font:700 12px/1 system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .15s}
-.pin.approx span{border-style:dashed}
 .pin.off span{background:#a59d94!important;color:#fff!important}
 .pin.sel span{transform:scale(1.35);box-shadow:0 0 0 3px rgba(200,116,26,.55),0 1px 6px rgba(0,0,0,.5)}
 .hood{background:none;border:0;pointer-events:none}
@@ -540,8 +539,8 @@ V(26,'Garage Beer Co Poblenou','taproom','Passeig de Calvell, 45','Poblenou',19,
 V(27,'La Més Petita by Galactic Bear','taproom','Carrer de la Diputació, 30','Eixample',15,100,41.3787,2.1505,'The small sibling of the Galactic Bear brewery (#29). Time Out lists it in the Nova Esquerra de l’Eixample.','','Time Out'),
 V(28,'Maresme Brewery Taproom','taproom','Carrer de Sepúlveda, 164','Sant Antoni',15,30,41.3815,2.1610,'Taproom of Maresme Brewery (Badalona).','','barcelona.com, beertasting.com'),
 V(29,'Galactic Bear Brewing Co','fabrica','Carrer de Roger de Flor, 272','Sagrada Família',null,null,41.4020,2.1760,'A micro-brewery and artisan cellar (“Micro cervecería y bodega artesana”). The owner offers grain-to-glass brewery tours in English, Spanish and Italian. The numbers next to this entry are unclear on the print.','nums','Airbnb listing'),
-V(30,'La Cervesera del Poblenou','fabrica','Address partly legible on the print (…, 27)','Poblenou (approx.)',null,null,41.4005,2.2035,'Brewery tasting room in Poblenou. The street name and the numbers are hard to read on the print, so this pin is a rough guess.','addr nums'),
-V(31,'Base Camp Craft Beer','shop','Carrer del Topazi, 16','Gràcia',4,200,41.4045,2.1600,'Craft beer shop in Gràcia with 200 labels and four taps listed.'),
+V(30,'La Cervesera del Poblenou','fabrica','Passatge de Ratés, 13','Poblenou',null,null,41.39901,2.18913,'Brewery tasting room in Poblenou.','nums'),
+V(31,'Base Camp Craft Beer','shop','Carrer del Topazi, 16','Gràcia',4,200,41.40489,2.15519,'Craft beer shop in Gràcia with 200 labels and four taps listed.'),
 V(32,'Beerstore Barcelona','shop','Provença, 495','Eixample Dreta',6,600,41.4040,2.1725,'Big shop with 600 labels and 6 taps listed.'),
 V(33,'Belgasonline.com','shop','Rocafort, 9','Sant Antoni',0,700,41.3745,2.1560,'Belgian beers delivered to your door. 700 labels and no taps. It shares its address with Lambicus Shop (#36).'),
 V(34,'Espiga Craft Beer Shop – Rosses i Torrades','shop','Consell de Cent, 192','Eixample Esquerra',3,200,41.3875,2.1575,'One of two Espiga shops on the map (see also #35).'),
@@ -732,14 +731,15 @@ function nowBcn(){
     return{d:DAYS.indexOf(p.weekday),m:+p.hour*60+ +p.minute};
   }catch(e){var n=new Date();return{d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()}}
 }
+function untilLbl(r){return r[0]<=0&&r[1]>=1440?'open 24 hours today':'until '+(r[1]%1440===0?'midnight':hhmm(r[1]))}
 function hhmm(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 /* returns {state:'open'|'closed'|'unknown'|'temp', label} */
 function openState(v){
   if(TEMP_CLOSED[v.n])return{state:'temp',label:'Temporarily closed'};
   if(!v.week)return{state:'unknown',label:'Check hours before you go'};
   var t=nowBcn(),w=v.week,prev=(t.d+6)%7,i,r;
-  for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return{state:'open',label:'Open now · until '+hhmm(r[1])}}
-  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return{state:'open',label:'Open now · until '+hhmm(r[1])}}
+  for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return{state:'open',label:'Open now · '+untilLbl(r)}}
+  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return{state:'open',label:'Open now · '+untilLbl(r)}}
   for(var k=0;k<7;k++){
     var d=(t.d+k)%7,best=null;
     (w[d]||[]).forEach(function(r){if((k>0||r[0]>t.m)&&(best==null||r[0]<best))best=r[0]});
@@ -797,7 +797,7 @@ state.picks=readPicks();
 
 function mkIcon(v,sel){
   var c=CATS[v.cat],off=state.open?false:openState(v).state!=='open';
-  return L.divIcon({className:'pin'+(sel?' sel':'')+(v.geo?'':' approx')+(off?' off':''),html:'<span>'+v.num+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
+  return L.divIcon({className:'pin'+(sel?' sel':'')+(off?' off':''),html:'<span>'+v.num+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
 }
 function directions(v){
   var dest=v.flag.indexOf('addr')>-1?v.name+', '+CITY.name:v.name+', '+v.addr+', '+CITY.name;
@@ -823,7 +823,7 @@ function filtered(){
     return true});
   var s=state.sort;
   a.sort(function(x,y){
-    if(s==='near'&&userPos)return dist(x)-dist(y);
+    if(s==='near'&&userPos)return userInCity?dist(x)-dist(y):x.num-y.num;
     if(s==='name')return x.name.localeCompare(y.name);
     if(s==='taps'){return(y.taps==null?-1:y.taps)-(x.taps==null?-1:x.taps)||x.n-y.n}
     return rating(y)-rating(x)||x.n-y.n});
@@ -1040,9 +1040,10 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
 document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open now</span> <span><i style="background:#A59D94"></i>Closed now</span>';
 
 /* ---------- near me ---------- */
-var watchId=null,accCircle=null,lastUp=0;
+var userInCity=false,watchId=null,accCircle=null,lastUp=0;
 function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
+  var bb=CITY.vb.split(',').map(Number);userInCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
   if(center&&!CITY_IN_URL){var best=CITY,bd=km(userPos,CITY.center);Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});
     if(best.id!==CITY.id){try{localStorage.setItem('wegbier_city',best.id)}catch(e){}location.replace('?city='+best.id);return}}
   var acc=p.coords.accuracy||50;
@@ -1057,8 +1058,7 @@ function setUser(p,center){
   if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;sh.innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
   if(center){
     var near=filtered()[0],d=near?dist(near):null;
-    var bb=CITY.vb.split(',').map(Number),inCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
-    if(near&&inCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
+    if(near&&userInCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
     else{map.setView(CITY.center,CITY.zoom);setStatus('You seem to be outside '+CITY.name+', so the map shows the city.')}
   }
 }
@@ -1096,20 +1096,20 @@ async function refine(){
   var fails=0;
   for(var i=0;i<todo.length;i++){
     var v=todo[i],hit=null,tries=[];
-    setStatus('Placing pins on the map…');
+    
     if(v.flag.indexOf('addr')<0){var pa=parseAddr(v.addr);tries.push('street='+encodeURIComponent((pa.num?pa.num+' ':'')+pa.street)+'&city='+encodeURIComponent(CITY.name))}
     tries.push('q='+encodeURIComponent(v.name.replace(/[“”]/g,'')+', '+CITY.name));
     for(var t=0;t<tries.length&&!hit;t++){
       try{
         var j=await nom(tries[t]);fails=0;
         if(j&&j[0]){var ll=[+j[0].lat,+j[0].lon];if(km(ll,[v.lat,v.lng])<6)hit=ll}
-      }catch(e){fails++;if(fails>=2){setStatus('Some pins are approximate (dashed).');return}}
+      }catch(e){fails++;if(fails>=2){setStatus('');return}}
       await sleep(1100);
     }
     if(hit){geo[v.n]=hit;applyGeo(v,hit);try{localStorage.setItem(GEO_KEY,JSON.stringify(geo))}catch(e){}}
   }
   var n=Object.keys(geo).length;
-  setStatus(n<VENUES.length?'Some pins are approximate (dashed).':'');
+  setStatus('');
   renderList(false);
 }
 
