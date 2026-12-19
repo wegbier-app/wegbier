@@ -399,6 +399,21 @@ footer a{color:var(--ink)}
 .in-foot b{display:block;font-family:Chivo,sans-serif;font-size:15px;color:var(--amber-l);margin-bottom:6px}
 .in-foot p{margin:0 0 10px}
 body.intro-open{overflow:hidden}
+.in-tri{display:none}
+@media(min-width:900px){
+  #intro{background:var(--bg)}
+  .in-col{max-width:1280px;background:transparent;padding:0 24px}
+  .in-top{padding:18px 0}
+  .in-photo{display:none}
+  .in-tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .in-tri img{width:100%;height:clamp(260px,38vh,380px);object-fit:cover;border-radius:6px;display:block}
+  .in-board{border-radius:6px 24px 6px 6px;padding:10px 40px 0;margin:-24px 16px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;grid-template-areas:"h h" "a b" "c b" "f f"}
+  .in-board .handle{grid-area:h;justify-self:center;visibility:hidden}
+  .in-a{grid-area:a}.in-b{grid-area:b;padding-bottom:8px}.in-c{grid-area:c;align-self:end;padding-bottom:8px}.in-foot{grid-area:f}
+  .in-def dd{font-size:19px}
+  .in-c .in-go{margin-top:18px}
+}
+
 footer .tdc{color:var(--ink);font-weight:700}
 </style>
 </head>
@@ -407,24 +422,25 @@ footer .tdc{color:var(--ink);font-weight:700}
  <div class="in-col">
   <div class="in-top"><h2 id="in-title">wegbier<span class="brand-dot">.</span></h2></div>
   <img class="in-photo" src="img/intro-table.jpg" alt="Two Belgian blond beers in stemmed glasses on a wooden cable-drum table by a lake" width="668" height="737">
+  <div class="in-tri" aria-hidden="true"><img src="img/intro-sunset.jpg" alt="" loading="lazy"><img src="img/intro-table.jpg" alt=""><img src="img/intro-holy.jpg" alt="" loading="lazy"></div>
   <div class="in-board">
    <span class="handle" aria-hidden="true"></span>
-   <div class="in-head"><b>WEG·BIER</b><span>NOUN · GERMAN</span></div>
+   <div class="in-a"><div class="in-head"><b>WEG·BIER</b><span>NOUN · GERMAN</span></div>
    <dl class="in-def">
     <dt>ORIGIN</dt><dd><em>Weg</em>, way + <em>Bier</em>, beer.</dd>
     <dt>LIT.</dt><dd>A beer to take on the way.</dd>
     <dt class="ours">OURS</dt><dd class="ours">A new way to explore the city, one stop at a time.</dd>
-   </dl>
-   <div class="in-head"><b style="letter-spacing:.12em;font-size:11px">ON THE BOARD</b><span>HOW IT WORKS</span></div>
+   </dl></div>
+   <div class="in-b"><div class="in-head"><b style="letter-spacing:.12em;font-size:11px">ON THE BOARD</b><span>HOW IT WORKS</span></div>
    <ul class="in-list">
     <li><div class="r"><b>Hand-picked stops</b><i></i><span>CRAFT ONLY</span></div><p>Taprooms, brewpubs and beer bars we'd send a friend to.</p></li>
     <li><div class="r"><b>Open now</b><i></i><span>LIVE</span></div><p>See who's pouring before you head out.</p></li>
     <li><div class="r"><b>Your crawl</b><i></i><span>SAVED</span></div><p>Star the places you like and plan the route.</p></li>
     <li><div class="r"><b>Your way</b><i></i><span>FOOT · BIKE · TRAM</span></div><p>Take the long way round. That's the point.</p></li>
-   </ul>
-   <p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
+   </ul></div>
+   <div class="in-c"><p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
    <button type="button" class="in-go" id="in-go">Start exploring</button>
-   <button type="button" class="in-city" id="in-city">Choose a city</button>
+   <button type="button" class="in-city" id="in-city">Choose a city</button></div>
    <div class="in-foot"><b>Taste, don't chase.</b><p>Enjoy every stop, drink responsibly and never drink and drive.</p><p>Our goal is to pull up a stool at every place on this map ourselves. We're not there yet, but that's the trip wegbier was built for.</p></div>
   </div>
  </div>
