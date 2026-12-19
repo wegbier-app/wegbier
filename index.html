@@ -110,6 +110,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 #sheet.mob .sh-body,#sheet.mob .gallery{background:var(--bg);position:relative}
 #sheet.mob .sh-body{min-height:calc(100vh - 84px)}
 #sheet.full{overflow:hidden}
+#sheet.mob{overscroll-behavior-y:none}
 #sheet.full #shc{padding-top:0}
 #sheet.full #shc>*:not(.sh-bar){display:none}
 #sheet.full .sh-bar{display:flex}
@@ -1168,7 +1169,7 @@ function mobMapIn(v){
 }
 function mobMapSize(now){
   var go=function(){mobMap.raf=0;var sh=document.getElementById('sheet'),full=sh.classList.contains('full');
-    var h=full?window.innerHeight-88:Math.max(84,mobTop()-sh.scrollTop);
+    var h=full?window.innerHeight-88:Math.max(84,mobTop()-Math.max(0,sh.scrollTop));
     if(h===mobMap.h)return;mobMap.h=h;document.getElementById('shmap').style.height=h+'px';
     var v=BYN[state.sel];map.invalidateSize({pan:false});if(v)map.panTo([v.lat,v.lng],{animate:false})};
   if(now)go();else if(!mobMap.raf)mobMap.raf=requestAnimationFrame(go);
@@ -1183,6 +1184,12 @@ function mobFull(on){
   var sh=document.getElementById('sheet');if(!mobMap.on)return;
   sh.classList.toggle('full',on);if(!on)sh.scrollTop=0;mobMap.h=-1;mobMapSize(true);
 }
+/* pulling the sheet down from the top opens the full map, like closing a bottom sheet */
+(function(){var sh=document.getElementById('sheet'),y0=null,pulled=false;
+  sh.addEventListener('touchstart',function(e){if(!mobMap.on||sh.classList.contains('full')||e.target.closest('#shmap'))return;y0=sh.scrollTop<=0?e.touches[0].clientY:null;pulled=false},{passive:true});
+  sh.addEventListener('touchmove',function(e){if(y0==null||pulled)return;var dy=e.touches[0].clientY-y0;if(sh.scrollTop>0){y0=null;return}if(dy>70){pulled=true;y0=null;mobFull(true)}},{passive:true});
+  sh.addEventListener('touchend',function(){y0=null},{passive:true});
+})();
 map.on('click',function(){if(mobMap.on&&!document.getElementById('sheet').classList.contains('full'))mobFull(true)});
 (function(){var pk=document.getElementById('shpeek'),y0=null;
   pk.addEventListener('click',function(){mobFull(false)});
