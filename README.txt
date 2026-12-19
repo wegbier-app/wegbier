@@ -19,6 +19,8 @@ How to use
   time you pick, with a Best order button, drag to reorder, and time at each stop. Google Maps opens
   one walk at a time. In Köln the walks bend past sights picked automatically from Wikidata
   (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-koe-text.json).
+  "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
+  coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.
 
 Notes
 - Düsseldorf: tap the city name at the top, or open https://wegbier-app.github.io/wegbier/?city=dus

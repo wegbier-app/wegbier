@@ -363,6 +363,44 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   .handle{display:block;align-self:center;width:40px;height:4px;border-radius:2px;background:#5A5653;margin-bottom:4px}
   .wrap{gap:0}
 }
+/* Start the crawl: walking mode */
+#walk{display:none}
+.walking #walk{display:block;padding:6px 0 4px}
+.walking .top,.walking .panel>.listhead,.walking #picks,.walking #list,.walking #trad,.walking #crawlfoot,.walking .legend,.walking .leaflet-control-zoom{display:none!important}
+@media(max-width:899px){.walking #map{height:56vh}}
+.turn{position:absolute;left:12px;right:12px;top:12px;z-index:1001;background:var(--board);color:var(--board-ink);border-radius:6px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(43,41,39,.25)}
+.turn[hidden]{display:none}
+.tb-i{flex:none;width:44px;height:44px;border-radius:4px;background:var(--amber);color:var(--ink);display:grid;place-items:center}
+.tb-i svg{width:26px;height:26px}
+.tb-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-t b{font-size:18px;font-weight:800;line-height:1.2}
+.tb-t small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--board-muted)}
+.wpill{position:absolute;right:12px;bottom:14px;z-index:1001;font-family:var(--mono);font-size:10px;letter-spacing:.08em;background:#F6F1E8;color:var(--ink);border-radius:3px;padding:4px 8px}
+.wpill[hidden]{display:none}
+#walk .w-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+#walk .w-k{color:var(--rosa)}#walk .w-t{color:var(--board-muted)}
+#walk h2{margin:4px 0 0;font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+#walk .w-sub{margin:4px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--board-muted)}
+#walk .w-hrs{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--amber-l)}#walk .w-hrs.off{color:var(--rosa)}
+#walk .w-sight{margin-top:14px;border:1.5px solid var(--rosa);border-radius:4px;padding:12px;display:grid;grid-template-columns:28px 1fr;gap:10px}
+#walk .w-sight .si{width:28px;height:28px;border-radius:50%;border:2px solid var(--rosa);background:#F6F1E8;color:var(--ink);display:grid;place-items:center;box-sizing:border-box}
+#walk .w-sight .si svg{width:16px;height:16px}
+#walk .w-sight>span:last-child{display:flex;flex-direction:column;gap:3px}
+#walk .w-sight small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--rosa)}
+#walk .w-sight b{font-size:16px;font-weight:800}
+#walk .w-sight span span{font-size:13px;line-height:1.45;color:var(--board-muted)}
+#walk .w-nd b{font-size:12.5px;color:var(--board-ink)}
+#walk .w-tdc{margin:12px 0 0;padding:12px 14px;border-radius:4px;background:var(--board-line);font-size:14px;line-height:1.45}
+#walk .w-next{margin-top:14px;display:flex;flex-direction:column;gap:3px}
+#walk .w-next small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--board-muted)}
+#walk .w-next b{font-size:17px;font-weight:800}
+#walk .w-next span{font-size:13px;line-height:1.45;color:var(--board-muted)}
+#walk .w-btns{display:flex;gap:10px;margin-top:16px}
+#walk .w-go{flex:1;min-height:52px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 16px Chivo,sans-serif;cursor:pointer}
+#walk .w-end{min-height:52px;padding:0 18px;border-radius:3px;border:1.5px solid var(--board-ink);background:none;color:var(--board-ink);font:800 16px Chivo,sans-serif;cursor:pointer}
+#walk .w-loc{margin-top:12px;width:100%;min-height:44px;border-radius:3px;border:1.5px dashed var(--board-muted);background:none;color:var(--board-ink);font:700 14px Chivo,sans-serif;cursor:pointer}
+#walk .w-gm{margin-top:12px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--board-muted);text-decoration:none}
+#walk .w-gm svg{width:14px;height:14px}
 /* desktop: the whole board scrolls, so the list never gets squeezed to nothing by the Kölsch/Alt section or the crawl planner */
 @media(min-width:900px){.panel{overflow:auto}.panel .list{flex:none;overflow:visible}}
 /* My crawl: our own route */
@@ -541,6 +579,7 @@ footer .tdc{color:var(--ink);font-weight:700}
   <div class="mapbox">
     <div id="map" aria-label="Map of craft beer places in Barcelona"></div>
     <div class="legend" id="legend"></div>
+    <div class="turn" id="turn" role="status" aria-live="polite" hidden></div><span class="wpill" id="wpill" hidden></span>
   </div>
 
   <section class="panel" aria-label="Places">
@@ -560,6 +599,7 @@ footer .tdc{color:var(--ink);font-weight:700}
     <div class="list" id="list"></div>
     <div class="trad" id="trad" hidden></div>
     <div class="acts crawlfoot" id="crawlfoot"></div>
+    <div id="walk" aria-live="polite"></div>
   </section>
 </main>
 <footer><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
@@ -1255,8 +1295,8 @@ function renderList(fit){
     if(want[v.n]&&!on)layer.addLayer(markers[v.n]);else if(!want[v.n]&&on)layer.removeLayer(markers[v.n]);
   });
   var hd=document.getElementById('count');
-  if(state.crawl){hd.innerHTML='Tonight’s route <span class="cnt">'+a.length+(a.length===1?' stop':' stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;
-    if(fit&&a.length){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,{padding:[34,34],maxZoom:15})}
+  if(state.crawl){hd.innerHTML='Tonight’s route <span class="cnt">'+a.length+(a.length===1?' stop':' stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
+    if(fit&&a.length&&!walkOn()){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,{padding:[34,34],maxZoom:15})}
     renderTop();renderTrad();return}
   routeLayer.clearLayers();renderLegend();
   hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'Craft beer near you':'Craft beer in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
@@ -1307,7 +1347,7 @@ var AUTO_MIN=6,DETOUR_MIN=20,MAX_SIGHTS=3,NEXT_DOOR_KM=0.2;
 function budgetOf(s){return s.links>=50?15:s.links>=20?10:AUTO_MIN}
 var PLANKEY='wegbier_plan_'+CITY.id;
 var plan=(function(){var p={};try{p=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch(e){}
-  return{order:Array.isArray(p.order)?p.order:[],day:p.day===1?1:0,start:/^\d\d:\d\d$/.test(p.start)?p.start:null,stay:[30,45,60,90].indexOf(p.stay)>-1?p.stay:60,stays:p.stays&&typeof p.stays==='object'?p.stays:{},mode:p.mode==='bike'?'bike':'foot',add:p.add&&typeof p.add==='object'?p.add:{},direct:p.direct&&typeof p.direct==='object'?p.direct:{}}})();
+  return{order:Array.isArray(p.order)?p.order:[],day:p.day===1?1:0,start:/^\d\d:\d\d$/.test(p.start)?p.start:null,stay:[30,45,60,90].indexOf(p.stay)>-1?p.stay:60,stays:p.stays&&typeof p.stays==='object'?p.stays:{},mode:p.mode==='bike'?'bike':'foot',add:p.add&&typeof p.add==='object'?p.add:{},direct:p.direct&&typeof p.direct==='object'?p.direct:{},walk:p.walk||null}})();
 function savePlan(){try{localStorage.setItem(PLANKEY,JSON.stringify(plan))}catch(e){}}
 function mPerMin(){return plan.mode==='bike'?250:80}
 function estMin(kmStraight){return Math.max(1,Math.round(kmStraight*1.3*1000/mPerMin()))}
@@ -1547,9 +1587,165 @@ function renderCrawlFoot(){
   var ft=document.getElementById('crawlfoot'),p=lastPlan;
   if(!p||!p.rows.length){ft.innerHTML='';return}
   ft.innerHTML='<div class="lastcall"><small>LAST CALL</small>Out by '+hm(p.end)+'. <b>Taste, don’t chase:</b> '+(p.rows.length>1?'the walks are the water break.':'one good pour beats three quick ones.')+'</div>'
-    +'<a class="btn primary" href="'+directions(p.rows[0].v)+'" target="_blank" rel="noopener">Go to stop 01</a><button type="button" class="btn" id="share">Share</button><textarea id="pta" hidden readonly aria-label="Crawl list"></textarea>'
-    +'<p class="cr-note">Directions open Google Maps, one walk at a time. Route data © OpenStreetMap, routing by FOSSGIS.</p>';
+    +'<button type="button" class="btn primary" id="wstart">Start the crawl</button><button type="button" class="btn" id="share">Share</button><textarea id="pta" hidden readonly aria-label="Crawl list"></textarea>'
+    +'<p class="cr-note">Start the crawl guides you stop by stop on our map. Directions open Google Maps, one walk at a time. Route data © OpenStreetMap, routing by FOSSGIS.</p>';
 }
+
+/* ---------- Start the crawl: we guide, stop by stop ----------
+   The map follows your dot and shows only the walk to the next stop. On top, the next turn in words
+   (OSRM steps from the same FOSSGIS router). Passing a sight, its card comes up. At the bar, I'm here
+   checks you in; Next stop pulls up the next walk. A website can't guide by voice or with the screen
+   locked, so Google Maps stays one tap away. */
+var walk=(function(){var w=plan.walk;return w&&typeof w==='object'&&typeof w.i==='number'&&Date.now()-(w.started||0)<12*3600e3?w:null})();
+var STEPS={},STEP_WAIT={},wakeLock=null,walkFollow=true,walkIdx=0;
+function walkOn(){return!!(walk&&state.crawl)}
+function saveWalk(){plan.walk=walk;savePlan()}
+function getSteps(pts){
+  var k=routeKey(pts);
+  if(STEPS[k])return STEPS[k];
+  if(!STEP_WAIT[k]){
+    STEP_WAIT[k]=1;
+    fetch('https://routing.openstreetmap.de/routed-'+plan.mode+'/route/v1/driving/'+k.split(':')[1]+'?overview=full&geometries=geojson&steps=true')
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){
+        var ro=j.routes&&j.routes[0];if(!ro)throw 0;
+        var geo=ro.geometry.coordinates.map(function(c){return[c[1],c[0]]}),cum=[0];
+        for(var i=1;i<geo.length;i++)cum.push(cum[i-1]+km(geo[i-1],geo[i]));
+        var steps=[],from=0;
+        ro.legs.forEach(function(lg,li){lg.steps.forEach(function(s){
+          var m=s.maneuver,ll=[m.location[1],m.location[0]],bi=from,bd=1e9;
+          for(var q=from;q<geo.length;q++){var d=km(ll,geo[q]);if(d<bd){bd=d;bi=q}if(d>bd+0.3)break}
+          from=bi;
+          var pv=steps[steps.length-1];if((m.type==='new name'||m.type==='continue')&&pv&&pv.name===(s.name||'')&&/^(straight|slight )/.test(m.modifier||'straight'))return; /* same street, small bend: not worth a line */
+          steps.push({type:m.type,mod:m.modifier||'',exit:m.exit,name:s.name||'',leg:li,last:li===ro.legs.length-1,idx:bi});
+        })});
+        STEPS[k]={geo:geo,cum:cum,steps:steps};
+        if(walkOn())renderWalk();
+      })
+      .catch(function(){STEPS[k]={fail:true};if(walkOn())renderWalk()});
+  }
+  return null;
+}
+var ARROW={'straight':0,'slight right':45,'right':90,'sharp right':135,'uturn':180,'sharp left':-135,'left':-90,'slight left':-45};
+function turnIcon(s){
+  if(s&&s.type==='arrive')return LAND_SVG;
+  var a=s&&s.type!=='depart'&&ARROW[s.mod]!=null?ARROW[s.mod]:0;
+  return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate('+a+'deg)"><path d="M12 20V4M6 10l6-6 6 6"/></svg>';
+}
+/* one step in words; sights are the in-between waypoints */
+function stepTxt(s,ctx){
+  var on=s.name?' onto '+s.name:'',mod=s.mod.replace('slight ','slightly ').replace('sharp ','sharp ');
+  if(s.type==='arrive')return s.last?'Arrive at '+ctx.stop.name:'Pass '+(ctx.sights[s.leg]?ctx.sights[s.leg].name:'the sight');
+  if(s.type==='depart')return s.name?'Start on '+s.name:'Head off';
+  if(s.type==='roundabout'||s.type==='rotary')return'At the roundabout, take exit '+(s.exit||1)+(s.name?' to '+s.name:'');
+  if(s.mod==='straight')return s.name?'Straight on '+s.name:'Keep straight';
+  if(s.mod==='uturn')return'Turn back'+(s.name?' on '+s.name:'');
+  if(s.type==='fork')return'Keep '+s.mod.replace('slight ','')+on;
+  if(s.type==='new name'||s.type==='continue')return'Carry on'+(s.mod&&s.mod!=='straight'?' '+mod:'')+(s.name?' along '+s.name:'');
+  return'Turn '+mod+on;
+}
+/* the walk to stop i: from your dot to the first stop, then the planned walks with their sights */
+function walkLeg(i){
+  var p=lastPlan,B=p.rows[i].v;
+  if(i===0){if(!walk.from&&userPos&&km(userPos,[B.lat,B.lng])>=0.03&&km(userPos,[B.lat,B.lng])<15){walk.from=[+userPos[0].toFixed(5),+userPos[1].toFixed(5)];saveWalk()}
+    return{stop:B,pts:walk.from?[walk.from,[B.lat,B.lng]]:null,sights:[],near:{}}}
+  var l=p.legs[i-1];return{stop:B,pts:l.pts,sights:l.sights,near:l.near||{},leg:l};
+}
+/* where you are on the walk: look a little ahead of where you were, so a route that loops back never skips you to the end */
+function nearestIdx(r,pos,free){
+  var bi=0,bd=1e9,from=free?0:Math.max(0,walkIdx-8),c=r.cum,base=c?c[Math.min(walkIdx,c.length-1)]:0,q,d;
+  for(q=from;q<r.geo.length;q++){if(!free&&c&&c[q]-base>0.5)break;d=km(pos,r.geo[q]);if(d<bd){bd=d;bi=q}}
+  if(!free&&bd>0.08){var all=nearestIdx(r,pos,true);if(all.off<bd-0.03)return all}
+  return{i:bi,off:bd};
+}
+function nowMin(){return nowBcn().m}
+function walkEl(){return document.getElementById('walk')}
+function renderWalk(){
+  var p=lastPlan;
+  document.body.classList.toggle('walking',walkOn());
+  var tb=document.getElementById('turn'),pill=document.getElementById('wpill'),el=walkEl();
+  if(!walkOn()||!p||!p.rows.length){tb.hidden=true;pill.hidden=true;el.innerHTML='';return}
+  if(walk.i>=p.rows.length){walk.i=p.rows.length-1;walk.at=true}
+  var n=p.rows.length,i=walk.i,row=p.rows[i],v=row.v,NN=function(k){return(k<9?'0':'')+(k+1)};
+  routeLayer.clearLayers();
+  var stay=plan.stays[v.n]||plan.stay,t0=startAt(),today=nowBcn().d;
+  if(walk.at){
+    /* E: checked in */
+    tb.hidden=true;pill.hidden=false;pill.textContent='STOP '+(i+1)+' OF '+n+' · CHECKED IN';
+    var tin=walk.t!=null?walk.t:nowMin(),st=stateAt(v,today,tin),until=st.s==='open'?tin+st.left:null;
+    var hrs=st.s==='open'?'Open · until '+(until%1440===0?'midnight':hm(until))+' · stay '+stayTxt(stay).toLowerCase():st.s==='closed'?'Closed right now'+(st.wait!=null&&st.wait<=480?' · doors open at '+hm(tin+st.wait):''):'Check the hours at the door';
+    var h='<div class="w-h"><span class="w-k">STOP '+NN(i)+' OF '+n+' · YOU’RE HERE</span><span class="w-t">'+hm(tin)+'</span></div>'
+      +'<h2>'+esc(v.name)+'</h2><p class="w-hrs'+(st.s==='open'?'':' off')+'">'+hrs+'</p>'
+      +'<p class="w-tdc"><b>Taste, don’t chase.</b> '+(i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.')+'</p>';
+    if(i<n-1){
+      var nx=p.rows[i+1].v,lg=p.legs[i],leave=tin+stay;
+      h+='<div class="w-next"><small>NEXT · STOP '+NN(i+1)+' · LEAVE BY '+hm(leave)+'</small><b>'+esc(nx.name)+'</b><span>'+Math.round(lg.min)+' min '+(plan.mode==='bike'?'ride':'walk')+(lg.sights.length?', past '+esc(lg.sights.map(function(s){return s.name}).join(' and ')):'')+'.</span></div>'
+        +'<div class="w-btns"><button type="button" class="w-go" data-w="next">Next stop</button><button type="button" class="w-end" data-w="end">End</button></div>';
+    }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">End the crawl</button></div>';
+    el.innerHTML=h;
+    markers[v.n]&&map.setView([v.lat,v.lng],Math.max(map.getZoom(),16),{animate:false});
+    return;
+  }
+  /* D: on the way */
+  pill.hidden=false;pill.textContent=i===0?'ON THE WAY TO STOP 1 OF '+n:'STOP '+i+' OF '+n+' DONE';
+  var L0=walkLeg(i),r=L0.pts?getSteps(L0.pts):null,geo=r&&r.geo?r.geo:L0.pts||[[v.lat,v.lng]];
+  L.polyline(geo,{color:'#F6F1E8',weight:9,opacity:.95,interactive:false}).addTo(routeLayer);
+  L.polyline(geo,{color:'#2B2927',weight:5,opacity:1,dashArray:r&&r.geo?null:'2 8',interactive:false}).addTo(routeLayer);
+  L0.sights.forEach(function(s){sightMarker(s,false);(L0.near[s.id]||[]).forEach(function(x){sightMarker(x,false)})});
+  var leftKm=null,cur=null,then=null,ahead=null;
+  if(r&&r.geo){
+    var pos=userPos&&km(userPos,geo[0])<3?nearestIdx(r,userPos):{i:0,off:0};walkIdx=pos.i;
+    var ui=userPos?pos.i:0,total=r.cum[r.cum.length-1];
+    leftKm=Math.max(0,total-r.cum[ui]);
+    var ss=r.steps.filter(function(s){return!(s.type==='depart'&&s.idx===0&&userPos&&ui>0)&&!(s.type==='depart'&&s.leg>0)});
+    var k=0;while(k<ss.length&&ss[k].idx<=ui&&ss[k].type!=='depart')k++;
+    if(!userPos)k=0;
+    cur=ss[k]||ss[ss.length-1];then=ss[k+1]||null;
+    var dist=Math.max(0,r.cum[(cur.type==='depart'&&then?then:cur).idx]-r.cum[ui]);
+    var ctx={stop:v,sights:L0.sights};
+    /* the next sight not yet behind you */
+    L0.sights.some(function(s){var q=nearestIdx({geo:geo},[s.lat,s.lng],true).i;if(q+2>=ui){ahead={s:s,m:Math.max(0,(r.cum[q]-r.cum[ui])*1000/mPerMin())};return true}return false});
+    tb.hidden=false;
+    tb.innerHTML='<span class="tb-i">'+turnIcon(cur)+'</span><span class="tb-t"><b>'+esc(stepTxt(cur,ctx))+'</b><small>'+(fmtKm(dist).toUpperCase().replace('\u00a0',' ')+(then?' · ':''))+(then?'THEN '+esc(stepTxt(then,ctx)).toUpperCase():'')+'</small></span>';
+  }else if(!L0.pts){tb.hidden=true}
+  else{tb.hidden=false;tb.innerHTML='<span class="tb-i">'+turnIcon(null)+'</span><span class="tb-t"><b>Finding the way…</b><small>'+(r&&r.fail?'NO STREET DIRECTIONS RIGHT NOW. GOOGLE MAPS IS BELOW.':'ASKING OPENSTREETMAP')+'</small></span>';leftKm=pathKm(L0.pts)*1.3}
+  var minLeft=leftKm!=null?Math.round(leftKm*1000/mPerMin()):null,arr=minLeft!=null?nowMin()+minLeft:null;
+  var ta=arr!=null?arr:nowMin(),sa=stateAt(v,today,ta),hrs=sa.s==='open'?'OPEN UNTIL '+hm(ta+sa.left):sa.s==='closed'?'SHUT WHEN YOU GET THERE':'CHECK THE HOURS';
+  var h='<div class="w-h"><span class="w-k">ON THE WAY TO STOP '+NN(i)+'</span>'+(arr!=null?'<span class="w-t">ARRIVE '+hm(arr)+'</span>':'')+'</div>'
+    +'<h2>'+esc(v.name)+'</h2><p class="w-sub">'+(leftKm!=null?fmtKm(leftKm).toUpperCase().replace('\u00a0',' ')+' · '+minLeft+' MIN LEFT · ':'')+hrs+'</p>';
+  if(ahead){var nd=L0.near[ahead.s.id]||[];
+    h+='<div class="w-sight"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><small>'+(ahead.m<1?'RIGHT HERE':Math.round(ahead.m)+' MIN AHEAD')+'</small><b>'+esc(ahead.s.name)+'</b><span>'+esc(ahead.s.line)+'</span>'
+      +(nd.length?'<span class="w-nd"><b>Right next door:</b> '+nd.map(function(x){return esc(x.name)}).join(', ')+'.</span>':'')+'</span></div>'}
+  if(!userPos)h+='<button type="button" class="w-loc" data-w="loc">Turn on location and we’ll follow you</button>';
+  h+='<div class="w-btns"><button type="button" class="w-go" data-w="here">I’m here</button><button type="button" class="w-end" data-w="end">End</button></div>'
+    +'<a class="w-gm" href="'+(i===0?directions(v):gmapsLeg(L0.leg))+'" target="_blank" rel="noopener">Open this '+(plan.mode==='bike'?'ride':'walk')+' in Google Maps '+OUT_SVG+'</a>';
+  el.innerHTML=h;
+  if(walkFollow){
+    if(userPos&&r&&r.geo&&km(userPos,geo[0])<3)map.setView(userPos,Math.max(map.getZoom(),16),{animate:true});
+    else if(geo.length>1)map.fitBounds(L.latLngBounds(geo),{padding:[60,60],maxZoom:17});
+    else map.setView([v.lat,v.lng],16);
+  }
+  /* close enough: check in by itself */
+  if(userPos&&km(userPos,[v.lat,v.lng])<0.03&&walk.auto!==i){walk.auto=i;walkArrive()}
+}
+function walkArrive(){walk.at=true;walk.t=nowMin();saveWalk();walkFollow=true;renderWalk()}
+function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&walkOn())keepAwake()});
+function startWalk(){
+  walk={i:0,at:false,started:Date.now()};walkIdx=0;walkFollow=true;saveWalk();
+  keepAwake();if(!userPos)locate(true);
+  window.scrollTo(0,0);renderList(false);
+}
+function endWalk(){walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
+map.on('dragstart',function(){if(walkOn())walkFollow=false});
+document.getElementById('walk').addEventListener('click',function(e){
+  var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
+  if(w==='end')endWalk();
+  else if(w==='here')walkArrive();
+  else if(w==='next'){walk.i++;walk.at=false;walk.t=null;walkIdx=0;walkFollow=true;saveWalk();renderWalk()}
+  else if(w==='loc')locate(false);
+});
+
 function setOrder(stops){plan.order=stops.map(function(v){return v.n});savePlan()}
 
 /* ---------- plan the evening ---------- */
@@ -1814,6 +2010,7 @@ document.addEventListener('keydown',function(e){
 document.getElementById('lb').addEventListener('click',function(){this.classList.remove('show')});
 document.getElementById('picks').addEventListener('click',function(e){if(e.target.id==='crback'){state.crawl=false;renderList(true)}});
 document.getElementById('crawlfoot').addEventListener('click',function(e){
+  if(e.target.id==='wstart'){startWalk();return}
   if(e.target.id!=='share')return;
   var txt='My crawl · wegbier.\n'+(lastPlan?lastPlan.rows:[]).map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CITY.name}).join('\n');
   if(navigator.share){navigator.share({title:'My crawl',text:txt}).catch(function(){});return}
@@ -1887,7 +2084,7 @@ function locate(quiet){
   try{
     navigator.geolocation.getCurrentPosition(function(p){
       setUser(p,quiet?'auto':'click');
-      try{watchId=navigator.geolocation.watchPosition(function(q){var now=Date.now();if(userPos&&km(userPos,[q.coords.latitude,q.coords.longitude])<0.02&&now-lastUp<30000)return;lastUp=now;setUser(q,false)},function(){},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}
+      try{watchId=navigator.geolocation.watchPosition(function(q){var now=Date.now();if(userPos&&km(userPos,[q.coords.latitude,q.coords.longitude])<(walk?0.008:0.02)&&now-lastUp<(walk?5000:30000))return;lastUp=now;setUser(q,false)},function(){},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}
     },function(err){setStatus(quiet?'':'Could not get your location ('+((err&&err.message)||'blocked')+'). Check that location is allowed for this site in your browser settings.')},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
   }catch(e){if(!quiet)setStatus('Could not get your location.')}
 }
@@ -1931,6 +2128,8 @@ async function refine(){
   renderList(false);
 }
 
+/* a crawl that was under way when the page closed picks up where it left off */
+if(walk&&Object.keys(state.picks).length>0){state.crawl=true;keepAwake();setTimeout(function(){locate(true)},300)}else if(walk){walk=null;saveWalk()}
 renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
