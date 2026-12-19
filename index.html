@@ -368,6 +368,7 @@ footer a{color:var(--ink)}
       <label class="opt"><input type="checkbox" name="open"><span class="ol">Open now<small>Uses each place’s hours</small></span></label>
       <label class="opt"><input type="checkbox" name="food"><span class="ol">Serves food<small>Kitchen or snacks</small></span></label>
       <label class="opt"><input type="checkbox" name="top"><span class="ol">Google 4.5+<small>Rating checked Dec 2026</small></span></label>
+      <label class="opt" id="optaward" hidden><input type="checkbox" name="award"><span class="ol">Award-winning<small>Brewery with a confirmed medal</small></span></label>
     </fieldset>
     <button class="show" id="fshow" value="ok">Show places</button>
   </form>
@@ -812,7 +813,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function fmt(v){return v==null?'?':Number(v).toLocaleString('en')}
 function rating(v){return v.r?parseFloat(v.r):0}
 var ALLCATS=Object.keys(CATS);
-var state={types:ALLCATS.slice(),open:false,food:false,top:false,crawl:false,q:'',sort:'rating',sel:null,picks:{}};
+var state={types:ALLCATS.slice(),open:false,food:false,top:false,award:false,crawl:false,q:'',sort:'rating',sel:null,picks:{}};
 var markers={};
 
 /* My crawl lives in a cookie on the user's device (no account needed). */
@@ -849,7 +850,7 @@ VENUES.forEach(function(v){
 });
 
 /* ---------- filtering ---------- */
-function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(state.food?1:0)+(state.top?1:0)}
+function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(state.food?1:0)+(state.top?1:0)+(state.award?1:0)}
 function filtered(){
   var q=state.q.trim().toLowerCase();
   var a=VENUES.filter(function(v){
@@ -858,6 +859,7 @@ function filtered(){
     if(state.open&&openState(v).state!=='open')return false;
     if(state.food&&!v.food)return false;
     if(state.top&&rating(v)<4.5)return false;
+    if(state.award&&!awardsOf(v).length)return false;
     if(q&&(v.name+' '+v.addr+' '+v.hood+' '+CATS[v.cat].label+' '+(v.house||'')+' '+v.num).toLowerCase().indexOf(q)<0)return false;
     return true});
   var s=state.sort;
@@ -1008,18 +1010,19 @@ var dlg=document.getElementById('fdlg'),form=document.getElementById('fform');
   var counts={};VENUES.forEach(function(v){counts[v.cat]=(counts[v.cat]||0)+1});
   document.getElementById('ftypes').insertAdjacentHTML('beforeend',ALLCATS.map(function(k){return'<label class="opt"><input type="checkbox" name="type" value="'+k+'"><span class="sw" style="background:'+CATS[k].color+'"></span>'+CATS[k].label+'<small>'+(counts[k]||0)+'</small></label>'}).join(''));
 })();
+document.getElementById('optaward').hidden=!VENUES.some(function(v){return awardsOf(v).length});
 function formState(){
   var types=[].slice.call(form.querySelectorAll('input[name=type]:checked')).map(function(i){return i.value});
-  return{types:types.length?types:ALLCATS.slice(),open:form.elements.open.checked,food:form.elements.food.checked,top:form.elements.top.checked};
+  return{types:types.length?types:ALLCATS.slice(),open:form.elements.open.checked,food:form.elements.food.checked,top:form.elements.top.checked,award:form.elements.award.checked};
 }
 function previewCount(){
-  var keep={types:state.types,open:state.open,food:state.food,top:state.top},f=formState();
+  var keep={types:state.types,open:state.open,food:state.food,top:state.top,award:state.award},f=formState();
   Object.assign(state,f);var n=filtered().length;Object.assign(state,keep);
   document.getElementById('fshow').textContent='Show '+n+(n===1?' place':' places');
 }
 document.getElementById('filters').addEventListener('click',function(){
   form.querySelectorAll('input[name=type]').forEach(function(i){i.checked=state.types.length<ALLCATS.length&&state.types.indexOf(i.value)>-1});
-  form.elements.open.checked=state.open;form.elements.food.checked=state.food;form.elements.top.checked=state.top;
+  form.elements.open.checked=state.open;form.elements.food.checked=state.food;form.elements.top.checked=state.top;form.elements.award.checked=state.award;
   previewCount();
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
 });
