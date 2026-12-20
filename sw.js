@@ -20,6 +20,9 @@ function trimTiles(){if(trimming)return;trimming=true;caches.open(TILES).then(fu
 self.addEventListener('fetch',function(e){
   var req=e.request;if(req.method!=='GET')return;
   var url=req.url,same=url.indexOf(self.registration.scope)===0;
+  /* other pages in the folder, such as about/, go straight to the network and never replace the app's offline copy */
+  var path=same?url.slice(self.registration.scope.length).split(/[?#]/)[0]:null;
+  if(same&&path!==''&&path!=='index.html'&&(req.mode==='navigate'||/\/$|\.html$/.test(path)))return;
   if(req.mode==='navigate'||(same&&/\/(index\.html)?(\?.*)?$/.test(url))){
     e.respondWith(fetch(req).then(function(r){var cp=r.clone();caches.open(V).then(function(c){c.put('index.html',cp)});return r}).catch(function(){return caches.match('index.html')}));
     return;
