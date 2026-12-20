@@ -943,7 +943,6 @@ V(17,'Missa Bar','bar','Carrer Jesús, 16','Gràcia',11,30,41.4045,2.1575,'Gràc
 V(18,'Nemesis Craft Brewery','bar','Galileu, 97','Sants / Les Corts',10,100,41.3800,2.1330,'Craft beer bar in the Sants area with 10 taps and 100 bottles.'),
 V(19,'Noumades','bar','Casp, 55','Eixample Dreta',14,50,41.3915,2.1735,'Bar-restaurant on Carrer de Casp, close to Passeig de Sant Joan.'),
 V(20,'Wawel Restobar','bar','Carrer de Sicília, 330','Sagrada Família',8,50,41.4000,2.1780,'Resto-bar near the Sagrada Família, so handy after a visit.'),
-V(21,'Brew Pub Le Sec','brewpub','Margarit, 52 local 2','Poble-sec',8,50,41.3745,2.1640,'Brewpub on Carrer de Margarit. The legendary Cerveseria Jazz (since 1992, Margarit 43) is nearby.','','Hop Culture'),
 V(22,'Garage Beer Co Universitat','brewpub','Carrer del Consell de Cent, 261','Eixample Esquerra',12,20,41.3885,2.1610,'Garage’s original brewpub, opened in 2015 next to Plaça Universitat and still used for mixed-fermentation beers. Founded by Italian brewer Alberto Zamborlin and Briton James Welsh. In 2017 a €500,000 crowdfunding round (the biggest in Spanish brewing) paid for the main brewery in Sant Andreu. Hours on its site: Mon–Thu 17:00–24:00, Fri 17:00–03:00, Sat 16:00–03:00. Check before going.','','garagebeer.co, Good Beer Hunting'),
 V(23,'La Cervesera Artesana','brewpub','Carrer de Sant Agustí, 14','Gràcia',17,100,41.4040,2.1555,'Brewpub with the brass kettles in view, brick walls and Catalan tapas.','','Airbnb listing'),
 V(24,'La Sitgetana x Orient Street Brewery','brewpub','Carrer Parlament, 45','Sant Antoni',8,60,41.3768,2.1625,'A collaboration venue between La Sitgetana (Sitges, founded 2014) and Orient Street Brewery, on Sant Antoni’s Carrer Parlament, a street known for its bars.'),
@@ -958,8 +957,7 @@ V(33,'Belgasonline.com','shop','Rocafort, 9','Sant Antoni',0,700,41.3745,2.1560,
 V(34,'Espiga Craft Beer Shop – Rosses i Torrades','shop','Consell de Cent, 192','Eixample Esquerra',3,200,41.3875,2.1575,'One of two Espiga shops on the map (see also #35).'),
 V(35,'Espiga Craft Beer Shop – Sagrada Família','shop','Provença, 365','Eixample Dreta',4,100,41.3985,2.1660,'The second Espiga shop, with 4 taps and 100 labels.'),
 V(36,'Lambicus Shop','shop','Rocafort, 9','Sant Antoni',0,600,41.3746,2.1562,'The shop side of Lambicus Bar (#16), with 600 labels. It shares a door with Belgasonline (#33).'),
-V(37,'Okasional Beer','shop','Carrer Casanova, 11','Eixample Esquerra',6,300,41.3850,2.1600,'Shop in the central Eixample with 300 labels and six taps listed.'),
-V(38,'Sol de Gràcia','shop','Xiquets de Valls, 9','Gràcia',3,1200,41.4030,2.1565,'The deepest cellar on the map, at 1,200 bottles.')
+V(37,'Okasional Beer','shop','Carrer Casanova, 11','Eixample Esquerra',6,300,41.3850,2.1600,'Shop in the central Eixample with 300 labels and six taps listed.')
 ];
 
 
@@ -972,8 +970,8 @@ VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k
 /* Display numbers: 1, 2, 3… by straight-line distance from the city's zero point (CITY.zero). v.n stays the stable id for the crawl cookie, links and storage. */
 (function(){var z=CITY.zero;function dd(v){var a=(v.lat-z[0])*111.32,b=(v.lng-z[1])*111.32*Math.cos(z[0]*Math.PI/180);return a*a+b*b}VENUES.slice().sort(function(a,b){return dd(a)-dd(b)||a.n-b.n}).forEach(function(v,i){v.num=i+1})})();
 
-/* Places Google shows as permanently closed were removed (#7, #25). Temporarily closed ones stay, with a warning. */
-var TEMP_CLOSED={21:1,38:1};
+/* Places Google shows as permanently closed were removed (#7, #25), and so were the temporarily closed ones (#21, #38, Dec 2026). */
+var TEMP_CLOSED={};
 
 /* Beer brewed by the place itself (brewpubs, taprooms, breweries, brewery-run bars). */
 var HOUSE={1:'Barna Brew',2:'Cerveses Pardes',11:'Espiga',21:'their own beer',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery',29:'Galactic Bear',30:'La Cervesera del Poblenou',34:'Espiga',35:'Espiga'};
