@@ -20,7 +20,7 @@ How to use
   one walk at a time. The walks bend past sights picked automatically from Wikidata
   (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-<city>-text.json).
   Hand-picked extras the script misses (streets, districts) live in data/sights-<city>-extra.json.
-  Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
+  Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg, Hamburg; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
   "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
   coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.
 
@@ -44,3 +44,5 @@ Wording: list header reads "Craft beer in <city>"; open state reads Open / Close
 Berlin (ber): 14 places, zero point Brandenburger Tor. Thu/Fri hours for Biererei Bar and Muted Horn inferred from the rest of the week (Google showed only Christmas holiday hours).
 
 Traditional houses (Köln: Kölsch, Düsseldorf: Altbier; intro dates: top-fermented in Cologne since 1603, Kölsch named 1918, Schumacher since 1838, per Wikipedia and schumacher-alt.de): listed in their own section below the craft list, with an "On map" toggle (off by default). Pins are round with a pink border and the letter K or A, no number; yellow open, grey closed. Data in trad:{} of each city block; hours from Google Maps (Dec 2026). Where Google only showed Christmas hours for Thu/Fri, the usual weekday pattern was used.
+
+Hamburg (?city=ham): 13 places, zero point Rathaus. The four Ratsherrn houses (Altes Mädchen, the brewery store, Bar Mühlenkamp, Stehausschank Grindel) show each other under Related. Astra St. Pauli is in (own beers, Carlsberg brand). Left out: BrewDog St. Pauli, Omnipollos, Alles Elbe and circle8 (closed), Beercules (Chiemseer Hell only), Drafthouse (night bar), Norderstedt places, Kehrwieder (factory sales only), the traditional Brauhäuser (Gröninger, Joh. Albrecht, Blockbräu). Landgang filed for insolvency in March 2026 and kept brewing; the page says to check. Where Google only showed Christmas hours for Thu–Sat, hours come from the places' sites or Hamburg Tourism. Sights: tools/sights.py with a 5 km radius around the Rathaus, plus hand-picked extras in data/sights-ham-extra.json (Speicherstadt, Reeperbahn, Miniatur Wunderland, HafenCity, Old Elbe Tunnel, Jungfernstieg, Fischauktionshalle).

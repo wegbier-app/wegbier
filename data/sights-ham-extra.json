@@ -1,0 +1,9 @@
+{"_note":"Hand-picked extras the Wikidata script misses (streets, districts, the tunnel and a few big draws). Inserted by rank position into SIGHTS_HAM. The Old Elbe Tunnel rank is an estimate.",
+"extras":[
+ {"pos": 1, "name": "Speicherstadt", "lat": 53.54333, "lng": 9.99194, "links": 41, "line": "Brick warehouses on oak piles along the canals, a UNESCO World Heritage site."},
+ {"pos": 4, "name": "Reeperbahn", "lat": 53.54944, "lng": 9.96228, "links": 31, "line": "St. Pauli’s mile of neon. Go after dark."},
+ {"pos": 5, "name": "Miniatur Wunderland", "lat": 53.54382, "lng": 9.98894, "links": 30, "line": "The world’s largest model railway, in a Speicherstadt warehouse."},
+ {"pos": 7, "name": "HafenCity", "lat": 53.54167, "lng": 9.99333, "links": 26, "line": "A new district on the water, from the Elbphilharmonie to the Elbbrücken."},
+ {"pos": 10, "name": "Old Elbe Tunnel", "lat": 53.5459, "lng": 9.9664, "links": 20, "line": "Lifts take you down to a tiled 1911 tunnel under the river. Walk across for the skyline view."},
+ {"pos": 24, "name": "Jungfernstieg", "lat": 53.55306, "lng": 9.9925, "links": 12, "line": "The promenade on the Binnenalster, where the Alster boats leave."}
+]}
