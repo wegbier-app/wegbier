@@ -364,6 +364,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   .handle{display:block;align-self:center;width:40px;height:4px;border-radius:2px;background:#5A5653;margin-bottom:4px}
   .wrap{gap:0}
 }
+/* Add to my crawl, in the place page */
+.sh-add{width:100%;min-height:54px;margin-top:14px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 17px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.sh-add svg{width:18px;height:18px}
+.sh-add.on{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:3000;max-width:420px;margin:0 auto;background:var(--board);color:var(--board-ink);border-radius:6px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 16px rgba(43,41,39,.3);font-size:14px;transition:opacity .3s}
+.toast[hidden]{display:none}.toast.out{opacity:0}.toast b{color:var(--rosa)}
+.toast button{border:0;background:none;color:var(--board-ink);font:800 14px Chivo,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:40px;cursor:pointer}
 /* Start the crawl: walking mode */
 #walk{display:none}
 .walking #walk{display:block;padding:6px 0 4px}
@@ -460,6 +467,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .sight.off span{opacity:.8;border-style:dashed}
 .pdlg .pd-sub{margin:10px 0 0;color:var(--board-muted);font-size:.9rem;line-height:1.45}
 .pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pdlg fieldset{min-width:0}
+.pseg{display:flex;gap:8px;margin-top:6px}.pseg .pchip{flex:1;justify-content:center;min-height:48px;font-size:.95rem}
+.pfields{display:flex;gap:10px;margin-top:12px}.pfields label{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pfields span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--board-muted)}
+.pfields input{min-height:52px;border-radius:3px;border:1.5px solid var(--board-ink);background:none;color:var(--board-ink);font:800 1.05rem Chivo,sans-serif;padding:0 12px;color-scheme:dark;width:100%;min-width:0;box-sizing:border-box}
 .pchip{min-height:44px;padding:0 14px;border-radius:3px;border:1.5px solid #5A5653;background:none;color:var(--board-ink);font:800 .85rem Chivo,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none}
 .pchip[aria-pressed="true"]{background:var(--board-ink);border-color:var(--board-ink);color:var(--ink)}
 .pd-note{margin:8px 0 0;font-size:.8rem;line-height:1.45;color:var(--board-muted)}
@@ -601,6 +613,7 @@ footer .tdc{color:var(--ink);font-weight:700}
 </main>
 <footer><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
 
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
 
 <dialog id="cdlg" aria-labelledby="cdlg-t"><div class="cd-in">
@@ -628,8 +641,7 @@ footer .tdc{color:var(--ink);font-weight:700}
   <div class="dlg pdlg">
     <div class="dlg-head"><h2 id="pd-title">Plan the evening<span class="brand-dot">.</span></h2><form method="dialog"><button class="linkbtn" aria-label="Close">Done</button></form></div>
     <p class="pd-sub">Tell us when you head out. We’ll time every stop against its hours.</p>
-    <fieldset><legend>Day</legend><div class="pchips" id="pd-day"></div></fieldset>
-    <fieldset><legend>Start</legend><div class="pchips" id="pd-start"></div></fieldset>
+    <fieldset><legend>When</legend><div id="pd-when"></div><p class="pd-note">Any day, any minute. We time every stop against its hours.</p></fieldset>
     <fieldset><legend>Time at each stop</legend><div class="pchips" id="pd-stay"></div><p class="pd-note">Want longer somewhere? Tap STAY on that stop.</p></fieldset>
     <fieldset><legend>Getting around</legend><div class="pchips" id="pd-mode"></div><p class="pd-note">Walk and bike are drawn on our map. Transit opens in Google Maps, which knows the timetables. No car here: taste, don’t chase.</p></fieldset>
     <form method="dialog"><button class="show">Done</button></form>
@@ -1367,8 +1379,12 @@ var AUTO_MIN=6,DETOUR_MIN=20,MAX_SIGHTS=3,NEXT_DOOR_KM=0.2;
 /* fame counts against the city: Düsseldorf's Rheinturm is no Dom in Wikipedia, but it is Düsseldorf's icon */
 function budgetOf(s){return s.links>=50||s.rank===0?15:s.links>=20||s.rank<5?10:AUTO_MIN}
 var PLANKEY='wegbier_plan_'+CITY.id;
+/* dates in the city's own time zone, as YYYY-MM-DD */
+function cityISO(add){var n=new Date(Date.now()+(add||0)*864e5);try{return new Intl.DateTimeFormat('en-CA',{timeZone:CITY.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(n)}catch(e){return n.toISOString().slice(0,10)}}
+function isoDay(iso){return(new Date(iso+'T12:00:00Z').getUTCDay()+6)%7}
 var plan=(function(){var p={};try{p=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch(e){}
-  return{order:Array.isArray(p.order)?p.order:[],day:p.day===1?1:0,start:/^\d\d:\d\d$/.test(p.start)?p.start:null,stay:[30,45,60,90].indexOf(p.stay)>-1?p.stay:60,stays:p.stays&&typeof p.stays==='object'?p.stays:{},mode:p.mode==='bike'?'bike':'foot',add:p.add&&typeof p.add==='object'?p.add:{},direct:p.direct&&typeof p.direct==='object'?p.direct:{},walk:p.walk||null}})();
+  var dt=/^\d{4}-\d\d-\d\d$/.test(p.date)?p.date:p.day===1?cityISO(1):null;if(dt&&dt<=cityISO(0))dt=null;
+  return{order:Array.isArray(p.order)?p.order:[],date:dt,start:/^\d\d:\d\d$/.test(p.start)?p.start:null,stay:[30,45,60,90].indexOf(p.stay)>-1?p.stay:60,stays:p.stays&&typeof p.stays==='object'?p.stays:{},mode:p.mode==='bike'?'bike':'foot',add:p.add&&typeof p.add==='object'?p.add:{},direct:p.direct&&typeof p.direct==='object'?p.direct:{},walk:p.walk||null}})();
 function savePlan(){try{localStorage.setItem(PLANKEY,JSON.stringify(plan))}catch(e){}}
 function mPerMin(){return plan.mode==='bike'?250:80}
 function estMin(kmStraight){return Math.max(1,Math.round(kmStraight*1.3*1000/mPerMin()))}
@@ -1380,7 +1396,7 @@ var NUMW=['zero','one','two','three','four','five','six'];
 /* the start of the evening: a day (0 = today, 1 = tomorrow) and minutes */
 function startAt(){
   var t=nowBcn();
-  if(plan.day===1)return{d:(t.d+1)%7,m:toMin(plan.start||'17:00'),now:false};
+  if(plan.date&&plan.date>cityISO(0))return{d:isoDay(plan.date),m:toMin(plan.start||'17:00'),now:false,date:plan.date};
   if(plan.start)return{d:t.d,m:toMin(plan.start),now:false};
   return{d:t.d,m:Math.ceil(t.m/5)*5,now:true};
 }
@@ -1396,24 +1412,36 @@ function stateAt(v,d,m){
 }
 
 /* ---------- routing (cached) ---------- */
-var ROUTES={},ROUTE_WAIT={},routeFail=false;
+var ROUTES={},ROUTE_WAIT={};
+/* One small queue for the routing server: two requests at a time, the walk you are on first,
+   and a failed request tried again (1 s, 3 s, 7 s) instead of giving up on routes for the whole visit. */
+var OSRM_Q=[],OSRM_RUN=0;
+function osrmGet(path,urgent){return new Promise(function(ok,no){var job={path:path,ok:ok,no:no,tries:0};if(urgent)OSRM_Q.unshift(job);else OSRM_Q.push(job);osrmPump()})}
+function osrmPump(){
+  while(OSRM_RUN<2&&OSRM_Q.length){(function(job){OSRM_RUN++;
+    fetch('https://routing.openstreetmap.de/routed-'+job.path)
+      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(j){if(!j.routes||!j.routes[0])throw'none';OSRM_RUN--;job.ok(j);osrmPump()})
+      .catch(function(e){OSRM_RUN--;
+        if(e!=='none'&&job.tries<3){var w=[1000,3000,7000][job.tries++];setTimeout(function(){OSRM_Q.unshift(job);osrmPump()},w)}else job.no(e);
+        osrmPump()});
+  })(OSRM_Q.shift())}
+}
 try{ROUTES=JSON.parse(sessionStorage.getItem('wegbier-routes')||'{}')||{}}catch(e){}
 function routeKey(pts){return plan.mode+':'+pts.map(function(p){return p[1].toFixed(5)+','+p[0].toFixed(5)}).join(';')}
 function getRoute(pts){
   var k=routeKey(pts);
   if(ROUTES[k])return ROUTES[k];
-  if(!ROUTE_WAIT[k]&&!routeFail){
+  if(!ROUTE_WAIT[k]||(ROUTE_WAIT[k]<0&&Date.now()+ROUTE_WAIT[k]>30000)){
     ROUTE_WAIT[k]=1;
-    fetch('https://routing.openstreetmap.de/routed-'+plan.mode+'/route/v1/driving/'+k.split(':')[1]+'?overview=full&geometries=geojson')
-      .then(function(r){if(!r.ok)throw 0;return r.json()})
+    osrmGet(plan.mode+'/route/v1/driving/'+k.split(':')[1]+'?overview=full&geometries=geojson&continue_straight=true',false)
       .then(function(j){
-        if(!j.routes||!j.routes[0])throw 0;
         var ro=j.routes[0];
         ROUTES[k]={km:ro.distance/1000,min:ro.duration/60,geo:ro.geometry.coordinates.map(function(c){return[+c[1].toFixed(5),+c[0].toFixed(5)]})};
         try{sessionStorage.setItem('wegbier-routes',JSON.stringify(ROUTES))}catch(e){}
         routeSoon();
       })
-      .catch(function(){routeFail=true;routeSoon()});
+      .catch(function(){ROUTE_WAIT[k]=-Date.now();routeSoon()}); /* try that one again in 30 s */
   }
   return null;
 }
@@ -1429,11 +1457,14 @@ function pickSights(a,b,used,added){
   var ab=km(a,b),pick=[];
   function along(s){return km(a,[s.lat,s.lng])}
   function ex1(s){return exMin(km(a,[s.lat,s.lng])+km([s.lat,s.lng],b)-ab)}
+  /* only sights between the two stops: not behind the start, not past the bar (no walking by it and coming back) */
+  var cy=Math.cos(a[0]*Math.PI/180),abx=(b[1]-a[1])*cy,aby=b[0]-a[0],ab2=abx*abx+aby*aby||1e-12;
+  function between(s){var t=(((s.lng-a[1])*cy)*abx+(s.lat-a[0])*aby)/ab2;return t>-0.1&&t<0.85}
   function cost(list){var o=list.slice().sort(function(x,y){return along(x)-along(y)});return exMin(pathKm([a].concat(o.map(function(s){return[s.lat,s.lng]})).concat([b]))-ab)}
   var addCost=added.length?cost(added):0;
   SIGHTS.filter(function(s){return!used[s.id]&&added.indexOf(s)<0}).sort(function(x,y){return y.links-x.links}).forEach(function(s){
     if(pick.length>=MAX_SIGHTS)return;
-    if(ex1(s)>budgetOf(s))return;
+    if(ex1(s)>budgetOf(s)||!between(s))return;
     if(pick.some(function(p){return km([p.lat,p.lng],[s.lat,s.lng])<NEXT_DOOR_KM}))return; /* shown as next door instead */
     var lim=Math.max.apply(null,pick.concat([s]).map(budgetOf));
     if(cost(added.concat(pick,[s]))-addCost<=lim)pick.push(s);
@@ -1455,6 +1486,14 @@ function legOf(A,B,used,quick){
   /* the real streets can make a bend dearer than the straight-line guess: drop the least known sight until it fits */
   function allow(){var auto=leg.sights.filter(function(s){return(leg.added||[]).indexOf(s)<0}),lim=auto.length?Math.max.apply(null,auto.map(budgetOf)):0;
     return lim+3+(leg.added||[]).reduce(function(t,s){return t+exMin(km(a,[s.lat,s.lng])+km([s.lat,s.lng],b)-ab)+3},0)}
+  /* and if the real streets still take you past the bar before the end, drop the sight furthest along */
+  function passesB(r){if(!r||!r.geo)return false;var g=r.geo,n=g.length;for(var q=0;q<n*0.8;q++)if(km(g[q],b)<0.05)return true;return false}
+  /* a sight up a dead end means walking out and back the same way: not a tour, drop it */
+  function backtracks(r){if(!r||!r.geo)return false;if(r.bt!=null)return r.bt;var g=r.geo,n=g.length,cum=[0];for(var q=1;q<n;q++)cum.push(cum[q-1]+km(g[q-1],g[q]));
+    for(q=0;q<n;q++)for(var w=q+1;w<n;w++)if(cum[w]-cum[q]>0.035&&km(g[q],g[w])<0.01){r.bt=true;return true}
+    r.bt=false;return false}
+  while(r&&leg.sights.length&&backtracks(r)){var lo=leg.sights.filter(function(s){return(leg.added||[]).indexOf(s)<0}).sort(function(x,y){return x.links-y.links})[0];if(!lo)break;leg.sights.splice(leg.sights.indexOf(lo),1);pts=ptsOf();r=leg.sights.length?getRoute(pts):r0}
+  while(r&&leg.sights.length&&passesB(r)){var far=leg.sights.filter(function(s){return(leg.added||[]).indexOf(s)<0}).sort(function(x,y){return km(a,[y.lat,y.lng])-km(a,[x.lat,x.lng])})[0];if(!far)break;leg.sights.splice(leg.sights.indexOf(far),1);pts=ptsOf();r=leg.sights.length?getRoute(pts):r0}
   while(r&&r0&&leg.sights.length&&r.min-r0.min>allow()){
     var drop=leg.sights.filter(function(s){return(leg.added||[]).indexOf(s)<0}).sort(function(x,y){return x.links-y.links})[0];
     if(!drop)break;
@@ -1593,7 +1632,7 @@ function renderCrawl(a,list){
 function renderPlanBar(p,inBest){
   var el=document.getElementById('crplan');if(!el)return;
   var t0=startAt(),n=p?p.rows.length:0;
-  var when=(plan.day===1?'Tomorrow ':t0.now?'Now · ':'Today ')+hm(t0.m);
+  var when=(t0.date?(t0.date===cityISO(1)?'Tomorrow ':DAYS[t0.d]+' '+(+t0.date.slice(8))+' '+MONTHS[+t0.date.slice(5,7)-1]+' '):t0.now?'Now · ':'Today ')+hm(t0.m);
   var h='<div class="cr-plan"><button type="button" data-plan><small>START</small><b>'+when+' <i aria-hidden="true">▾</i></b></button>'
     +'<button type="button" data-plan><small>GETTING AROUND</small><b>'+(plan.mode==='bike'?'Bike':'Walk')+' <i aria-hidden="true">▾</i></b></button></div>';
   if(n>1)h+=inBest?'<button type="button" class="cr-best done" disabled>✓ In best order</button>':'<button type="button" class="cr-best" id="crbest">Best order</button>';
@@ -1623,11 +1662,11 @@ function walkOn(){return!!(walk&&state.crawl)}
 function saveWalk(){plan.walk=walk;savePlan()}
 function getSteps(pts){
   var k=routeKey(pts);
+  if(STEPS[k]&&STEPS[k].fail&&Date.now()-STEPS[k].t>20000){delete STEPS[k];delete STEP_WAIT[k]}
   if(STEPS[k])return STEPS[k];
   if(!STEP_WAIT[k]){
     STEP_WAIT[k]=1;
-    fetch('https://routing.openstreetmap.de/routed-'+plan.mode+'/route/v1/driving/'+k.split(':')[1]+'?overview=full&geometries=geojson&steps=true')
-      .then(function(r){if(!r.ok)throw 0;return r.json()})
+    osrmGet(plan.mode+'/route/v1/driving/'+k.split(':')[1]+'?overview=full&geometries=geojson&steps=true&continue_straight=true',true)
       .then(function(j){
         var ro=j.routes&&j.routes[0];if(!ro)throw 0;
         var geo=ro.geometry.coordinates.map(function(c){return[c[1],c[0]]}),cum=[0];
@@ -1643,7 +1682,7 @@ function getSteps(pts){
         STEPS[k]={geo:geo,cum:cum,steps:steps};
         if(walkOn())renderWalk();
       })
-      .catch(function(){STEPS[k]={fail:true};if(walkOn())renderWalk()});
+      .catch(function(){STEPS[k]={fail:true,t:Date.now()};if(walkOn())renderWalk()});
   }
   return null;
 }
@@ -1660,7 +1699,7 @@ function stepTxt(s,ctx){
   if(s.type==='depart')return s.name?'Start on '+s.name:'Head off';
   if(s.type==='roundabout'||s.type==='rotary')return'At the roundabout, take exit '+(s.exit||1)+(s.name?' to '+s.name:'');
   if(s.mod==='straight')return s.name?'Straight on '+s.name:'Keep straight';
-  if(s.mod==='uturn')return'Turn back'+(s.name?' on '+s.name:'');
+  if(s.mod==='uturn')return'Turn around'+(s.name?' on '+s.name:'');
   if(s.type==='fork')return'Keep '+s.mod.replace('slight ','')+on;
   if(s.type==='new name'||s.type==='continue')return'Carry on'+(s.mod&&s.mod!=='straight'?' '+mod:'')+(s.name?' along '+s.name:'');
   return'Turn '+mod+on;
@@ -1668,6 +1707,9 @@ function stepTxt(s,ctx){
 /* the walk to stop i: from your dot to the first stop, then the planned walks with their sights */
 function walkLeg(i){
   var p=lastPlan,B=p.rows[i].v;
+  /* off the planned line (or a poor first fix): a fresh walk from where you are, past the sights still ahead */
+  if(walk.via&&walk.via.i===i){var f=walk.via.from,dB=km(f,[B.lat,B.lng]),ss=i>0?p.legs[i-1].sights.filter(function(s){return km([s.lat,s.lng],[B.lat,B.lng])<dB}):[];
+    return{stop:B,pts:[f].concat(ss.map(function(s){return[s.lat,s.lng]})).concat([[B.lat,B.lng]]),sights:ss,near:i>0?(p.legs[i-1].near||{}):{},leg:i>0?p.legs[i-1]:null}}
   if(i===0){if(!walk.from&&userPos&&km(userPos,[B.lat,B.lng])>=0.03&&km(userPos,[B.lat,B.lng])<15){walk.from=[+userPos[0].toFixed(5),+userPos[1].toFixed(5)];saveWalk()}
     return{stop:B,pts:walk.from?[walk.from,[B.lat,B.lng]]:null,sights:[],near:{}}}
   var l=p.legs[i-1];return{stop:B,pts:l.pts,sights:l.sights,near:l.near||{},leg:l};
@@ -1716,6 +1758,9 @@ function renderWalk(){
   var leftKm=null,cur=null,then=null,ahead=null;
   if(r&&r.geo){
     var pos=userPos&&km(userPos,geo[0])<3?nearestIdx(r,userPos):{i:0,off:0};walkIdx=pos.i;
+    if(userPos&&pos.off>0.06&&km(userPos,[v.lat,v.lng])>0.05){walk.offN=(walk.offN||0)+1;
+      if(walk.offN>=2&&Date.now()-(walk.rt||0)>20000){walk.via={i:i,from:[+userPos[0].toFixed(5),+userPos[1].toFixed(5)]};walk.rt=Date.now();walk.offN=0;walkIdx=0;saveWalk();setTimeout(renderWalk,0);return}}
+    else walk.offN=0;
     var ui=userPos?pos.i:0,total=r.cum[r.cum.length-1];
     leftKm=Math.max(0,total-r.cum[ui]);
     var ss=r.steps.filter(function(s){return!(s.type==='depart'&&s.idx===0&&userPos&&ui>0)&&!(s.type==='depart'&&s.leg>0)});
@@ -1754,6 +1799,8 @@ function walkArrive(){walk.at=true;walk.t=nowMin();saveWalk();walkFollow=true;re
 function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&walkOn())keepAwake()});
 function startWalk(){
+  /* the order is fixed from here on, so the next stop never changes under your feet */
+  if(lastPlan&&lastPlan.rows.length)setOrder(lastPlan.rows.map(function(r){return r.v}));
   walk={i:0,at:false,started:Date.now()};walkIdx=0;walkFollow=true;saveWalk();
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
@@ -1763,8 +1810,8 @@ map.on('dragstart',function(){if(walkOn())walkFollow=false});
 document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
-  else if(w==='here')walkArrive();
-  else if(w==='next'){walk.i++;walk.at=false;walk.t=null;walkIdx=0;walkFollow=true;saveWalk();renderWalk()}
+  else if(w==='here'){walk.via=null;walkArrive()}
+  else if(w==='next'){walk.i++;walk.at=false;walk.t=null;walk.via=null;walkIdx=0;walkFollow=true;saveWalk();renderWalk()}
   else if(w==='loc')locate(false);
 });
 
@@ -1773,12 +1820,12 @@ function setOrder(stops){plan.order=stops.map(function(v){return v.n});savePlan(
 /* ---------- plan the evening ---------- */
 var pdlg=document.getElementById('pdlg');
 function chipRow(name,items,cur){return items.map(function(it){return'<button type="button" class="pchip" data-k="'+name+'" data-v="'+it[0]+'" aria-pressed="'+(String(cur)===String(it[0]))+'">'+it[1]+'</button>'}).join('')}
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function renderPlanDlg(){
-  var t0=startAt(),times=[['now','Now']];for(var h=12;h<=22;h++)times.push([(h<10?'0':'')+h+':00',(h<10?'0':'')+h+':00']);
-  var cur=plan.day===1?(plan.start||'17:00'):(plan.start||'now');
-  if(plan.day===1)times.shift();
-  document.getElementById('pd-day').innerHTML=chipRow('day',[[0,'Today'],[1,'Tomorrow']],plan.day);
-  document.getElementById('pd-start').innerHTML=chipRow('start',times,cur);
+  var t0=startAt(),now=!plan.start&&!plan.date,today=cityISO(0);
+  document.getElementById('pd-when').innerHTML='<div class="pseg">'+chipRow('when',[['now','Leave now'],['at','Depart at']],now?'now':'at')+'</div>'
+    +(now?'':'<div class="pfields"><label><span>DAY</span><input type="date" id="pd-date" min="'+today+'" value="'+(plan.date||today)+'" required></label>'
+    +'<label><span>TIME</span><input type="time" id="pd-time" step="300" value="'+(plan.start||hm(t0.m))+'" required></label></div>');
   document.getElementById('pd-stay').innerHTML=chipRow('stay',[[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1 h 30']],plan.stay);
   var first=lastPlan&&lastPlan.rows[0]?lastPlan.rows[0].v:null;
   document.getElementById('pd-mode').innerHTML=chipRow('mode',[['foot','Walk'],['bike','Bike']],plan.mode)
@@ -1788,11 +1835,15 @@ document.getElementById('pdlg').addEventListener('click',function(e){
   if(e.target===pdlg){pdlg.close();return}
   var b=e.target.closest('button.pchip');if(!b)return;
   var k=b.dataset.k,v=b.dataset.v;
-  if(k==='day'){plan.day=+v;if(plan.day===1&&!plan.start)plan.start='17:00'}
-  if(k==='start')plan.start=v==='now'?null:v;
+  if(k==='when'){if(v==='now'){plan.start=null;plan.date=null}else if(!plan.start){var n=nowBcn().m;plan.start=hm(Math.ceil((n+30)/15)*15)}}
   if(k==='stay'){plan.stay=+v;plan.stays={}}
   if(k==='mode'){plan.mode=v==='bike'?'bike':'foot'}
   savePlan();renderPlanDlg();renderList(false);
+});
+pdlg.addEventListener('change',function(e){
+  if(e.target.id==='pd-time'&&/^\d\d:\d\d$/.test(e.target.value))plan.start=e.target.value;
+  if(e.target.id==='pd-date'){var d=e.target.value;plan.date=/^\d{4}-\d\d-\d\d$/.test(d)&&d>cityISO(0)?d:null}
+  savePlan();renderList(false);
 });
 pdlg.addEventListener('close',function(){renderList(true)});
 function openPlan(){renderPlanDlg();pdlg.showModal()}
@@ -1852,7 +1903,7 @@ var lastFocus=null;
 var HEART='<svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',HEART_FILL=HEART.replace('fill="none"','fill="currentColor"');
 function sheetHtml(v){
   var c=CATS[v.cat],on=state.picks[v.n],o=openState(v),h='';
-  h+='<div class="sh-bar"><button type="button" data-close aria-label="Close">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span><button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove from':'Add to')+' my crawl">'+(on?HEART_FILL:HEART)+'</button></div>';
+  h+='<div class="sh-bar"><button type="button" data-close aria-label="Close">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span></div>';
   if(PHOTOS[v.n]&&PHOTOS[v.n].length){
     h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(p.c)+'" data-ph="'+v.n+'-'+i+'">'}).join('')+'</div><span class="cap">'+PHOTOS[v.n].length+' photos · swipe · Photo: Wegbier</span></div>';
   }else h+='<div class="hero tbd"><span>Image TBD</span></div>';
@@ -1867,6 +1918,7 @@ function sheetHtml(v){
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
+  h+='<button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?'✓ In my crawl':HEART+' Add to my crawl')+'</button>';
   h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(awardsOf(v).length)h+='<div class="part"><h3>Awards</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(w.m)+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(w.style):'')+'</span><small>'+esc(w.comp)+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
   if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
@@ -1930,12 +1982,26 @@ function closeSheet(){
   }else if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 function togglePick(n){
-  if(state.picks[n])delete state.picks[n];else state.picks[n]=1;
+  var add=!state.picks[n];
+  if(add)state.picks[n]=1;else delete state.picks[n];
   savePicks();renderList(false);
+  var k=Object.keys(state.picks).length;
+  toast(add?'<b>✓ Added.</b> '+k+(k===1?' stop':' stops')+' in My crawl':'Taken off My crawl.',add&&!state.crawl);
   var sh=document.getElementById('sheet');
-  if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-bar [data-star]');if(s)s.focus()}
+  if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
 }
 
+/* a short note at the bottom after saving, with a way to the route */
+var toastT=null;
+function toast(html,link){
+  var t=document.getElementById('toast');
+  t.innerHTML='<span>'+html+'</span>'+(link?'<button type="button" id="toastgo">See route</button>':'');
+  t.hidden=false;t.classList.remove('out');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('out');toastT=setTimeout(function(){t.hidden=true},300)},4000);
+}
+document.getElementById('toast').addEventListener('click',function(e){
+  if(e.target.id!=='toastgo')return;
+  e.currentTarget.hidden=true;closeSheet();state.crawl=true;renderList(true);window.scrollTo(0,0);
+});
 /* ---------- filters dialog ---------- */
 var dlg=document.getElementById('fdlg'),form=document.getElementById('fform');
 (function(){
