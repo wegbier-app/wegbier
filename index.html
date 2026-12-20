@@ -1314,7 +1314,7 @@ var markers={};
    The form gets hidden fields city, place and kind, filled in from the link.
    GOATCOUNTER: the code of the GoatCounter site (the part before .goatcounter.com). Empty: no stats. */
 var FEEDBACK_URL='';
-var GOATCOUNTER='';
+var GOATCOUNTER='wegbier';
 function feedbackLink(kind,v){return FEEDBACK_URL+(FEEDBACK_URL.indexOf('?')<0?'?':'&')+'kind='+encodeURIComponent(kind)+'&city='+encodeURIComponent(CITY.name)+(v?'&place='+encodeURIComponent(v.name):'')}
 function count(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name+' · '+CITY.name,event:true})}catch(e){}}
 
