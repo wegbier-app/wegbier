@@ -20,6 +20,11 @@ How to use
   one walk at a time. The walks bend past sights picked automatically from Wikidata
   (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-<city>-text.json).
   Hand-picked extras the script misses (streets, districts) live in data/sights-<city>-extra.json.
+  Next crawl / Saved for later: the place page has two buttons. Next crawl is the route (cookie);
+  Saved is a plain list for another round (localStorage wegbier_saved_<city>). A place is in one only.
+  From Saved, up to two suggested routes group places that walk well together (no hop over ~1.6 km
+  in a straight line), in the best order, checked against the hours of the chosen day.
+  A walk under way resumes only on the same day, and only after Continue.
   Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg, Hamburg; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
   "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
   coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.

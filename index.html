@@ -336,6 +336,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .chip.crawlchip{background:var(--rosa);color:var(--ink)}
 .chip.crawlchip[aria-pressed="true"]{background:var(--ink);color:var(--rosa)}
 .chip.crawlchip svg{width:15px;height:15px}
+.resume{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--board);color:var(--board-ink);border-radius:4px;padding:8px 8px 8px 14px;font-size:.88rem}
+.resume[hidden]{display:none}
+.resume>span{flex:1 1 100%}
+@media(min-width:900px){.resume>span{flex:1 1 auto}}
+.resume button{min-height:40px;padding:0 14px;border-radius:3px;border:1.5px solid var(--board-line);background:none;color:var(--board-ink);font:800 .85rem Chivo,sans-serif;cursor:pointer}
+.resume button[data-r=go]{background:var(--rosa);border-color:var(--rosa);color:var(--ink)}
+@media(min-width:900px){.top .resume{flex-basis:100%}}
 @media(max-width:899px){.top .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.top .chips::-webkit-scrollbar{display:none}.top .chip{flex:none}}
 .crawlbtn{position:relative;width:40px;height:40px;border-radius:4px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .crawlbtn .ht{width:20px;height:20px}
@@ -395,6 +402,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   .wrap{gap:0}
 }
 /* Add to my crawl, in the place page */
+.sh-adds{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:14px}
+.sh-adds .sh-add{margin-top:0}
+.sh-save{min-height:54px;border-radius:3px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:800 16px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.sh-save svg{width:17px;height:17px}
+.sh-save.on{border-color:var(--closed);color:var(--closed)}
+.sh-addn{margin:8px 0 0;font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--muted)}
 .sh-add{width:100%;min-height:54px;margin-top:14px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 17px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .sh-add svg{width:18px;height:18px}
 .sh-add.on{background:none;border:1.5px solid var(--ink);color:var(--ink)}
@@ -499,6 +512,34 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .ch-long a{min-height:40px;padding:0 12px;border-radius:3px;display:inline-flex;align-items:center;gap:6px;font:800 .82rem Chivo,sans-serif;text-decoration:none;border:1.5px solid var(--amber);color:var(--amber-l)}
 .ch-long a:first-child{background:var(--amber);color:var(--ink)}
 .ch-long a svg{width:13px;height:13px}
+.cstop .ctl .later{min-height:36px;padding:0 8px;border-radius:3px;border:1.5px solid var(--board-line);background:none;color:var(--board-muted);font:800 .72rem Chivo,sans-serif;cursor:pointer}
+.worth{margin-top:18px;border:1px solid var(--board-line);border-radius:6px;padding:12px 14px}
+.worth>small,.sugg>small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--rosa)}
+.worth>p{margin:6px 0 4px;font-size:.86rem;line-height:1.45;color:var(--board-muted)}
+.w-s{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0}
+.w-s .si{color:var(--rosa)}.w-s .si svg{width:18px;height:18px}
+.w-s>span:nth-child(2){display:flex;flex-direction:column;gap:2px}
+.w-s b{font-size:.95rem;font-weight:800;color:var(--board-ink)}
+.w-s>span>span{font-size:.82rem;line-height:1.4;color:var(--board-muted)}
+.w-s em{font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:var(--rosa)}
+.w-s i{font-style:normal;font-family:var(--mono);font-size:.6rem;color:var(--board-muted);padding-top:4px}
+.w-s button{min-height:38px;padding:0 10px;border-radius:3px;border:0;background:var(--rosa);color:var(--ink);font:800 .78rem Chivo,sans-serif;cursor:pointer}
+.saved{margin-top:24px}
+.sv-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--board-line);padding-bottom:8px;font-family:var(--mono);letter-spacing:.1em}
+.sv-h b{font-size:.72rem;font-weight:500;color:var(--board-ink)}.sv-h span{font-size:.66rem;color:var(--board-muted)}
+.saved>p{margin:10px 0 10px;font-size:.86rem;line-height:1.45;color:var(--board-muted)}
+.sugg{border:1.5px solid var(--rosa);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.sugg>b{font-size:1.1rem;font-weight:900;letter-spacing:-.02em;color:var(--board-ink)}
+.sugg>em{font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--board-ink)}
+.sugg>span{font-size:.84rem;line-height:1.45;color:var(--board-muted)}
+.sugg>span.why{color:var(--amber-l)}
+.sugg button{align-self:flex-start;margin-top:6px;min-height:42px;padding:0 14px;border-radius:3px;border:0;background:var(--rosa);color:var(--ink);font:800 .86rem Chivo,sans-serif;cursor:pointer}
+.list .item.sv-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--board-line)}
+.sv-r>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sv-r b{font-size:1rem;font-weight:800;color:var(--board-ink)}
+.sv-r em{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--board-muted);text-transform:uppercase}
+.sv-r button{min-height:40px;padding:0 10px;border-radius:3px;border:1.5px solid var(--board-line);background:none;color:var(--board-ink);font:800 .78rem Chivo,sans-serif;cursor:pointer}
+.sv-r .sv-x{width:40px;padding:0;color:var(--board-muted)}
 .ch-o{margin-left:38px;border:1.5px dashed var(--rosa);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
 .ch-o small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--rosa)}
 .ch-o b{font-size:.95rem;font-weight:800}
@@ -634,6 +675,7 @@ footer .tdc{color:var(--ink);font-weight:700}
     <button class="chip" id="opennow" type="button" aria-pressed="false">Open now</button>
     <button class="chip" id="filters" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="n" id="fcount" hidden></span></button>
   </div>
+  <div class="resume" id="resume" role="status" hidden></div>
   <div class="status" id="status" aria-live="polite"></div>
 </div>
 
@@ -1354,6 +1396,12 @@ if(CD&&CD.trad){
 VENUES.forEach(function(v){v.week=parseHours(v.h);v.house=HOUSE[v.n]||'';v.food=!!FOOD[v.n]||!!v.trad});
 var BYN={};VENUES.forEach(function(v){BYN[v.n]=v});
 state.picks=readPicks();
+/* Saved for later: places for another round, kept on this device. A place is in one list only. */
+var SAVEDKEY='wegbier_saved_'+CITY.id;
+function readSaved(){try{var a=JSON.parse(localStorage.getItem(SAVEDKEY)||'[]');return Array.isArray(a)?a.filter(function(n){return BYN[n]&&!state.picks[n]}):[]}catch(e){return[]}}
+function writeSaved(){try{localStorage.setItem(SAVEDKEY,JSON.stringify(state.saved))}catch(e){}}
+state.saved=readSaved();
+function isSaved(n){return state.saved.indexOf(Number(n))>-1}
 
 function mkIcon(v,sel){
   var c=CATS[v.cat],off=state.open?false:openState(v).state!=='open';
@@ -1723,6 +1771,7 @@ function sightMarker(s,off){
 }
 
 /* ---------- the list: stops and the walks between them ---------- */
+var BOOKMARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
 var GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 var OUT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>';
 var lastPlan=null,lastBest=null;
@@ -1756,7 +1805,7 @@ function stopHtml(r,i,n,inBest,end){
     +'<div class="nm"><b>'+esc(v.name)+'</b></div>'
     +'<div class="meta">'+meta+'</div>'
     +'<div class="foot"><span class="'+(st.s==='open'?'open':'closed')+'">'+lab+'</span></div>'+note
-    +'<span class="ctl"><button class="star on" data-star="'+v.n+'" aria-pressed="true" aria-label="Remove from my crawl">'+HEART_FILL+'</button>'
+    +'<span class="ctl"><button type="button" class="later" data-later="'+v.n+'" aria-label="Move '+esc(v.name)+' to Saved for later">Later</button>'
     +(n>1?'<button type="button" class="grip" data-grip="'+v.n+'" aria-label="Move '+esc(v.name)+'. Drag, or use the arrow keys">'+GRIP+'</button>':'')+'</span>'
     +'</div>';
 }
@@ -1778,17 +1827,78 @@ var HOWTO='<div class="howto"><small>HOW MY CRAWL WORKS</small><b>Your beer walk
   +'<li><span>02</span><p><b>We plan the evening.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.</p></li>'
   +'<li><span>03</span><p><b>Walk it.</b> Tap <em>Start the crawl</em> and we guide you turn by turn, from one pour to the next.</p></li>'
   +'</ol><p class="howto-t">Taste, don’t chase. Saved on this device, no sign-up.</p></div>';
+/* Worth seeing on this crawl: what the walk already passes, and the best known a few minutes off it */
+function worthHtml(p){
+  if(!SIGHTS.length||p.legs.length<1)return'';
+  var on=[],seen={};
+  p.legs.forEach(function(l,i){l.sights.forEach(function(x){if(!seen[x.id]){seen[x.id]=1;on.push({s:x,i:i})}})});
+  on.sort(function(x,y){return y.s.links-x.s.links});on=on.slice(0,3);
+  var off=[];p.legs.forEach(function(l,i){l.offers.forEach(function(o){off.push({o:o,l:l,i:i})})});
+  if(!on.length&&!off.length)return'';
+  var h='<div class="worth"><small>WORTH SEEING ON THIS CRAWL</small><p>Between the pours. Tap to bend the walk past them.</p>';
+  on.forEach(function(x){h+='<div class="w-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(x.s.name)+'</b><span>'+esc(x.s.line)+'</span><em>BETWEEN STOPS '+pad2(x.i+1)+' AND '+pad2(x.i+2)+'</em></span><i>ON THE WAY</i></div>'});
+  off.forEach(function(x){h+='<div class="w-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(x.o.s.name)+'</b><span>'+esc(x.o.s.line)+'</span><em>+'+x.o.ex+' MIN BETWEEN STOPS '+pad2(x.i+1)+' AND '+pad2(x.i+2)+'</em></span><button type="button" data-add="'+x.l.key+'" data-sight="'+x.o.s.id+'">+ Add</button></div>'});
+  return h+'</div>';
+}
+function pad2(i){return(i<10?'0':'')+i}
+/* Saved for later, and routes we can build from it: places that walk well together */
+var MAX_HOP=1.6; /* straight-line km between two stops, about 2 km on the street */
+function suggestions(){
+  var pool=state.saved.map(function(n){return BYN[n]}).filter(Boolean),out=[];
+  function d(a,b){return km([a.lat,a.lng],[b.lat,b.lng])}
+  while(pool.length>1&&out.length<2){
+    var best=null;
+    pool.forEach(function(v){var g=[v],rest=pool.filter(function(w){return w!==v});
+      while(g.length<5){var c=null,cd=1e9;rest.forEach(function(w){var m=Math.min.apply(null,g.map(function(x){return d(x,w)}));if(m<=MAX_HOP&&m<cd){cd=m;c=w}});if(!c)break;g.push(c);rest.splice(rest.indexOf(c),1)}
+      if(g.length>1&&(!best||g.length>best.length))best=g});
+    if(!best)break;
+    out.push(best);pool=pool.filter(function(v){return best.indexOf(v)<0});
+  }
+  return out.map(function(g){
+    var o=bestOrder(g),p=planOf(o,true),kmT=0,minT=0;p.legs.forEach(function(l){kmT+=l.km;minT+=l.min});
+    var hoods={};o.forEach(function(v){var h=v.hood.replace(/ \(approx\.\)/,'');hoods[h]=(hoods[h]||0)+1});
+    var hs=Object.keys(hoods).sort(function(a,b){return hoods[b]-hoods[a]}),title=hs.length>1?hs[0]+' & '+hs[1]:hs[0];
+    var sights=[];if(SIGHTS.length)for(var i=1;i<o.length;i++){var u={};pickSights([o[i-1].lat,o[i-1].lng],[o[i].lat,o[i].lng],u,[]).all.forEach(function(x){if(sights.indexOf(x.name)<0)sights.push(x.name)})}
+    var why='',shut=p.rows.filter(function(r){return r.st.s==='closed'||r.st.s==='temp'});
+    var early=p.rows.filter(function(r){return r.st.s==='open'&&r.st.left<240}).sort(function(a,b){return(a.arr+a.st.left)-(b.arr+b.st.left)})[0];
+    if(shut.length){var r0=shut[0];why=esc(r0.v.name)+(r0.st.wait!=null&&r0.st.wait<=480?' opens at '+hm(r0.arr+r0.st.wait)+', so start a little later.':' is shut on '+(plan.date?'that day':'this day')+'. Try another one.')}
+    else if(early&&early===p.rows[0])why=esc(early.v.name)+' closes at '+hm(early.arr+early.st.left)+', so it goes first.';
+    else if(p.rows.every(function(r){return r.st.s==='open'}))why='Every door open from '+hm(p.t0.m)+'.';
+    return{ns:o.map(function(v){return v.n}),title:title,meta:o.length+' STOPS · '+fmtKm(kmT).toUpperCase()+' · '+durTxt(minT),stops:o.map(function(v){return esc(v.name)}).join(' → ')+(sights.length?', past '+esc(sights.slice(0,2).join(' and '))+'.':'.'),why:why};
+  });
+}
+var lastSugg=[];
+function savedHtml(){
+  var sv=state.saved.map(function(n){return BYN[n]}).filter(Boolean);
+  if(!sv.length)return'';
+  var h='<div class="saved"><div class="sv-h"><b>SAVED FOR LATER</b><span>'+sv.length+(sv.length===1?' PLACE':' PLACES')+'</span></div>'
+    +'<p>Places for another round: later today, tomorrow or someday.'+(sv.length>1?' We group the ones that walk well together.':'')+'</p>';
+  lastSugg=suggestions();
+  lastSugg.forEach(function(g,i){h+='<div class="sugg"><small>SUGGESTED ROUTE</small><b>'+esc(g.title)+'</b><em>'+g.meta+'</em><span>'+g.stops+'</span>'+(g.why?'<span class="why">'+g.why+'</span>':'')+'<button type="button" data-sugg="'+i+'">Make it my next crawl</button></div>'});
+  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" data-tonext="'+v.n+'">→ Next crawl</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="Remove '+esc(v.name)+' from Saved">✕</button></div>'});
+  return h+'</div>';
+}
+function useSuggestion(i){
+  var g=lastSugg[i];if(!g)return;
+  var old=Object.keys(state.picks).map(Number);
+  old.forEach(function(n){if(state.saved.indexOf(n)<0)state.saved.push(n)});
+  state.picks={};g.ns.forEach(function(n){state.picks[n]=1;var k=state.saved.indexOf(n);if(k>-1)state.saved.splice(k,1)});
+  savePicks();writeSaved();setOrder(g.ns.map(function(n){return BYN[n]}));plan.add={};plan.direct={};savePlan();
+  state.crawl=true;renderList(true);window.scrollTo(0,0);
+  toast('<b>✓ '+esc(g.title)+'</b> is your next crawl.'+(old.length?' The stops you had went to Saved.':''),false);
+}
 function renderCrawl(a,list){
   var stops=crawlStops(a);
   var p=planOf(stops,false);lastPlan=p;
   var best=bestOrder(stops),inBest=stops.length<2||scoreOf(planOf(stops,true))<=scoreOf(planOf(best,true))+0.01;lastBest=best;
   drawRoute(p);renderLegend();
   stops.forEach(function(v,i){markers[v.n].setIcon(L.divIcon({className:'pin'+(p.rows[i].st.s==='open'||p.rows[i].st.s==='unknown'?'':' off'),html:'<span>'+(i+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]}))});
-  if(!stops.length){list.innerHTML=HOWTO;renderPlanBar(null,true);return}
+  if(!stops.length){list.innerHTML=HOWTO+savedHtml();renderPlanBar(null,true);return}
   var kmT=0,minT=0,nS=0;p.legs.forEach(function(l){kmT+=l.km;minT+=l.min;nS+=l.sights.length;Object.keys(l.near||{}).forEach(function(k){nS+=l.near[k].length})});
   var sum=stops.length>1?fmtKm(kmT).toUpperCase()+' · '+durTxt(minT)+(plan.mode==='bike'?' BY BIKE':' ON FOOT')+(nS?' · '+nS+(nS===1?' SIGHT':' SIGHTS'):'')+' · OUT BY '+hm(p.end):'OUT BY '+hm(p.end);
   var h='<p class="cr-sum">'+sum+'</p>';
   p.rows.forEach(function(r,i){if(i>0)h+=legHtml(p.legs[i-1]);h+=stopHtml(r,i,stops.length,inBest&&stops.length>1,p.end)});
+  if(!walkOn())h+=worthHtml(p)+savedHtml();
   list.innerHTML=h;
   renderPlanBar(p,inBest);
 }
@@ -1819,7 +1929,7 @@ function renderCrawlFoot(){
    (OSRM steps from the same FOSSGIS router). Passing a sight, its card comes up. At the bar, I'm here
    checks you in; Next stop pulls up the next walk. A website can't guide by voice or with the screen
    locked, so Google Maps stays one tap away. */
-var walk=(function(){var w=plan.walk;return w&&typeof w==='object'&&typeof w.i==='number'&&Date.now()-(w.started||0)<12*3600e3?w:null})();
+var walk=(function(){var w=plan.walk;return w&&typeof w==='object'&&typeof w.i==='number'&&Date.now()-(w.started||0)<6*3600e3&&new Date(w.started).toDateString()===new Date().toDateString()?w:null})();
 var STEPS={},STEP_WAIT={},wakeLock=null,walkFollow=true,walkIdx=0;
 function walkOn(){return!!(walk&&state.crawl)}
 function saveWalk(){plan.walk=walk;savePlan()}
@@ -1964,6 +2074,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 function startWalk(){
   /* the order is fixed from here on, so the next stop never changes under your feet */
   if(lastPlan&&lastPlan.rows.length)setOrder(lastPlan.rows.map(function(r){return r.v}));
+  pendingWalk=null;var rs=document.getElementById('resume');rs.hidden=true;rs.innerHTML='';
   walk={i:0,at:false,started:Date.now()};walkIdx=0;walkFollow=true;saveWalk();
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
@@ -2081,7 +2192,10 @@ function sheetHtml(v){
     +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
     +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
     +'</div>';
-  h+='<button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?'✓ In my crawl':HEART+' Add to my crawl')+'</button>';
+  var sv=isSaved(v.n);
+  h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?'✓ In next crawl':HEART+' Next crawl')+'</button>'
+    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+(sv?' Saved':' Save for later')+'</button></div>'
+    +'<p class="sh-addn">Next crawl: your route, with times. Saved: places for another round, later today or any day.</p>';
   h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(awardsOf(v).length)h+='<div class="part"><h3>Awards</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(w.m)+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(w.style):'')+'</span><small>'+esc(w.comp)+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
   if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
@@ -2146,12 +2260,21 @@ function closeSheet(){
     if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}
   }else if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
+function toggleSaved(n){
+  n=Number(n);var was=isSaved(n);
+  if(was)state.saved.splice(state.saved.indexOf(n),1);else{state.saved.push(n);if(state.picks[n]){delete state.picks[n];savePicks()}}
+  writeSaved();renderList(false);
+  var k=state.saved.length;
+  toast(was?'Taken off Saved.':'<b>Saved for later.</b> '+k+(k===1?' place':' places')+' saved.',false);
+  refreshSheet(n);
+}
+function refreshSheet(n){var sh=document.getElementById('sheet');if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st}}
 function togglePick(n){
   var add=!state.picks[n];
-  if(add)state.picks[n]=1;else delete state.picks[n];
+  if(add){state.picks[n]=1;if(isSaved(n)){state.saved.splice(state.saved.indexOf(Number(n)),1);writeSaved()}}else delete state.picks[n];
   savePicks();renderList(false);
   var k=Object.keys(state.picks).length;
-  toast(add?'<b>✓ Added.</b> '+k+(k===1?' stop':' stops')+' in My crawl':'Taken off My crawl.',add&&!state.crawl);
+  toast(add?'<b>✓ Added.</b> '+k+(k===1?' stop':' stops')+' in your next crawl':'Taken off your next crawl.',add&&!state.crawl);
   var sh=document.getElementById('sheet');
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
 }
@@ -2205,6 +2328,9 @@ document.getElementById('q').addEventListener('input',function(e){state.q=e.targ
 document.getElementById('sort').addEventListener('change',function(e){state.sort=e.target.value;renderList(false)});
 document.getElementById('list').addEventListener('click',function(e){
   var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}
+  var lt=e.target.closest('[data-later]');if(lt){e.stopPropagation();toggleSaved(lt.dataset.later);return}
+  var mv=e.target.closest('[data-tonext]');if(mv){e.stopPropagation();togglePick(Number(mv.dataset.tonext));return}
+  var sg=e.target.closest('[data-sugg]');if(sg){e.stopPropagation();useSuggestion(sg.dataset.sugg);return}
   var it=e.target.closest('.item');if(it)openSheet(Number(it.dataset.n),true)});
 document.getElementById('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('item')){e.preventDefault();openSheet(Number(e.target.dataset.n),true)}});
 document.getElementById('sheet').addEventListener('scroll',function(){var b=this.querySelector('.sh-bar');if(b)b.classList.toggle('stuck',!mobMap.on&&this.scrollTop>150);if(mobMap.on)mobMapSize()},{passive:true});
@@ -2258,6 +2384,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
   var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CITY.name,appUrl('&place='+pv.n),'share-place');return}
+  var lt=e.target.closest('[data-later]');if(lt){toggleSaved(lt.dataset.later);return}
   var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
 });
 document.addEventListener('keydown',function(e){
@@ -2427,7 +2554,20 @@ if(LINK_CRAWL){
 }
 
 /* a crawl that was under way when the page closed picks up where it left off */
-if(walk&&Object.keys(state.picks).length>0){state.crawl=true;keepAwake();setTimeout(function(){locate(true)},300)}else if(walk){walk=null;saveWalk()}
+/* it never takes over the page by itself: a note offers to continue or end it */
+var pendingWalk=null;
+if(walk&&Object.keys(state.picks).length>0){pendingWalk=walk;walk=null;showResume()}else if(walk){walk=null;saveWalk()}
+function showResume(){
+  var el=document.getElementById('resume'),n=Object.keys(state.picks).length,i=Math.min(pendingWalk.i+1,n);
+  el.innerHTML='<span><b>Your crawl is under way.</b> Stop '+i+' of '+n+'.</span><button type="button" data-r="go">Continue</button><button type="button" data-r="end">End it</button>';
+  el.hidden=false;
+}
+document.getElementById('resume').addEventListener('click',function(e){
+  var b=e.target.closest('[data-r]');if(!b)return;
+  var el=document.getElementById('resume');el.hidden=true;el.innerHTML='';
+  if(b.getAttribute('data-r')==='go'&&pendingWalk){walk=pendingWalk;pendingWalk=null;state.crawl=true;keepAwake();renderList(true);setTimeout(function(){locate(true)},300)}
+  else{pendingWalk=null;walk=null;saveWalk()}
+});
 renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
