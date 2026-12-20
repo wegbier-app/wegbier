@@ -1,0 +1,618 @@
+[
+ {
+  "q": "Q673223",
+  "name": "Elbphilharmonie",
+  "lat": 53.54142,
+  "lng": 9.98419,
+  "links": 41,
+  "desc": "concert hall"
+ },
+ {
+  "q": "Q3964",
+  "name": "Port of Hamburg",
+  "lat": 53.54,
+  "lng": 9.98278,
+  "links": 35,
+  "desc": "port in Hamburg, Germany on the river Elbe"
+ },
+ {
+  "q": "Q542783",
+  "name": "Chilehaus",
+  "lat": 53.5482,
+  "lng": 10.0016,
+  "links": 35,
+  "desc": "building in Hamburg, Germany"
+ },
+ {
+  "q": "Q169542",
+  "name": "Hamburger Kunsthalle",
+  "lat": 53.555,
+  "lng": 10.00306,
+  "links": 34,
+  "desc": "art museum in Hamburg, Germany"
+ },
+ {
+  "q": "Q674472",
+  "name": "St. Michaelis Church, Hamburg",
+  "lat": 53.54833,
+  "lng": 9.97889,
+  "links": 27,
+  "desc": "Lutheran church in Hamburg, Germany"
+ },
+ {
+  "q": "Q3987",
+  "name": "Hamburg City Hall",
+  "lat": 53.55022,
+  "lng": 9.99277,
+  "links": 24,
+  "desc": "Rathaus (city hall) of Hamburg, Germany"
+ },
+ {
+  "q": "Q705453",
+  "name": "Hamburg State Opera",
+  "lat": 53.55667,
+  "lng": 9.98889,
+  "links": 24,
+  "desc": "opera building in Hamburg, Germany"
+ },
+ {
+  "q": "Q668264",
+  "name": "Islamic Centre Hamburg",
+  "lat": 53.57457,
+  "lng": 10.00842,
+  "links": 21,
+  "desc": "mosque"
+ },
+ {
+  "q": "Q616790",
+  "name": "St. Catherine's Church, Hamburg",
+  "lat": 53.546,
+  "lng": 9.99437,
+  "links": 19,
+  "desc": "church building in Hamburg, Germany"
+ },
+ {
+  "q": "Q494440",
+  "name": "Planten un Blomen",
+  "lat": 53.56111,
+  "lng": 9.98333,
+  "links": 18,
+  "desc": "park in Hamburg, Germany"
+ },
+ {
+  "q": "Q535443",
+  "name": "St. Peter’s Church",
+  "lat": 53.55028,
+  "lng": 9.99639,
+  "links": 18,
+  "desc": "church building in Altstadt (Hamburg), Germany"
+ },
+ {
+  "q": "Q3238460",
+  "name": "Binnenalster",
+  "lat": 53.55471,
+  "lng": 9.99511,
+  "links": 17,
+  "desc": "reservoir in Germany"
+ },
+ {
+  "q": "Q665171",
+  "name": "Museum für Hamburgische Geschichte",
+  "lat": 53.55111,
+  "lng": 9.97306,
+  "links": 17,
+  "desc": "History museum located in the city of Hamburg in northern Germany"
+ },
+ {
+  "q": "Q573491",
+  "name": "Domkirche St. Marien",
+  "lat": 53.55766,
+  "lng": 10.01367,
+  "links": 16,
+  "desc": "parish church"
+ },
+ {
+  "q": "Q896052",
+  "name": "Museum of Art and Crafts Hamburg",
+  "lat": 53.55111,
+  "lng": 10.00944,
+  "links": 16,
+  "desc": "museum of fine, applied and decorative arts in Hamburg, Germany"
+ },
+ {
+  "q": "Q684932",
+  "name": "Rote Flora",
+  "lat": 53.56199,
+  "lng": 9.9615,
+  "links": 16,
+  "desc": "social centre and squatted former theater in Hamburg, Germany"
+ },
+ {
+  "q": "Q3392985",
+  "name": "Außenalster",
+  "lat": 53.565,
+  "lng": 10.01,
+  "links": 14,
+  "desc": "lake and reservoir in Hamburg, Germany"
+ },
+ {
+  "q": "Q540460",
+  "name": "Bismarck Monument",
+  "lat": 53.54869,
+  "lng": 9.97205,
+  "links": 14,
+  "desc": "Bismarck monument in Hamburg"
+ },
+ {
+  "q": "Q884982",
+  "name": "Fazle Omar Mosque",
+  "lat": 53.58361,
+  "lng": 9.94333,
+  "links": 13,
+  "desc": "a mosque in Hamburg"
+ },
+ {
+  "q": "Q456499",
+  "name": "Thalia Theater",
+  "lat": 53.55197,
+  "lng": 9.99828,
+  "links": 12,
+  "desc": "theatre in Hamburg"
+ },
+ {
+  "q": "Q520613",
+  "name": "Köhlbrand Bridge",
+  "lat": 53.52183,
+  "lng": 9.93849,
+  "links": 12,
+  "desc": "bridge in Hamburg (Germany)"
+ },
+ {
+  "q": "Q458970",
+  "name": "St. Pauli Landing Stages",
+  "lat": 53.54611,
+  "lng": 9.96667,
+  "links": 12,
+  "desc": "bridge"
+ },
+ {
+  "q": "Q51912",
+  "name": "Al-Quds Mosque Hamburg",
+  "lat": 53.55694,
+  "lng": 10.01944,
+  "links": 12,
+  "desc": "former mosque in Germany"
+ },
+ {
+  "q": "Q3398930",
+  "name": "Am Rothenbaum",
+  "lat": 53.5737,
+  "lng": 9.99167,
+  "links": 12,
+  "desc": "tennis venue"
+ },
+ {
+  "q": "Q648375",
+  "name": "Heinrich Hertz Tower",
+  "lat": 53.56306,
+  "lng": 9.97583,
+  "links": 11,
+  "desc": "Radio telecommunication tower"
+ },
+ {
+  "q": "Q1054368",
+  "name": "Hamburg Central Mosque",
+  "lat": 53.55417,
+  "lng": 10.01667,
+  "links": 11,
+  "desc": "Mosque in Hamburg, Germany"
+ },
+ {
+  "q": "Q937608",
+  "name": "International Maritime Museum Hamburg",
+  "lat": 53.54334,
+  "lng": 10.0,
+  "links": 11,
+  "desc": "museum"
+ },
+ {
+  "q": "Q450777",
+  "name": "Deutsches Schauspielhaus",
+  "lat": 53.55431,
+  "lng": 10.00886,
+  "links": 10,
+  "desc": "theatre building in Hamburg, Germany"
+ },
+ {
+  "q": "Q479965",
+  "name": "Rickmer Rickmers",
+  "lat": 53.54458,
+  "lng": 9.97289,
+  "links": 10,
+  "desc": "three-masted barque"
+ },
+ {
+  "q": "Q881121",
+  "name": "Laeiszhalle",
+  "lat": 53.55577,
+  "lng": 9.98058,
+  "links": 10,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q882620",
+  "name": "B-515",
+  "lat": 53.545,
+  "lng": 9.955,
+  "links": 10,
+  "desc": "1976 Tango-class submarine"
+ },
+ {
+  "q": "Q813228",
+  "name": "Beatles-Platz",
+  "lat": 53.54977,
+  "lng": 9.95726,
+  "links": 10,
+  "desc": "plaza in the St. Pauli quarter in Hamburg"
+ },
+ {
+  "q": "Q1183156",
+  "name": "Deichtorhallen",
+  "lat": 53.54639,
+  "lng": 10.00639,
+  "links": 10,
+  "desc": "Exhibition venue for contemporary art"
+ },
+ {
+  "q": "Q113046424",
+  "name": "Museum at the Rothenbaum – Cultures and Arts of the World",
+  "lat": 53.5685,
+  "lng": 9.98917,
+  "links": 10,
+  "desc": "museum of ethnology in Hamburg, Germany"
+ },
+ {
+  "q": "Q457196",
+  "name": "Dialogue in the Dark",
+  "lat": 53.54619,
+  "lng": 10.00161,
+  "links": 9,
+  "desc": "social franchise business, Hamburg"
+ },
+ {
+  "q": "Q126971",
+  "name": "Altonaer Museum",
+  "lat": 53.54902,
+  "lng": 9.9347,
+  "links": 9,
+  "desc": "museum in Hamburg"
+ },
+ {
+  "q": "Q877566",
+  "name": "Bucerius Kunst Forum",
+  "lat": 53.5507,
+  "lng": 9.99104,
+  "links": 8,
+  "desc": "art museum in Hamburg, Germany"
+ },
+ {
+  "q": "Q617048",
+  "name": "Bernhard Nocht Institute for Tropical Medicine",
+  "lat": 53.54694,
+  "lng": 9.965,
+  "links": 8,
+  "desc": "Germany's largest institution for tropical medicine"
+ },
+ {
+  "q": "Q76633469",
+  "name": "Neuengamme Concentration Camp - Bullenhuser Damm Memorial",
+  "lat": 53.54209,
+  "lng": 10.04775,
+  "links": 8,
+  "desc": "museum and memorial in Hamburg"
+ },
+ {
+  "q": "Q835524",
+  "name": "Theater im Hafen",
+  "lat": 53.53995,
+  "lng": 9.97323,
+  "links": 7,
+  "desc": "musical theater building in Hamburg, Germany"
+ },
+ {
+  "q": "Q873918",
+  "name": "Hotel Atlantic Kempinski",
+  "lat": 53.55722,
+  "lng": 10.00472,
+  "links": 7,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q879271",
+  "name": "St. Johannis-Harvestehude",
+  "lat": 53.57083,
+  "lng": 9.99333,
+  "links": 7,
+  "desc": "church in Hamburg, Germany"
+ },
+ {
+  "q": "Q880649",
+  "name": "Rathausmarkt",
+  "lat": 53.55083,
+  "lng": 9.99306,
+  "links": 7,
+  "desc": "public square in Hamburg-Mitte, Germany"
+ },
+ {
+  "q": "Q896171",
+  "name": "Ohnsorg-Theater",
+  "lat": 53.55472,
+  "lng": 10.00732,
+  "links": 7,
+  "desc": "privately owned theatre in Hamburg, Germany"
+ },
+ {
+  "q": "Q1555405",
+  "name": "Gustaf Adolf Church",
+  "lat": 53.5457,
+  "lng": 9.9733,
+  "links": 7,
+  "desc": "Swedish church building in Hamburg, Germany"
+ },
+ {
+  "q": "Q475236",
+  "name": "Erotic Art Museum",
+  "lat": 53.547,
+  "lng": 9.96131,
+  "links": 6,
+  "desc": "museum of erotic art in the German red-light district of Hamburg's Reeperbahn"
+ },
+ {
+  "q": "Q317892",
+  "name": "St.-Pauli-Theater",
+  "lat": 53.54906,
+  "lng": 9.96297,
+  "links": 6,
+  "desc": "theatre building in St. Pauli, Hamburg, Germany"
+ },
+ {
+  "q": "Q1724036",
+  "name": "Stephansplatz",
+  "lat": 53.55768,
+  "lng": 9.98865,
+  "links": 6,
+  "desc": "square in Hamburg, Germany"
+ },
+ {
+  "q": "Q1689386",
+  "name": "Altona Observatory",
+  "lat": 53.54583,
+  "lng": 9.94361,
+  "links": 6,
+  "desc": "former observatory in Hamburg, Germany"
+ },
+ {
+  "q": "Q1773801",
+  "name": "Panoptikum Hamburg",
+  "lat": 53.54944,
+  "lng": 9.9675,
+  "links": 6,
+  "desc": "museum in Germany"
+ },
+ {
+  "q": "Q2801439",
+  "name": "Sprinkenhof",
+  "lat": 53.54889,
+  "lng": 10.00361,
+  "links": 6,
+  "desc": "office building in Hamburg-Mitte, Germany"
+ },
+ {
+  "q": "Q9187671",
+  "name": "Gnadenkirche St. Pauli",
+  "lat": 53.5575,
+  "lng": 9.97611,
+  "links": 6,
+  "desc": "Russian Orthodox church in Hamburg"
+ },
+ {
+  "q": "Q874288",
+  "name": "St. Gertrud",
+  "lat": 53.56722,
+  "lng": 10.02778,
+  "links": 6,
+  "desc": "church building in Hamburg-Uhlenhorst, Germany"
+ },
+ {
+  "q": "Q882600",
+  "name": "Hamburg Dungeon",
+  "lat": 53.54387,
+  "lng": 9.9894,
+  "links": 6,
+  "desc": "tourist attraction in Hamburg, Germany"
+ },
+ {
+  "q": "Q805262",
+  "name": "BallinStadt",
+  "lat": 53.52056,
+  "lng": 10.01694,
+  "links": 6,
+  "desc": "museum in Hamburg, Germany"
+ },
+ {
+  "q": "Q1464580",
+  "name": "Isebekkanal",
+  "lat": 53.5775,
+  "lng": 9.97361,
+  "links": 6,
+  "desc": "canal"
+ },
+ {
+  "q": "Q30526281",
+  "name": "KomponistenQuartier Hamburg",
+  "lat": 53.55124,
+  "lng": 9.97687,
+  "links": 6,
+  "desc": "Group of museum in Hamburg"
+ },
+ {
+  "q": "Q1558796",
+  "name": "Gänsemarkt",
+  "lat": 53.555,
+  "lng": 9.98833,
+  "links": 6,
+  "desc": "square in Hamburg"
+ },
+ {
+  "q": "Q220267",
+  "name": "Zoological Museum Hamburg",
+  "lat": 53.56717,
+  "lng": 9.97818,
+  "links": 5,
+  "desc": "museum in Hamburg"
+ },
+ {
+  "q": "Q264222",
+  "name": "Hansa-Theater",
+  "lat": 53.55341,
+  "lng": 10.01175,
+  "links": 5,
+  "desc": "variety theatre in Hamburg, Germany"
+ },
+ {
+  "q": "Q1756884",
+  "name": "Neue Flora",
+  "lat": 53.5625,
+  "lng": 9.95028,
+  "links": 5,
+  "desc": "musical theater building in Altona, Hamburg, Germany"
+ },
+ {
+  "q": "Q1583703",
+  "name": "Hanseatic Trade Center",
+  "lat": 53.5425,
+  "lng": 9.98444,
+  "links": 5,
+  "desc": "office complex in Hamburg, Germany"
+ },
+ {
+  "q": "Q51916",
+  "name": "Ernst Deutsch Theater",
+  "lat": 53.56932,
+  "lng": 10.02628,
+  "links": 5,
+  "desc": "theatre and former cinema in Hamburg, Germany"
+ },
+ {
+  "q": "Q2411082",
+  "name": "The English Theatre of Hamburg",
+  "lat": 53.56931,
+  "lng": 10.02864,
+  "links": 5,
+  "desc": "theatre in Hamburg"
+ },
+ {
+  "q": "Q2358953",
+  "name": "Stuhlmannbrunnen",
+  "lat": 53.54985,
+  "lng": 9.93548,
+  "links": 5,
+  "desc": "fountain in Altona, Hamburg, Germany"
+ },
+ {
+  "q": "Q877252",
+  "name": "Grocers' Apartments",
+  "lat": 53.548,
+  "lng": 9.9802,
+  "links": 5,
+  "desc": "museum"
+ },
+ {
+  "q": "Q878694",
+  "name": "Schnitger organ of St. Jacobi Hamburg",
+  "lat": 53.55037,
+  "lng": 10.0003,
+  "links": 5,
+  "desc": "pipe organ in Hamburg, Germany"
+ },
+ {
+  "q": "Q878166",
+  "name": "Elbe 17",
+  "lat": 53.54167,
+  "lng": 9.96306,
+  "links": 5,
+  "desc": "dry dock in Germany, located in Hamburg"
+ },
+ {
+  "q": "Q884363",
+  "name": "St. Matthew's Church",
+  "lat": 53.58889,
+  "lng": 10.01056,
+  "links": 5,
+  "desc": "church"
+ },
+ {
+  "q": "Q1329956",
+  "name": "Alsterhaus",
+  "lat": 53.55313,
+  "lng": 9.99141,
+  "links": 5,
+  "desc": "Department store in Hamburg"
+ },
+ {
+  "q": "Q1339402",
+  "name": "Emporio (Hamburg)",
+  "lat": 53.55583,
+  "lng": 9.98333,
+  "links": 5,
+  "desc": "high-rise structure"
+ },
+ {
+  "q": "Q24886347",
+  "name": "Hans-Albers-Platz",
+  "lat": 53.54889,
+  "lng": 9.96083,
+  "links": 5,
+  "desc": "square in St. Pauli, Hamburg, Germany"
+ },
+ {
+  "q": "Q1573007",
+  "name": "Hamburger Flaktürme",
+  "lat": 53.5099,
+  "lng": 9.98979,
+  "links": 5,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q11946338",
+  "name": "Roßkanal",
+  "lat": 53.52158,
+  "lng": 9.9478,
+  "links": 5,
+  "desc": ""
+ },
+ {
+  "q": "Q14906769",
+  "name": "Hanse-Viertel",
+  "lat": 53.55335,
+  "lng": 9.98959,
+  "links": 5,
+  "desc": ""
+ },
+ {
+  "q": "Q1377140",
+  "name": "St. Prokop-Kirche (Hamburg-Stellingen)",
+  "lat": 53.5842,
+  "lng": 9.94693,
+  "links": 5,
+  "desc": ""
+ },
+ {
+  "q": "Q1229183",
+  "name": "Hamburger Hof",
+  "lat": 53.55383,
+  "lng": 9.99089,
+  "links": 5,
+  "desc": ""
+ }
+]
