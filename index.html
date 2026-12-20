@@ -319,6 +319,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .chip.crawlchip{background:var(--rosa);color:var(--ink)}
 .chip.crawlchip[aria-pressed="true"]{background:var(--ink);color:var(--rosa)}
 .chip.crawlchip svg{width:15px;height:15px}
+.resume{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--board);color:var(--board-ink);border-radius:4px;padding:8px 8px 8px 14px;font-size:.88rem}
+.resume[hidden]{display:none}
+.resume>span{flex:1 1 100%}
+@media(min-width:900px){.resume>span{flex:1 1 auto}}
+.resume button{min-height:40px;padding:0 14px;border-radius:3px;border:1.5px solid var(--board-line);background:none;color:var(--board-ink);font:800 .85rem Chivo,sans-serif;cursor:pointer}
+.resume button[data-r=go]{background:var(--rosa);border-color:var(--rosa);color:var(--ink)}
+@media(min-width:900px){.top .resume{flex-basis:100%}}
 @media(max-width:899px){.top .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.top .chips::-webkit-scrollbar{display:none}.top .chip{flex:none}}
 .crawlbtn{position:relative;width:40px;height:40px;border-radius:4px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .crawlbtn .ht{width:20px;height:20px}
@@ -612,6 +619,7 @@ footer .tdc{color:var(--ink);font-weight:700}
     <button class="chip" id="opennow" type="button" aria-pressed="false">Open now</button>
     <button class="chip" id="filters" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="n" id="fcount" hidden></span></button>
   </div>
+  <div class="resume" id="resume" role="status" hidden></div>
   <div class="status" id="status" aria-live="polite"></div>
 </div>
 
@@ -1787,7 +1795,7 @@ function renderCrawlFoot(){
    (OSRM steps from the same FOSSGIS router). Passing a sight, its card comes up. At the bar, I'm here
    checks you in; Next stop pulls up the next walk. A website can't guide by voice or with the screen
    locked, so Google Maps stays one tap away. */
-var walk=(function(){var w=plan.walk;return w&&typeof w==='object'&&typeof w.i==='number'&&Date.now()-(w.started||0)<12*3600e3?w:null})();
+var walk=(function(){var w=plan.walk;return w&&typeof w==='object'&&typeof w.i==='number'&&Date.now()-(w.started||0)<6*3600e3?w:null})();
 var STEPS={},STEP_WAIT={},wakeLock=null,walkFollow=true,walkIdx=0;
 function walkOn(){return!!(walk&&state.crawl)}
 function saveWalk(){plan.walk=walk;savePlan()}
@@ -1932,6 +1940,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 function startWalk(){
   /* the order is fixed from here on, so the next stop never changes under your feet */
   if(lastPlan&&lastPlan.rows.length)setOrder(lastPlan.rows.map(function(r){return r.v}));
+  pendingWalk=null;var rs=document.getElementById('resume');rs.hidden=true;rs.innerHTML='';
   walk={i:0,at:false,started:Date.now()};walkIdx=0;walkFollow=true;saveWalk();
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
@@ -2352,7 +2361,20 @@ async function refine(){
 }
 
 /* a crawl that was under way when the page closed picks up where it left off */
-if(walk&&Object.keys(state.picks).length>0){state.crawl=true;keepAwake();setTimeout(function(){locate(true)},300)}else if(walk){walk=null;saveWalk()}
+/* it never takes over the page by itself: a note offers to continue or end it */
+var pendingWalk=null;
+if(walk&&Object.keys(state.picks).length>0){pendingWalk=walk;walk=null;showResume()}else if(walk){walk=null;saveWalk()}
+function showResume(){
+  var el=document.getElementById('resume'),n=Object.keys(state.picks).length,i=Math.min(pendingWalk.i+1,n);
+  el.innerHTML='<span><b>Your crawl is under way.</b> Stop '+i+' of '+n+'.</span><button type="button" data-r="go">Continue</button><button type="button" data-r="end">End it</button>';
+  el.hidden=false;
+}
+document.getElementById('resume').addEventListener('click',function(e){
+  var b=e.target.closest('[data-r]');if(!b)return;
+  var el=document.getElementById('resume');el.hidden=true;el.innerHTML='';
+  if(b.getAttribute('data-r')==='go'&&pendingWalk){walk=pendingWalk;pendingWalk=null;state.crawl=true;keepAwake();renderList(true);setTimeout(function(){locate(true)},300)}
+  else{pendingWalk=null;walk=null;saveWalk()}
+});
 renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
