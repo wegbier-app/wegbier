@@ -452,6 +452,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .ch-s .nd b{font-size:.85rem;color:var(--board-ink)}
 .si{width:28px;height:28px;border-radius:50%;border:2px solid var(--rosa);background:#F6F1E8;color:var(--ink);display:grid;place-items:center;box-sizing:border-box}
 .si svg{width:14px;height:14px}
+.ch-long{margin-left:38px;border:1.5px solid var(--amber);background:rgba(217,138,43,.12);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.ch-long small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--amber-l)}
+.ch-long>span{font-size:.86rem;line-height:1.45;color:var(--board-ink)}
+.ch-long div{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ch-long a{min-height:40px;padding:0 12px;border-radius:3px;display:inline-flex;align-items:center;gap:6px;font:800 .82rem Chivo,sans-serif;text-decoration:none;border:1.5px solid var(--amber);color:var(--amber-l)}
+.ch-long a:first-child{background:var(--amber);color:var(--ink)}
+.ch-long a svg{width:13px;height:13px}
 .ch-o{margin-left:38px;border:1.5px dashed var(--rosa);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
 .ch-o small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--rosa)}
 .ch-o b{font-size:.95rem;font-weight:800}
@@ -858,7 +865,7 @@ info:{
 10:{r:'4.4 (4,680)',tel:'+49 30 55577606',web:'https://www.brlo.de/gastronomien/brlo-brwhouse',h:'Tue–Fri 17:00–00:00 · Sat 12:00–00:00 · Sun 12:00–22:00',st:'Fresh BRLO beer brewed on site.',fx:'Tastings in the show brewery, bookable online. Card payment only.',src:'brlo.de, Google Maps'},
 11:{r:'4.6 (1,838)',web:'https://mikkeller.com/locations/mikkeller-berlin',h:'Mon–Thu 17:00–00:00 · Fri–Sat 15:00–01:00 · Sun 15:00–23:00',st:'24 taps plus bottles and cans, with alcohol-free and gluten-free beers.',fx:'Tasters on request. Natural wines too.',src:'mikkeller.com, Google Maps, Untappd'},
 12:{r:'4.7 (667)',tel:'+49 151 71705128',web:'http://manifesttaproom.de/',h:'Mon–Thu 17:00–00:00 · Fri 17:00–02:00 · Sat 16:00–02:00 · Sun 16:00–00:00',st:'20+ taps of craft beer.',fx:'Cocktails and wine too. No reservations.',src:'manifesttaproom.de, Google Maps, Untappd'},
-13:{r:'4.6 (1,498)',tel:'+49 162 4931915',web:'https://eschenbraeu.de/',h:'',st:'Unfiltered house beers, seasonal specials tapped by the brewmaster, and a cider.',fx:'Beer garden, own whisky and spirits. Reservations online, none on tapping days.',src:'eschenbraeu.de, Google Maps'},
+13:{r:'4.6 (1,498)',tel:'+49 162 4931915',web:'https://eschenbraeu.de/',h:'Mon 16:00–23:00 · Tue–Wed 16:00–00:00 · Thu–Sat 16:00–01:00 · Sun 16:00–23:00',st:'Unfiltered house beers, seasonal specials tapped by the brewmaster, and a cider.',fx:'Beer garden, own whisky and spirits. Reservations online, none on tapping days.',src:'eschenbraeu.de, Google Maps, top10berlin.de'},
 14:{r:'4.7 (1,369)',h:'Tue–Thu 18:00–00:00 · Fri–Sat 18:00–01:00 · Sun 18:00–23:30',st:'Craft beer from Italian breweries.',fx:'',src:'Google Maps, Untappd'}
 },
 unt:{1:'biererei-bar-and-vintage-cellar/7387415',8:'strassenbrau/3945153',11:'mikkeller-berlin/6014330',12:'manifest-taproom/10213456'},
@@ -943,7 +950,6 @@ V(17,'Missa Bar','bar','Carrer Jesús, 16','Gràcia',11,30,41.4045,2.1575,'Gràc
 V(18,'Nemesis Craft Brewery','bar','Galileu, 97','Sants / Les Corts',10,100,41.3800,2.1330,'Craft beer bar in the Sants area with 10 taps and 100 bottles.'),
 V(19,'Noumades','bar','Casp, 55','Eixample Dreta',14,50,41.3915,2.1735,'Bar-restaurant on Carrer de Casp, close to Passeig de Sant Joan.'),
 V(20,'Wawel Restobar','bar','Carrer de Sicília, 330','Sagrada Família',8,50,41.4000,2.1780,'Resto-bar near the Sagrada Família, so handy after a visit.'),
-V(21,'Brew Pub Le Sec','brewpub','Margarit, 52 local 2','Poble-sec',8,50,41.3745,2.1640,'Brewpub on Carrer de Margarit. The legendary Cerveseria Jazz (since 1992, Margarit 43) is nearby.','','Hop Culture'),
 V(22,'Garage Beer Co Universitat','brewpub','Carrer del Consell de Cent, 261','Eixample Esquerra',12,20,41.3885,2.1610,'Garage’s original brewpub, opened in 2015 next to Plaça Universitat and still used for mixed-fermentation beers. Founded by Italian brewer Alberto Zamborlin and Briton James Welsh. In 2017 a €500,000 crowdfunding round (the biggest in Spanish brewing) paid for the main brewery in Sant Andreu. Hours on its site: Mon–Thu 17:00–24:00, Fri 17:00–03:00, Sat 16:00–03:00. Check before going.','','garagebeer.co, Good Beer Hunting'),
 V(23,'La Cervesera Artesana','brewpub','Carrer de Sant Agustí, 14','Gràcia',17,100,41.4040,2.1555,'Brewpub with the brass kettles in view, brick walls and Catalan tapas.','','Airbnb listing'),
 V(24,'La Sitgetana x Orient Street Brewery','brewpub','Carrer Parlament, 45','Sant Antoni',8,60,41.3768,2.1625,'A collaboration venue between La Sitgetana (Sitges, founded 2014) and Orient Street Brewery, on Sant Antoni’s Carrer Parlament, a street known for its bars.'),
@@ -958,8 +964,7 @@ V(33,'Belgasonline.com','shop','Rocafort, 9','Sant Antoni',0,700,41.3745,2.1560,
 V(34,'Espiga Craft Beer Shop – Rosses i Torrades','shop','Consell de Cent, 192','Eixample Esquerra',3,200,41.3875,2.1575,'One of two Espiga shops on the map (see also #35).'),
 V(35,'Espiga Craft Beer Shop – Sagrada Família','shop','Provença, 365','Eixample Dreta',4,100,41.3985,2.1660,'The second Espiga shop, with 4 taps and 100 labels.'),
 V(36,'Lambicus Shop','shop','Rocafort, 9','Sant Antoni',0,600,41.3746,2.1562,'The shop side of Lambicus Bar (#16), with 600 labels. It shares a door with Belgasonline (#33).'),
-V(37,'Okasional Beer','shop','Carrer Casanova, 11','Eixample Esquerra',6,300,41.3850,2.1600,'Shop in the central Eixample with 300 labels and six taps listed.'),
-V(38,'Sol de Gràcia','shop','Xiquets de Valls, 9','Gràcia',3,1200,41.4030,2.1565,'The deepest cellar on the map, at 1,200 bottles.')
+V(37,'Okasional Beer','shop','Carrer Casanova, 11','Eixample Esquerra',6,300,41.3850,2.1600,'Shop in the central Eixample with 300 labels and six taps listed.')
 ];
 
 
@@ -972,8 +977,8 @@ VENUES.forEach(function(v){var i=INFO[v.n]||{};Object.keys(i).forEach(function(k
 /* Display numbers: 1, 2, 3… by straight-line distance from the city's zero point (CITY.zero). v.n stays the stable id for the crawl cookie, links and storage. */
 (function(){var z=CITY.zero;function dd(v){var a=(v.lat-z[0])*111.32,b=(v.lng-z[1])*111.32*Math.cos(z[0]*Math.PI/180);return a*a+b*b}VENUES.slice().sort(function(a,b){return dd(a)-dd(b)||a.n-b.n}).forEach(function(v,i){v.num=i+1})})();
 
-/* Places Google shows as permanently closed were removed (#7, #25). Temporarily closed ones stay, with a warning. */
-var TEMP_CLOSED={21:1,38:1};
+/* Places Google shows as permanently closed were removed (#7, #25), and so were the temporarily closed ones (#21, #38, Dec 2026). */
+var TEMP_CLOSED={};
 
 /* Beer brewed by the place itself (brewpubs, taprooms, breweries, brewery-run bars). */
 var HOUSE={1:'Barna Brew',2:'Cerveses Pardes',11:'Espiga',21:'their own beer',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery',29:'Galactic Bear',30:'La Cervesera del Poblenou',34:'Espiga',35:'Espiga'};
@@ -1583,6 +1588,15 @@ function gmapsLeg(l){
   if(l.sights.length)u+='&waypoints='+l.sights.map(function(s){return s.lat+','+s.lng}).join('%7C');
   return u;
 }
+/* a walk this long is better done on wheels: offer transit and bike for this one leg */
+var LONG_WALK_KM=2.5;
+function gmapsMode(l,m){return'https://www.google.com/maps/dir/?api=1&origin='+l.a.lat+','+l.a.lng+'&destination='+l.b.lat+','+l.b.lng+'&travelmode='+m}
+function longHtml(l){
+  if(plan.mode==='bike'||!(l.km>LONG_WALK_KM))return'';
+  var bike=Math.max(5,Math.round(l.km*4));
+  return'<div class="ch-long"><small>LONG WALK · '+durTxt(l.min)+'</small><span>Save your legs for the next pour. Faster by bike or transit.</span>'
+    +'<div><a href="'+gmapsMode(l,'transit')+'" target="_blank" rel="noopener">Transit '+OUT_SVG+'</a><a href="'+gmapsMode(l,'bicycling')+'" target="_blank" rel="noopener">Bike · about '+bike+' min '+OUT_SVG+'</a></div></div>';
+}
 function stopHtml(r,i,n,inBest,end){
   var v=r.v,c=CATS[v.cat],st=r.st,until=st.s==='open'?r.arr+st.left:null;
   var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
@@ -1607,7 +1621,7 @@ function legHtml(l){
   var walk=plan.mode==='bike'?'THE RIDE':'THE WALK';
   var sub=l.sights.length?'+'+l.extra+' MIN FOR '+NUMW[l.sights.length].toUpperCase()+(l.sights.length===1?' SIGHT':' SIGHTS'):(l.direct&&l.hasSights?'THE SHORTEST WAY':'');
   var h='<div class="chap"><div class="ch-h"><span><b>'+walk+' · '+fmtKm(l.km).toUpperCase()+' · '+durTxt(l.min)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'
-    +'<a href="'+gmapsLeg(l)+'" target="_blank" rel="noopener">Directions '+OUT_SVG+'</a></div>';
+    +'<a href="'+gmapsLeg(l)+'" target="_blank" rel="noopener">Directions '+OUT_SVG+'</a></div>'+longHtml(l);
   l.sights.forEach(function(s){h+='<div class="ch-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(s.name)+'</b><span>'+esc(s.line)+'</span>'
     +((l.near&&l.near[s.id])||[]).map(function(n){return'<span class="nd"><small>RIGHT NEXT DOOR</small><b>'+esc(n.name)+'</b> '+esc(n.line)+'</span>'}).join('')+'</span></div>'});
   l.offers.forEach(function(o){h+='<div class="ch-o"><small>WORTH THE DETOUR · +'+o.ex+' MIN</small><b>'+esc(o.s.name)+'</b><span>'+esc(o.s.line)+'</span><button type="button" data-add="'+l.key+'" data-sight="'+o.s.id+'">+ Add to the walk</button></div>'});
@@ -1855,10 +1869,10 @@ document.getElementById('picks').addEventListener('click',function(e){
 });
 document.getElementById('list').addEventListener('click',function(e){
   if(!state.crawl)return;
-  var b=e.target.closest('[data-direct],[data-add],[data-stay],.grip,.ch-h a');
+  var b=e.target.closest('[data-direct],[data-add],[data-stay],.grip,.ch-h a,.ch-long a');
   if(!b)return;
   e.stopPropagation();
-  if(b.matches('.ch-h a'))return;
+  if(b.matches('.ch-h a,.ch-long a'))return;
   if(b.dataset.direct){var k=b.dataset.direct;if(plan.direct[k])delete plan.direct[k];else plan.direct[k]=1}
   else if(b.dataset.add){var ak=b.dataset.add,al=addedOf(ak);if(al.indexOf(b.dataset.sight)<0)al.push(b.dataset.sight);plan.add[ak]=al;delete plan.direct[ak]}
   else if(b.dataset.stay){var n=b.dataset.stay,o=[30,45,60,90],c=plan.stays[n]||plan.stay;plan.stays[n]=o[(o.indexOf(c)+1)%o.length]}
