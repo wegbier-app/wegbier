@@ -433,6 +433,16 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .picks .cr-best{width:100%;margin-top:8px;min-height:48px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 .95rem Chivo,sans-serif;cursor:pointer}
 .picks .cr-best.done{background:#3A3735;color:var(--board-ink);cursor:default}
 .cr-alert{margin-top:12px;border:1.5px solid var(--rosa);border-radius:4px;padding:10px 12px;font-size:.88rem;line-height:1.45}
+.howto{border:1px solid var(--board-line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.howto>small{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;color:var(--rosa)}
+.howto>b{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;color:var(--board-ink)}
+.howto ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.howto li{display:grid;grid-template-columns:30px 1fr;gap:8px}
+.howto li>span{font-family:var(--mono);font-weight:700;color:var(--rosa)}
+.howto li p{margin:0;font-size:.9rem;line-height:1.45;color:var(--board-muted)}
+.howto li p b{color:var(--board-ink)}
+.howto em{font-style:normal;font-weight:800;color:var(--board-ink)}
+.howto-t{margin:4px 0 0;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--board-muted)}
 .cr-sum{margin:8px 0 2px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--board-muted)}
 .cstop{grid-template-columns:34px minmax(0,1fr) 44px!important;padding:12px 0!important;touch-action:pan-y}
 .cstop>.num{grid-column:1;grid-row:1/7}
@@ -1457,7 +1467,7 @@ function renderPicks(){
   document.querySelector('.panel').classList.toggle('crawling',state.crawl);
   if(!state.crawl){el.className='picks';el.innerHTML='';ft.innerHTML='';return}
   el.className='picks show';
-  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop. Add another and we’ll plan the walk between them.':(n<=7?NUMW[n].charAt(0).toUpperCase()+NUMW[n].slice(1):n)+' stops, timed against their hours'+(SIGHTS.length?', with the sights on the way':'')+'. Drag the dots to change the order.'):'Tap the heart on any place to start your route.')+'</p><div id="crplan"></div>';
+  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop. Add another and we’ll plan the walk between them.':(n<=7?NUMW[n].charAt(0).toUpperCase()+NUMW[n].slice(1):n)+' stops, timed against their hours'+(SIGHTS.length?', with the sights on the way':'')+'. Drag the dots to change the order.'):'A beer walk, planned for you, from the first pour to the last.')+'</p><div id="crplan"></div>';
 }
 
 /* Walking-tour sights for Düsseldorf: picked from Wikidata by tools/sights.py (see data/), text in our own words */
@@ -1730,13 +1740,19 @@ function legHtml(l){
   else if(l.direct&&l.hasSights)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">Walk past the sights</button>';
   return h+'</div>';
 }
+/* empty crawl: what it does, in three steps */
+var HOWTO='<div class="howto"><small>HOW MY CRAWL WORKS</small><b>Your beer walk, planned.</b><ol>'
+  +'<li><span>01</span><p><b>Pick your stops.</b> Open any place and tap <em>Add to my crawl</em>. Two stops make a route.</p></li>'
+  +'<li><span>02</span><p><b>We plan the evening.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.</p></li>'
+  +'<li><span>03</span><p><b>Walk it.</b> Tap <em>Start the crawl</em> and we guide you turn by turn, from one pour to the next.</p></li>'
+  +'</ol><p class="howto-t">Taste, don’t chase. Saved on this device, no sign-up.</p></div>';
 function renderCrawl(a,list){
   var stops=crawlStops(a);
   var p=planOf(stops,false);lastPlan=p;
   var best=bestOrder(stops),inBest=stops.length<2||scoreOf(planOf(stops,true))<=scoreOf(planOf(best,true))+0.01;lastBest=best;
   drawRoute(p);renderLegend();
   stops.forEach(function(v,i){markers[v.n].setIcon(L.divIcon({className:'pin'+(p.rows[i].st.s==='open'||p.rows[i].st.s==='unknown'?'':' off'),html:'<span>'+(i+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]}))});
-  if(!stops.length){list.innerHTML='<div class="empty">Nothing saved yet. Open a place and tap Add to my crawl. Two stops make a route.</div>';renderPlanBar(null,true);return}
+  if(!stops.length){list.innerHTML=HOWTO;renderPlanBar(null,true);return}
   var kmT=0,minT=0,nS=0;p.legs.forEach(function(l){kmT+=l.km;minT+=l.min;nS+=l.sights.length;Object.keys(l.near||{}).forEach(function(k){nS+=l.near[k].length})});
   var sum=stops.length>1?fmtKm(kmT).toUpperCase()+' · '+durTxt(minT)+(plan.mode==='bike'?' BY BIKE':' ON FOOT')+(nS?' · '+nS+(nS===1?' SIGHT':' SIGHTS'):'')+' · OUT BY '+hm(p.end):'OUT BY '+hm(p.end);
   var h='<p class="cr-sum">'+sum+'</p>';
