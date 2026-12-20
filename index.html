@@ -232,6 +232,8 @@ header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-
 .tr-card p:last-child{margin:0}
 .tr-n{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--amber);color:var(--ink);border:2px solid #F6F1E8;font:700 11px/1 var(--mono)}
 .tr-n.off{background:#A59D94;color:#fff}
+.item.tr-item .meta,.item.tr-item .foot{grid-column:2}
+.item.tr-item .star{grid-column:3;grid-row:2/4;align-self:center;margin:0}
 .legend i.tr{background:transparent;border:2px solid var(--rosa);width:7px;height:7px}
 .trad{margin-top:18px;padding-top:2px}
 .tr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);flex-wrap:nowrap}
@@ -1233,7 +1235,7 @@ state.picks=readPicks();
 
 function mkIcon(v,sel){
   var c=CATS[v.cat],off=state.open?false:openState(v).state!=='open';
-  return L.divIcon({className:'pin'+(sel?' sel':'')+(off?' off':''),html:'<span>'+v.num+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
+  return L.divIcon({className:'pin'+(v.cat==='trad'&&TRAD&&TRAD.numbered?' t r':'')+(sel?' sel':'')+(off?' off':''),html:'<span>'+v.num+'</span>',iconSize:[28,28],iconAnchor:[14,14]});
 }
 function directions(v){
   var dest=v.flag.indexOf('addr')>-1?v.name+', '+CITY.name:v.name+', '+v.addr+', '+CITY.name;
@@ -1277,6 +1279,13 @@ function renderTrad(){
     +(TRAD.numbered?(state.trad?'<div class="tr-card"><h3>'+esc(TRAD.card.title)+'</h3>'+TRAD.card.text.map(function(x){return'<p>'+esc(x)+'</p>'}).join('')+'</div>':''):'<p class="tr-note">'+esc(TRAD.intro)+'</p>')
     +((TRAD.numbered&&!state.trad)?'':TRAD.list.map(function(t,i){var o=openState(t);
       var on=!!state.picks[t.vn];
+      if(TRAD.numbered){var v=BYN[t.vn],right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(String(v.r).split(' ')[0]):'');
+        return '<div class="item tr-item" role="button" tabindex="0" data-t="'+i+'" aria-label="'+esc(t.name)+'">'
+          +'<span class="num" aria-hidden="true">'+v.num+'</span>'
+          +'<div class="nm"><b>'+esc(t.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
+          +'<div class="meta">'+esc(TRAD.one)+' · '+esc(t.hood)+'</div>'
+          +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
+          +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(t.name)+' from':'Add '+esc(t.name)+' to')+' my crawl">'+(on?HEART_FILL:HEART)+'</button></div>'}
       return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'">'+(TRAD.numbered?'<i class="tr-n'+(o.state==='open'?'':' off')+'">'+BYN[t.vn].num+'</i>':'<i class="tr-dot'+(o.state==='open'?'':' off')+'"></i>')+'<b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span>'
         +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(t.name)+' from':'Add '+esc(t.name)+' to')+' my crawl">'+(on?HEART_FILL:HEART)+'</button></div>'}).join(''));
   renderLegend();
@@ -1290,8 +1299,8 @@ function tradGo(i){
   openSheet(t.vn,true);
 }
 document.getElementById('trad').addEventListener('change',function(e){if(e.target.id==='trsw'){state.trad=e.target.checked;renderTrad();if(state.trad)fitCity()}});
-document.getElementById('trad').addEventListener('click',function(e){var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}var r=e.target.closest('.tr-row');if(r)tradGo(+r.dataset.t)});
-document.getElementById('trad').addEventListener('keydown',function(e){var r=e.target.closest('.tr-row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tradGo(+r.dataset.t)}});
+document.getElementById('trad').addEventListener('click',function(e){var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}var r=e.target.closest('.tr-row,.tr-item');if(r)tradGo(+r.dataset.t)});
+document.getElementById('trad').addEventListener('keydown',function(e){var r=e.target.closest('.tr-row,.tr-item');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tradGo(+r.dataset.t)}});
 
 /* ---------- filtering ---------- */
 function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(state.food?1:0)+(state.top?1:0)+(state.award?1:0)}
