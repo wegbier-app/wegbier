@@ -28,7 +28,8 @@ Notes
 - Düsseldorf: tap the city name at the top, or open https://wegbier-app.github.io/wegbier/?city=dus
   6 craft beer places (Altbier houses left out on purpose). The app remembers the last city.
 - Köln: https://wegbier-app.github.io/wegbier/?city=koe
-  11 places: 7 craft beer bars and shops plus 4 pitstops (shops and kiosks to grab beer on the way). Traditional Kölsch houses left out on purpose.
+  11 places: 7 craft beer bars and shops plus 4 pitstops (shops and kiosks to grab beer on the way).
+  "Local breweries" (switch under the list, off by default): 9 traditional Kölsch houses with an info card "Kölsch Tradition". They get rose pins with numbers after the craft places (12 to 20, by distance from the Dom), have their own page and can be added to My crawl.
 - 36 places (bars, brewpubs, taprooms, breweries, bottle shops). Places Google
   shows as permanently closed were removed; temporarily closed ones show a warning.
 - Images: our own illustration per type of place, our own photos where we have them.
