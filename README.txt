@@ -47,3 +47,18 @@ Berlin (ber): 14 places, zero point Brandenburger Tor. Thu/Fri hours for Bierere
 Traditional houses (Köln: Kölsch, Düsseldorf: Altbier; intro dates: top-fermented in Cologne since 1603, Kölsch named 1918, Schumacher since 1838, per Wikipedia and schumacher-alt.de): shown as "Local breweries" in their own section below the craft list, with a "Local breweries" switch (on by default) and an info card (Kölsch Tradition / Altbier Tradition). Düsseldorf also lists the Fortuna-Büdchen kiosk there, labelled "Kiosk": not a brewery, but a locals' favourite. They are numbered after the craft places and can be added to My crawl. Pins are rounded squares with the same white edge as the craft pins; orange open, grey closed. Data in trad:{} of each city block; hours from Google Maps (Dec 2026). Where Google only showed Christmas hours for Thu/Fri, the usual weekday pattern was used.
 
 Hamburg (?city=ham): 13 places, zero point Rathaus. The four Ratsherrn houses (Altes Mädchen, the brewery store, Bar Mühlenkamp, Stehausschank Grindel) show each other under Related. Astra St. Pauli is in (own beers, Carlsberg brand). Left out: BrewDog St. Pauli, Omnipollos, Alles Elbe and circle8 (closed), Beercules (Chiemseer Hell only), Drafthouse (night bar), Norderstedt places, Kehrwieder (factory sales only), the traditional Brauhäuser (Gröninger, Joh. Albrecht, Blockbräu). Landgang filed for insolvency in March 2026 and kept brewing; the page says to check. Where Google only showed Christmas hours for Thu–Sat, hours come from the places' sites or Hamburg Tourism. Sights: tools/sights.py with a 5 km radius around the Rathaus, plus hand-picked extras in data/sights-ham-extra.json (Speicherstadt, Reeperbahn, Miniatur Wunderland, HafenCity, Old Elbe Tunnel, Jungfernstieg, Fischauktionshalle).
+
+Sharing, feedback, install, stats (Dec 2026)
+- Links: ?city=koe&place=7 opens that place page (the address bar follows the open place);
+  ?city=koe&crawl=7.3 opens that crawl in that order. The crawl's Share button and the Share button
+  on each place page send these links. If the person already has a different crawl in that city,
+  a note asks before replacing it.
+- Link previews (WhatsApp etc.) use img/og.jpg and the og: tags in the head.
+- Feedback: set FEEDBACK_URL in index.html to the Tally form. Each place page then shows
+  "Something wrong here?" and the footer shows "Suggest it". The link fills hidden fields
+  kind (correction or suggestion), city and place. Empty FEEDBACK_URL hides both.
+- Install and offline: manifest.webmanifest and sw.js. The page loads from the network first
+  and falls back to the last copy; images, libraries and the map tiles you have seen are cached.
+  Routing, geocoding and Wikidata still need a connection. Bump V in sw.js when a cached file changes name.
+- Stats: set GOATCOUNTER in index.html to the GoatCounter code. It counts one visit per city
+  (/koe, /ber…) and the events crawl-start, share-crawl, share-place, feedback and suggest. No cookies.
