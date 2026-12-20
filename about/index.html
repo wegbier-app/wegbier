@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wegbier</title>
-<meta name="claude:search" content="Homepage for Wegbier, a hand-picked craft beer map with walking routes for several European cities. Visitors and locals learn how the app works, pick a city and open the map; bar owners use a contact form to send updates and photos. Warm cream and dark board colours with amber accents, a looping video hero and an English and German switch.">
+<meta name="claude:search" content="Homepage for Wegbier, a hand-picked craft beer map with walking routes for several European cities. Visitors and locals learn how the app works, pick a city and open the map; bar owners use an embedded form to send updates and photos. Warm cream and dark board colours with amber accents, a looping video hero and an English and German switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -144,7 +144,8 @@ nav .links a{text-decoration:none}
 .bars .intro ul{margin:0;padding:0;list-style:none}
 .bars .intro li{padding:10px 0;border-bottom:1px solid var(--line)}
 .bars .mail{font:500 14px var(--mono);margin-top:20px}
-form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tally{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 20px}
+.tally iframe{display:block;width:100%;border:0}
 .f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
 label,.lg{font-weight:700;font-size:15px}
 .req{color:var(--amber)}
@@ -165,7 +166,7 @@ fieldset{border:0;padding:0;margin:0}
 .ok{grid-column:1/-1;background:#E8A24A22;border-left:4px solid var(--amber);padding:12px 14px;border-radius:0}
 .cons{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400}
 .cons input{accent-color:var(--amber);width:20px;height:20px;margin-top:2px;flex:none}
-@media(max-width:860px){.bars .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+@media(max-width:860px){.bars .wrap{grid-template-columns:1fr}}
 </style>
 <section class="bars" id="bars"><div class="wrap">
 <div class="intro">
@@ -180,27 +181,12 @@ fieldset{border:0;padding:0;margin:0}
 <p class="mail"><span data-i="orMail">Or write to</span> <a href="mailto:app.wegbier@gmail.com">app.wegbier@gmail.com</a></p>
 </div>
 
-<form id="form" action="https://formsubmit.co/app.wegbier@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-<input type="hidden" name="_subject" value="Wegbier: new message from a bar">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://wegbier-app.github.io/wegbier/about/?sent=1#bars">
-<div class="f"><label for="venue"><span data-i="lVenue">Name of your place</span> <span class="req">*</span></label><input type="text" id="venue" name="venue" required autocomplete="organization"></div>
-<div class="f"><label for="city"><span data-i="lCity">City</span> <span class="req">*</span></label><select id="city" name="city" required></select></div>
-<div class="f w"><label for="addr" data-i="lAddr">Address</label><input type="text" id="addr" name="address" autocomplete="street-address"></div>
-<div class="f"><label for="pname"><span data-i="lName">Your name</span> <span class="req">*</span></label><input type="text" id="pname" name="name" required autocomplete="name"></div>
-<div class="f"><label for="role" data-i="lRole">Your role</label><select id="role" name="role"></select></div>
-<div class="f"><label for="pmail"><span data-i="lMail">Email</span> <span class="req">*</span></label><input type="email" id="pmail" name="email" required autocomplete="email"></div>
-<div class="f"><label for="web" data-i="lWeb">Website or Instagram</label><input type="text" id="web" name="website" inputmode="url"></div>
-<fieldset class="f w"><legend class="lg" data-i="lWhat">What would you like to update?</legend><div class="chips" id="what"></div></fieldset>
-<div class="f w"><label for="msg"><span data-i="lMsg">Your message</span> <span class="req">*</span></label><textarea id="msg" name="message" required></textarea></div>
-<div class="f w"><span class="lg" data-i="lPhotos">Photos</span>
-<label class="drop" id="drop" for="photos"><span data-i="dropT">Drop photos here or choose them. JPG or PNG, up to 10 MB in total.</span><input type="file" id="photos" name="attachment" accept="image/jpeg,image/png,image/webp" multiple></label>
-<div class="thumbs" id="thumbs"></div><div class="err" id="photoErr" aria-live="polite"></div></div>
-<label class="cons f w"><input type="checkbox" id="consent" name="consent" value="yes" required><span data-i="cons">I run or work at this place, I hold the rights to the photos, and Wegbier may show them in the app.</span></label>
-<div class="err f w" id="formErr" aria-live="polite"></div>
-<div class="f w"><button class="btn a" type="submit" data-i="send">Send to Wegbier</button></div>
-<div class="ok" id="okMsg" hidden aria-live="polite"></div>
-</form>
+<div class="tally">
+<iframe data-tally-src="https://tally.so/embed/PREoPd?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Wegbier for bars"></iframe>
+<p class="hint"><span data-i="formAlt">Form not showing?</span> <a href="https://tally.so/r/PREoPd" data-i="formOpen">Open it in a new tab</a></p>
+</div>
+<script async src="https://tally.so/widgets/embed.js"></script>
+<script>setTimeout(function(){document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function(f){f.src=f.dataset.tallySrc})},2500)</script>
 </div></section>
 
 <style>
@@ -222,8 +208,8 @@ footer .r{margin-left:auto;font-family:var(--mono);font-size:13px}
 const APP='https://wegbier-app.github.io/wegbier/';
 const CITIES=[['bcn','Barcelona',34],['ber','Berlin',14],['ham','Hamburg',13],['koe','Köln',11],['dus','Düsseldorf',6],['dui','Duisburg',2]];
 const T={
-en:{navHow:'How it works',navCities:'Cities',navBars:'For bars',heroP:'A new way to explore the city, one stop at a time.',w1b:'For visitors',w1s:'New in town? Find the good beer fast and see the city on the way.',w2b:'For locals',w2s:'Know your city? Discover the bars and kiosks you have walked past for years.',heroOpen:'Open the map',heroBars:'Run a bar? Get in touch',noun:'NOUN · GERMAN',dOrig:'ORIGIN',way:'way',beer:'beer',dLit:'LIT.',lit:'A beer to take on the way.',dOurs:'OURS',ours:'A new way to explore the city, one stop at a time.',say:"Hand-picked craft beer, the city's own brewing tradition and the streets in between. <span>Taste, don't chase.</span>",howH:'Pick, plan, walk.',s1h:'Pick your stops',s1p:'Browse a hand-checked map of craft beer bars, taprooms, brewpubs and bottle shops. Tap the heart on the ones you like.',s2h:'Get your route',s2p:'My crawl puts your stops in a sensible order, with walking times, arrival times and a warning when a place will be closed.',s3h:'See the city on the way',s3p:'Historic sites along the route come with a short story, like a free walking tour where every stop has a beer.',f1b:'Checked by hand',f1s:'Opening hours, ratings, taps and a short summary for every place.',f2b:'Open now',f2s:'See at a glance which places are open, and until when.',f3b:'Brewhouses and kiosks',f3s:'Traditional brewhouses and cult kiosks the locals love.',f4b:'Near me',f4s:'Sort by distance and head to the closest good beer.',citiesH:'Six cities and counting.',citiesP:'Open a city and start walking.',places:'places',barsH:'Run a bar? Tell us more.',barsP:'Every place on Wegbier is checked by hand. If you run a bar, taproom, brewery or shop, help us keep your page right and make it look good.',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',lVenue:'Name of your place',lCity:'City',lAddr:'Address',lName:'Your name',lRole:'Your role',lMail:'Email',lWeb:'Website or Instagram',lWhat:'What would you like to update?',lMsg:'Your message',lPhotos:'Photos',dropT:'Drop photos here or choose them. JPG or PNG, up to 10 MB in total.',cons:'I run or work at this place, I hold the rights to the photos, and Wegbier may show them in the app.',send:'Send to Wegbier',foot:"Taste, don't chase. Please drink responsibly.",choose:'Choose…',other:'Other city',roles:['Owner','Manager','Staff','Brewer','Other'],what:['Opening hours','Beer and taps','Food','Events','Photos','Something else'],eReq:'Please fill in the fields marked with *.',eMail:'Please enter a valid email address.',eCons:'Please confirm the last box.',eSize:'Your photos add up to {mb} MB. Please keep them under 10 MB in total.',eType:'Only JPG, PNG or WebP images, please.',okPrev:'Preview: in this preview nothing is sent. On the live site this message goes to app.wegbier@gmail.com.',okSent:'Thank you! Your message is on its way to us.',sending:'Sending…'},
-de:{navHow:"So geht's",navCities:'Städte',navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.',w1b:'Für Gäste',w1s:'Neu in der Stadt? Finde schnell gutes Bier und sieh unterwegs die Stadt.',w2b:'Für Einheimische',w2s:'Du kennst deine Stadt? Entdecke die Bars und Kioske, an denen du seit Jahren vorbeiläufst.',heroOpen:'Zur Karte',heroBars:'Du hast eine Bar? Schreib uns',noun:'SUBSTANTIV · DEUTSCH',dOrig:'HERKUNFT',way:'Weg',beer:'Bier',dLit:'WÖRTL.',lit:'Ein Bier für unterwegs.',dOurs:'UNSERS',ours:'Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.',say:'Handverlesenes Craft Beer, die Brautradition der Stadt und die Straßen dazwischen. <span>Genießen statt jagen.</span>',howH:'Aussuchen, planen, loslaufen.',s1h:'Stopps aussuchen',s1p:'Stöbere auf einer von Hand geprüften Karte mit Craft-Beer-Bars, Taprooms, Brewpubs und Bottle Shops. Tipp aufs Herz bei denen, die dir gefallen.',s2h:'Route bekommen',s2p:'My crawl bringt deine Stopps in eine sinnvolle Reihenfolge, mit Gehzeiten, Ankunftszeiten und einem Hinweis, wenn ein Ort geschlossen hat.',s3h:'Unterwegs die Stadt sehen',s3p:'Sehenswürdigkeiten entlang der Route kommen mit einer kurzen Geschichte, wie eine Free Walking Tour, bei der jeder Stopp ein Bier hat.',f1b:'Von Hand geprüft',f1s:'Öffnungszeiten, Bewertungen, Zapfhähne und eine kurze Beschreibung für jeden Ort.',f2b:'Jetzt geöffnet',f2s:'Sieh auf einen Blick, was offen hat und bis wann.',f3b:'Brauhäuser und Kioske',f3s:'Traditionelle Brauhäuser und Kult-Kioske, die Einheimische lieben.',f4b:'In der Nähe',f4s:'Nach Entfernung sortieren und zum nächsten guten Bier.',citiesH:'Sechs Städte, mehr kommen.',citiesP:'Stadt öffnen und loslaufen.',places:'Orte',barsH:'Du hast eine Bar? Erzähl uns mehr.',barsP:'Jeder Ort auf Wegbier ist von Hand geprüft. Wenn du eine Bar, einen Taproom, eine Brauerei oder einen Laden betreibst, hilf uns, deine Seite aktuell und schön zu halten.',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',lVenue:'Name deines Ladens',lCity:'Stadt',lAddr:'Adresse',lName:'Dein Name',lRole:'Deine Rolle',lMail:'E-Mail',lWeb:'Website oder Instagram',lWhat:'Was möchtest du aktualisieren?',lMsg:'Deine Nachricht',lPhotos:'Fotos',dropT:'Fotos hierher ziehen oder auswählen. JPG oder PNG, insgesamt bis 10 MB.',cons:'Ich betreibe diesen Ort oder arbeite dort, ich habe die Rechte an den Fotos, und Wegbier darf sie in der App zeigen.',send:'An Wegbier senden',foot:'Genießen statt jagen. Bitte trink verantwortungsvoll.',choose:'Auswählen…',other:'Andere Stadt',roles:['Inhaber:in','Geschäftsführung','Team','Brauer:in','Andere'],what:['Öffnungszeiten','Bier und Zapfhähne','Essen','Events','Fotos','Etwas anderes'],eReq:'Bitte fülle die mit * markierten Felder aus.',eMail:'Bitte gib eine gültige E-Mail-Adresse ein.',eCons:'Bitte bestätige das letzte Kästchen.',eSize:'Deine Fotos haben zusammen {mb} MB. Bitte bleib insgesamt unter 10 MB.',eType:'Bitte nur Bilder als JPG, PNG oder WebP.',okPrev:'Vorschau: Hier wird nichts gesendet. Auf der Live-Seite geht diese Nachricht an app.wegbier@gmail.com.',okSent:'Danke! Deine Nachricht ist bei uns unterwegs.',sending:'Wird gesendet…'}
+en:{navHow:'How it works',navCities:'Cities',navBars:'For bars',heroP:'A new way to explore the city, one stop at a time.',w1b:'For visitors',w1s:'New in town? Find the good beer fast and see the city on the way.',w2b:'For locals',w2s:'Know your city? Discover the bars and kiosks you have walked past for years.',heroOpen:'Open the map',heroBars:'Run a bar? Get in touch',noun:'NOUN · GERMAN',dOrig:'ORIGIN',way:'way',beer:'beer',dLit:'LIT.',lit:'A beer to take on the way.',dOurs:'OURS',ours:'A new way to explore the city, one stop at a time.',say:"Hand-picked craft beer, the city's own brewing tradition and the streets in between. <span>Taste, don't chase.</span>",howH:'Pick, plan, walk.',s1h:'Pick your stops',s1p:'Browse a hand-checked map of craft beer bars, taprooms, brewpubs and bottle shops. Tap the heart on the ones you like.',s2h:'Get your route',s2p:'My crawl puts your stops in a sensible order, with walking times, arrival times and a warning when a place will be closed.',s3h:'See the city on the way',s3p:'Historic sites along the route come with a short story, like a free walking tour where every stop has a beer.',f1b:'Checked by hand',f1s:'Opening hours, ratings, taps and a short summary for every place.',f2b:'Open now',f2s:'See at a glance which places are open, and until when.',f3b:'Brewhouses and kiosks',f3s:'Traditional brewhouses and cult kiosks the locals love.',f4b:'Near me',f4s:'Sort by distance and head to the closest good beer.',citiesH:'Six cities and counting.',citiesP:'Open a city and start walking.',places:'places',barsH:'Run a bar? Tell us more.',barsP:'Every place on Wegbier is checked by hand. If you run a bar, taproom, brewery or shop, help us keep your page right and make it look good.',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',lVenue:'Name of your place',lCity:'City',lAddr:'Address',lName:'Your name',lRole:'Your role',lMail:'Email',lWeb:'Website or Instagram',lWhat:'What would you like to update?',lMsg:'Your message',lPhotos:'Photos',dropT:'Drop photos here or choose them. JPG or PNG, up to 10 MB in total.',cons:'I run or work at this place, I hold the rights to the photos, and Wegbier may show them in the app.',send:'Send to Wegbier',foot:"Taste, don't chase. Please drink responsibly.",choose:'Choose…',other:'Other city',roles:['Owner','Manager','Staff','Brewer','Other'],what:['Opening hours','Beer and taps','Food','Events','Photos','Something else'],eReq:'Please fill in the fields marked with *.',eMail:'Please enter a valid email address.',eCons:'Please confirm the last box.',eSize:'Your photos add up to {mb} MB. Please keep them under 10 MB in total.',eType:'Only JPG, PNG or WebP images, please.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',okPrev:'Preview: in this preview nothing is sent. On the live site this message goes to app.wegbier@gmail.com.',okSent:'Thank you! Your message is on its way to us.',sending:'Sending…'},
+de:{navHow:"So geht's",navCities:'Städte',navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.',w1b:'Für Gäste',w1s:'Neu in der Stadt? Finde schnell gutes Bier und sieh unterwegs die Stadt.',w2b:'Für Einheimische',w2s:'Du kennst deine Stadt? Entdecke die Bars und Kioske, an denen du seit Jahren vorbeiläufst.',heroOpen:'Zur Karte',heroBars:'Du hast eine Bar? Schreib uns',noun:'SUBSTANTIV · DEUTSCH',dOrig:'HERKUNFT',way:'Weg',beer:'Bier',dLit:'WÖRTL.',lit:'Ein Bier für unterwegs.',dOurs:'UNSERS',ours:'Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.',say:'Handverlesenes Craft Beer, die Brautradition der Stadt und die Straßen dazwischen. <span>Genießen statt jagen.</span>',howH:'Aussuchen, planen, loslaufen.',s1h:'Stopps aussuchen',s1p:'Stöbere auf einer von Hand geprüften Karte mit Craft-Beer-Bars, Taprooms, Brewpubs und Bottle Shops. Tipp aufs Herz bei denen, die dir gefallen.',s2h:'Route bekommen',s2p:'My crawl bringt deine Stopps in eine sinnvolle Reihenfolge, mit Gehzeiten, Ankunftszeiten und einem Hinweis, wenn ein Ort geschlossen hat.',s3h:'Unterwegs die Stadt sehen',s3p:'Sehenswürdigkeiten entlang der Route kommen mit einer kurzen Geschichte, wie eine Free Walking Tour, bei der jeder Stopp ein Bier hat.',f1b:'Von Hand geprüft',f1s:'Öffnungszeiten, Bewertungen, Zapfhähne und eine kurze Beschreibung für jeden Ort.',f2b:'Jetzt geöffnet',f2s:'Sieh auf einen Blick, was offen hat und bis wann.',f3b:'Brauhäuser und Kioske',f3s:'Traditionelle Brauhäuser und Kult-Kioske, die Einheimische lieben.',f4b:'In der Nähe',f4s:'Nach Entfernung sortieren und zum nächsten guten Bier.',citiesH:'Sechs Städte, mehr kommen.',citiesP:'Stadt öffnen und loslaufen.',places:'Orte',barsH:'Du hast eine Bar? Erzähl uns mehr.',barsP:'Jeder Ort auf Wegbier ist von Hand geprüft. Wenn du eine Bar, einen Taproom, eine Brauerei oder einen Laden betreibst, hilf uns, deine Seite aktuell und schön zu halten.',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',lVenue:'Name deines Ladens',lCity:'Stadt',lAddr:'Adresse',lName:'Dein Name',lRole:'Deine Rolle',lMail:'E-Mail',lWeb:'Website oder Instagram',lWhat:'Was möchtest du aktualisieren?',lMsg:'Deine Nachricht',lPhotos:'Fotos',dropT:'Fotos hierher ziehen oder auswählen. JPG oder PNG, insgesamt bis 10 MB.',cons:'Ich betreibe diesen Ort oder arbeite dort, ich habe die Rechte an den Fotos, und Wegbier darf sie in der App zeigen.',send:'An Wegbier senden',foot:'Genießen statt jagen. Bitte trink verantwortungsvoll.',choose:'Auswählen…',other:'Andere Stadt',roles:['Inhaber:in','Geschäftsführung','Team','Brauer:in','Andere'],what:['Öffnungszeiten','Bier und Zapfhähne','Essen','Events','Fotos','Etwas anderes'],eReq:'Bitte fülle die mit * markierten Felder aus.',eMail:'Bitte gib eine gültige E-Mail-Adresse ein.',eCons:'Bitte bestätige das letzte Kästchen.',eSize:'Deine Fotos haben zusammen {mb} MB. Bitte bleib insgesamt unter 10 MB.',eType:'Bitte nur Bilder als JPG, PNG oder WebP.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',okPrev:'Vorschau: Hier wird nichts gesendet. Auf der Live-Seite geht diese Nachricht an app.wegbier@gmail.com.',okSent:'Danke! Deine Nachricht ist bei uns unterwegs.',sending:'Wird gesendet…'}
 };
 const WHATV=['hours','beer','food','events','photos','other'],ROLEV=['owner','manager','staff','brewer','other'];
 let lang='en';try{lang=localStorage.getItem('wb_lang')||(navigator.language||'').slice(0,2)==='de'&&'de'||'en'}catch(e){}
@@ -233,46 +219,11 @@ function render(){
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;if(el.dataset.i==='say')el.innerHTML=v;else el.textContent=v});
   $('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
   $('clist').innerHTML=CITIES.map(c=>'<a href="'+APP+'?city='+c[0]+'"><b>'+c[1]+'</b><i></i><span>'+c[2]+' '+t.places+'</span></a>').join('');
-  const cv=$('city').value,rv=$('role').value;
-  $('city').innerHTML='<option value="">'+t.choose+'</option>'+CITIES.map(c=>'<option value="'+c[1]+'">'+c[1]+'</option>').join('')+'<option value="Other">'+t.other+'</option>';$('city').value=cv;
-  $('role').innerHTML='<option value="">'+t.choose+'</option>'+t.roles.map((r,i)=>'<option value="'+ROLEV[i]+'">'+r+'</option>').join('');$('role').value=rv;
-  const on=WHATV.filter(v=>{const e=$('w-'+v);return e&&e.checked});
-  $('what').innerHTML=t.what.map((w,i)=>'<label><input type="checkbox" id="w-'+WHATV[i]+'" name="update" value="'+WHATV[i]+'"'+(on.includes(WHATV[i])?' checked':'')+'>'+w+'</label>').join('');
 }
 function setLang(l){lang=l;try{localStorage.setItem('wb_lang',l)}catch(e){}render()}
 $('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
 render();
-
-const MAX=10*1024*1024,files=$('photos'),thumbs=$('thumbs'),drop=$('drop');
-function checkFiles(){
-  const t=T[lang],fs=[...files.files];let total=0,bad=false;
-  thumbs.innerHTML='';
-  fs.forEach(f=>{total+=f.size;if(!/^image\/(jpeg|png|webp)$/.test(f.type))bad=true;const img=document.createElement('img');img.alt=f.name;img.src=URL.createObjectURL(f);thumbs.appendChild(img)});
-  $('photoErr').textContent=bad?t.eType:total>MAX?t.eSize.replace('{mb}',(total/1048576).toFixed(1)):'';
-  return !bad&&total<=MAX;
-}
-files.addEventListener('change',checkFiles);
-['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('on')}));
-['dragleave','drop'].forEach(e=>drop.addEventListener(e,()=>drop.classList.remove('on')));
-drop.addEventListener('drop',ev=>{ev.preventDefault();if(ev.dataTransfer&&ev.dataTransfer.files.length){files.files=ev.dataTransfer.files;checkFiles()}});
-
-const live=/(^|\.)github\.io$|wegbier\./.test(location.hostname);
-if(/[?&]sent=1/.test(location.search)){$('okMsg').textContent=T[lang].okSent;$('okMsg').hidden=false}
-$('form').addEventListener('input',()=>{$('formErr').textContent=''});
-$('form').addEventListener('submit',ev=>{
-  const t=T[lang],f=ev.target;
-  $('okMsg').hidden=true;
-  let msg='';
-  if(!$('venue').value.trim()||!$('city').value||!$('pname').value.trim()||!$('msg').value.trim()||!$('pmail').value.trim())msg=t.eReq;
-  else if(!$('pmail').checkValidity())msg=t.eMail;
-  else if(!$('consent').checked)msg=t.eCons;
-  else if(!checkFiles())msg=$('photoErr').textContent;
-  if(msg){ev.preventDefault();$('formErr').textContent=msg;return}
-  if(!live){ev.preventDefault();$('okMsg').textContent=t.okPrev;$('okMsg').hidden=false;return}
-  f.querySelector('button[type=submit]').textContent=t.sending;
-});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
