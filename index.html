@@ -474,7 +474,7 @@ footer a{color:var(--ink)}
 .in-col{max-width:440px;margin:0 auto;min-height:100%;background:#2B2927}
 .in-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg)}
 .in-top h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-.045em;color:var(--ink)}
-.in-photo{display:block;width:100%;height:430px;object-fit:cover}
+.in-photo{display:block;width:100%;height:430px;object-fit:cover;background:#2B2927}
 .in-board{position:relative;margin-top:-24px;background:#2B2927;border-radius:6px 24px 0 0;padding:10px 20px 0;display:flex;flex-direction:column}
 .in-board .handle{display:block;align-self:center;width:40px;height:4px;border-radius:2px;background:#5A5653}
 .in-head{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 8px;border-bottom:1.5px solid var(--rosa);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--board-muted)}
@@ -515,14 +515,11 @@ header h1 a{color:inherit;text-decoration:none}
 #cdlg-list a:hover b,#cdlg-list a:focus b{color:var(--amber-l)}
 .cd-stay{display:block;width:100%;margin-top:12px;background:none;border:0;padding:12px;font:700 15px Chivo,sans-serif;color:#EDE6DA;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
-.in-tri{display:none}
 @media(min-width:900px){
   #intro{background:var(--bg)}
   .in-col{max-width:1280px;background:transparent;padding:0 24px}
   .in-top{padding:18px 0}
-  .in-photo{display:none}
-  .in-tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .in-tri img{width:100%;height:clamp(260px,38vh,380px);object-fit:cover;border-radius:6px;display:block}
+  .in-photo{height:clamp(320px,50vh,520px);border-radius:6px;object-position:center 25%}
   .in-board{border-radius:6px 24px 6px 6px;padding:10px 40px 0;margin:-24px 16px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;grid-template-areas:"h h" "a b" "c b" "f f"}
   .in-board .handle{grid-area:h;justify-self:center;visibility:hidden}
   .in-a{grid-area:a}.in-b{grid-area:b;padding-bottom:8px}.in-c{grid-area:c;align-self:end;padding-bottom:8px}.in-foot{grid-area:f}
@@ -537,8 +534,7 @@ footer .tdc{color:var(--ink);font-weight:700}
 <section id="intro" role="dialog" aria-modal="true" aria-labelledby="in-title" hidden>
  <div class="in-col">
   <div class="in-top"><h2 id="in-title">wegbier<span class="brand-dot">.</span></h2></div>
-  <img class="in-photo" src="img/intro-table.jpg" alt="Two Belgian blond beers in stemmed glasses on a wooden cable-drum table by a lake" width="668" height="737">
-  <div class="in-tri" aria-hidden="true"><img src="img/intro-sunset.jpg" alt="" loading="lazy"><img src="img/intro-table.jpg" alt=""><img src="img/intro-holy.jpg" alt="" loading="lazy"></div>
+  <video class="in-photo" id="in-video" src="img/intro.mp4" poster="img/intro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Two friends walk through an old town at golden hour and raise their beers by the river"></video>
   <div class="in-board">
    <span class="handle" aria-hidden="true"></span>
    <div class="in-a"><div class="in-head"><b>WEG·BIER</b><span>NOUN · GERMAN</span></div>
@@ -2167,8 +2163,9 @@ var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history
    The logo always brings the intro board (our home) back. */
 var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
 try{SHOW_INTRO=!localStorage.getItem(INTRO_KEY)&&!NEAR_ON_LOAD}catch(e){SHOW_INTRO=false}
-function openIntro(){introEl.hidden=false;introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
-function closeIntro(){try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
+var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}
+function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
+function closeIntro(){try{inVid.pause()}catch(e){}try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
 document.getElementById('in-go').addEventListener('click',function(){closeIntro();locate(false)});
 document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
 introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
