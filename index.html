@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wegbier · Barcelona craft beer map</title>
-<meta name="description" content="Craft beer bars, brewpubs, taprooms, breweries and bottle shops in Barcelona on one map. See what is near you and open now.">
+<title>wegbier · craft beer maps and crawls</title>
+<meta name="description" content="Hand-picked craft beer bars, taprooms, brewpubs and bottle shops in Köln, Düsseldorf, Berlin, Hamburg, Barcelona and Duisburg. See what is open near you and plan a crawl.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wegbier">
+<meta property="og:title" content="wegbier · craft beer maps and crawls">
+<meta property="og:description" content="Hand-picked craft beer, city by city, and a crawl planner to walk between the stops.">
+<meta property="og:image" content="https://wegbier-app.github.io/wegbier/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wegbier-app.github.io/wegbier/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#2B2927">
+<meta name="apple-mobile-web-app-title" content="wegbier">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,6 +202,9 @@ legend{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(
 html,body{font-family:Chivo,system-ui,-apple-system,"Segoe UI",sans-serif}
 header h1{font-size:1.9rem;font-weight:900;letter-spacing:-.045em;line-height:1}
 .brand-dot{color:var(--rosa)}
+.fb-link{display:block;margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:6px;color:var(--ink);font-size:.9rem;text-decoration:none}
+.fb-link:hover,.fb-link:focus-visible{border-color:var(--ink)}
+.fb-foot a{color:inherit;font-weight:700}
 header .city{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .chip{border:0;border-radius:3px;font-weight:700;font-size:.85rem;min-height:40px;background:var(--card)}
 .chip .n{background:var(--amber);color:var(--ink);border-radius:3px;font-family:var(--mono)}
@@ -383,7 +400,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .sh-add.on{background:none;border:1.5px solid var(--ink);color:var(--ink)}
 .toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:3000;max-width:420px;margin:0 auto;background:var(--board);color:var(--board-ink);border-radius:6px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 16px rgba(43,41,39,.3);font-size:14px;transition:opacity .3s}
 .toast[hidden]{display:none}.toast.out{opacity:0}.toast b{color:var(--rosa)}
-.toast button{border:0;background:none;color:var(--board-ink);font:800 14px Chivo,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:40px;cursor:pointer}
+.toast button{white-space:nowrap;border:0;background:none;color:var(--board-ink);font:800 14px Chivo,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:40px;cursor:pointer}
 /* Start the crawl: walking mode */
 #walk{display:none}
 .walking #walk{display:block;padding:6px 0 4px}
@@ -1292,6 +1309,15 @@ var ALLCATS=Object.keys(CATS);
 var state={types:ALLCATS.slice(),open:false,food:false,top:false,award:false,crawl:false,q:'',sort:'rating',sel:null,picks:{},trad:!!(CD&&CD.trad&&CD.trad.numbered)};
 var markers={};
 
+/* ---------- set-up ----------
+   FEEDBACK_URL: the Tally form for corrections and suggestions. Leave it empty and the links stay hidden.
+   The form gets hidden fields city, place and kind, filled in from the link.
+   GOATCOUNTER: the code of the GoatCounter site (the part before .goatcounter.com). Empty: no stats. */
+var FEEDBACK_URL='';
+var GOATCOUNTER='';
+function feedbackLink(kind,v){return FEEDBACK_URL+(FEEDBACK_URL.indexOf('?')<0?'?':'&')+'kind='+encodeURIComponent(kind)+'&city='+encodeURIComponent(CITY.name)+(v?'&place='+encodeURIComponent(v.name):'')}
+function count(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name+' · '+CITY.name,event:true})}catch(e){}}
+
 /* My crawl lives in a cookie on the user's device (no account needed). */
 var COOKIE=CITY.id==='bcn'?'wegbier_crawl':'wegbier_crawl_'+CITY.id;
 function readPicks(){
@@ -2057,13 +2083,15 @@ function sheetHtml(v){
   h+='</div>';
   if(v.trad)h+='<div class="good"><h3>Taste, don’t chase</h3><p>'+(TRAD.kind==='Kölsch'?'One Stange, then on. The Köbes, the waiter in the blue apron, keeps refilling until you put your beer mat on top of the glass.':'One Alt, then on. The Köbes, the waiter in the blue apron, keeps bringing fresh glasses until you put your beer mat on top.')+'</p></div>';
   else if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
-  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.unt?'<a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a>':'')+'</div>';
+  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.unt?'<a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a>':'')+'<button type="button" class="btn" data-shareplace="'+v.n+'">Share</button></div>';
   h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
   if(v.flag.indexOf('addr')>-1)h+='<div class="src">The address is partly unclear, so the pin is a rough guess.</div>';
   if(br||bz)h+='<p class="src" style="margin-top:10px">'+esc([br,bz].filter(Boolean).join(' · '))+'</p>';
   if(v.h)h+='<details><summary>Opening hours</summary><p class="hrs">'+esc(v.h).replace(/ · /g,'<br>')+'</p></details>';
   h+=relatedHtml(v);
-  h+='<p class="src" style="margin-top:14px">Hours and rating from Google. Checked Dec 2026.</p></div>';
+  h+='<p class="src" style="margin-top:14px">Hours and rating from Google. Checked Dec 2026.</p>';
+  if(FEEDBACK_URL)h+='<a class="fb-link" href="'+esc(feedbackLink('correction',v))+'" target="_blank" rel="noopener" data-count="feedback">Something wrong here? Closed, new hours, other beers: tell us</a>';
+  h+='</div>';
   return h;
 }
 /* Related places: other places of the same brewery first, then similar places nearby. */
@@ -2091,7 +2119,7 @@ function relatedHtml(v){
 }
 function openSheet(n,fly){
   var v=BYN[n];if(!v)return;
-  state.sel=n;
+  state.sel=n;setUrl('&place='+n);
   var sh=document.getElementById('sheet');
   if(!sh.classList.contains('show'))lastFocus=document.activeElement;
   document.getElementById('shc').innerHTML=sheetHtml(v);sh.classList.add('show');sh.classList.remove('full');sh.scrollTop=0;mobMapIn(v);
@@ -2103,7 +2131,7 @@ function openSheet(n,fly){
 }
 function closeSheet(){
   var sh=document.getElementById('sheet');if(!sh.classList.contains('show'))return;
-  var wasMob=mobMap.on;
+  var wasMob=mobMap.on;setUrl('');
   sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();
   if(wasMob){
     /* phone: back to the start screen, the whole city on the map with the list below */
@@ -2223,6 +2251,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   if(e.target.closest('[data-close]')){closeSheet();return}
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
+  var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CITY.name,appUrl('&place='+pv.n),'share-place');return}
   var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
 });
 document.addEventListener('keydown',function(e){
@@ -2232,14 +2261,26 @@ document.addEventListener('keydown',function(e){
 });
 document.getElementById('lb').addEventListener('click',function(){this.classList.remove('show')});
 document.getElementById('picks').addEventListener('click',function(e){if(e.target.id==='crback'){state.crawl=false;renderList(true)}});
+/* ---------- links that open a place or a whole crawl ----------
+   ?city=koe&place=7 opens that place page; ?city=koe&crawl=7.3.12 opens that crawl, in that order.
+   The address bar follows the open place, so copying it from the browser works too. */
+function appUrl(extra){return location.origin+location.pathname+'?city='+CITY.id+(extra||'')}
+function setUrl(extra){try{history.replaceState(history.state,'','?city='+CITY.id+(extra||''))}catch(e){}}
+function shareOut(btn,title,text,url,ev){
+  count(ev);
+  if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});return}
+  var all=text+'\n'+url;
+  function done(){var t=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=t},2500)}
+  function fallback(){window.prompt('Copy this link',url)}
+  try{navigator.clipboard.writeText(all).then(done,fallback)}catch(err){fallback()}
+}
+
 document.getElementById('crawlfoot').addEventListener('click',function(e){
-  if(e.target.id==='wstart'){startWalk();return}
+  if(e.target.id==='wstart'){count('crawl-start');startWalk();return}
   if(e.target.id!=='share')return;
-  var txt='My crawl · wegbier.\n'+(lastPlan?lastPlan.rows:[]).map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CITY.name}).join('\n');
-  if(navigator.share){navigator.share({title:'My crawl',text:txt}).catch(function(){});return}
-  var ta=document.getElementById('pta');
-  function fallback(){ta.hidden=false;ta.value=txt;ta.focus();ta.select()}
-  try{navigator.clipboard.writeText(txt).then(function(){e.target.textContent='Copied'},fallback)}catch(err){fallback()}
+  var rows=lastPlan?lastPlan.rows:[];
+  var txt='My crawl · wegbier.\n'+rows.map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CITY.name}).join('\n');
+  shareOut(e.target,'My crawl · wegbier',txt,appUrl('&crawl='+rows.map(function(r){return r.v.n}).join('.')),'share-crawl');
 });
 (function(){
   var b=document.getElementById('city');b.firstChild.nodeValue=CITY.name+' ';b.setAttribute('aria-label','City: '+CITY.name+'. Change city');b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
@@ -2250,8 +2291,8 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
   b.addEventListener('click',function(e){e.stopPropagation();show(m.hidden)});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
+  document.title='wegbier · craft beer in '+CITY.name;
   if(CITY.id!=='bcn'){
-    document.title='Wegbier · '+CITY.name+' craft beer map';
     document.getElementById('map').setAttribute('aria-label','Map of craft beer places in '+CITY.name);
     /* footer text is the same for every city */
   }
@@ -2351,6 +2392,34 @@ async function refine(){
   renderList(false);
 }
 
+/* a shared link: ?place= opens that page, ?crawl= offers that crawl */
+var LINK_PLACE=(location.search.match(/[?&]place=(\d+)/)||[])[1],LINK_CRAWL=(location.search.match(/[?&]crawl=([\d.]+)/)||[])[1];
+if(LINK_PLACE&&!BYN[LINK_PLACE])LINK_PLACE=null;
+if(LINK_CRAWL){
+  var sharedIds=LINK_CRAWL.split('.').filter(function(n){return BYN[n]}).map(Number).filter(function(n,i,a){return a.indexOf(n)===i});
+  LINK_CRAWL=sharedIds.length?sharedIds:null;setUrl('');
+}
+function useSharedCrawl(ids){
+  state.picks={};ids.forEach(function(n){state.picks[n]=1});savePicks();
+  plan.order=ids.slice();plan.walk=null;walk=null;savePlan();
+  closeSheet();state.crawl=true;renderList(true);window.scrollTo(0,0);
+}
+if(LINK_CRAWL){
+  var mine=Object.keys(state.picks).map(Number).sort().join('.'),theirs=LINK_CRAWL.slice().sort().join('.');
+  if(mine===theirs){state.crawl=true;renderList(true)}
+  else if(!mine)useSharedCrawl(LINK_CRAWL);
+  else{
+    /* they already have a crawl of their own here: ask before replacing it */
+    var t=document.getElementById('toast');
+    t.innerHTML='<span><b>A friend shared a crawl</b> with '+LINK_CRAWL.length+(LINK_CRAWL.length===1?' stop.':' stops.')+' Yours will be replaced.</span><button type="button" id="toastshared">Open it</button><button type="button" id="toastkeep" aria-label="Keep my crawl">✕</button>';
+    t.hidden=false;t.classList.remove('out');
+    t.addEventListener('click',function(e){
+      if(e.target.id==='toastshared'){t.hidden=true;useSharedCrawl(LINK_CRAWL)}
+      else if(e.target.id==='toastkeep'){t.hidden=true}
+    });
+  }
+}
+
 /* a crawl that was under way when the page closed picks up where it left off */
 if(walk&&Object.keys(state.picks).length>0){state.crawl=true;keepAwake();setTimeout(function(){locate(true)},300)}else if(walk){walk=null;saveWalk()}
 renderList(true);
@@ -2360,7 +2429,7 @@ var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history
 /* First visit: show the intro board once. After that the app opens straight on the map and asks for the location.
    The logo always brings the intro board (our home) back. */
 var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
-try{SHOW_INTRO=!localStorage.getItem(INTRO_KEY)&&!NEAR_ON_LOAD}catch(e){SHOW_INTRO=false}
+try{SHOW_INTRO=!localStorage.getItem(INTRO_KEY)&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL}catch(e){SHOW_INTRO=false}
 var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}
 function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
 function closeIntro(){try{inVid.pause()}catch(e){}try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
@@ -2373,11 +2442,27 @@ if(SHOW_INTRO){
 }else{
   setTimeout(function(){locate(!NEAR_ON_LOAD)},400);
 }
+if(LINK_PLACE)setTimeout(function(){openSheet(Number(LINK_PLACE),true)},450);
 setTimeout(refine,1500);
 setTimeout(function(){map.invalidateSize()},200);
 window.addEventListener('resize',function(){map.invalidateSize()});
 /* refresh "open now" every minute */
 setInterval(function(){renderList(false)},60000);
+
+/* "Suggest a place" under the footer, when the form is set up */
+if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.innerHTML='Know a craft beer place we are missing in '+esc(CITY.name)+'? <a href="'+esc(feedbackLink('suggestion'))+'" target="_blank" rel="noopener" data-count="suggest">Suggest it</a>';document.querySelector('footer').appendChild(fp)}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-count]');if(a)count(a.dataset.count)});
+
+/* visitor stats: GoatCounter, no cookies. One visit per city; events for crawls started, shares and feedback. */
+if(GOATCOUNTER&&location.protocol==='https:'){
+  window.goatcounter={no_onload:true};
+  var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';
+  gs.onload=function(){try{window.goatcounter.count({path:'/'+CITY.id,title:CITY.name})}catch(e){}};
+  document.head.appendChild(gs);
+}
+
+/* install on the home screen and keep working offline (sw.js) */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 })();
 </script>
 </body>
