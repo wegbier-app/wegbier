@@ -316,6 +316,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .citymenu a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font:700 .9rem Chivo,sans-serif;border-radius:2px}
 .citymenu a:hover,.citymenu a:focus{background:rgba(0,0,0,.06)}
 .citymenu a[aria-current]{text-decoration:underline}
+.chip.crawlchip{background:var(--rosa);color:var(--ink)}
+.chip.crawlchip[aria-pressed="true"]{background:var(--ink);color:var(--rosa)}
+.chip.crawlchip svg{width:15px;height:15px}
+@media(max-width:899px){.top .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.top .chips::-webkit-scrollbar{display:none}.top .chip{flex:none}}
 .crawlbtn{position:relative;width:40px;height:40px;border-radius:4px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .crawlbtn .ht{width:20px;height:20px}
 .crawlbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -593,6 +597,7 @@ footer .tdc{color:var(--ink);font-weight:700}
 <div class="top">
   <label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="search" id="q" type="search" placeholder="Bars, breweries, neighbourhoods" aria-label="Search places"></label>
   <div class="chips" role="group" aria-label="Quick filters">
+    <button class="chip crawlchip" id="crawlchip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="crawlchipl">Build a crawl</span></button>
     <button class="chip" id="loc" type="button" aria-pressed="false">Near me</button>
     <button class="chip" id="opennow" type="button" aria-pressed="false">Open now</button>
     <button class="chip" id="filters" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="n" id="fcount" hidden></span></button>
@@ -1402,8 +1407,10 @@ function filtered(){
 function renderTop(){
   document.getElementById('opennow').setAttribute('aria-pressed',state.open);
   document.getElementById('crawl').setAttribute('aria-pressed',state.crawl);
+  document.getElementById('crawlchip').setAttribute('aria-pressed',state.crawl);
   var fc=activeFilterCount(),f=document.getElementById('fcount');f.hidden=!fc;f.textContent=fc;
   var cc=Object.keys(state.picks).length,c=document.getElementById('ccount');c.hidden=!cc;c.textContent=cc;
+  document.getElementById('crawlchipl').textContent=cc?'My crawl · '+cc:'Build a crawl';
 }
 function shortNote(v){var s=SUM[v.n]||v.note||'';var m=s.match(/^.*?[.!?](\s|$)/);s=m?m[0].trim():s;return s.length>110?s.slice(0,107).replace(/\s+\S*$/,'')+'…':s}
 function renderList(fit){
@@ -1420,7 +1427,7 @@ function renderList(fit){
     renderTop();renderTrad();return}
   routeLayer.clearLayers();renderLegend();
   hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'Craft beer near you':'Craft beer in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
-  if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'Nothing saved yet. Open a place and tap the heart to add it to your crawl.':'No place matches these filters.')+'</div>'}
+  if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'Nothing saved yet. Open a place and tap Add to my crawl. Two stops make a route.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
     var meta=c.label+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
@@ -1729,7 +1736,7 @@ function renderCrawl(a,list){
   var best=bestOrder(stops),inBest=stops.length<2||scoreOf(planOf(stops,true))<=scoreOf(planOf(best,true))+0.01;lastBest=best;
   drawRoute(p);renderLegend();
   stops.forEach(function(v,i){markers[v.n].setIcon(L.divIcon({className:'pin'+(p.rows[i].st.s==='open'||p.rows[i].st.s==='unknown'?'':' off'),html:'<span>'+(i+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]}))});
-  if(!stops.length){list.innerHTML='<div class="empty">Nothing saved yet. Open a place and tap the heart to add it to your crawl.</div>';renderPlanBar(null,true);return}
+  if(!stops.length){list.innerHTML='<div class="empty">Nothing saved yet. Open a place and tap Add to my crawl. Two stops make a route.</div>';renderPlanBar(null,true);return}
   var kmT=0,minT=0,nS=0;p.legs.forEach(function(l){kmT+=l.km;minT+=l.min;nS+=l.sights.length;Object.keys(l.near||{}).forEach(function(k){nS+=l.near[k].length})});
   var sum=stops.length>1?fmtKm(kmT).toUpperCase()+' · '+durTxt(minT)+(plan.mode==='bike'?' BY BIKE':' ON FOOT')+(nS?' · '+nS+(nS===1?' SIGHT':' SIGHTS'):'')+' · OUT BY '+hm(p.end):'OUT BY '+hm(p.end);
   var h='<p class="cr-sum">'+sum+'</p>';
@@ -2143,6 +2150,7 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close('cancel')})
 /* ---------- events ---------- */
 document.getElementById('opennow').addEventListener('click',function(){state.open=!state.open;renderList(true)});
 document.getElementById('crawl').addEventListener('click',function(){state.crawl=!state.crawl;renderList(true)});
+document.getElementById('crawlchip').addEventListener('click',function(){state.crawl=!state.crawl;renderList(true)});
 document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;renderList(true)});
 document.getElementById('sort').addEventListener('change',function(e){state.sort=e.target.value;renderList(false)});
 document.getElementById('list').addEventListener('click',function(e){
