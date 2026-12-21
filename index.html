@@ -2256,7 +2256,7 @@ function openSheet(n,fly){
   document.body.style.overflow=window.matchMedia('(min-width:900px)').matches?'':'hidden';
   Object.keys(markers).forEach(function(k){markers[k].setIcon(mkIcon(BYN[k],Number(k)===n))});
   document.querySelectorAll('.item').forEach(function(e){e.classList.toggle('active',Number(e.dataset.n)===n)});
-  if(fly&&!mobMap.on){if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);map.flyTo([v.lat,v.lng],Math.max(map.getZoom(),15.5),{duration:.6})}
+  if(!mobMap.on){if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);flyToPlace(v,fly?Math.max(map.getZoom(),16):map.getZoom())}
   var b=sh.querySelector('[data-close]');if(b)b.focus();
 }
 function closeSheet(){
@@ -2266,7 +2266,7 @@ function closeSheet(){
   if(wasMob){
     /* phone: back to the start screen, the whole city on the map with the list below */
     window.scrollTo(0,0);
-    var a=filtered();if(a.length)map.fitBounds(L.latLngBounds(a.map(function(v){return[v.lat,v.lng]})),{padding:[34,34],maxZoom:15,animate:false});
+    var a=filtered();flyToAll(a.map(function(v){return[v.lat,v.lng]}),{padding:[34,34],maxZoom:15});
     if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}
   }else if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
@@ -2345,7 +2345,24 @@ document.getElementById('list').addEventListener('click',function(e){
 document.getElementById('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('item')){e.preventDefault();openSheet(Number(e.target.dataset.n),true)}});
 document.getElementById('sheet').addEventListener('scroll',function(){var b=this.querySelector('.sh-bar');if(b)b.classList.toggle('stuck',!mobMap.on&&this.scrollTop>150);if(mobMap.on)mobMapSize()},{passive:true});
 /* ---------- phone: the map rides along in the place sheet. Big on open, a thin strip when you scroll, full screen when you tap it ---------- */
-var mobMap={on:false,raf:0,h:-1};
+var mobMap={on:false,raf:0,h:-1,fly:false}
+/* Smooth camera moves, like Google Maps: a short flight to a place, a longer arc (out, then in) when it is far away.
+   With "reduce motion" switched on, the map jumps instead. */
+function calmMotion(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function flyToPlace(v,zoom){
+  var to=L.latLng(v.lat,v.lng);map.stop();
+  if(calmMotion()){map.setView(to,zoom,{animate:false});return}
+  var km=map.distance(map.getCenter(),to)/1000,dz=Math.abs(map.getZoom()-zoom);
+  if(km<0.05&&dz<0.25)return;
+  var dur=Math.min(1.6,0.8+km*0.12+dz*0.06);
+  mobMap.fly=true;map.once('moveend',function(){mobMap.fly=false});
+  map.flyTo(to,zoom,{duration:dur,easeLinearity:0.2});
+}
+function flyToAll(pts,opt){
+  if(!pts.length)return;var b=L.latLngBounds(pts);map.stop();
+  if(calmMotion())map.fitBounds(b,Object.assign({animate:false},opt));
+  else map.flyToBounds(b,Object.assign({duration:0.9,easeLinearity:0.2},opt));
+};
 function isPhone(){return !window.matchMedia('(min-width:900px)').matches}
 function mobTop(){return Math.round(window.innerHeight*0.27)}
 function mobMapIn(v){
@@ -2353,9 +2370,9 @@ function mobMapIn(v){
   var sh=document.getElementById('sheet'),slot=document.getElementById('shmap'),m=document.getElementById('map');
   sh.classList.add('mob');sh.style.setProperty('--mtop',mobTop()+'px');
   if(m.parentNode!==slot){mobMap.home=m.parentNode;mobMap.next=m.nextSibling;slot.appendChild(m)}
-  mobMap.on=true;mobMap.h=-1;mobMapSize(true);
+  mobMap.on=true;mobMap.h=-1;mobMap.fly=true;mobMapSize(true);mobMap.fly=false;
   if(!layer.hasLayer(markers[v.n]))layer.addLayer(markers[v.n]);
-  map.stop();map.setView([v.lat,v.lng],14.5,{animate:false});
+  flyToPlace(v,Math.max(Math.min(map.getZoom(),17),16));
   var c=CATS[v.cat],o=openState(v);
   document.getElementById('shpeek').innerHTML='<span class="grab"></span><b>'+esc(v.name)+'</b><span>'+esc(v.lab||c.label)+(v.r?' · ★ '+esc(v.r.split(' ')[0]):'')+' · '+esc(o.label)+'</span>';
 }
@@ -2363,7 +2380,7 @@ function mobMapSize(now){
   var go=function(){mobMap.raf=0;var sh=document.getElementById('sheet'),full=sh.classList.contains('full');
     var h=full?window.innerHeight-88:Math.max(84,mobTop()-Math.max(0,sh.scrollTop));
     if(h===mobMap.h)return;mobMap.h=h;document.getElementById('shmap').style.height=h+'px';
-    var v=BYN[state.sel];map.invalidateSize({pan:false});if(v)map.panTo([v.lat,v.lng],{animate:false})};
+    var v=BYN[state.sel];map.invalidateSize({pan:false});if(v&&!mobMap.fly)map.panTo([v.lat,v.lng],{animate:false})};
   if(now)go();else if(!mobMap.raf)mobMap.raf=requestAnimationFrame(go);
 }
 function mobMapOut(){
