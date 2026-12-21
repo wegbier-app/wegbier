@@ -107,6 +107,27 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 24px;font-size:.76rem;color
 /* place details sheet */
 #sheet{position:fixed;inset:0;z-index:2000;background:var(--bg);overflow:auto;display:none;overscroll-behavior:contain}
 #sheet.show{display:block}
+/* opening and closing the place card: slides in, content appears in a short cascade; off with reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes shIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+  @keyframes shOut{to{opacity:0;transform:translateX(-14px)}}
+  @keyframes shUp{from{transform:translateY(38vh)}to{transform:none}}
+  @keyframes shDown{to{transform:translateY(45vh);opacity:0}}
+  @keyframes shFade{from{opacity:0}to{opacity:1}}
+  @keyframes shFadeOut{to{opacity:0}}
+  @keyframes shRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #sheet.show:not(.mob){animation:shIn .32s cubic-bezier(.2,.8,.2,1)}
+  #sheet.show.out:not(.mob){animation:shOut .2s ease-in forwards}
+  #sheet.mob{animation:shFade .18s ease-out}
+  #sheet.mob #shc>:not(.sh-bar){animation:shUp .42s cubic-bezier(.2,.8,.2,1)}
+  #sheet.mob.out{animation:shFadeOut .22s ease-in .06s forwards}
+  #sheet.mob.out #shc>:not(.sh-bar){animation:shDown .22s ease-in forwards}
+  #sheet .sh-body>*{animation:shRise .36s cubic-bezier(.2,.8,.2,1) both}
+  #sheet .sh-body>:nth-child(2){animation-delay:.04s}#sheet .sh-body>:nth-child(3){animation-delay:.08s}
+  #sheet .sh-body>:nth-child(4){animation-delay:.12s}#sheet .sh-body>:nth-child(5){animation-delay:.16s}
+  #sheet .sh-body>:nth-child(n+6){animation-delay:.2s}
+  #sheet.out .sh-body>*{animation:none}
+}
 #shmap,#shpeek{display:none}
 #sheet.mob #shmap{display:block;position:fixed;top:0;left:0;right:0;z-index:3;overflow:hidden}
 #sheet.mob #shmap::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--bg);border-radius:6px 24px 0 0;z-index:1000;box-shadow:0 -1px 0 rgba(43,41,39,.10);pointer-events:none}
@@ -2250,7 +2271,7 @@ function relatedHtml(v){
 function openSheet(n,fly){
   var v=BYN[n];if(!v)return;
   state.sel=n;setUrl('&place='+n);
-  var sh=document.getElementById('sheet');
+  var sh=document.getElementById('sheet');clearTimeout(sheetOutT);sh.classList.remove('out');
   if(!sh.classList.contains('show'))lastFocus=document.activeElement;
   document.getElementById('shc').innerHTML=sheetHtml(v);sh.classList.add('show');sh.classList.remove('full');sh.scrollTop=0;mobMapIn(v);
   document.body.style.overflow=window.matchMedia('(min-width:900px)').matches?'':'hidden';
@@ -2259,8 +2280,15 @@ function openSheet(n,fly){
   if(!mobMap.on){if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);flyToPlace(v,fly?Math.max(map.getZoom(),16):map.getZoom())}
   var b=sh.querySelector('[data-close]');if(b)b.focus();
 }
+/* closing by the user (back arrow, Escape) plays a short exit first; everything else closes at once */
+var sheetOutT=0;
+function closeSheetAnimated(){
+  var sh=document.getElementById('sheet');if(!sh.classList.contains('show')||sh.classList.contains('out'))return;
+  if(calmMotion()){closeSheet();return}
+  sh.classList.add('out');sheetOutT=setTimeout(closeSheet,240);
+}
 function closeSheet(){
-  var sh=document.getElementById('sheet');if(!sh.classList.contains('show'))return;
+  var sh=document.getElementById('sheet');clearTimeout(sheetOutT);sh.classList.remove('out');if(!sh.classList.contains('show'))return;
   var wasMob=mobMap.on;setUrl('');
   sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();
   if(wasMob){
@@ -2407,7 +2435,7 @@ map.on('click',function(){if(mobMap.on&&!document.getElementById('sheet').classL
 })();
 window.addEventListener('resize',function(){if(mobMap.on){if(!isPhone()){mobMapOut()}else{document.getElementById('sheet').style.setProperty('--mtop',mobTop()+'px');mobMap.h=-1;mobMapSize()}}});
 document.getElementById('sheet').addEventListener('click',function(e){
-  if(e.target.closest('[data-close]')){closeSheet();return}
+  if(e.target.closest('[data-close]')){closeSheetAnimated();return}
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
   var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CITY.name,appUrl('&place='+pv.n),'share-place');return}
@@ -2417,7 +2445,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
   var lb=document.getElementById('lb');if(lb.classList.contains('show')){lb.classList.remove('show');return}
-  if(!dlg.open)closeSheet();
+  if(!dlg.open)closeSheetAnimated();
 });
 document.getElementById('lb').addEventListener('click',function(){this.classList.remove('show')});
 document.getElementById('picks').addEventListener('click',function(e){if(e.target.id==='crback'){state.crawl=false;renderList(true)}});
