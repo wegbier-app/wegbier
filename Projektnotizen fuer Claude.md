@@ -23,7 +23,7 @@ Lade diesen Ordner in einen neuen Claude-Chat (oder ein Claude-Projekt) hoch und
 - Pin-Positionen starten als Schätzung und werden im Browser über Nominatim (OpenStreetMap) an die Adresse angepasst, Ergebnisse im localStorage (`bcn-beer-geo-v2`).
 - In der Claude-Artefakt-Vorschau sind Bilder von außen blockiert: dort erscheint eine gezeichnete Ersatzkarte. Die echte OSM-Karte gibt es nur in der heruntergeladenen Datei oder auf der Live-Seite.
 - Öffnungszeiten, Bewertungen und Kontakt stammen von Google Maps (Dez 2026), Bierstile von Untappd, RateBeer und anderen. Vor einem Besuch prüfen.
-- Koordinaten sollen nur aus OpenStreetMap kommen (Entscheidung des Nutzers).
+- Koordinaten: immer die genaue Position aus Google Maps verwenden (Entscheidung von Carol, Dez 2026; ersetzt die frühere Regel "nur OpenStreetMap"). Solche Pins bekommen das Flag 'fix', damit der Browser sie nicht per Nominatim verschiebt.
 - #29 und #30: Zapfhähne und Flaschen waren im Druck nicht lesbar.
 
 ## Arbeitsregel

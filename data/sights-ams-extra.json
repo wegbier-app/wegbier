@@ -1,0 +1,53 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses (outside the radius but on the way between the bars).",
+ "extras": [
+  {
+   "q": "Q1419691",
+   "name": "Vondelpark",
+   "lat": 52.35694,
+   "lng": 4.86639,
+   "links": 26,
+   "line": "The city's big park, full of cyclists and picnics."
+  },
+  {
+   "q": "Q643079",
+   "name": "Bloemenmarkt",
+   "lat": 52.36678,
+   "lng": 4.89135,
+   "links": 17,
+   "line": "The floating flower market on the Singel."
+  },
+  {
+   "q": "Q2342892",
+   "name": "Albert Cuyp Market",
+   "lat": 52.35611,
+   "lng": 4.89694,
+   "links": 14,
+   "line": "Street market in De Pijp; try a fresh stroopwafel."
+  },
+  {
+   "q": "Q1629214",
+   "name": "Begijnhof",
+   "lat": 52.36944,
+   "lng": 4.89,
+   "links": 10,
+   "line": "A hidden courtyard of almshouses behind the Spui."
+  },
+  {
+   "q": "Q2756543",
+   "name": "De Gooyer windmill",
+   "lat": 52.36667,
+   "lng": 4.92611,
+   "links": 7,
+   "line": "Wooden windmill right next to Brouwerij 't IJ."
+  },
+  {
+   "q": "Q4848627",
+   "name": "Westergasfabriek",
+   "lat": 52.38611,
+   "lng": 4.87111,
+   "links": 6,
+   "line": "Old gasworks turned park and culture hub, home of Troost Westergas."
+  }
+ ]
+}

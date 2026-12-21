@@ -25,7 +25,7 @@ How to use
   From Saved, up to two suggested routes group places that walk well together (no hop over ~1.6 km
   in a straight line), in the best order, checked against the hours of the chosen day.
   A walk under way resumes only on the same day, and only after Continue.
-  Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg, Hamburg; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
+  Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg, Hamburg, London, Amsterdam, Porto Alegre; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
   "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
   coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.
 
@@ -56,6 +56,14 @@ Berlin (ber): 14 places, zero point Brandenburger Tor. Thu/Fri hours for Bierere
 Traditional houses (Köln: Kölsch, Düsseldorf: Altbier; intro dates: top-fermented in Cologne since 1603, Kölsch named 1918, Schumacher since 1838, per Wikipedia and schumacher-alt.de): shown as "Local breweries" in their own section below the craft list, with a "Local breweries" switch (on by default) and an info card (Kölsch Tradition / Altbier Tradition). Düsseldorf also lists the Fortuna-Büdchen kiosk there, labelled "Kiosk": not a brewery, but a locals' favourite. They are numbered after the craft places and can be added to My crawl. Pins are rounded squares with the same white edge as the craft pins; orange open, grey closed. Data in trad:{} of each city block; hours from Google Maps (Dec 2026). Where Google only showed Christmas hours for Thu/Fri, the usual weekday pattern was used.
 
 Hamburg (?city=ham): 13 places, zero point Rathaus. The four Ratsherrn houses (Altes Mädchen, the brewery store, Bar Mühlenkamp, Stehausschank Grindel) show each other under Related. Astra St. Pauli is in (own beers, Carlsberg brand). Left out: BrewDog St. Pauli, Omnipollos, Alles Elbe and circle8 (closed), Beercules (Chiemseer Hell only), Drafthouse (night bar), Norderstedt places, Kehrwieder (factory sales only), the traditional Brauhäuser (Gröninger, Joh. Albrecht, Blockbräu). Landgang filed for insolvency in March 2026 and kept brewing; the page says to check. Where Google only showed Christmas hours for Thu–Sat, hours come from the places' sites or Hamburg Tourism. Sights: tools/sights.py with a 5 km radius around the Rathaus, plus hand-picked extras in data/sights-ham-extra.json (Speicherstadt, Reeperbahn, Miniatur Wunderland, HafenCity, Old Elbe Tunnel, Jungfernstieg, Fischauktionshalle).
+
+London (?city=lon): 38 places, zero point Trafalgar Square. Central bars plus the Bermondsey Beer Mile, Hackney, Walthamstow/Tottenham, Peckham and Deptford taprooms (far ones kept on purpose: the bars matter more than being central). The Harp and The Market Porter are real-ale (cask) pubs and their summary says so. Left out: places that closed since the 2018 lists (see the review sheet). Hiver, Five Points, Small Beer, Exale and Pressure Drop showed no regular hours on Google over Christmas 2026; their pages say to check.
+
+Amsterdam (?city=ams): 15 places, zero point Dam. The two Troost brewpubs show each other under Related.
+
+Porto Alegre (?city=poa): 26 places, zero point Mercado Público. The five 4Beer houses show each other under Related. Left out: Horst&Biermann (Google shows it closed every day).
+
+Pins for these three: the exact Google Maps position of each place (Carol, Dec 2026: always use Google Maps for the location). They carry flag 'fix', so the browser does not re-geocode them. Hours: Google's regular hours; where Google only showed Christmas hours for a day, it is filled from the other days or the place's website, and the page says so. Sights: tools/sights.py with 2 km (London, Amsterdam) and 4 km (Porto Alegre) radius plus extras in data/sights-*-extra.json.
 
 Sharing, feedback, install, stats (Dec 2026)
 - Links: ?city=koe&place=7 opens that place page (the address bar follows the open place);

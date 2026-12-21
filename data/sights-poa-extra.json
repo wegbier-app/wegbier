@@ -1,0 +1,13 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses (outside the radius but on the way between the bars).",
+ "extras": [
+  {
+   "q": "Q4175872",
+   "name": "Fundação Iberê Camargo",
+   "lat": -30.07791,
+   "lng": -51.24571,
+   "links": 5,
+   "line": "Álvaro Siza's white museum on the river, a bit out of town."
+  }
+ ]
+}

@@ -1,0 +1,786 @@
+[
+ {
+  "q": "Q190804",
+  "name": "Rijksmuseum",
+  "lat": 52.36,
+  "lng": 4.88528,
+  "links": 70,
+  "desc": "museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q224124",
+  "name": "Van Gogh Museum",
+  "lat": 52.35833,
+  "lng": 4.88111,
+  "links": 61,
+  "desc": "art museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q924335",
+  "name": "Stedelijk Museum Amsterdam",
+  "lat": 52.35801,
+  "lng": 4.87976,
+  "links": 39,
+  "desc": "art museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q855003",
+  "name": "Defence Line of Amsterdam",
+  "lat": 52.37444,
+  "lng": 4.89306,
+  "links": 39,
+  "desc": "fortification line in the Netherlands"
+ },
+ {
+  "q": "Q165366",
+  "name": "Anne Frank House",
+  "lat": 52.37515,
+  "lng": 4.88404,
+  "links": 38,
+  "desc": "museum in Amsterdam, Netherlands, dedicated to Jewish wartime diarist Anne Frank"
+ },
+ {
+  "q": "Q1056152",
+  "name": "Royal Palace of Amsterdam",
+  "lat": 52.37317,
+  "lng": 4.89136,
+  "links": 37,
+  "desc": "former city hall (1652-1800), made a palace and public museum by Ludwig Napoleon, on Dam Square in the centre of Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q839050",
+  "name": "Dam Square",
+  "lat": 52.37306,
+  "lng": 4.89278,
+  "links": 33,
+  "desc": "central square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q713124",
+  "name": "Natura Artis Magistra",
+  "lat": 52.36611,
+  "lng": 4.91667,
+  "links": 30,
+  "desc": "zoo in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q277316",
+  "name": "Rembrandt House Museum",
+  "lat": 52.36944,
+  "lng": 4.90139,
+  "links": 28,
+  "desc": "historic house and art museum in Amsterdam in the Netherlands"
+ },
+ {
+  "q": "Q1130722",
+  "name": "Westerkerk",
+  "lat": 52.3745,
+  "lng": 4.8839,
+  "links": 28,
+  "desc": "church in Amsterdam"
+ },
+ {
+  "q": "Q1419675",
+  "name": "Nieuwe Kerk",
+  "lat": 52.37389,
+  "lng": 4.89194,
+  "links": 26,
+  "desc": "church in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1422000",
+  "name": "NEMO Science Center",
+  "lat": 52.37411,
+  "lng": 4.91239,
+  "links": 24,
+  "desc": "museum and science center in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q639321",
+  "name": "Museumplein",
+  "lat": 52.35761,
+  "lng": 4.88162,
+  "links": 23,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q623558",
+  "name": "Oude Kerk",
+  "lat": 52.37417,
+  "lng": 4.89806,
+  "links": 22,
+  "desc": "Amsterdam’s oldest building and oldest parish church"
+ },
+ {
+  "q": "Q1344400",
+  "name": "Magere Brug",
+  "lat": 52.36359,
+  "lng": 4.90236,
+  "links": 22,
+  "desc": "bridge in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1820897",
+  "name": "Amsterdam Museum",
+  "lat": 52.37028,
+  "lng": 4.89083,
+  "links": 20,
+  "desc": "municipal museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q130736773",
+  "name": "Allard Pierson",
+  "lat": 52.36883,
+  "lng": 4.89306,
+  "links": 19,
+  "desc": "archive, library, and museum at the University of Amsterdam (2019-)"
+ },
+ {
+  "q": "Q1350009",
+  "name": "H'Art Museum",
+  "lat": 52.365,
+  "lng": 4.9025,
+  "links": 19,
+  "desc": "art museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1429748",
+  "name": "Munttoren",
+  "lat": 52.36694,
+  "lng": 4.89333,
+  "links": 19,
+  "desc": "tower in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q1853707",
+  "name": "Portuguese Synagogue",
+  "lat": 52.3675,
+  "lng": 4.90528,
+  "links": 19,
+  "desc": "oldest synagogue of Amsterdam"
+ },
+ {
+  "q": "Q1576733",
+  "name": "Hortus Botanicus Amsterdam",
+  "lat": 52.36697,
+  "lng": 4.90844,
+  "links": 18,
+  "desc": "botanical garden in Amsterdam"
+ },
+ {
+  "q": "Q702726",
+  "name": "Jewish Museum",
+  "lat": 52.3673,
+  "lng": 4.90384,
+  "links": 17,
+  "desc": "Jewish history, culture, and religion museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2637994",
+  "name": "Muziekgebouw aan 't IJ",
+  "lat": 52.37833,
+  "lng": 4.91306,
+  "links": 17,
+  "desc": "concert hall in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1568693",
+  "name": "Nieuwmarkt",
+  "lat": 52.37257,
+  "lng": 4.9005,
+  "links": 16,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1350750",
+  "name": "Church of St Nicholas",
+  "lat": 52.37653,
+  "lng": 4.90111,
+  "links": 16,
+  "desc": "church in Amsterdam"
+ },
+ {
+  "q": "Q1616123",
+  "name": "Het Scheepvaartmuseum",
+  "lat": 52.37139,
+  "lng": 4.91472,
+  "links": 16,
+  "desc": "maritime museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1579642",
+  "name": "Rembrandtplein",
+  "lat": 52.36602,
+  "lng": 4.89664,
+  "links": 16,
+  "desc": "square in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q883126",
+  "name": "Blauwbrug",
+  "lat": 52.36634,
+  "lng": 4.90084,
+  "links": 15,
+  "desc": "bridge in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q493160",
+  "name": "Our Lord in the Attic Museum",
+  "lat": 52.37508,
+  "lng": 4.89936,
+  "links": 15,
+  "desc": "museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q3329876",
+  "name": "Sexmuseum Amsterdam",
+  "lat": 52.37658,
+  "lng": 4.89728,
+  "links": 15,
+  "desc": "museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q613854",
+  "name": "Noorderkerk",
+  "lat": 52.37968,
+  "lng": 4.88646,
+  "links": 14,
+  "desc": "church in Amsterdam"
+ },
+ {
+  "q": "Q1538389",
+  "name": "Eye Filmmuseum",
+  "lat": 52.38441,
+  "lng": 4.90059,
+  "links": 14,
+  "desc": "Dutch archive and museum for cinema"
+ },
+ {
+  "q": "Q1409805",
+  "name": "Leidseplein",
+  "lat": 52.36413,
+  "lng": 4.88297,
+  "links": 14,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q228629",
+  "name": "Zuiderkerk",
+  "lat": 52.37,
+  "lng": 4.89972,
+  "links": 13,
+  "desc": "church in Amsterdam"
+ },
+ {
+  "q": "Q2301532",
+  "name": "Waterlooplein",
+  "lat": 52.36833,
+  "lng": 4.90167,
+  "links": 13,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q3783595",
+  "name": "Hash, Marihuana & Hemp Museum",
+  "lat": 52.37175,
+  "lng": 4.89691,
+  "links": 13,
+  "desc": "museum in Amsterdam"
+ },
+ {
+  "q": "Q1180056",
+  "name": "De Krijtberg",
+  "lat": 52.36778,
+  "lng": 4.88806,
+  "links": 13,
+  "desc": "church building in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2916386",
+  "name": "Cat Cabinet",
+  "lat": 52.36557,
+  "lng": 4.8916,
+  "links": 13,
+  "desc": "Art museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q851200",
+  "name": "Beurs van Berlage",
+  "lat": 52.375,
+  "lng": 4.89639,
+  "links": 12,
+  "desc": "building in Amsterdam"
+ },
+ {
+  "q": "Q599272",
+  "name": "Tuschinski Theatre",
+  "lat": 52.36611,
+  "lng": 4.89444,
+  "links": 12,
+  "desc": "cinema in Amsterdam"
+ },
+ {
+  "q": "Q1138851",
+  "name": "Stopera",
+  "lat": 52.36727,
+  "lng": 4.90153,
+  "links": 12,
+  "desc": "complex with city hall and opera in Amsterdam"
+ },
+ {
+  "q": "Q1535378",
+  "name": "Paradiso",
+  "lat": 52.36216,
+  "lng": 4.88391,
+  "links": 12,
+  "desc": "Dutch music venue and cultural centre located in Amsterdam"
+ },
+ {
+  "q": "Q1946061",
+  "name": "Montelbaanstoren",
+  "lat": 52.37204,
+  "lng": 4.90563,
+  "links": 12,
+  "desc": "tower in Amsterdam"
+ },
+ {
+  "q": "Q2087161",
+  "name": "Heineken Experience",
+  "lat": 52.35778,
+  "lng": 4.89111,
+  "links": 12,
+  "desc": "industrial museum in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q60481",
+  "name": "Melkweg",
+  "lat": 52.36478,
+  "lng": 4.88134,
+  "links": 11,
+  "desc": "music venue and cultural center in Amsterdam"
+ },
+ {
+  "q": "Q828307",
+  "name": "Dutch Resistance Museum",
+  "lat": 52.36786,
+  "lng": 4.91267,
+  "links": 11,
+  "desc": "museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2919762",
+  "name": "Bijbels Museum",
+  "lat": 52.36861,
+  "lng": 4.88639,
+  "links": 11,
+  "desc": "amsterdam Canal Mansion Vingboongevel in Amsterdam"
+ },
+ {
+  "q": "Q2191110",
+  "name": "Museum Van Loon",
+  "lat": 52.36333,
+  "lng": 4.89278,
+  "links": 10,
+  "desc": "Amsterdam museum on Keizersgracht 672, residence of members of the Van Loon family"
+ },
+ {
+  "q": "Q3408888",
+  "name": "Oosterkerk",
+  "lat": 52.36997,
+  "lng": 4.91931,
+  "links": 10,
+  "desc": "church building in Amsterdam"
+ },
+ {
+  "q": "Q1125814",
+  "name": "Mozes en Aäronkerk",
+  "lat": 52.36806,
+  "lng": 4.90306,
+  "links": 10,
+  "desc": "church in Amsterdam in Netherlands"
+ },
+ {
+  "q": "Q1817103",
+  "name": "Stadsschouwburg Amsterdam",
+  "lat": 52.36419,
+  "lng": 4.882,
+  "links": 10,
+  "desc": "theatre in Amsterdam"
+ },
+ {
+  "q": "Q2142834",
+  "name": "Vondelkerk",
+  "lat": 52.36111,
+  "lng": 4.87361,
+  "links": 10,
+  "desc": "church building in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2122749",
+  "name": "Ronde Lutherse Kerk",
+  "lat": 52.37792,
+  "lng": 4.89378,
+  "links": 10,
+  "desc": "church in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2206529",
+  "name": "Hollandsche Schouwburg",
+  "lat": 52.3665,
+  "lng": 4.9111,
+  "links": 9,
+  "desc": "memorial and former theater building in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2223310",
+  "name": "Oost-Indisch Huis",
+  "lat": 52.37083,
+  "lng": 4.89806,
+  "links": 9,
+  "desc": "former headquarters of the Dutch East India Company in Amsterdam"
+ },
+ {
+  "q": "Q610402",
+  "name": "Schreierstoren",
+  "lat": 52.37639,
+  "lng": 4.90222,
+  "links": 9,
+  "desc": "tower in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2077489",
+  "name": "Museum of Bags and Purses",
+  "lat": 52.3652,
+  "lng": 4.8969,
+  "links": 9,
+  "desc": "museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2252756",
+  "name": "Trippenhuis",
+  "lat": 52.37122,
+  "lng": 4.89939,
+  "links": 8,
+  "desc": "neoclassical canal mansion in Amsterdam"
+ },
+ {
+  "q": "Q682020",
+  "name": "Koningsplein",
+  "lat": 52.36694,
+  "lng": 4.88944,
+  "links": 8,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q26832671",
+  "name": "Moco Museum",
+  "lat": 52.35871,
+  "lng": 4.88189,
+  "links": 8,
+  "desc": "museum for modern and contemporary art in Amsterdam, Barcelona and London"
+ },
+ {
+  "q": "Q2746079",
+  "name": "De Otter",
+  "lat": 52.37611,
+  "lng": 4.87083,
+  "links": 8,
+  "desc": "windmill in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2788553",
+  "name": "Singelgracht",
+  "lat": 52.38222,
+  "lng": 4.88028,
+  "links": 8,
+  "desc": "canal in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q1106490",
+  "name": "Carré Theatre",
+  "lat": 52.36239,
+  "lng": 4.90403,
+  "links": 8,
+  "desc": "theatre in Amsterdam, located near the river Amstel"
+ },
+ {
+  "q": "Q1208561",
+  "name": "Diamond Museum Amsterdam",
+  "lat": 52.35944,
+  "lng": 4.8825,
+  "links": 8,
+  "desc": "museum in Amsterdam about diamonds"
+ },
+ {
+  "q": "Q2117648",
+  "name": "Arti et Amicitiae",
+  "lat": 52.36886,
+  "lng": 4.89175,
+  "links": 8,
+  "desc": "Amsterdam art association"
+ },
+ {
+  "q": "Q2170763",
+  "name": "Amsterdam municipal archive",
+  "lat": 52.3646,
+  "lng": 4.8923,
+  "links": 7,
+  "desc": "archive of the municipality of Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2217260",
+  "name": "Markenplein",
+  "lat": 52.36868,
+  "lng": 4.90511,
+  "links": 7,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q961901",
+  "name": "Huis met de Hoofden",
+  "lat": 52.37643,
+  "lng": 4.88741,
+  "links": 7,
+  "desc": "canal house in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q372829",
+  "name": "Museum Geelvinck-Hinlopen",
+  "lat": 52.36467,
+  "lng": 4.89463,
+  "links": 7,
+  "desc": "art museum"
+ },
+ {
+  "q": "Q478190",
+  "name": "Amstelkerk",
+  "lat": 52.36228,
+  "lng": 4.89658,
+  "links": 7,
+  "desc": "church in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2102894",
+  "name": "De Papegaai",
+  "lat": 52.37111,
+  "lng": 4.89167,
+  "links": 7,
+  "desc": "church in RL Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2187279",
+  "name": "Westerpark",
+  "lat": 52.38611,
+  "lng": 4.87778,
+  "links": 6,
+  "desc": "park in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q2350458",
+  "name": "Marie Heinekenplein",
+  "lat": 52.35694,
+  "lng": 4.89111,
+  "links": 6,
+  "desc": "square in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2410708",
+  "name": "Walloon Church, Amsterdam",
+  "lat": 52.37109,
+  "lng": 4.89711,
+  "links": 6,
+  "desc": "Protestant church in Amsterdam"
+ },
+ {
+  "q": "Q2906260",
+  "name": "English Reformed Church, Amsterdam",
+  "lat": 52.36917,
+  "lng": 4.89,
+  "links": 6,
+  "desc": "English-speaking Christian congregation"
+ },
+ {
+  "q": "Q5017290",
+  "name": "Café ‘t Mandje",
+  "lat": 52.37472,
+  "lng": 4.90111,
+  "links": 6,
+  "desc": "Bar in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2505167",
+  "name": "Astoria",
+  "lat": 52.37536,
+  "lng": 4.88539,
+  "links": 6,
+  "desc": "office building; historic monument"
+ },
+ {
+  "q": "Q2520301",
+  "name": "De Kleine Komedie",
+  "lat": 52.36667,
+  "lng": 4.89611,
+  "links": 6,
+  "desc": "theater in Amsterdam"
+ },
+ {
+  "q": "Q1165334",
+  "name": "Gouden Bocht",
+  "lat": 52.36556,
+  "lng": 4.89,
+  "links": 6,
+  "desc": "most prestigious part of Herengracht, Amsterdam"
+ },
+ {
+  "q": "Q1460467",
+  "name": "Rasphuis",
+  "lat": 52.3675,
+  "lng": 4.89139,
+  "links": 6,
+  "desc": "prison ìn the Netherlands"
+ },
+ {
+  "q": "Q2020907",
+  "name": "Amsterdam Tulip Museum",
+  "lat": 52.37611,
+  "lng": 4.88389,
+  "links": 6,
+  "desc": "museum in Amsterdam"
+ },
+ {
+  "q": "Q2009396",
+  "name": "Huis de Pinto",
+  "lat": 52.37,
+  "lng": 4.90083,
+  "links": 6,
+  "desc": "former home of the Amsterdam De Pinto family, near the Rembrandt museum"
+ },
+ {
+  "q": "Q16672161",
+  "name": "Rapenburgwal",
+  "lat": 52.37172,
+  "lng": 4.90693,
+  "links": 5,
+  "desc": "canal in Amsterdam"
+ },
+ {
+  "q": "Q2191087",
+  "name": "Hollandsche Manege",
+  "lat": 52.36152,
+  "lng": 4.87181,
+  "links": 5,
+  "desc": "riding arena in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2343931",
+  "name": "Haarlemmerpoort",
+  "lat": 52.38497,
+  "lng": 4.88308,
+  "links": 5,
+  "desc": "city gate in Amsterdam"
+ },
+ {
+  "q": "Q674125",
+  "name": "Fatih Mosque",
+  "lat": 52.37306,
+  "lng": 4.87861,
+  "links": 5,
+  "desc": "mosque in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q66023853",
+  "name": "National Holocaust Names Memorial",
+  "lat": 52.36562,
+  "lng": 4.90489,
+  "links": 5,
+  "desc": "war memorial in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2788825",
+  "name": "Church of Our Lady",
+  "lat": 52.37278,
+  "lng": 4.88444,
+  "links": 5,
+  "desc": "church in the St Nicholas Parish of Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2802476",
+  "name": "Uilenburger synagogue",
+  "lat": 52.37019,
+  "lng": 4.90528,
+  "links": 5,
+  "desc": "Jewish house of prayer in Amsterdam"
+ },
+ {
+  "q": "Q2720031",
+  "name": "West-Indisch Huis",
+  "lat": 52.38,
+  "lng": 4.89189,
+  "links": 5,
+  "desc": "former headquarters of the West Indian Company in Amsterdam"
+ },
+ {
+  "q": "Q9349121",
+  "name": "Gerard Dou Synagogue",
+  "lat": 52.35704,
+  "lng": 4.89796,
+  "links": 5,
+  "desc": "synagogue in Amsterdam"
+ },
+ {
+  "q": "Q5422840",
+  "name": "Foam Fotografiemuseum Amsterdam",
+  "lat": 52.36389,
+  "lng": 4.89356,
+  "links": 5,
+  "desc": "museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q1213720",
+  "name": "NH Grand Hotel Krasnapolsky",
+  "lat": 52.37278,
+  "lng": 4.89444,
+  "links": 5,
+  "desc": "building in Amsterdam, Netherlands"
+ },
+ {
+  "q": "Q2218690",
+  "name": "Pijpenkabinet & Smokiana",
+  "lat": 52.36386,
+  "lng": 4.88575,
+  "links": 5,
+  "desc": "museum in Amsterdam, the Netherlands"
+ },
+ {
+  "q": "Q1988171",
+  "name": "Dutch Foundation for Literature",
+  "lat": 52.36412,
+  "lng": 4.90394,
+  "links": 5,
+  "desc": "organization"
+ },
+ {
+  "q": "Q2141968",
+  "name": "Huis Marseille, Museum voor Fotografie",
+  "lat": 52.36756,
+  "lng": 4.88488,
+  "links": 5,
+  "desc": "photography museum in Amsterdam"
+ },
+ {
+  "q": "Q2134254",
+  "name": "Amsterdam Dungeon",
+  "lat": 52.37,
+  "lng": 4.89194,
+  "links": 5,
+  "desc": "a part of the Dungeon brand by Merlin Entertainment"
+ },
+ {
+  "q": "Q3048879",
+  "name": "First Dutch Academy",
+  "lat": 52.36929,
+  "lng": 4.88411,
+  "links": 5,
+  "desc": ""
+ }
+]
