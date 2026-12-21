@@ -59,7 +59,7 @@ Hamburg (?city=ham): 13 places, zero point Rathaus. The four Ratsherrn houses (A
 
 London (?city=lon): 38 places, zero point Trafalgar Square. Central bars plus the Bermondsey Beer Mile, Hackney, Walthamstow/Tottenham, Peckham and Deptford taprooms (far ones kept on purpose: the bars matter more than being central). The Harp and The Market Porter are real-ale (cask) pubs and their summary says so. Left out: places that closed since the 2018 lists (see the review sheet). Hiver, Five Points, Small Beer, Exale and Pressure Drop showed no regular hours on Google over Christmas 2026; their pages say to check.
 
-Amsterdam (?city=ams): 15 places, zero point Dam. The two Troost brewpubs show each other under Related.
+Amsterdam (?city=ams): 16 places, zero point Dam. Mikkeller at Morebeer added on Carol's request (Dec 2026), appended as id 16 so earlier ids keep working. The two Troost brewpubs show each other under Related.
 
 Porto Alegre (?city=poa): 26 places, zero point Mercado Público. The five 4Beer houses show each other under Related. Left out: Horst&Biermann (Google shows it closed every day).
 
