@@ -616,6 +616,28 @@ header h1 a{color:inherit;text-decoration:none}
 #cdlg-list a i{flex:1;border-bottom:1.5px dotted #5A5653}
 #cdlg-list a span{font-family:var(--mono);font-size:12px;color:var(--amber-l)}
 #cdlg-list a:hover b,#cdlg-list a:focus b{color:var(--amber-l)}
+/* Get the app: install dialog (same board look as the city dialog), footer link and the one-time nudge */
+#adlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+#adlg::backdrop{background:rgba(43,41,39,.55)}
+#adlg h2{margin:16px 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+#adlg p{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--board-muted)}
+#adlg ol{margin:6px 0 4px;padding:0;list-style:none;counter-reset:st}
+#adlg li{counter-increment:st;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--board-line);font-size:15px;line-height:1.35}
+#adlg li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--rosa);color:var(--rosa);font:700 13px/23px var(--mono);text-align:center}
+#adlg li b{color:#EDE6DA}
+#adlg .ico{display:inline-block;vertical-align:-4px;width:20px;height:20px;margin:0 2px;color:var(--amber-l)}
+.ad-go{display:block;width:100%;margin-top:14px;min-height:48px;border:0;border-radius:4px;background:var(--rosa);color:#2B2927;font:800 16px Chivo,sans-serif;cursor:pointer}
+.ad-go:hover{background:#EDE6DA}
+.ad-go:focus-visible{outline:2px solid #EDE6DA;outline-offset:3px}
+#adlg .cd-stay:focus-visible{outline:2px solid var(--rosa);outline-offset:-2px}
+.ad-perks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;padding:0;list-style:none}
+#adlg .ad-perks li{counter-increment:none;display:block;padding:4px 8px;border:1px solid var(--board-line);border-radius:3px;font:11px var(--mono);letter-spacing:.04em;color:var(--board-muted)}
+#adlg .ad-perks li::before{content:none}
+footer .getapp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+footer .getapp[hidden]{display:none}
+footer .getapp button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:none;color:var(--ink);font:700 12px var(--mono);letter-spacing:.04em;cursor:pointer}
+footer .getapp button:hover,footer .getapp button:focus-visible{border-color:var(--ink)}
+footer .getapp svg{width:14px;height:14px}
 .cd-stay{display:block;width:100%;margin-top:12px;background:none;border:0;padding:12px;font:700 15px Chivo,sans-serif;color:#EDE6DA;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
 @media(min-width:900px){
@@ -716,11 +738,16 @@ footer .tdc{color:var(--ink);font-weight:700}
     <div id="walk" aria-live="polite"></div>
   </section>
 </main>
-<footer><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
+<footer><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
 
+<dialog id="adlg" aria-labelledby="adlg-t"><div class="cd-in">
+ <div class="cd-head"><b>GET THE APP</b><span>NO APP STORE NEEDED</span></div>
+ <div id="adlg-body"></div>
+ <form method="dialog"><button class="cd-stay" id="adlg-close">Not now</button></form>
+</div></dialog>
 <dialog id="cdlg" aria-labelledby="cdlg-t"><div class="cd-in">
  <div class="cd-head"><b>NOT POURING HERE YET</b><span>PICK A CITY</span></div>
  <h2 id="cdlg-t">We're not in your area yet.</h2>
@@ -2276,6 +2303,7 @@ function toggleSaved(n){
   writeSaved();renderList(false);
   var k=state.saved.length;
   toast(was?'Taken off Saved.':'<b>Saved for later.</b> '+k+(k===1?' place':' places')+' saved.',false);
+  if(!was)appNudge();
   refreshSheet(n);
 }
 function refreshSheet(n){var sh=document.getElementById('sheet');if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st}}
@@ -2285,6 +2313,7 @@ function togglePick(n){
   savePicks();renderList(false);
   var k=Object.keys(state.picks).length;
   toast(add?'<b>✓ Added.</b> '+k+(k===1?' stop':' stops')+' in your next crawl':'Taken off your next crawl.',add&&!state.crawl);
+  if(add)appNudge();
   var sh=document.getElementById('sheet');
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
 }
@@ -2634,6 +2663,66 @@ if(GOATCOUNTER&&location.protocol==='https:'){
   document.head.appendChild(gs);
 }
 
+/* ---------- Get the app: add wegbier to the home screen ----------
+   Android / Chrome / Edge: the browser's own install prompt (beforeinstallprompt), one tap.
+   iPhone / iPad: no site may install itself, so we show the two taps (Share, Add to Home Screen).
+   Inside WhatsApp, Instagram, Facebook and other in-app browsers nothing can be installed: we ask to open the page in the browser first.
+   The link in the footer is always there (until the app is installed). The bigger nudge shows once, after the first place saved, on phones. */
+var installEv=null,UA=navigator.userAgent||'';
+var IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var INAPP=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|LinkedInApp|Twitter|Pinterest|GSA\//.test(UA)||(/Android/.test(UA)&&/; wv\)/.test(UA));
+function isInstalled(){try{return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
+var appRow=document.getElementById('getapp-row'),adlg=document.getElementById('adlg');
+function appUi(){appRow.hidden=isInstalled()}
+appUi();
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEv=e});
+window.addEventListener('appinstalled',function(){installEv=null;appUi();try{if(adlg.open)adlg.close()}catch(e){}count('app-installed')});
+var SHARE_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+var PLUS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+var DOTS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-label="menu"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+var PERKS='<ul class="ad-perks"><li>WORKS OFFLINE</li><li>YOUR CRAWL ON HAND</li><li>ONE TAP AWAY</li></ul>';
+function appHtml(){
+  if(INAPP)return'<h2 id="adlg-t">Open wegbier in your browser first.</h2><p>Apps like WhatsApp and Instagram open links in their own little browser, and that one can\'t add apps to your home screen.</p>'
+    +'<ol><li><span>Tap '+DOTS_ICO+' or '+SHARE_ICO+' at the '+(IOS?'bottom or top':'top')+' of this screen.</span></li><li><span>Choose <b>Open in '+(IOS?'Safari':'browser')+'</b>.</span></li><li><span>Tap <b>Get the app</b> again there.</span></li></ol>'
+    +'<button type="button" class="ad-go" id="adcopy">Copy the link</button>';
+  if(installEv)return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'+PERKS
+    +'<button type="button" class="ad-go" id="adinstall">Install</button>';
+  if(IOS)return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'
+    +'<ol><li><span>Tap '+SHARE_ICO+' <b>Share</b> in the browser bar.</span></li><li><span>Scroll down and tap '+PLUS_ICO+' <b>Add to Home Screen</b>.</span></li><li><span>Tap <b>Add</b>. Done.</span></li></ol>';
+  return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'
+    +'<ol><li><span>Open your browser menu '+DOTS_ICO+'.</span></li><li><span>Choose <b>Install app</b> or <b>Add to Home Screen</b>.</span></li></ol>'
+    +'<p>On a computer: Chrome and Edge show an install icon in the address bar. In Safari on a Mac, use <b>File › Add to Dock</b>.</p>';
+}
+function openApp(from){
+  document.getElementById('adlg-body').innerHTML=appHtml();
+  try{adlg.showModal()}catch(e){adlg.setAttribute('open','')}
+  var go=adlg.querySelector('.ad-go');if(go)go.focus();
+  count('app-'+from+(INAPP?'-inapp':installEv?'-prompt':IOS?'-ios':'-other'));
+}
+document.getElementById('getapp').addEventListener('click',function(){openApp('footer')});
+adlg.addEventListener('click',function(e){
+  if(e.target===adlg){adlg.close();return}
+  if(e.target.id==='adinstall'&&installEv){var ev=installEv;installEv=null;adlg.close();ev.prompt();(ev.userChoice||Promise.resolve({})).then(function(r){count('app-prompt-'+(r&&r.outcome||'unknown'))})}
+  else if(e.target.id==='adcopy'){var b=e.target,u=location.origin+location.pathname+'?city='+CITY.id;
+    var done=function(){b.textContent='Link copied. Paste it in your browser.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){b.textContent=u});else b.textContent=u}
+});
+/* the one-time nudge, after the first place goes into a crawl or Saved, on phones only */
+var NUDGE_KEY='wegbier_app_nudge';
+function appNudge(){
+  if(isInstalled())return;
+  try{if(localStorage.getItem(NUDGE_KEY)||!window.matchMedia('(pointer: coarse)').matches)return;localStorage.setItem(NUDGE_KEY,'1')}catch(e){return}
+  setTimeout(function(){
+    var t=document.getElementById('toast');if(!t.hidden&&!t.classList.contains('out')){clearTimeout(toastT)}
+    t.innerHTML='<span><b>Take wegbier with you.</b> On your home screen, works offline.</span><button type="button" id="toastapp">Get the app</button><button type="button" id="toastappx" aria-label="Not now">✕</button>';
+    t.hidden=false;t.classList.remove('out');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('out');toastT=setTimeout(function(){t.hidden=true},300)},12000);
+    count('app-nudge');
+  },4600);
+}
+document.getElementById('toast').addEventListener('click',function(e){
+  if(e.target.id==='toastapp'){document.getElementById('toast').hidden=true;openApp('nudge')}
+  else if(e.target.id==='toastappx'){document.getElementById('toast').hidden=true}
+});
 /* install on the home screen and keep working offline (sw.js) */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 })();

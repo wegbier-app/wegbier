@@ -29,6 +29,10 @@ How to use
   "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
   coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.
 
+- "Get the app" (footer, always there until installed): Android/Chrome installs in one tap; iPhone shows the two taps
+  (Share, Add to Home Screen); inside WhatsApp, Instagram and other in-app browsers it asks to open the page in the browser first.
+  After the first place saved, phones see a short "Take wegbier with you" note once (localStorage wegbier_app_nudge).
+
 Notes
 - Düsseldorf: tap the city name at the top, or open https://wegbier-app.github.io/wegbier/?city=dus
   6 craft beer places (Altbier houses left out on purpose). The app remembers the last city.
