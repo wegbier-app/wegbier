@@ -9,7 +9,7 @@ Lade diesen Ordner in einen neuen Claude-Chat (oder ein Claude-Projekt) hoch und
   Bar-Restaurant 1–20, Brewpub 21–24, Taproom 25–28, Brauerei 29–30, Shop 31–38.
   #7 und #25 wurden entfernt (laut Google dauerhaft geschlossen). #21 und #38 sind vorübergehend geschlossen und zeigen einen Hinweis.
 - Pro Lokal: Adresse, Zapfhähne, Flaschen, Öffnungszeiten, Bierstile, Essen und Extras, Bewertung, Telefon, Web, Link zu Untappd (RateBeer ist 2025 geschlossen, Links entfernt).
-- Live-Seite: https://wegbier-app.github.io/wegbier/ (GitHub Pages, Repo `wegbier-app/wegbier`, Organisation von Carol und Yves). Ursprünglich: https://yvesitz.github.io/Beerieeee/ (Repo `yvesitz/Beerieeee`).
+- Live-Seite: https://wegbier.eu/ (eigene Domain seit Dez 2026, vorher https://wegbier-app.github.io/wegbier/, das jetzt dorthin weiterleitet; GitHub Pages, Repo `wegbier-app/wegbier`, Organisation von Carol und Yves). Ursprünglich: https://yvesitz.github.io/Beerieeee/ (Repo `yvesitz/Beerieeee`).
 
 ## Funktionen (MVP, Dez 2026, nach dem Canvas "Wegbier: MVP wireframes")
 - Karte oben, Liste darunter (auf großen Bildschirmen nebeneinander).

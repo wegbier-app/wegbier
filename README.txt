@@ -2,7 +2,7 @@ Wegbier · Barcelona craft beer map
 ==================================
 
 Live page (open on your phone):
-https://wegbier-app.github.io/wegbier/
+https://wegbier.eu/
 
 How to use
 - Scan "QR code.png" with your phone camera, or open the link above.
@@ -34,9 +34,9 @@ How to use
   After the first place saved, phones see a short "Take wegbier with you" note once (localStorage wegbier_app_nudge).
 
 Notes
-- Düsseldorf: tap the city name at the top, or open https://wegbier-app.github.io/wegbier/?city=dus
+- Düsseldorf: tap the city name at the top, or open https://wegbier.eu/?city=dus
   6 craft beer places (Altbier houses left out on purpose). The app remembers the last city.
-- Köln: https://wegbier-app.github.io/wegbier/?city=koe
+- Köln: https://wegbier.eu/?city=koe
   11 places: 7 craft beer bars and shops plus 4 pitstops (shops and kiosks to grab beer on the way).
   "Local breweries" (switch under the list, off by default): 9 traditional Kölsch houses with an info card "Kölsch Tradition". They get rose pins with numbers after the craft places (12 to 20, by distance from the Dom), have their own page and can be added to My crawl.
 - 36 places (bars, brewpubs, taprooms, breweries, bottle shops). Places Google
