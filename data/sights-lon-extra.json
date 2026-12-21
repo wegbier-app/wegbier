@@ -1,0 +1,85 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses (outside the radius but on the way between the bars).",
+ "extras": [
+  {
+   "q": "Q62378",
+   "name": "Tower of London",
+   "lat": 51.5082,
+   "lng": -0.0762,
+   "links": 88,
+   "line": "Nine centuries of history, ravens and the Crown Jewels."
+  },
+  {
+   "q": "Q83125",
+   "name": "Tower Bridge",
+   "lat": 51.50556,
+   "lng": -0.07528,
+   "links": 86,
+   "line": "The Victorian bascule bridge; walk across on the way to the Beer Mile."
+  },
+  {
+   "q": "Q173882",
+   "name": "St Paul's Cathedral",
+   "lat": 51.51378,
+   "lng": -0.09831,
+   "links": 74,
+   "line": "Wren's great dome; climb up to the Golden Gallery."
+  },
+  {
+   "q": "Q18536",
+   "name": "The Shard",
+   "lat": 51.50444,
+   "lng": -0.08667,
+   "links": 61,
+   "line": "Western Europe's tallest tower, next to Borough Market."
+  },
+  {
+   "q": "Q55019",
+   "name": "Covent Garden",
+   "lat": 51.5125,
+   "lng": -0.1225,
+   "links": 56,
+   "line": "Market hall, street performers and the piazza."
+  },
+  {
+   "q": "Q44057",
+   "name": "Millennium Bridge",
+   "lat": 51.51017,
+   "lng": -0.09844,
+   "links": 48,
+   "line": "Steel footbridge from St Paul's to Tate Modern."
+  },
+  {
+   "q": "Q653858",
+   "name": "Barbican Centre",
+   "lat": 51.5202,
+   "lng": -0.095,
+   "links": 36,
+   "line": "Brutalist arts centre with a hidden conservatory."
+  },
+  {
+   "q": "Q922967",
+   "name": "Southwark Cathedral",
+   "lat": 51.50611,
+   "lng": -0.08972,
+   "links": 30,
+   "line": "Gothic cathedral at the gate of Borough Market."
+  },
+  {
+   "q": "Q894072",
+   "name": "Borough Market",
+   "lat": 51.50556,
+   "lng": -0.09083,
+   "links": 23,
+   "line": "London's oldest food market, perfect for a snack between beers."
+  },
+  {
+   "q": "Q7725501",
+   "name": "Shakespeare's Globe",
+   "lat": 51.5081,
+   "lng": -0.09722,
+   "links": 15,
+   "line": "A reconstruction of Shakespeare's open-air theatre on Bankside."
+  }
+ ]
+}

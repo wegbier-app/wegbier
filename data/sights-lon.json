@@ -1,0 +1,1946 @@
+[
+ {
+  "q": "Q6373",
+  "name": "British Museum",
+  "lat": 51.51944,
+  "lng": -0.12694,
+  "links": 110,
+  "desc": "national museum in London, United Kingdom"
+ },
+ {
+  "q": "Q42182",
+  "name": "Buckingham Palace",
+  "lat": 51.501,
+  "lng": -0.142,
+  "links": 95,
+  "desc": "official London residence and principal workplace of the British monarch"
+ },
+ {
+  "q": "Q5933",
+  "name": "Westminster Abbey",
+  "lat": 51.4994,
+  "lng": -0.12737,
+  "links": 91,
+  "desc": "Gothic abbey church in London, England, UK"
+ },
+ {
+  "q": "Q62408",
+  "name": "Palace of Westminster",
+  "lat": 51.49944,
+  "lng": -0.12417,
+  "links": 86,
+  "desc": "meeting place of the Parliament of the United Kingdom, located in London, England, UK"
+ },
+ {
+  "q": "Q160659",
+  "name": "London Eye",
+  "lat": 51.50333,
+  "lng": -0.11972,
+  "links": 78,
+  "desc": "observation wheel in London, England"
+ },
+ {
+  "q": "Q129143",
+  "name": "Trafalgar Square",
+  "lat": 51.50806,
+  "lng": -0.12806,
+  "links": 73,
+  "desc": "public space and tourist attraction in central London"
+ },
+ {
+  "q": "Q180788",
+  "name": "National Gallery",
+  "lat": 51.50889,
+  "lng": -0.12833,
+  "links": 71,
+  "desc": "art museum in London, England, UK"
+ },
+ {
+  "q": "Q169101",
+  "name": "10 Downing Street",
+  "lat": 51.50333,
+  "lng": -0.12778,
+  "links": 65,
+  "desc": "headquarters of His Majesty's Government"
+ },
+ {
+  "q": "Q193375",
+  "name": "Tate Modern",
+  "lat": 51.50778,
+  "lng": -0.09944,
+  "links": 61,
+  "desc": "modern art gallery located in Bankside, London, England"
+ },
+ {
+  "q": "Q55018",
+  "name": "Royal Opera House",
+  "lat": 51.51306,
+  "lng": -0.12278,
+  "links": 56,
+  "desc": "opera house and major performing arts venue in Covent Garden, central London (3rd theatre on the site, opened 1858)"
+ },
+ {
+  "q": "Q184619",
+  "name": "New Scotland Yard",
+  "lat": 51.50183,
+  "lng": -0.12446,
+  "links": 56,
+  "desc": "headquarters of the Metropolitan Police Service, Westminster, Greater London from October 2016"
+ },
+ {
+  "q": "Q272162",
+  "name": "St James's Palace",
+  "lat": 51.50472,
+  "lng": -0.13778,
+  "links": 51,
+  "desc": "royal palace in London, England"
+ },
+ {
+  "q": "Q456960",
+  "name": "Westminster Bridge",
+  "lat": 51.50083,
+  "lng": -0.12194,
+  "links": 49,
+  "desc": "bridge over the River Thames in London"
+ },
+ {
+  "q": "Q238587",
+  "name": "National Portrait Gallery",
+  "lat": 51.50944,
+  "lng": -0.12806,
+  "links": 48,
+  "desc": "art museum in London, England, United Kingdom"
+ },
+ {
+  "q": "Q739364",
+  "name": "Westminster Cathedral",
+  "lat": 51.49583,
+  "lng": -0.13947,
+  "links": 46,
+  "desc": "Catholic cathedral in London, England, UK"
+ },
+ {
+  "q": "Q216914",
+  "name": "St James's Park",
+  "lat": 51.5025,
+  "lng": -0.135,
+  "links": 44,
+  "desc": "Royal Park in central London"
+ },
+ {
+  "q": "Q823412",
+  "name": "St Margaret's Church, Westminster",
+  "lat": 51.49988,
+  "lng": -0.12673,
+  "links": 41,
+  "desc": "church in Westminster, London, United Kingdom"
+ },
+ {
+  "q": "Q848912",
+  "name": "Leicester Square",
+  "lat": 51.51028,
+  "lng": -0.13028,
+  "links": 41,
+  "desc": "square in London, United Kingdom"
+ },
+ {
+  "q": "Q270920",
+  "name": "Royal Academy of Arts",
+  "lat": 51.50917,
+  "lng": -0.13944,
+  "links": 41,
+  "desc": "art institution in London, England, United Kingdom"
+ },
+ {
+  "q": "Q119892",
+  "name": "Green Park",
+  "lat": 51.50417,
+  "lng": -0.14361,
+  "links": 40,
+  "desc": "one of the Royal Parks of London"
+ },
+ {
+  "q": "Q1335201",
+  "name": "St Martin-in-the-Fields",
+  "lat": 51.50889,
+  "lng": -0.12694,
+  "links": 37,
+  "desc": "church in London"
+ },
+ {
+  "q": "Q749808",
+  "name": "Imperial War Museum London",
+  "lat": 51.49583,
+  "lng": -0.10861,
+  "links": 37,
+  "desc": "military museum in London"
+ },
+ {
+  "q": "Q917820",
+  "name": "London Museum",
+  "lat": 51.5179,
+  "lng": -0.1048,
+  "links": 36,
+  "desc": "museum in the City of London"
+ },
+ {
+  "q": "Q195436",
+  "name": "Tate Britain",
+  "lat": 51.49111,
+  "lng": -0.1275,
+  "links": 36,
+  "desc": "art museum on Millbank, Westminster, London, UK"
+ },
+ {
+  "q": "Q565521",
+  "name": "Clarence House",
+  "lat": 51.504,
+  "lng": -0.1385,
+  "links": 35,
+  "desc": "official residence of king Charles III, and his wife Camilla"
+ },
+ {
+  "q": "Q1130266",
+  "name": "Lambeth Palace",
+  "lat": 51.49556,
+  "lng": -0.11972,
+  "links": 35,
+  "desc": "official London residence of the Archbishop of Canterbury"
+ },
+ {
+  "q": "Q1344889",
+  "name": "Somerset House",
+  "lat": 51.51111,
+  "lng": -0.11778,
+  "links": 34,
+  "desc": "building on the Strand, London"
+ },
+ {
+  "q": "Q511108",
+  "name": "Royal National Theatre",
+  "lat": 51.5071,
+  "lng": -0.1141,
+  "links": 33,
+  "desc": "theatre company in London, Great Britain"
+ },
+ {
+  "q": "Q1130666",
+  "name": "Lambeth Bridge",
+  "lat": 51.49464,
+  "lng": -0.12388,
+  "links": 32,
+  "desc": "Grade II listed road bridge in London, United Kingdom"
+ },
+ {
+  "q": "Q868806",
+  "name": "The Old Vic",
+  "lat": 51.502,
+  "lng": -0.10931,
+  "links": 32,
+  "desc": "theatre in London, England, UK"
+ },
+ {
+  "q": "Q359256",
+  "name": "Admiralty Arch",
+  "lat": 51.50676,
+  "lng": -0.12869,
+  "links": 32,
+  "desc": "landmark building in London"
+ },
+ {
+  "q": "Q880843",
+  "name": "Blackfriars Bridge",
+  "lat": 51.50972,
+  "lng": -0.10444,
+  "links": 31,
+  "desc": "road and foot traffic bridge over the River Thames in London"
+ },
+ {
+  "q": "Q642039",
+  "name": "Banqueting House",
+  "lat": 51.5046,
+  "lng": -0.1259,
+  "links": 29,
+  "desc": "former palace consisting of banquet halls, later Whitehall Chapel in London"
+ },
+ {
+  "q": "Q1368556",
+  "name": "Parliament Square",
+  "lat": 51.50056,
+  "lng": -0.12667,
+  "links": 28,
+  "desc": "square in London, United Kingdom"
+ },
+ {
+  "q": "Q1333411",
+  "name": "Victoria Memorial",
+  "lat": 51.50183,
+  "lng": -0.14064,
+  "links": 27,
+  "desc": "memorial to Queen Victoria in London, England, UK"
+ },
+ {
+  "q": "Q565532",
+  "name": "Marlborough House",
+  "lat": 51.505,
+  "lng": -0.13583,
+  "links": 27,
+  "desc": "mansion in the City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q1756626",
+  "name": "The Theatre Royal",
+  "lat": 51.51306,
+  "lng": -0.12028,
+  "links": 27,
+  "desc": "West End theatre building in Covent Garden, London, England, UK"
+ },
+ {
+  "q": "Q1155331",
+  "name": "His Majesty's Theatre",
+  "lat": 51.5081,
+  "lng": -0.132,
+  "links": 27,
+  "desc": "theatre in London, England, UK"
+ },
+ {
+  "q": "Q1254964",
+  "name": "Horse Guards Parade",
+  "lat": 51.5047,
+  "lng": -0.1283,
+  "links": 25,
+  "desc": "square and parade ground in London"
+ },
+ {
+  "q": "Q526804",
+  "name": "Wellington Arch",
+  "lat": 51.5025,
+  "lng": -0.15083,
+  "links": 25,
+  "desc": "triumphal arch in London"
+ },
+ {
+  "q": "Q622206",
+  "name": "Apsley House",
+  "lat": 51.50347,
+  "lng": -0.15167,
+  "links": 25,
+  "desc": "London townhouse of the Dukes of Wellington"
+ },
+ {
+  "q": "Q676755",
+  "name": "London Palladium",
+  "lat": 51.51458,
+  "lng": -0.1405,
+  "links": 25,
+  "desc": "West End theatre in London"
+ },
+ {
+  "q": "Q2914560",
+  "name": "Broadcasting House",
+  "lat": 51.51856,
+  "lng": -0.14383,
+  "links": 25,
+  "desc": "headquarters and registered office of the BBC in London, England, UK"
+ },
+ {
+  "q": "Q1822183",
+  "name": "Newgate Prison",
+  "lat": 51.51569,
+  "lng": -0.10192,
+  "links": 25,
+  "desc": "former prison in London"
+ },
+ {
+  "q": "Q2002512",
+  "name": "Petrie Museum of Egyptian Archaeology",
+  "lat": 51.5236,
+  "lng": -0.13306,
+  "links": 25,
+  "desc": "university museum in London, United Kingdom"
+ },
+ {
+  "q": "Q797085",
+  "name": "BT Tower",
+  "lat": 51.5215,
+  "lng": -0.1389,
+  "links": 25,
+  "desc": "communications tower located in Fitzrovia, London, England, UK"
+ },
+ {
+  "q": "Q1341516",
+  "name": "Westminster School",
+  "lat": 51.4984,
+  "lng": -0.1284,
+  "links": 23,
+  "desc": "public school in Westminster, London, England"
+ },
+ {
+  "q": "Q2060860",
+  "name": "Sir John Soane's Museum",
+  "lat": 51.5171,
+  "lng": -0.11691,
+  "links": 23,
+  "desc": "museum in London"
+ },
+ {
+  "q": "Q1346906",
+  "name": "Russell Square",
+  "lat": 51.52213,
+  "lng": -0.12637,
+  "links": 22,
+  "desc": "Grade II listed garden square in Camden, London, England, UK"
+ },
+ {
+  "q": "Q1541098",
+  "name": "London Transport Museum",
+  "lat": 51.51194,
+  "lng": -0.12167,
+  "links": 22,
+  "desc": "transport museum, United Kingdom"
+ },
+ {
+  "q": "Q951830",
+  "name": "Royal Mint",
+  "lat": 51.50853,
+  "lng": -0.12574,
+  "links": 22,
+  "desc": "government-owned mint that produces coins for the United Kingdom"
+ },
+ {
+  "q": "Q1868965",
+  "name": "London Coliseum",
+  "lat": 51.5097,
+  "lng": -0.12639,
+  "links": 22,
+  "desc": "theatre in London, home to the English National Opera"
+ },
+ {
+  "q": "Q1996213",
+  "name": "Oxford Circus",
+  "lat": 51.51528,
+  "lng": -0.14194,
+  "links": 21,
+  "desc": "intersection of Oxford Street and Regent Street in London"
+ },
+ {
+  "q": "Q2896743",
+  "name": "the Cenotaph",
+  "lat": 51.50269,
+  "lng": -0.12608,
+  "links": 20,
+  "desc": "war memorial in Whitehall, London"
+ },
+ {
+  "q": "Q925942",
+  "name": "Middle Temple",
+  "lat": 51.51192,
+  "lng": -0.11134,
+  "links": 20,
+  "desc": "one of the four Inns of Court in London, England"
+ },
+ {
+  "q": "Q609835",
+  "name": "Royal Courts of Justice",
+  "lat": 51.51361,
+  "lng": -0.11333,
+  "links": 19,
+  "desc": "court building in London, England, UK"
+ },
+ {
+  "q": "Q1024854",
+  "name": "Churchill War Rooms",
+  "lat": 51.50222,
+  "lng": -0.1293,
+  "links": 19,
+  "desc": "museum in London"
+ },
+ {
+  "q": "Q1188062",
+  "name": "Shabaka Stone",
+  "lat": 51.5193,
+  "lng": -0.1281,
+  "links": 19,
+  "desc": "ancient Egyptian stela"
+ },
+ {
+  "q": "Q498563",
+  "name": "Fortnum & Mason",
+  "lat": 51.5083,
+  "lng": -0.1384,
+  "links": 19,
+  "desc": "department store in London, England"
+ },
+ {
+  "q": "Q1451262",
+  "name": "St George's Cathedral, Southwark",
+  "lat": 51.49788,
+  "lng": -0.1079,
+  "links": 18,
+  "desc": "Roman Catholic cathedral in London, England, UK"
+ },
+ {
+  "q": "Q1233784",
+  "name": "Inner Temple",
+  "lat": 51.5125,
+  "lng": -0.109,
+  "links": 18,
+  "desc": "one of the four Inns of Court in London, England"
+ },
+ {
+  "q": "Q610919",
+  "name": "Marquee Club",
+  "lat": 51.51344,
+  "lng": -0.13381,
+  "links": 18,
+  "desc": "former music club in London, England"
+ },
+ {
+  "q": "Q2916209",
+  "name": "County Hall",
+  "lat": 51.50194,
+  "lng": -0.11889,
+  "links": 18,
+  "desc": "former HQ of Greater London Council and County of London"
+ },
+ {
+  "q": "Q4780361",
+  "name": "Apollo Theatre",
+  "lat": 51.5115,
+  "lng": -0.13342,
+  "links": 18,
+  "desc": "theatre on Shaftesbury Avenue in London, England, UK"
+ },
+ {
+  "q": "Q852282",
+  "name": "Bush House",
+  "lat": 51.51288,
+  "lng": -0.1173,
+  "links": 18,
+  "desc": "building in London, part of the Strand Campus of King's College London."
+ },
+ {
+  "q": "Q2165797",
+  "name": "Savoy Theatre",
+  "lat": 51.51014,
+  "lng": -0.12092,
+  "links": 18,
+  "desc": "theatre in London"
+ },
+ {
+  "q": "Q540426",
+  "name": "Theatre Royal Haymarket",
+  "lat": 51.50861,
+  "lng": -0.13139,
+  "links": 17,
+  "desc": "West-End theatre in London, England, UK"
+ },
+ {
+  "q": "Q781834",
+  "name": "Wigmore Hall",
+  "lat": 51.5165,
+  "lng": -0.14929,
+  "links": 17,
+  "desc": "recital venue in London"
+ },
+ {
+  "q": "Q2339039",
+  "name": "Centre Point",
+  "lat": 51.51586,
+  "lng": -0.12969,
+  "links": 17,
+  "desc": "building in Central London, England, UK"
+ },
+ {
+  "q": "Q2038269",
+  "name": "St Clement Danes",
+  "lat": 51.51311,
+  "lng": -0.1139,
+  "links": 16,
+  "desc": "Anglican church in the City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q1126189",
+  "name": "London School of Hygiene and Tropical Medicine",
+  "lat": 51.52098,
+  "lng": -0.1304,
+  "links": 16,
+  "desc": "public research university in Bloomsbury, Camden, UK; constituent college of the University of London"
+ },
+ {
+  "q": "Q2173732",
+  "name": "Dominion Theatre",
+  "lat": 51.5166,
+  "lng": -0.13014,
+  "links": 16,
+  "desc": "West End theatre in London, England, UK"
+ },
+ {
+  "q": "Q2505545",
+  "name": "Spencer House",
+  "lat": 51.50528,
+  "lng": -0.14,
+  "links": 15,
+  "desc": "Grade I listed historic house museum in City of Westminster, United Kingdom"
+ },
+ {
+  "q": "Q2723633",
+  "name": "Charles Dickens Museum",
+  "lat": 51.52363,
+  "lng": -0.11626,
+  "links": 15,
+  "desc": "author's house museum in London, United Kingdom"
+ },
+ {
+  "q": "Q1661445",
+  "name": "Lyceum Theatre",
+  "lat": 51.5116,
+  "lng": -0.11975,
+  "links": 15,
+  "desc": "theatre in London"
+ },
+ {
+  "q": "Q1783531",
+  "name": "Aldwych Theatre",
+  "lat": 51.5133,
+  "lng": -0.11794,
+  "links": 15,
+  "desc": "theatre in London"
+ },
+ {
+  "q": "Q269192",
+  "name": "London Library",
+  "lat": 51.50735,
+  "lng": -0.13685,
+  "links": 15,
+  "desc": "independent lending library in London, established in 1841"
+ },
+ {
+  "q": "Q907523",
+  "name": "Trident Studios",
+  "lat": 51.51439,
+  "lng": -0.13419,
+  "links": 15,
+  "desc": "British recording facility, located at 17 St Anne's Court in London's Soho district between 1968 and 1981"
+ },
+ {
+  "q": "Q932992",
+  "name": "Grosvenor Square",
+  "lat": 51.51139,
+  "lng": -0.15139,
+  "links": 15,
+  "desc": "square in the Mayfair district of London, England, UK"
+ },
+ {
+  "q": "Q355319",
+  "name": "Adelphi Theatre",
+  "lat": 51.51008,
+  "lng": -0.12289,
+  "links": 15,
+  "desc": "West End theatre in London, England, fourth of that name on this site"
+ },
+ {
+  "q": "Q492350",
+  "name": "Horse Guards",
+  "lat": 51.5047,
+  "lng": -0.12722,
+  "links": 15,
+  "desc": "barracks"
+ },
+ {
+  "q": "Q2665408",
+  "name": "Young Vic",
+  "lat": 51.5032,
+  "lng": -0.10748,
+  "links": 14,
+  "desc": "theatre in Waterloo, London Borough of Lambeth, London, England"
+ },
+ {
+  "q": "Q3237793",
+  "name": "Liberty",
+  "lat": 51.5139,
+  "lng": -0.1402,
+  "links": 14,
+  "desc": "department store in London, UK"
+ },
+ {
+  "q": "Q81473",
+  "name": "Methodist Central Hall",
+  "lat": 51.5,
+  "lng": -0.13,
+  "links": 14,
+  "desc": "church in Westminster, London"
+ },
+ {
+  "q": "Q1112579",
+  "name": "St Bride's Church, City of London",
+  "lat": 51.51378,
+  "lng": -0.10575,
+  "links": 14,
+  "desc": "church in the City of London, United Kingdom"
+ },
+ {
+  "q": "Q2339207",
+  "name": "Southbank Centre",
+  "lat": 51.50606,
+  "lng": -0.11631,
+  "links": 14,
+  "desc": "complex of artistic venues in London, England"
+ },
+ {
+  "q": "Q3349144",
+  "name": "Odeon Leicester Square",
+  "lat": 51.5105,
+  "lng": -0.12911,
+  "links": 13,
+  "desc": "cinema which occupies the centre of the eastern side of Leicester Square, London"
+ },
+ {
+  "q": "Q533089",
+  "name": "Ludgate",
+  "lat": 51.51397,
+  "lng": -0.10231,
+  "links": 13,
+  "desc": "ancient and ceremonial gate of the London Wall within the City of London"
+ },
+ {
+  "q": "Q779754",
+  "name": "Admiralty House",
+  "lat": 51.5055,
+  "lng": -0.1274,
+  "links": 13,
+  "desc": "grade I listed building facing Whitehall in London, England, UK"
+ },
+ {
+  "q": "Q729177",
+  "name": "Cleopatra's Needle",
+  "lat": 51.5085,
+  "lng": -0.1203,
+  "links": 13,
+  "desc": "ancient Egyptian obelisk in London"
+ },
+ {
+  "q": "Q1936696",
+  "name": "Tavistock Square",
+  "lat": 51.525,
+  "lng": -0.1291,
+  "links": 13,
+  "desc": "public square in London, England"
+ },
+ {
+  "q": "Q962177",
+  "name": "Reform Club",
+  "lat": 51.50667,
+  "lng": -0.13333,
+  "links": 13,
+  "desc": "Grade I listed gentlemen's club in City of Westminster, United Kingdom"
+ },
+ {
+  "q": "Q2122620",
+  "name": "Sondheim Theatre",
+  "lat": 51.51189,
+  "lng": -0.13281,
+  "links": 13,
+  "desc": "theatre in the West End of London"
+ },
+ {
+  "q": "Q198519",
+  "name": "Thames House",
+  "lat": 51.49389,
+  "lng": -0.12556,
+  "links": 13,
+  "desc": "Government office building in the City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q2705335",
+  "name": "Soho Square",
+  "lat": 51.51528,
+  "lng": -0.13222,
+  "links": 12,
+  "desc": "square in Soho, London, England"
+ },
+ {
+  "q": "Q6906912",
+  "name": "Monument to the Women of World War II",
+  "lat": 51.5035,
+  "lng": -0.1262,
+  "links": 12,
+  "desc": "British national war memorial situated on Whitehall in London, UK"
+ },
+ {
+  "q": "Q2893581",
+  "name": "Bedford Square",
+  "lat": 51.51891,
+  "lng": -0.13011,
+  "links": 12,
+  "desc": "garden square in the Borough of Camden in London, England, UK"
+ },
+ {
+  "q": "Q2903817",
+  "name": "Royal Mews",
+  "lat": 51.49873,
+  "lng": -0.14363,
+  "links": 12,
+  "desc": "Grade I listed transport museum in City of Westminster, United Kingdom"
+ },
+ {
+  "q": "Q2920095",
+  "name": "Handel Hendrix House",
+  "lat": 51.513,
+  "lng": -0.1459,
+  "links": 12,
+  "desc": "museum in Mayfair, London, England, United Kingdom"
+ },
+ {
+  "q": "Q4592132",
+  "name": "Palace Theatre",
+  "lat": 51.5132,
+  "lng": -0.12947,
+  "links": 12,
+  "desc": "West End theatre in the City of Westminster in London"
+ },
+ {
+  "q": "Q7190566",
+  "name": "Piccadilly Theatre",
+  "lat": 51.5106,
+  "lng": -0.13419,
+  "links": 12,
+  "desc": "West End theatre in London, England"
+ },
+ {
+  "q": "Q385521",
+  "name": "St Paul's Church, Covent Garden",
+  "lat": 51.5114,
+  "lng": -0.12417,
+  "links": 12,
+  "desc": "church in Covent Garden, London, England, UK"
+ },
+ {
+  "q": "Q1453586",
+  "name": "Freemasons' Hall",
+  "lat": 51.5151,
+  "lng": -0.121,
+  "links": 11,
+  "desc": "building in Camden and headquarters of the United Grand Lodge of England"
+ },
+ {
+  "q": "Q1431387",
+  "name": "Prince Edward Theatre",
+  "lat": 51.51361,
+  "lng": -0.13083,
+  "links": 11,
+  "desc": "West End theatre in London, England"
+ },
+ {
+  "q": "Q2485117",
+  "name": "Victoria Tower Gardens",
+  "lat": 51.4969,
+  "lng": -0.125,
+  "links": 11,
+  "desc": "public park in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q2625304",
+  "name": "The Swan",
+  "lat": 51.50694,
+  "lng": -0.10306,
+  "links": 11,
+  "desc": "former theatre in London, England, active in Shakespeare's time"
+ },
+ {
+  "q": "Q536866",
+  "name": "St Mary le Strand, Westminster",
+  "lat": 51.51217,
+  "lng": -0.1169,
+  "links": 11,
+  "desc": "church in the City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q2736153",
+  "name": "Lincoln's Inn Fields",
+  "lat": 51.5161,
+  "lng": -0.1166,
+  "links": 11,
+  "desc": "public square in London, England, UK"
+ },
+ {
+  "q": "Q5460739",
+  "name": "Florence Nightingale Museum",
+  "lat": 51.5003,
+  "lng": -0.1175,
+  "links": 11,
+  "desc": "museum in London, United Kingdom, about life of Florence Nightingale and modern nursing"
+ },
+ {
+  "q": "Q1757027",
+  "name": "Portcullis House",
+  "lat": 51.50129,
+  "lng": -0.12491,
+  "links": 11,
+  "desc": "office building in Westminster, London, UK"
+ },
+ {
+  "q": "Q1665153",
+  "name": "Institute of Contemporary Arts",
+  "lat": 51.5066,
+  "lng": -0.13061,
+  "links": 11,
+  "desc": "art and cultural centre in London"
+ },
+ {
+  "q": "Q770812",
+  "name": "Batcave",
+  "lat": 51.5134,
+  "lng": -0.1326,
+  "links": 11,
+  "desc": "nightclub in London, at Meard Street, Soho"
+ },
+ {
+  "q": "Q1164504",
+  "name": "Middlesex Guildhall",
+  "lat": 51.50042,
+  "lng": -0.128,
+  "links": 11,
+  "desc": "building in London housing the Supreme Court of the United Kingdom"
+ },
+ {
+  "q": "Q2915930",
+  "name": "Millbank Tower",
+  "lat": 51.49222,
+  "lng": -0.12597,
+  "links": 11,
+  "desc": "skyscraper in the City of Westminster in London"
+ },
+ {
+  "q": "Q4893186",
+  "name": "St James’s Church, Piccadilly",
+  "lat": 51.5086,
+  "lng": -0.13667,
+  "links": 11,
+  "desc": "church in City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q2353794",
+  "name": "Little Ben",
+  "lat": 51.49646,
+  "lng": -0.14271,
+  "links": 11,
+  "desc": "small clock tower in London"
+ },
+ {
+  "q": "Q3478501",
+  "name": "Senate House",
+  "lat": 51.521,
+  "lng": -0.1287,
+  "links": 10,
+  "desc": "ceremonial and administrative centre of the University of London"
+ },
+ {
+  "q": "Q3758423",
+  "name": "Garrick Theatre",
+  "lat": 51.51,
+  "lng": -0.12778,
+  "links": 10,
+  "desc": "theatre in the West End of London"
+ },
+ {
+  "q": "Q3286924",
+  "name": "55 Broadway",
+  "lat": 51.49944,
+  "lng": -0.13361,
+  "links": 10,
+  "desc": "office building in London"
+ },
+ {
+  "q": "Q106509908",
+  "name": "National Covid Memorial Wall",
+  "lat": 51.5,
+  "lng": -0.12,
+  "links": 10,
+  "desc": "mural in London, Greater London, England"
+ },
+ {
+  "q": "Q1568148",
+  "name": "Jewel Tower",
+  "lat": 51.4984,
+  "lng": -0.12647,
+  "links": 10,
+  "desc": "medieval tower in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q2841902",
+  "name": "Ambassadors Theatre",
+  "lat": 51.51304,
+  "lng": -0.12788,
+  "links": 10,
+  "desc": "West End theatre in London"
+ },
+ {
+  "q": "Q2893700",
+  "name": "One Blackfriars",
+  "lat": 51.50776,
+  "lng": -0.10505,
+  "links": 10,
+  "desc": "mixed-use development in Bankside, London, England"
+ },
+ {
+  "q": "Q2040958",
+  "name": "Hoa Hakananai'a",
+  "lat": 51.5199,
+  "lng": -0.1274,
+  "links": 10,
+  "desc": "statue from Easter Island"
+ },
+ {
+  "q": "Q5296262",
+  "name": "Donmar Warehouse",
+  "lat": 51.51394,
+  "lng": -0.12586,
+  "links": 10,
+  "desc": "theatre in Covent Garden, London, England"
+ },
+ {
+  "q": "Q2942529",
+  "name": "Ukrainian Catholic Cathedral of the Holy Family in Exile",
+  "lat": 51.51343,
+  "lng": -0.15066,
+  "links": 10,
+  "desc": "church in London"
+ },
+ {
+  "q": "Q5311299",
+  "name": "Duchess Theatre",
+  "lat": 51.5122,
+  "lng": -0.12,
+  "links": 10,
+  "desc": "theatre in London"
+ },
+ {
+  "q": "Q9184313",
+  "name": "Cambridge Theatre",
+  "lat": 51.5137,
+  "lng": -0.12669,
+  "links": 10,
+  "desc": "West End theatre in Camden, London, England, UK"
+ },
+ {
+  "q": "Q7067480",
+  "name": "Noël Coward Theatre",
+  "lat": 51.51111,
+  "lng": -0.1274,
+  "links": 10,
+  "desc": "theatre in London"
+ },
+ {
+  "q": "Q2170999",
+  "name": "Royal College of Defence Studies",
+  "lat": 51.49917,
+  "lng": -0.15139,
+  "links": 10,
+  "desc": "British military training institute for senior officers"
+ },
+ {
+  "q": "Q880830",
+  "name": "Blackfriars Theatre",
+  "lat": 51.51278,
+  "lng": -0.1025,
+  "links": 10,
+  "desc": "theatre in Renaissance London"
+ },
+ {
+  "q": "Q195905",
+  "name": "Canada House",
+  "lat": 51.5077,
+  "lng": -0.1291,
+  "links": 10,
+  "desc": "government building in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q114004148",
+  "name": "Westminster Hall",
+  "lat": 51.49986,
+  "lng": -0.12537,
+  "links": 10,
+  "desc": "Westminster Hall, the oldest existing part of the Palace of Westminster"
+ },
+ {
+  "q": "Q7593525",
+  "name": "St John's, Smith Square",
+  "lat": 51.496,
+  "lng": -0.12711,
+  "links": 10,
+  "desc": "concert hall and former church in London"
+ },
+ {
+  "q": "Q3247714",
+  "name": "Norfolk House",
+  "lat": 51.5072,
+  "lng": -0.13389,
+  "links": 9,
+  "desc": "former townhouse of the Dukes of Norfolk in London"
+ },
+ {
+  "q": "Q3093022",
+  "name": "G-A-Y",
+  "lat": 51.5159,
+  "lng": -0.1307,
+  "links": 9,
+  "desc": "gay nightclub in London"
+ },
+ {
+  "q": "Q7269945",
+  "name": "Queen's Chapel",
+  "lat": 51.505,
+  "lng": -0.13694,
+  "links": 9,
+  "desc": "church building in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q7373706",
+  "name": "Royal Artillery Memorial",
+  "lat": 51.5025,
+  "lng": -0.15194,
+  "links": 9,
+  "desc": "war memorial on Hyde Park Corner, London"
+ },
+ {
+  "q": "Q5474645",
+  "name": "Foundling Museum",
+  "lat": 51.52527,
+  "lng": -0.12169,
+  "links": 9,
+  "desc": "museum in Bloomsbury, London, England, United Kingdom"
+ },
+ {
+  "q": "Q1771680",
+  "name": "Ye Olde Cheshire Cheese",
+  "lat": 51.51443,
+  "lng": -0.10721,
+  "links": 9,
+  "desc": "pub in the City of London"
+ },
+ {
+  "q": "Q6747523",
+  "name": "Manchester Square",
+  "lat": 51.5167,
+  "lng": -0.15272,
+  "links": 9,
+  "desc": "square in the City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q3002925",
+  "name": "Criterion Theatre",
+  "lat": 51.5098,
+  "lng": -0.13406,
+  "links": 9,
+  "desc": "theatre in London, England"
+ },
+ {
+  "q": "Q4729656",
+  "name": "All Souls Church, Langham Place",
+  "lat": 51.5182,
+  "lng": -0.14307,
+  "links": 9,
+  "desc": "church building in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q7059813",
+  "name": "Northumberland House",
+  "lat": 51.5075,
+  "lng": -0.12667,
+  "links": 9,
+  "desc": "former townhouse on the Strand, London"
+ },
+ {
+  "q": "Q18159623",
+  "name": "Agatha Christie Memorial",
+  "lat": 51.51181,
+  "lng": -0.12739,
+  "links": 9,
+  "desc": "memorial in London"
+ },
+ {
+  "q": "Q277004",
+  "name": "St Dunstan-in-the-West",
+  "lat": 51.51425,
+  "lng": -0.11022,
+  "links": 9,
+  "desc": "church in Fleet Street in the City of London"
+ },
+ {
+  "q": "Q2290816",
+  "name": "Jubilee Gardens",
+  "lat": 51.5038,
+  "lng": -0.1184,
+  "links": 9,
+  "desc": "Park in London"
+ },
+ {
+  "q": "Q885408",
+  "name": "Bloomsbury Square",
+  "lat": 51.51889,
+  "lng": -0.12278,
+  "links": 9,
+  "desc": "garden square in Holborn, Camden, London"
+ },
+ {
+  "q": "Q444128",
+  "name": "Gillian Lynne Theatre",
+  "lat": 51.51528,
+  "lng": -0.1225,
+  "links": 9,
+  "desc": "West End theatre in London, England"
+ },
+ {
+  "q": "Q64636",
+  "name": "Savoy Chapel",
+  "lat": 51.51051,
+  "lng": -0.11989,
+  "links": 9,
+  "desc": "chapel off the Strand, London"
+ },
+ {
+  "q": "Q939044",
+  "name": "Shell Centre",
+  "lat": 51.50383,
+  "lng": -0.11689,
+  "links": 9,
+  "desc": "skyscraper on Belvedere Road in the London Borough of Lambeth, England"
+ },
+ {
+  "q": "Q7600449",
+  "name": "Staple Inn",
+  "lat": 51.518,
+  "lng": -0.11119,
+  "links": 9,
+  "desc": "Tudor building on High Holborn, London, UK, which is the last surviving Inn of Chancery"
+ },
+ {
+  "q": "Q3495322",
+  "name": "St Giles in the Fields, Holborn",
+  "lat": 51.5153,
+  "lng": -0.12863,
+  "links": 8,
+  "desc": "church in London"
+ },
+ {
+  "q": "Q3495317",
+  "name": "St George's, Hanover Square",
+  "lat": 51.5125,
+  "lng": -0.14278,
+  "links": 8,
+  "desc": "church in the City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q3783111",
+  "name": "Hanover Square",
+  "lat": 51.51389,
+  "lng": -0.14417,
+  "links": 8,
+  "desc": "square in Mayfair, London, England"
+ },
+ {
+  "q": "Q28920294",
+  "name": "Iraq and Afghanistan Memorial",
+  "lat": 51.5034,
+  "lng": -0.1243,
+  "links": 8,
+  "desc": "war memorial in London"
+ },
+ {
+  "q": "Q1505035",
+  "name": "Public Record Office",
+  "lat": 51.5153,
+  "lng": -0.1106,
+  "links": 8,
+  "desc": "national archive service of the United Kingdom from 1838 until 2003"
+ },
+ {
+  "q": "Q2911131",
+  "name": "Duke of York Column",
+  "lat": 51.50633,
+  "lng": -0.13181,
+  "links": 8,
+  "desc": "monument in London"
+ },
+ {
+  "q": "Q1031925",
+  "name": "Dover House",
+  "lat": 51.50417,
+  "lng": -0.12694,
+  "links": 8,
+  "desc": "building"
+ },
+ {
+  "q": "Q1150147",
+  "name": "Hippodrome",
+  "lat": 51.5114,
+  "lng": -0.1286,
+  "links": 8,
+  "desc": "casino with live cabaret performances in the West End of London, England, a former theatre"
+ },
+ {
+  "q": "Q1162752",
+  "name": "Fitzroy Square",
+  "lat": 51.5229,
+  "lng": -0.1401,
+  "links": 8,
+  "desc": "Georgian square in London, England"
+ },
+ {
+  "q": "Q2984248",
+  "name": "Apollo Victoria Theatre",
+  "lat": 51.4956,
+  "lng": -0.1427,
+  "links": 8,
+  "desc": "theatre in London, England, UK"
+ },
+ {
+  "q": "Q7203366",
+  "name": "Playhouse Theatre",
+  "lat": 51.5069,
+  "lng": -0.12361,
+  "links": 8,
+  "desc": "theatre in London"
+ },
+ {
+  "q": "Q5662026",
+  "name": "Harold Pinter Theatre",
+  "lat": 51.50944,
+  "lng": -0.13167,
+  "links": 8,
+  "desc": "West End theatre in London, England, UK"
+ },
+ {
+  "q": "Q263477",
+  "name": "Buckingham Palace Garden",
+  "lat": 51.501,
+  "lng": -0.146,
+  "links": 8,
+  "desc": "19th-century garden of Buckingham Palace in Westminster, London SW1"
+ },
+ {
+  "q": "Q500529",
+  "name": "St James's Square",
+  "lat": 51.50722,
+  "lng": -0.13528,
+  "links": 8,
+  "desc": "square in the City of Westminster, London"
+ },
+ {
+  "q": "Q4921367",
+  "name": "The Crime Museum",
+  "lat": 51.49861,
+  "lng": -0.13306,
+  "links": 8,
+  "desc": "Collection of criminal memorabilia in London formerly known as the Black Museum"
+ },
+ {
+  "q": "Q4966850",
+  "name": "Bridgewater House",
+  "lat": 51.5047,
+  "lng": -0.14,
+  "links": 8,
+  "desc": "Grade I listed building in London, England, UK"
+ },
+ {
+  "q": "Q5017277",
+  "name": "Café de Paris",
+  "lat": 51.51056,
+  "lng": -0.13194,
+  "links": 8,
+  "desc": "London nightclub"
+ },
+ {
+  "q": "Q7461127",
+  "name": "Shaftesbury Theatre",
+  "lat": 51.51611,
+  "lng": -0.12583,
+  "links": 8,
+  "desc": "theatre in London, England, UK"
+ },
+ {
+  "q": "Q3527632",
+  "name": "Dorset Garden Theatre",
+  "lat": 51.5142,
+  "lng": -0.10806,
+  "links": 7,
+  "desc": "theatre in 17th-century London, used by the Duke's Company"
+ },
+ {
+  "q": "Q2447888",
+  "name": "Trafalgar Theatre",
+  "lat": 51.5066,
+  "lng": -0.1275,
+  "links": 7,
+  "desc": "theatre in London, England, UK"
+ },
+ {
+  "q": "Q2637274",
+  "name": "Albany",
+  "lat": 51.5089,
+  "lng": -0.13861,
+  "links": 7,
+  "desc": "apartment complex in Piccadilly, London, England, UK"
+ },
+ {
+  "q": "Q607542",
+  "name": "Gatehouse Prison",
+  "lat": 51.4992,
+  "lng": -0.129,
+  "links": 7,
+  "desc": "prison"
+ },
+ {
+  "q": "Q7275188",
+  "name": "RAF Bomber Command Memorial",
+  "lat": 51.5033,
+  "lng": -0.14889,
+  "links": 7,
+  "desc": "memorial in Green Park, London"
+ },
+ {
+  "q": "Q18577910",
+  "name": "George VI and Queen Elizabeth Memorial",
+  "lat": 51.5051,
+  "lng": -0.13373,
+  "links": 7,
+  "desc": "memorial in London"
+ },
+ {
+  "q": "Q683076",
+  "name": "BFI Southbank",
+  "lat": 51.5072,
+  "lng": -0.1157,
+  "links": 7,
+  "desc": "cinema in the UK"
+ },
+ {
+  "q": "Q2911715",
+  "name": "OXO Tower",
+  "lat": 51.5083,
+  "lng": -0.10855,
+  "links": 7,
+  "desc": "building with a prominent tower on the south bank of the River Thames in London"
+ },
+ {
+  "q": "Q2920532",
+  "name": "Buxton Memorial Fountain",
+  "lat": 51.49611,
+  "lng": -0.12479,
+  "links": 7,
+  "desc": "fountain in London"
+ },
+ {
+  "q": "Q2925732",
+  "name": "British Institution",
+  "lat": 51.5058,
+  "lng": -0.13694,
+  "links": 7,
+  "desc": "defunct art society"
+ },
+ {
+  "q": "Q2967665",
+  "name": "Church House",
+  "lat": 51.49778,
+  "lng": -0.12944,
+  "links": 7,
+  "desc": "Church of England Hall in Westminster, London"
+ },
+ {
+  "q": "Q17334185",
+  "name": "Radha Krishna Temple",
+  "lat": 51.51585,
+  "lng": -0.1328,
+  "links": 7,
+  "desc": "Hindu temple located in London, England; headquarters of the International Society for Krishna Consciousness (ISKCON) in the United Kingdom"
+ },
+ {
+  "q": "Q7592413",
+  "name": "Church of St Andrew",
+  "lat": 51.5173,
+  "lng": -0.10662,
+  "links": 7,
+  "desc": "church in City of London, UK"
+ },
+ {
+  "q": "Q7593475",
+  "name": "St James's Theatre",
+  "lat": 51.50667,
+  "lng": -0.13694,
+  "links": 7,
+  "desc": "former theatre in City of Westminster, London, England"
+ },
+ {
+  "q": "Q4979544",
+  "name": "Brunswick Square",
+  "lat": 51.52417,
+  "lng": -0.1225,
+  "links": 7,
+  "desc": "square in Bloomsbury, in the London Borough of Camden, England, UK"
+ },
+ {
+  "q": "Q5025454",
+  "name": "Cambridge House",
+  "lat": 51.5058,
+  "lng": -0.1452,
+  "links": 7,
+  "desc": "townhouse in Piccadilly, London, England, UK"
+ },
+ {
+  "q": "Q5061785",
+  "name": "Central Saint Giles",
+  "lat": 51.516,
+  "lng": -0.12774,
+  "links": 7,
+  "desc": "residential complex in London"
+ },
+ {
+  "q": "Q5055036",
+  "name": "Cavendish Square",
+  "lat": 51.5165,
+  "lng": -0.145,
+  "links": 7,
+  "desc": "public square in the West End of London, England"
+ },
+ {
+  "q": "Q15221398",
+  "name": "Garden Museum",
+  "lat": 51.495,
+  "lng": -0.1202,
+  "links": 7,
+  "desc": "museum in London, United Kingdom, formerly the church of St Mary-at-Lambeth"
+ },
+ {
+  "q": "Q14996965",
+  "name": "India House",
+  "lat": 51.5124,
+  "lng": -0.1183,
+  "links": 7,
+  "desc": "building in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q1477926",
+  "name": "Royal Strand Theatre",
+  "lat": 51.5122,
+  "lng": -0.11589,
+  "links": 6,
+  "desc": "theatre in Westminster"
+ },
+ {
+  "q": "Q2494434",
+  "name": "Unilever House",
+  "lat": 51.5117,
+  "lng": -0.10467,
+  "links": 6,
+  "desc": "grade II listed office building in City of London, United Kingdom"
+ },
+ {
+  "q": "Q4505176",
+  "name": "St Etheldreda's Church",
+  "lat": 51.5187,
+  "lng": -0.10741,
+  "links": 6,
+  "desc": "catholic church in Ely Place, London"
+ },
+ {
+  "q": "Q7304535",
+  "name": "Red Lion Square",
+  "lat": 51.51917,
+  "lng": -0.11889,
+  "links": 6,
+  "desc": "small square in Holborn, London. laid out in 1684 by Nicholas Barbon"
+ },
+ {
+  "q": "Q7373614",
+  "name": "Royal Air Force Memorial",
+  "lat": 51.50399,
+  "lng": -0.12312,
+  "links": 6,
+  "desc": "war memorial in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q3414026",
+  "name": "Queen's College London",
+  "lat": 51.51851,
+  "lng": -0.14686,
+  "links": 6,
+  "desc": "school in Westminster, UK"
+ },
+ {
+  "q": "Q3414013",
+  "name": "Queen Square",
+  "lat": 51.5219,
+  "lng": -0.12222,
+  "links": 6,
+  "desc": "garden square in the Bloomsbury district of the London Borough of Camden"
+ },
+ {
+  "q": "Q19516037",
+  "name": "Equestrian statue of the Duke of Cambridge",
+  "lat": 51.5052,
+  "lng": -0.12661,
+  "links": 6,
+  "desc": "statue in Whitehall, London"
+ },
+ {
+  "q": "Q5579811",
+  "name": "Golden Square",
+  "lat": 51.5117,
+  "lng": -0.13722,
+  "links": 6,
+  "desc": "square in Soho, London"
+ },
+ {
+  "q": "Q43303652",
+  "name": "Ministry of Defence Main Building",
+  "lat": 51.504,
+  "lng": -0.1249,
+  "links": 6,
+  "desc": "headquarters of the British Armed Forces at the Ministry of Defence in Whitehall, City of Westminster, London, UK"
+ },
+ {
+  "q": "Q1568785",
+  "name": "Opera Comique",
+  "lat": 51.51306,
+  "lng": -0.11583,
+  "links": 6,
+  "desc": "19th-century theatre in London"
+ },
+ {
+  "q": "Q1797739",
+  "name": "Salisbury Court Theatre",
+  "lat": 51.5133,
+  "lng": -0.10622,
+  "links": 6,
+  "desc": "theatre in the UK"
+ },
+ {
+  "q": "Q6411068",
+  "name": "South Bank Tower",
+  "lat": 51.50742,
+  "lng": -0.10764,
+  "links": 6,
+  "desc": "high-rise building on Upper Ground, Southwark, London"
+ },
+ {
+  "q": "Q5585854",
+  "name": "Gordon Square",
+  "lat": 51.5243,
+  "lng": -0.1309,
+  "links": 6,
+  "desc": "square in Bloomsbury, London"
+ },
+ {
+  "q": "Q1807425",
+  "name": "National Liberal Club",
+  "lat": 51.5063,
+  "lng": -0.1237,
+  "links": 6,
+  "desc": "London gentlemen's club"
+ },
+ {
+  "q": "Q10951144",
+  "name": "Hanover Square Rooms",
+  "lat": 51.5139,
+  "lng": -0.143,
+  "links": 6,
+  "desc": "assembly rooms established, principally for musical performances, on the corner of Hanover Square, London, by Sir John Gallini in partnership with Johann Christian Bach and Carl Friedrich Abel in 1774"
+ },
+ {
+  "q": "Q4729371",
+  "name": "All Saints, Margaret Street",
+  "lat": 51.51725,
+  "lng": -0.13907,
+  "links": 6,
+  "desc": "Anglican church in London"
+ },
+ {
+  "q": "Q7187004",
+  "name": "Phoenix Theatre",
+  "lat": 51.5144,
+  "lng": -0.12956,
+  "links": 6,
+  "desc": "West End theatre in Camden, London, England, UK"
+ },
+ {
+  "q": "Q2171097",
+  "name": "Royal Ocean Racing Club",
+  "lat": 51.506,
+  "lng": -0.14083,
+  "links": 6,
+  "desc": "The RORC is a sailing club in the UK responsible for organising long distance races."
+ },
+ {
+  "q": "Q7588083",
+  "name": "St George's, Bloomsbury",
+  "lat": 51.51756,
+  "lng": -0.12466,
+  "links": 6,
+  "desc": "church in London Borough of Camden, England"
+ },
+ {
+  "q": "Q931825",
+  "name": "Carlton Club",
+  "lat": 51.50583,
+  "lng": -0.13889,
+  "links": 6,
+  "desc": "gentlemen's club in London"
+ },
+ {
+  "q": "Q7494477",
+  "name": "Shepherd Market",
+  "lat": 51.5065,
+  "lng": -0.1468,
+  "links": 6,
+  "desc": "square in the Mayfair area of London, England"
+ },
+ {
+  "q": "Q5420121",
+  "name": "Exeter Hall",
+  "lat": 51.511,
+  "lng": -0.121,
+  "links": 6,
+  "desc": ""
+ },
+ {
+  "q": "Q1470540",
+  "name": "Montfichet's Tower",
+  "lat": 51.5136,
+  "lng": -0.10139,
+  "links": 5,
+  "desc": "castle"
+ },
+ {
+  "q": "Q3634393",
+  "name": "Bankside Gallery",
+  "lat": 51.50806,
+  "lng": -0.10194,
+  "links": 5,
+  "desc": "public art gallery in Bankside, London, England"
+ },
+ {
+  "q": "Q3918339",
+  "name": "Queen Elizabeth II Centre",
+  "lat": 51.5005,
+  "lng": -0.129,
+  "links": 5,
+  "desc": "conference centre in the City of Westminster, London"
+ },
+ {
+  "q": "Q4546413",
+  "name": "102 Petty France",
+  "lat": 51.4998,
+  "lng": -0.1345,
+  "links": 5,
+  "desc": "office block on Petty France in Westminster, London, England"
+ },
+ {
+  "q": "Q3853488",
+  "name": "Mecklenburgh Square",
+  "lat": 51.5244,
+  "lng": -0.11861,
+  "links": 5,
+  "desc": "square in London Borough of Camden, England, UK"
+ },
+ {
+  "q": "Q3825189",
+  "name": "Galton Laboratory",
+  "lat": 51.523,
+  "lng": -0.133,
+  "links": 5,
+  "desc": "research laboratory for the study of eugenics science"
+ },
+ {
+  "q": "Q3567182",
+  "name": "Wellington Barracks",
+  "lat": 51.4997,
+  "lng": -0.13778,
+  "links": 5,
+  "desc": "barracks of the British Army in Westminster, London"
+ },
+ {
+  "q": "Q20713125",
+  "name": "Notre Dame de France",
+  "lat": 51.51131,
+  "lng": -0.13006,
+  "links": 5,
+  "desc": "Catholic church in London, UK"
+ },
+ {
+  "q": "Q59678839",
+  "name": "55 Tufton Street",
+  "lat": 51.49631,
+  "lng": -0.12819,
+  "links": 5,
+  "desc": "London building housing think tanks in favour of Brexit and climate change"
+ },
+ {
+  "q": "Q752561",
+  "name": "The Roxy Club",
+  "lat": 51.5147,
+  "lng": -0.1265,
+  "links": 5,
+  "desc": "nightclub and concert venue in Neal Street, Covent Garden, London, UK"
+ },
+ {
+  "q": "Q6487389",
+  "name": "Lansdowne House",
+  "lat": 51.50827,
+  "lng": -0.14543,
+  "links": 5,
+  "desc": "house in Berkeley Square, City of Westminster, London, England, UK"
+ },
+ {
+  "q": "Q6723658",
+  "name": "Machine Gun Corps Memorial",
+  "lat": 51.5032,
+  "lng": -0.1508,
+  "links": 5,
+  "desc": "memorial in Hyde Park Corner, London"
+ },
+ {
+  "q": "Q9082203",
+  "name": "Whitefriars Theatre",
+  "lat": 51.5133,
+  "lng": -0.1075,
+  "links": 5,
+  "desc": "theatre in the United Kingdom"
+ },
+ {
+  "q": "Q7989184",
+  "name": "Westminster Millennium Pier",
+  "lat": 51.5019,
+  "lng": -0.12322,
+  "links": 5,
+  "desc": "a pier on the River Thames, in the City of Westminster"
+ },
+ {
+  "q": "Q8028979",
+  "name": "Woburn Square",
+  "lat": 51.5231,
+  "lng": -0.12917,
+  "links": 5,
+  "desc": "Garden square in Bloomsbury owned by the University of London"
+ },
+ {
+  "q": "Q17550461",
+  "name": "Our Lady of the Assumption Roman Catholic Church",
+  "lat": 51.5112,
+  "lng": -0.13792,
+  "links": 5,
+  "desc": "Roman Catholic church in Soho, London"
+ },
+ {
+  "q": "Q18110777",
+  "name": "British Columbia House",
+  "lat": 51.5081,
+  "lng": -0.13353,
+  "links": 5,
+  "desc": "grade II listed house in City of Westminster, United Kingdom"
+ },
+ {
+  "q": "Q4802240",
+  "name": "Arundel House",
+  "lat": 51.5119,
+  "lng": -0.11417,
+  "links": 5,
+  "desc": "London town-house located between the Strand and the River Thames, near St Clement Danes"
+ },
+ {
+  "q": "Q7244491",
+  "name": "Princess's Theatre",
+  "lat": 51.5158,
+  "lng": -0.13778,
+  "links": 5,
+  "desc": "former theatre in London, England"
+ },
+ {
+  "q": "Q6130561",
+  "name": "Westminster Chapel",
+  "lat": 51.49882,
+  "lng": -0.13823,
+  "links": 5,
+  "desc": "church building in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q6004358",
+  "name": "Church of the Immaculate Conception, Farm Street",
+  "lat": 51.5095,
+  "lng": -0.1491,
+  "links": 5,
+  "desc": "catholic church in London, United Kingdom"
+ },
+ {
+  "q": "Q5610634",
+  "name": "Grosvenor Chapel, Mayfair",
+  "lat": 51.509,
+  "lng": -0.1514,
+  "links": 5,
+  "desc": "church building in Westminster, London, England, UK"
+ },
+ {
+  "q": "Q5634925",
+  "name": "HMS Wellington",
+  "lat": 51.5106,
+  "lng": -0.1125,
+  "links": 5,
+  "desc": "1934 Grimsby-class sloop"
+ },
+ {
+  "q": "Q255607",
+  "name": "Clarendon House",
+  "lat": 51.5086,
+  "lng": -0.14167,
+  "links": 5,
+  "desc": "mansion formerly in London"
+ },
+ {
+  "q": "Q7554776",
+  "name": "Soho Theatre",
+  "lat": 51.5143,
+  "lng": -0.133,
+  "links": 5,
+  "desc": "theatre in Soho, London, England"
+ },
+ {
+  "q": "Q7586911",
+  "name": "St Andrew-by-the-Wardrobe",
+  "lat": 51.5124,
+  "lng": -0.10128,
+  "links": 5,
+  "desc": "church in City of London, UK"
+ },
+ {
+  "q": "Q13142759",
+  "name": "Lisle's Tennis Court",
+  "lat": 51.51528,
+  "lng": -0.11528,
+  "links": 5,
+  "desc": "building in London, England"
+ },
+ {
+  "q": "Q7432105",
+  "name": "Schomberg House",
+  "lat": 51.5058,
+  "lng": -0.13583,
+  "links": 5,
+  "desc": "house in City of Westminster, London, United Kingdom"
+ },
+ {
+  "q": "Q7595060",
+  "name": "St Patrick's Church",
+  "lat": 51.5154,
+  "lng": -0.13127,
+  "links": 5,
+  "desc": "Roman Catholic church in Soho Square, London"
+ },
+ {
+  "q": "Q7714783",
+  "name": "The Athenaeum Hotel",
+  "lat": 51.50471,
+  "lng": -0.14735,
+  "links": 5,
+  "desc": "building in London, England"
+ }
+]
