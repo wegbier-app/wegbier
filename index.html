@@ -2390,8 +2390,11 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close('cancel')})
 
 /* ---------- events ---------- */
 document.getElementById('opennow').addEventListener('click',function(){state.open=!state.open;renderList(true)});
-document.getElementById('crawl').addEventListener('click',function(){state.crawl=!state.crawl;renderList(true)});
-document.getElementById('crawlchip').addEventListener('click',function(){state.crawl=!state.crawl;renderList(true)});
+/* on phones My crawl opens in the panel under the map: bring it into view, or the tap looks like it did nothing */
+function toggleCrawlView(){state.crawl=!state.crawl;renderList(true);
+  if(state.crawl&&window.innerWidth<900){var pn=document.querySelector('.panel');setTimeout(function(){try{pn.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(e){pn.scrollIntoView()}},60)}}
+document.getElementById('crawl').addEventListener('click',toggleCrawlView);
+document.getElementById('crawlchip').addEventListener('click',toggleCrawlView);
 document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;renderList(true)});
 document.getElementById('sort').addEventListener('change',function(e){state.sort=e.target.value;renderList(false)});
 document.getElementById('list').addEventListener('click',function(e){
