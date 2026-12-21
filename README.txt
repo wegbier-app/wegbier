@@ -62,6 +62,10 @@ Sharing, feedback, install, stats (Dec 2026)
   ?city=koe&crawl=7.3 opens that crawl in that order. The crawl's Share button and the Share button
   on each place page send these links. If the person already has a different crawl in that city,
   a note asks before replacing it.
+- Share shows a QR code of the link first (dialog #qdlg), so a friend can scan the phone screen at the bar;
+  from there "Send the link" (the phone's share sheet) or "Copy link". "Share wegbier" in the footer
+  does the same for the app itself. The QR is drawn in the browser with qrcode-generator (cdnjs, cached
+  by sw.js for offline). Events: share-app, and -send / -copy after any share event.
 - Link previews (WhatsApp etc.) use img/og.jpg and the og: tags in the head.
 - Feedback: set FEEDBACK_URL in index.html to the Tally form. Each place page then shows
   "Something wrong here?" and the footer shows "Suggest it". The link fills hidden fields
