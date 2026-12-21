@@ -644,6 +644,20 @@ footer .getapp button{display:inline-flex;align-items:center;gap:6px;min-height:
 footer .getapp button:hover,footer .getapp button:focus-visible{border-color:var(--ink)}
 footer .getapp svg{width:14px;height:14px}
 .cd-stay{display:block;width:100%;margin-top:12px;background:none;border:0;padding:12px;font:700 15px Chivo,sans-serif;color:#EDE6DA;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* Share: QR code dialog (same board look), so a friend can scan the phone screen at the bar */
+#qdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+#qdlg::backdrop{background:rgba(43,41,39,.55)}
+#qdlg h2{margin:16px 0 4px;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+#qdlg p{margin:0;font-size:14px;line-height:1.45;color:var(--board-muted)}
+.qr-card{margin:14px auto 10px;padding:16px;background:#EDE6DA;border-radius:16px;width:min(100%,300px);aspect-ratio:1}
+.qr-card svg{display:block;width:100%;height:100%}
+.qr-card.off{display:flex;align-items:center;justify-content:center;text-align:center;font:13px/1.4 var(--mono);color:#2B2927;padding:24px}
+.qr-url{display:block;margin:4px 0 0;font:12px var(--mono);letter-spacing:.04em;color:var(--rosa);word-break:break-all;text-align:center}
+.qr-acts{display:flex;gap:8px;margin-top:14px}
+.qr-acts .ad-go{margin-top:0;flex:1}
+.qr-acts .ad-go[hidden]{display:none}
+.qr-acts .ad-go.alt{background:none;border:1.5px solid #EDE6DA;color:#EDE6DA}
+.qr-acts .ad-go.alt:hover{background:#EDE6DA;color:#2B2927}
 
 @media(min-width:900px){
   #intro{background:var(--bg)}
@@ -743,11 +757,20 @@ footer .tdc{color:var(--ink);font-weight:700}
     <div id="walk" aria-live="polite"></div>
   </section>
 </main>
-<footer><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
+<footer><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
 
+<dialog id="qdlg" aria-labelledby="qdlg-t"><div class="cd-in">
+ <div class="cd-head"><b>SHARE</b><span>SCAN WITH A PHONE CAMERA</span></div>
+ <h2 id="qdlg-t"></h2>
+ <p id="qdlg-sub"></p>
+ <div class="qr-card" id="qdlg-qr" role="img"></div>
+ <span class="qr-url" id="qdlg-url"></span>
+ <div class="qr-acts"><button type="button" class="ad-go" id="qdlg-send">Send the link</button><button type="button" class="ad-go alt" id="qdlg-copy">Copy link</button></div>
+ <form method="dialog"><button class="cd-stay">Done</button></form>
+</div></dialog>
 <dialog id="adlg" aria-labelledby="adlg-t"><div class="cd-in">
  <div class="cd-head"><b>GET THE APP</b><span>NO APP STORE NEEDED</span></div>
  <div id="adlg-body"></div>
@@ -788,6 +811,7 @@ footer .tdc{color:var(--ink);font-weight:700}
 <div id="lb" role="dialog" aria-label="Photo"><img alt=""><span></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
 /* ---------- cities ---------- */
@@ -2454,7 +2478,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
   var lb=document.getElementById('lb');if(lb.classList.contains('show')){lb.classList.remove('show');return}
-  if(!dlg.open)closeSheet();
+  if(!dlg.open&&!qdlg.open)closeSheet();
 });
 document.getElementById('lb').addEventListener('click',function(){this.classList.remove('show')});
 document.getElementById('picks').addEventListener('click',function(e){if(e.target.id==='crback'){state.crawl=false;renderList(true)}});
@@ -2463,14 +2487,40 @@ document.getElementById('picks').addEventListener('click',function(e){if(e.targe
    The address bar follows the open place, so copying it from the browser works too. */
 function appUrl(extra){return location.origin+location.pathname+'?city='+CITY.id+(extra||'')}
 function setUrl(extra){try{history.replaceState(history.state,'','?city='+CITY.id+(extra||''))}catch(e){}}
+/* Share opens a QR code of the link first: at the bar you turn the phone round and a friend scans it.
+   From there "Send the link" uses the phone's own share sheet (WhatsApp, Messages...), "Copy link" the clipboard. */
+var qdlg=document.getElementById('qdlg'),qShare=null;
+function qrSvg(url){
+  if(typeof window.qrcode!=='function')return'';
+  var q=window.qrcode(0,'M');q.addData(url);q.make();
+  var n=q.getModuleCount(),d='';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+  return'<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2927" d="'+d+'"/></svg>';
+}
 function shareOut(btn,title,text,url,ev){
   count(ev);
-  if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});return}
-  var all=text+'\n'+url;
-  function done(){var t=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=t},2500)}
-  function fallback(){window.prompt('Copy this link',url)}
-  try{navigator.clipboard.writeText(all).then(done,fallback)}catch(err){fallback()}
+  qShare={title:title,text:text,url:url,ev:ev};
+  document.getElementById('qdlg-t').textContent=title.replace(/ · wegbier$/,'');
+  document.getElementById('qdlg-sub').textContent=ev==='share-app'?'Craft beer maps and crawls, city by city.':'Opens straight on wegbier.';
+  var box=document.getElementById('qdlg-qr'),svg=qrSvg(url);
+  box.classList.toggle('off',!svg);box.innerHTML=svg||'The QR code needs a connection the first time. Send or copy the link instead.';
+  box.setAttribute('aria-label','QR code that opens '+url);
+  document.getElementById('qdlg-url').textContent=url.replace(/^https?:\/\//,'');
+  var send=document.getElementById('qdlg-send');send.hidden=!navigator.share;
+  var cp=document.getElementById('qdlg-copy');cp.textContent='Copy link';cp.classList.toggle('alt',!!navigator.share);
+  try{qdlg.showModal()}catch(e){qdlg.setAttribute('open','')}
 }
+document.getElementById('qdlg-send').addEventListener('click',function(){
+  if(!qShare||!navigator.share)return;count(qShare.ev+'-send');
+  navigator.share({title:qShare.title,text:qShare.text,url:qShare.url}).catch(function(){});
+});
+document.getElementById('qdlg-copy').addEventListener('click',function(){
+  if(!qShare)return;var b=this,url=qShare.url;count(qShare.ev+'-copy');
+  function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},2500)}
+  function fallback(){window.prompt('Copy this link',url)}
+  try{navigator.clipboard.writeText(qShare.text+'\n'+url).then(done,fallback)}catch(err){fallback()}
+});
+document.getElementById('shareapp').addEventListener('click',function(){shareOut(this,'wegbier.','wegbier · craft beer maps and crawls, city by city.',appUrl(),'share-app')});
 
 document.getElementById('crawlfoot').addEventListener('click',function(e){
   if(e.target.id==='wstart'){count('crawl-start');startWalk();return}
