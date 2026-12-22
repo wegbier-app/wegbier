@@ -205,5 +205,18 @@ WB.add({
 "Gaudí House Museum":"Gaudí-Hausmuseum",
 "Gaudí’s own house, inside Park Güell.":"Gaudís eigenes Wohnhaus im Park Güell.",
 "Casa de les Punxes":"Casa de les Punxes",
-"A castle of spikes on the Diagonal, by Puig i Cadafalch.":"Ein Schloss voller Spitzen an der Diagonal, von Puig i Cadafalch."
+"A castle of spikes on the Diagonal, by Puig i Cadafalch.":"Ein Schloss voller Spitzen an der Diagonal, von Puig i Cadafalch.",
+"A brewpub in the Raval with its own beers on tap next to guest craft beers, open until late every night.":"Ein Brewpub im Raval mit eigenen Bieren am Hahn neben Gast-Craft-Bieren, jeden Abend bis spät geöffnet.",
+"Their own beers, with guest craft beers alongside.":"Die eigenen Biere, dazu Gast-Craft-Biere.",
+"A small, Danish-run craft beer bar just off the Rambla near the Liceu, with a long row of rotating taps of Spanish and European craft beer and a big bottle fridge. Open until late every night.":"Eine kleine Craft-Beer-Bar unter dänischer Leitung gleich neben der Rambla beim Liceu, mit einer langen Reihe wechselnder Zapfhähne spanischer und europäischer Craft-Biere und einem großen Flaschenkühlschrank. Jeden Abend bis spät geöffnet.",
+"Rotating taps of Spanish and European craft beer, and a big bottle fridge.":"Wechselnde Zapfhähne mit spanischen und europäischen Craft-Bieren, und ein großer Flaschenkühlschrank.",
+"A tiny beer shop and bar in Poblenou, one of the city’s craft beer pioneers, with a few rotating taps and a big fridge of Spanish and international bottles to drink in or take away.":"Ein winziger Bierladen mit Bar in Poblenou, einer der Craft-Beer-Pioniere der Stadt, mit ein paar wechselnden Zapfhähnen und einem großen Kühlschrank voller spanischer und internationaler Flaschen zum Trinken vor Ort oder Mitnehmen.",
+"A few rotating taps and a big fridge of Spanish and international bottles.":"Ein paar wechselnde Zapfhähne und ein großer Kühlschrank voller spanischer und internationaler Flaschen.",
+"Hours for a day or two around Christmas are our best guess, as Google only shows holiday hours for them right now.":"Die Zeiten für ein, zwei Tage um Weihnachten sind unsere beste Schätzung, Google zeigt dafür gerade nur Feiertagszeiten.",
+"A craft beer bar on Plaça d’Osca in Sants, a lively neighbourhood square, with rotating taps of Catalan and Spanish craft beer, tapas and tables outside.":"Eine Craft-Beer-Bar an der Plaça d’Osca in Sants, einem lebhaften Nachbarschaftsplatz, mit wechselnden Zapfhähnen katalanischer und spanischer Craft-Biere, Tapas und Tischen draußen.",
+"Rotating taps of Catalan and Spanish craft beer.":"Wechselnde Zapfhähne mit katalanischen und spanischen Craft-Bieren.",
+"Tapas.":"Tapas.",
+"A neighbourhood bar in Sant Andreu, far from the centre, with a rotating craft beer line-up and home-style food, open from breakfast to late evening on weekdays.":"Eine Nachbarschaftsbar in Sant Andreu, weit vom Zentrum, mit wechselnden Craft-Bieren und Hausmannskost, unter der Woche vom Frühstück bis zum Abend geöffnet.",
+"A rotating craft beer line-up.":"Wechselnde Craft-Biere.",
+"Home-style food.":"Hausmannskost."
 });

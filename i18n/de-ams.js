@@ -133,5 +133,7 @@ WB.add({
 "De Gooyer windmill":"Windmühle De Gooyer",
 "Wooden windmill right next to Brouwerij 't IJ.":"Hölzerne Windmühle direkt neben der Brouwerij 't IJ.",
 "Westergasfabriek":"Westergasfabriek",
-"Old gasworks turned park and culture hub, home of Troost Westergas.":"Altes Gaswerk, heute Park und Kulturort, Heimat von Troost Westergas."
+"Old gasworks turned park and culture hub, home of Troost Westergas.":"Altes Gaswerk, heute Park und Kulturort, Heimat von Troost Westergas.",
+"A small brewery in the west of Amsterdam, named after the seven virtues, with a shop where you can buy its beers during working hours. Far from the centre, so plan the trip.":"Eine kleine Brauerei im Westen Amsterdams, benannt nach den sieben Tugenden, mit einem Laden, in dem man ihre Biere zu Geschäftszeiten kaufen kann. Weit vom Zentrum, also die Fahrt einplanen.",
+"Their own beers, brewed here.":"Die eigenen Biere, hier gebraut."
 });
