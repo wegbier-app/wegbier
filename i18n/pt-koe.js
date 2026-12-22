@@ -159,5 +159,8 @@ WB.add({
 "The front, with 30 beers on tap":"A fachada, com 30 cervejas na torneira",
 "The bar and its long row of taps":"O balcão com a longa fila de torneiras",
 "High tables by the window":"Mesas altas junto à janela",
-"A quiet table by candlelight":"Uma mesa tranquila à luz de velas"
+"A quiet table by candlelight":"Uma mesa tranquila à luz de velas",
+"The front with the wooden sign":"A fachada com a placa de madeira",
+"The bar, with the name spelled out on the taps":"O balcão, com o nome escrito nas torneiras",
+"The fridge full of bottles and cans":"A geladeira cheia de garrafas e latas"
 });
