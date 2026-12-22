@@ -155,5 +155,9 @@ WB.add({
 "Beers from around the world in the window":"Cervejas do mundo todo na vitrine",
 "The kiosk door next to the window":"A porta do quiosque ao lado da vitrine",
 "The entrance on Friesenstraße":"A entrada na Friesenstraße",
-"Kölsch straight from the wooden barrel":"Kölsch direto do barril de madeira"
+"Kölsch straight from the wooden barrel":"Kölsch direto do barril de madeira",
+"The front, with 30 beers on tap":"A fachada, com 30 cervejas na torneira",
+"The bar and its long row of taps":"O balcão com a longa fila de torneiras",
+"High tables by the window":"Mesas altas junto à janela",
+"A quiet table by candlelight":"Uma mesa tranquila à luz de velas"
 });

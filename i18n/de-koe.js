@@ -155,5 +155,9 @@ WB.add({
 "Beers from around the world in the window":"Biere aus aller Welt im Schaufenster",
 "The kiosk door next to the window":"Die Kiosktür neben dem Schaufenster",
 "The entrance on Friesenstraße":"Der Eingang an der Friesenstraße",
-"Kölsch straight from the wooden barrel":"Kölsch direkt aus dem Holzfass"
+"Kölsch straight from the wooden barrel":"Kölsch direkt aus dem Holzfass",
+"The front, with 30 beers on tap":"Von außen: 30 Biere vom Fass",
+"The bar and its long row of taps":"Die Theke mit der langen Reihe Zapfhähne",
+"High tables by the window":"Hochtische am Fenster",
+"A quiet table by candlelight":"Ein ruhiger Tisch bei Kerzenlicht"
 });
