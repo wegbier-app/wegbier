@@ -153,5 +153,8 @@ WB.add({
 "Schauspiel Köln":"Schauspiel Köln",
 "Riphahn’s theatre beside the opera on Offenbachplatz.":"Riphahns Theater neben der Oper am Offenbachplatz.",
 "Minoritenkirche":"Minoritenkirche",
-"13th-century Franciscan church where Adolph Kolping is buried.":"Franziskanerkirche aus dem 13. Jahrhundert, Grabstätte von Adolph Kolping."
+"13th-century Franciscan church where Adolph Kolping is buried.":"Franziskanerkirche aus dem 13. Jahrhundert, Grabstätte von Adolph Kolping.",
+"The shop window and the Biermuseum sign":"Das Schaufenster und das Biermuseum-Schild",
+"Beers from around the world in the window":"Biere aus aller Welt im Schaufenster",
+"The kiosk door next to the window":"Die Kiosktür neben dem Schaufenster"
 });
