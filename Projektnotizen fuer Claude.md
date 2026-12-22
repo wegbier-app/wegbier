@@ -37,4 +37,4 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Bis 899px Breite: Karte füllt den Bildschirm, Liste als Ziehleiste (schmal, halb, voll), unten eine Navigationsleiste mit Entdecken, Tour, Gemerkt, Mehr. Ab 900px bleibt alles wie vorher.
 - Styles: Block "Phone: app shell" am Ende von `<style>`. Code: Block "phone: navigation bar and pull-up list". `state.sv` = Reiter Gemerkt, `setTab`, `setSnap`, `fitPad` (hält Pins frei von Suche und Liste).
 - Unterwegs: große Richtung oben, Karte mit dem nächsten Stopp unten.
-- Entwürfe dazu: Claude-Artefakt "Wegbier app redesign" (Richtung A plus Gehmodus aus C).
+- Aussehen bleibt Identität 01b (dunkle Zapftafel, Chivo Mono, Rosa und Bernstein, eckige Kanten). Die helle, runde Variante wurde getestet und verworfen: Yves will das eigene, craftbierige Design behalten, nur mit der neuen Leiste und Navigation.
