@@ -3341,7 +3341,11 @@ function locate(quiet){
     navigator.geolocation.getCurrentPosition(function(p){
       setUser(p,quiet?'auto':'click');
       startWatch();
-    },function(err){if(err&&err.code!==1)startWatch();setStatus(quiet?'':locHelp(err))},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+    },function(err){
+      if(err&&err.code===1){setStatus(quiet?'':locHelp(err));return}
+      /* GPS too slow (indoors, airplane mode): take a rough Wi-Fi fix first, the watch sharpens it */
+      navigator.geolocation.getCurrentPosition(function(p){setUser(p,quiet?'auto':'click');startWatch()},function(e2){startWatch();setStatus(quiet?'':locHelp(e2||err))},{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+    },{enableHighAccuracy:true,timeout:12000,maximumAge:10000});
   }catch(e){if(!quiet)setStatus('Could not get your location.')}
 }
 document.getElementById('loc').addEventListener('click',function(){locate(false)});
