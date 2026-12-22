@@ -727,6 +727,67 @@ footer .getapp svg{width:14px;height:14px}
 }
 
 footer .tdc{color:var(--ink);font-weight:700}
+/* the heart sits beside the two text lines, so an entry takes three lines, not four */
+.item .meta,.item .foot{grid-column:2/3}
+/* Home: what is open now and the kinds of place, no photos needed */
+.in-list li{cursor:pointer}
+.in-list button{all:unset;display:block;cursor:pointer;width:100%}
+.in-list button:focus-visible,.in-cats button:focus-visible,.bnav button:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.in-list .r b{overflow:hidden;text-overflow:ellipsis}
+.in-list p em{font-style:normal;color:var(--amber-l)}
+.in-cats{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 6px}
+.in-cats button{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:#3A3735;color:#EDE6DA;font:700 14px Chivo,sans-serif;cursor:pointer}
+.in-cats button span{margin-left:6px;font:500 13px var(--mono);color:var(--amber-l)}
+/* Phone: the menu at the bottom (Explore, My crawl, Saved, More). Bigger screens keep the buttons in the header. */
+.bnav,.more-top{display:none}
+@media(max-width:899px){
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:2500;display:flex;height:64px;padding:6px 6px 4px;background:var(--card);border-top:1px solid var(--line)}
+  .bnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:var(--muted);font:600 11.5px Chivo,sans-serif;cursor:pointer}
+  .bnav .ic{position:relative;width:52px;height:30px;border-radius:4px;display:grid;place-items:center}
+  .bnav svg{width:22px;height:22px}
+  .bnav [aria-current]{color:var(--ink);font-weight:800}
+  .bnav [aria-current] .ic{background:var(--ink);color:var(--bg)}
+  .bnav i{position:absolute;top:-3px;right:0;min-width:17px;height:17px;padding:0 3px;border-radius:3px;background:var(--amber);color:var(--ink);font:700 11px/17px var(--mono);text-align:center}
+  .bnav i[hidden]{display:none}
+  body{padding-bottom:64px}
+  body.walking{padding-bottom:0}.walking .bnav,.sheet-on:not(.sheet-full) .bnav{display:none}
+  .toast{bottom:80px}.walking .toast{bottom:16px}.sheet-on:not(.sheet-full) .toast{bottom:84px}.sheet-full .toast{bottom:auto;top:64px}
+  #crawl,#lang,#crawlchip,.picks .cr-top,footer{display:none}
+  #map{height:38vh;min-height:250px}
+  .tab-crawl:not(.walking) #map{height:30vh;min-height:210px}
+  .tab-crawl .searchbox,.tab-crawl .chips,.tab-crawl .saved{display:none}
+  .tab-saved .top,.tab-saved .mapbox,.tab-saved .listhead,.tab-saved #trad,.tab-more .top,.tab-more .wrap{display:none}
+  .tab-saved .panel{min-height:calc(100vh - 130px);margin-top:0}
+  .tab-saved .saved{margin-top:14px}
+  .sv-t{margin:12px 0 0;font-size:2.4rem;font-weight:900;letter-spacing:-.05em;line-height:.95}
+  .tab-more footer{display:block;padding-top:8px}
+  .more-top{display:block}
+  .more-top h2{margin:6px 0 14px;font:900 2.4rem/.95 Chivo,sans-serif;letter-spacing:-.05em;color:var(--ink)}
+  .more-top .mo-l{display:flex;gap:6px;margin:0 0 14px}
+  .more-top .mo-l a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:3px;background:var(--card);color:var(--ink);font:700 .88rem Chivo,sans-serif;text-decoration:none}
+  .more-top .mo-l a[aria-current]{background:var(--ink);color:var(--bg)}
+  .tab-more footer .getapp button{min-height:48px;width:100%;padding:0 14px;font:700 .88rem Chivo,sans-serif;letter-spacing:0;background:var(--card);border:0}
+  /* place page: the three actions stay at the bottom while you read */
+  .sh-do{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:1fr 1fr 52px;gap:8px;padding:9px 14px 10px;background:var(--card);border-top:1px solid var(--line)}
+  .sh-do .sh-adds{display:contents}
+  .sh-do .sh-add,.sh-do .sh-go,.sh-do .sh-save{min-height:50px;margin:0;font-size:15px;line-height:1.1;padding:0 6px}
+  .sh-do .sh-go{grid-column:2;grid-row:1}.sh-do .sh-save{grid-column:3;grid-row:1}
+  .sh-do .sh-go .go-t,.sh-do .sh-save .sv-l,.sh-addn{display:none}
+  .sh-do .sh-save.on svg{fill:currentColor}
+  .sh-body{padding-bottom:96px}
+  /* a tapped pin: a short card over the map, the page is one tap further */
+  #sheet.full #shpeek{left:12px;right:12px;bottom:76px;height:auto;gap:3px;border:0;border-radius:6px;background:var(--board);color:var(--board-ink);padding:8px 16px 14px;box-shadow:0 6px 24px rgba(43,41,39,.35);cursor:default}
+  #sheet.full #shmap::after{display:none}
+  #shpeek .grab{background:#5A5653;margin-bottom:4px}
+  #shpeek .pk-k{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--board-muted)}
+  #shpeek b{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+  #shpeek .pk-s{font-size:.88rem;letter-spacing:0;color:var(--board-ink)}
+  #shpeek .pk-s em{font-style:normal;font-weight:700;color:var(--board-muted)}#shpeek .pk-s em.open{color:var(--amber-l)}
+  #shpeek .pk-b{display:flex;gap:8px;width:100%;margin-top:10px}
+  #shpeek .pk-b button{flex:1;min-height:46px;padding:0 6px;border-radius:3px;border:1.5px solid var(--board-ink);background:none;color:var(--board-ink);font:800 15px Chivo,sans-serif;cursor:pointer}
+  #shpeek .pk-b .pk-add:not(.on){background:var(--amber);border-color:var(--amber);color:var(--ink)}
+}
+#walk .w-btns.three{flex-wrap:wrap}#walk .w-btns.three .w-go{flex:1 1 100%}#walk .w-btns.three .w-end{flex:1}
 </style>
 </head>
 <body>
@@ -744,13 +805,9 @@ footer .tdc{color:var(--ink);font-weight:700}
     <dt>LIT.</dt><dd>A beer to take on the way.</dd>
     <dt class="ours">OURS</dt><dd class="ours">A new way to explore the city, one stop at a time.</dd>
    </dl></div>
-   <div class="in-b"><div class="in-head"><b style="letter-spacing:.12em;font-size:11px">ON THE BOARD</b><span>HOW IT WORKS</span></div>
-   <ul class="in-list">
-    <li><div class="r"><b>Hand-picked stops</b><i></i><span>CRAFT ONLY</span></div><p>Taprooms, brewpubs and beer bars we'd send a friend to.</p></li>
-    <li><div class="r"><b>Open now</b><i></i><span>LIVE</span></div><p>See who's pouring before you head out.</p></li>
-    <li><div class="r"><b>Your crawl</b><i></i><span>SAVED</span></div><p>Star the places you like and plan the route.</p></li>
-    <li><div class="r"><b>Your way</b><i></i><span>FOOT · BIKE · TRAM</span></div><p>Take the long way round. That's the point.</p></li>
-   </ul></div>
+   <div class="in-b"><div class="in-head"><b style="letter-spacing:.12em;font-size:11px" id="in-now"></b><span id="in-where"></span></div>
+   <ul class="in-list" id="in-list"></ul>
+   <div class="in-cats" id="in-cats"></div></div>
    <div class="in-c"><p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
    <button type="button" class="in-go" id="in-go">Start exploring</button>
    <button type="button" class="in-city" id="in-city">Choose a city</button></div>
@@ -802,10 +859,11 @@ footer .tdc{color:var(--ink);font-weight:700}
     <div id="walk" aria-live="polite"></div>
   </section>
 </main>
-<footer><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
+<footer><div class="more-top"><h2>More<span class="brand-dot">.</span></h2><p class="mo-l" id="mo-l"></p><p class="getapp"><button type="button" id="mo-home">What is wegbier</button></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
 
+<nav class="bnav" id="bnav" aria-label="Main menu"><button type="button" data-tab="map" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Explore</button><button type="button" data-tab="crawl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/></svg><i id="bncount" hidden></i></span>My crawl</button><button type="button" data-tab="saved"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>Saved</button><button type="button" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>More</button></nav>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
+<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><div id="shpeek"></div></aside>
 
 <dialog id="qdlg" aria-labelledby="qdlg-t"><div class="cd-in">
  <div class="cd-head"><b>SHARE</b><span>SCAN WITH A PHONE CAMERA</span></div>
@@ -2561,7 +2619,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function fmt(v){return v==null?'?':Number(v).toLocaleString('en')}
 function rating(v){return v.r?parseFloat(v.r):0}
 var ALLCATS=Object.keys(CATS);
-var state={types:ALLCATS.slice(),open:false,food:false,top:false,award:false,crawl:false,q:'',sort:'rating',sel:null,picks:{},trad:!!(CD&&CD.trad&&CD.trad.numbered)};
+var state={tab:'map',types:ALLCATS.slice(),open:false,food:false,top:false,award:false,crawl:false,q:'',sort:'rating',sel:null,picks:{},trad:!!(CD&&CD.trad&&CD.trad.numbered)};
 var markers={};
 
 /* ---------- set-up ----------
@@ -2620,7 +2678,7 @@ function directions(v){
 }
 VENUES.forEach(function(v){
   var m=L.marker([v.lat,v.lng],{icon:mkIcon(v,false),title:v.name,riseOnHover:true,alt:v.name});
-  m.on('click',function(){openSheet(v.n,false)});
+  m.on('click',function(){openSheet(v.n,false,true)});
   markers[v.n]=m;
 });
 
@@ -2631,7 +2689,7 @@ if(TRAD){
   TRAD.list.sort(function(a,b){return a.d0-b.d0});
   TRAD.list.forEach(function(t,i){
     var m=L.marker([t.lat,t.lng],{icon:tradIcon(t),title:t.name,alt:t.name,riseOnHover:true});
-    m.on('click',function(){openSheet(t.vn,false)});
+    m.on('click',function(){openSheet(t.vn,false,true)});
     tradMk.push(m);tradLayer.addLayer(m);
   });
 }
@@ -2703,12 +2761,27 @@ function filtered(){
   return a;
 }
 function renderTop(){
+  syncTab();
   document.getElementById('opennow').setAttribute('aria-pressed',state.open);
   document.getElementById('crawl').setAttribute('aria-pressed',state.crawl);
   document.getElementById('crawlchip').setAttribute('aria-pressed',state.crawl);
   var fc=activeFilterCount(),f=document.getElementById('fcount');f.hidden=!fc;f.textContent=fc;
   var cc=Object.keys(state.picks).length,c=document.getElementById('ccount');c.hidden=!cc;c.textContent=cc;
   document.getElementById('crawlchipl').textContent=cc?tr('My crawl')+' · '+cc:tr('Build a crawl');
+}
+/* phone: which tab of the bottom menu is open. My crawl is state.crawl, as on bigger screens; Saved and More exist on phones only. */
+function syncTab(){
+  if(state.crawl||!isPhone())state.tab='map';
+  var t=state.crawl?'crawl':state.tab,cc=Object.keys(state.picks).length,b=document.getElementById('bncount');
+  ['map','crawl','saved','more'].forEach(function(k){document.body.classList.toggle('tab-'+k,k===t)});
+  document.querySelectorAll('#bnav [data-tab]').forEach(function(e){if(e.dataset.tab===t)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
+  b.hidden=!cc;b.textContent=cc;
+}
+function goTab(t){
+  closeSheet();
+  state.crawl=t==='crawl';state.tab=t==='crawl'?'map':t;syncTab();
+  window.scrollTo(0,0);map.invalidateSize({pan:false});
+  renderList(t==='map'||t==='crawl');
 }
 function shortNote(v){var s=tr(SUM[v.n]||v.note||'');var m=s.match(/^.*?[.!?](\s|$)/);s=m?m[0].trim():s;return s.length>110?s.slice(0,107).replace(/\s+\S*$/,'')+'…':s}
 function renderList(fit){
@@ -2724,6 +2797,9 @@ function renderList(fit){
     if(fit&&a.length&&!walkOn()){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,{padding:[34,34],maxZoom:15})}
     renderTop();renderTrad();return}
   routeLayer.clearLayers();renderLegend();
+  if(state.tab==='saved'&&isPhone()){
+    list.innerHTML='<h2 class="sv-t">'+tr('Saved')+'<span class="brand-dot">.</span></h2>'+(savedHtml()||'<div class="empty" style="margin-top:18px">'+tr('Nothing saved yet. Tap the bookmark on any place and it waits for you here.')+'</div>');
+    renderTop();renderPicks();renderTrad();return}
   hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?tr('Craft beer near you'):tr('Craft beer in {c}',{c:CN}))+' <span class="cnt">'+a.length+'</span>';
   if(!a.length){list.innerHTML='<div class="empty">'+tr(state.crawl?'Nothing saved yet. Open a place and tap Next crawl. Two stops make a route.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
@@ -3218,7 +3294,7 @@ function nowMin(){return nowBcn().m}
 function walkEl(){return document.getElementById('walk')}
 function renderWalk(){
   var p=lastPlan;
-  document.body.classList.toggle('walking',walkOn());
+  if(document.body.classList.contains('walking')!==walkOn()){document.body.classList.toggle('walking',walkOn());map.invalidateSize({pan:false})} /* the map is taller on the walk */
   var tb=document.getElementById('turn'),pill=document.getElementById('wpill'),el=walkEl();
   if(!walkOn()||!p||!p.rows.length){tb.hidden=true;pill.hidden=true;el.innerHTML='';document.getElementById('wfollow').hidden=true;return}
   document.getElementById('wfollow').hidden=walkFollow||!userPos;
@@ -3244,7 +3320,7 @@ function renderWalk(){
     return;
   }
   /* D: on the way */
-  pill.hidden=false;pill.textContent=walk.direct?tr('TAKE ME THERE'):i===0?tr('ON THE WAY TO STOP 1 OF {n}',{n:n}):tr('STOP {i} OF {n} DONE',{i:i,n:n});
+  pill.hidden=false;pill.textContent=walk.direct?tr('TAKE ME THERE'):i===0?tr('ON THE WAY TO STOP 1 OF {n}',{n:n}):tr(walk.skip===i-1?'STOP {i} OF {n} SKIPPED':'STOP {i} OF {n} DONE',{i:i,n:n});
   var L0=walkLeg(i),r=L0.pts?getSteps(L0.pts):null,geo=r&&r.geo?r.geo:L0.pts||[[v.lat,v.lng]];
   L.polyline(geo,{color:'#F6F1E8',weight:9,opacity:.95,interactive:false}).addTo(routeLayer);
   L.polyline(geo,{color:'#2B2927',weight:5,opacity:1,dashArray:r&&r.geo?null:'2 8',interactive:false}).addTo(routeLayer);
@@ -3277,8 +3353,8 @@ function renderWalk(){
     h+='<div class="w-sight"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><small>'+(ahead.m<1?tr('RIGHT HERE'):tr('{n} MIN AHEAD',{n:Math.round(ahead.m)}))+'</small><b>'+esc(ahead.s.name)+'</b><span>'+esc(ahead.s.line)+'</span>'
       +(nd.length?'<span class="w-nd"><b>'+tr('Right next door:')+'</b> '+nd.map(function(x){return esc(x.name)}).join(', ')+'.</span>':'')+'</span></div>'}
   if(!userPos)h+='<button type="button" class="w-loc" data-w="loc">'+tr('Turn on location and we’ll follow you')+'</button><p class="w-locmsg" id="wlocmsg" role="status" hidden></p>';
-  h+='<div class="w-btns"><button type="button" class="w-go" data-w="here">'+tr('I’m here')+'</button><button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>'
-    +'<a class="w-gm" href="'+(i===0?directions(v):gmapsLeg(L0.leg))+'" target="_blank" rel="noopener">'+tr(plan.mode==='bike'?'Open this ride in Google Maps':'Open this walk in Google Maps')+' '+OUT_SVG+'</a>';
+  h+='<div class="w-btns'+(!walk.direct&&i<n-1?' three':'')+'"><button type="button" class="w-go" data-w="here">'+tr('I’m here')+'</button>'+(!walk.direct&&i<n-1?'<button type="button" class="w-end" data-w="skip">'+tr('Skip')+'</button>':'')+'<button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>'
+    +'<a class="w-gm" href="'+(i===0||walk.skip===i-1?directions(v):gmapsLeg(L0.leg))+'" target="_blank" rel="noopener">'+tr(plan.mode==='bike'?'Open this ride in Google Maps':'Open this walk in Google Maps')+' '+OUT_SVG+'</a>';
   el.innerHTML=h;
   if(walkFollow){
     if(userPos&&r&&r.geo&&km(userPos,geo[0])<3)map.setView(userPos,Math.max(map.getZoom(),16),{animate:true});
@@ -3306,13 +3382,18 @@ function beginWalk(direct){
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
 }
-function endWalk(){if(walk&&walk.direct)state.crawl=false;walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
+function endWalk(){if(walk&&walk.direct)state.crawl=false;walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');map.invalidateSize({pan:false});renderList(true)}
 map.on('dragstart',function(){if(walkOn()){walkFollow=false;document.getElementById('wfollow').hidden=!userPos}});
 document.getElementById('wfollow').addEventListener('click',function(){walkFollow=true;this.hidden=true;if(!userPos)locate(true);renderWalk()});
 document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
   else if(w==='here'){walk.via=null;walkArrive()}
+  else if(w==='skip'){
+    /* straight on to the next stop, from where you are (or from the last known point), not from the skipped bar */
+    var i=walk.i,nx=lastPlan.rows[i+1].v,pv=i>0?lastPlan.rows[i-1].v:null;
+    var from=userPos&&km(userPos,[nx.lat,nx.lng])<15?[+userPos[0].toFixed(5),+userPos[1].toFixed(5)]:walk.via&&walk.via.i===i?walk.via.from:pv?[pv.lat,pv.lng]:walk.from||null;
+    walk.skip=i;walk.i=i+1;walk.at=false;walk.t=null;walk.via=from?{i:i+1,from:from}:null;walkIdx=0;walkFollow=true;saveWalk();count('crawl-skip');renderWalk()}
   else if(w==='next'){walk.i++;walk.at=false;walk.t=null;walk.via=null;walkIdx=0;walkFollow=true;saveWalk();renderWalk()}
   else if(w==='loc'){b.textContent=tr('Locating you…');locate(false)}
 });
@@ -3421,9 +3502,9 @@ function sheetHtml(v){
     +'<div>'+(v.r?'<b>★ '+dec(esc(v.r.split(' ')[0]))+'</b>'+tr('on Google'):'<b>–</b>'+tr('no rating'))+'</div>'
     +'</div>';
   var sv=isSaved(v.n);
-  h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?tr('✓ In next crawl'):HEART+' '+tr('Next crawl'))+'</button>'
-    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+' '+tr(sv?'Saved':'Save for later')+'</button></div>'
-    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>'+tr('Take me there')+(userPos&&userInCity?' · '+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))}):'')+'</button>'
+  h+='<div class="sh-do"><div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?tr('✓ In next crawl'):HEART+' '+tr('Next crawl'))+'</button>'
+    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'" aria-label="'+tr(sv?'Saved':'Save for later')+'">'+BOOKMARK+' <span class="sv-l">'+tr(sv?'Saved':'Save for later')+'</span></button></div>'
+    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>'+tr('Take me there')+(userPos&&userInCity?'<span class="go-t"> · '+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))})+'</span>':'')+'</button></div>'
     +'<p class="sh-addn">'+tr('Next crawl: your route, with times. Saved: places for another round. Take me there: straight to this place on our map.')+'</p>';
   h+='<div class="sec board"><div class="part"><h3>'+tr('Beer')+(v.taps?'<span class="h3r">'+pl(v.taps,'{n} tap','{n} taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(tr(BEERTXT[v.n]))+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(tr(v.house))+'</p>':'')+'</div>';
   if(awardsOf(v).length)h+='<div class="part"><h3>'+tr('Awards')+'</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(tr(w.m))+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(tr(w.style)):'')+'</span><small>'+esc(tr(w.comp))+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
@@ -3466,12 +3547,12 @@ function relatedHtml(v){
   if(r.near.length)h+='<p class="rel-sub">'+tr('Nearby, for your next round')+'</p><div class="rel-row">'+r.near.map(function(o){return relCard(o,v)}).join('')+'</div>';
   return h+'</div>';
 }
-function openSheet(n,fly){
+function openSheet(n,fly,card){
   var v=BYN[n];if(!v)return;
   state.sel=n;setUrl('&place='+n);
   var sh=document.getElementById('sheet');
   if(!sh.classList.contains('show'))lastFocus=document.activeElement;
-  document.getElementById('shc').innerHTML=sheetHtml(v);sh.classList.add('show');sh.classList.remove('full');sh.scrollTop=0;mobMapIn(v);
+  document.getElementById('shc').innerHTML=sheetHtml(v);sh.classList.add('show');sh.classList.remove('full');sh.scrollTop=0;mobMapIn(v,card);sheetUi();
   document.body.style.overflow=window.matchMedia('(min-width:900px)').matches?'':'hidden';
   Object.keys(markers).forEach(function(k){markers[k].setIcon(mkIcon(BYN[k],Number(k)===n))});
   document.querySelectorAll('.item').forEach(function(e){e.classList.toggle('active',Number(e.dataset.n)===n)});
@@ -3481,8 +3562,8 @@ function openSheet(n,fly){
 function closeSheet(){
   var sh=document.getElementById('sheet');if(!sh.classList.contains('show'))return;
   var wasMob=mobMap.on;setUrl('');
-  sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();
-  if(wasMob){
+  sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();sheetUi();
+  if(wasMob&&(state.crawl||state.tab==='map')){
     /* phone: back to the start screen, the whole city on the map with the list below */
     window.scrollTo(0,0);
     var a=filtered();flyToAll(a.map(function(v){return[v.lat,v.lng]}),{padding:[34,34],maxZoom:15});
@@ -3507,6 +3588,7 @@ function togglePick(n){
   toast(add?pl(k,'<b>✓ Added.</b> {n} stop in your next crawl','<b>✓ Added.</b> {n} stops in your next crawl'):tr('Taken off your next crawl.'),add&&!state.crawl);
   if(add)appNudge();
   var sh=document.getElementById('sheet');
+  if(mobMap.on&&state.sel===n)document.getElementById('shpeek').innerHTML=peekHtml(BYN[n]);
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
 }
 
@@ -3554,6 +3636,7 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close('cancel')})
 /* ---------- events ---------- */
 document.getElementById('opennow').addEventListener('click',function(){state.open=!state.open;renderList(true)});
 /* on phones My crawl opens in the panel under the map: bring it into view, or the tap looks like it did nothing */
+document.getElementById('bnav').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)goTab(b.dataset.tab)});
 function toggleCrawlView(){state.crawl=!state.crawl;renderList(true);
   if(state.crawl&&window.innerWidth<900){var pn=document.querySelector('.panel');setTimeout(function(){try{pn.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(e){pn.scrollIntoView()}},60)}}
 document.getElementById('crawl').addEventListener('click',toggleCrawlView);
@@ -3589,20 +3672,25 @@ function flyToAll(pts,opt){
 };
 function isPhone(){return !window.matchMedia('(min-width:900px)').matches}
 function mobTop(){return Math.round(window.innerHeight*0.27)}
-function mobMapIn(v){
+function sheetUi(){var c=document.getElementById('sheet').classList,b=document.body.classList;b.toggle('sheet-on',c.contains('show'));b.toggle('sheet-full',c.contains('show')&&c.contains('full'))}
+function peekHtml(v){
+  var c=CATS[v.cat],o=openState(v),on=!!state.picks[v.n];
+  return'<span class="grab"></span><span class="pk-k">'+esc(v.lab?tr(v.lab):c.label)+' · '+esc(v.hood)+'</span><b>'+esc(v.name)+'</b><span class="pk-s"><em class="'+(o.state==='open'?'open':'')+'">'+nb(o.label)+'</em>'+(near(v)?' · '+fmtKm(dist(v)):v.r?' · ★\u00a0'+dec(esc(v.r.split(' ')[0])):'')+'</span>'
+    +'<div class="pk-b"><button type="button" class="pk-add'+(on?' on':'')+'" data-pk="'+v.n+'" aria-pressed="'+on+'">'+tr(on?'✓ In next crawl':'Next crawl')+'</button><button type="button">'+tr('See the place')+'</button></div>';
+}
+function mobMapIn(v,card){
   if(!isPhone())return;
   var sh=document.getElementById('sheet'),slot=document.getElementById('shmap'),m=document.getElementById('map');
   sh.classList.add('mob');sh.style.setProperty('--mtop',mobTop()+'px');
   if(m.parentNode!==slot){mobMap.home=m.parentNode;mobMap.next=m.nextSibling;slot.appendChild(m)}
+  document.getElementById('shpeek').innerHTML=peekHtml(v);sh.classList.toggle('full',!!card);
   mobMap.on=true;mobMap.h=-1;mobMap.fly=true;mobMapSize(true);mobMap.fly=false;
   if(!layer.hasLayer(markers[v.n]))layer.addLayer(markers[v.n]);
   flyToPlace(v,Math.max(Math.min(map.getZoom(),17),16));
-  var c=CATS[v.cat],o=openState(v);
-  document.getElementById('shpeek').innerHTML='<span class="grab"></span><b>'+esc(v.name)+'</b><span>'+esc(v.lab?tr(v.lab):c.label)+(v.r?' · ★ '+dec(esc(v.r.split(' ')[0])):'')+' · '+esc(o.label)+'</span>';
 }
 function mobMapSize(now){
   var go=function(){mobMap.raf=0;var sh=document.getElementById('sheet'),full=sh.classList.contains('full');
-    var h=full?window.innerHeight-88:Math.max(84,mobTop()-Math.max(0,sh.scrollTop));
+    var h=full?window.innerHeight-64:Math.max(84,mobTop()-Math.max(0,sh.scrollTop));
     if(h===mobMap.h)return;mobMap.h=h;document.getElementById('shmap').style.height=h+'px';
     var v=BYN[state.sel];map.invalidateSize({pan:false});if(v&&!mobMap.fly)map.panTo([v.lat,v.lng],{animate:false})};
   if(now)go();else if(!mobMap.raf)mobMap.raf=requestAnimationFrame(go);
@@ -3615,7 +3703,7 @@ function mobMapOut(){
 }
 function mobFull(on){
   var sh=document.getElementById('sheet');if(!mobMap.on)return;
-  sh.classList.toggle('full',on);if(!on)sh.scrollTop=0;mobMap.h=-1;mobMapSize(true);
+  sh.classList.toggle('full',on);if(!on)sh.scrollTop=0;mobMap.h=-1;mobMapSize(true);sheetUi();
 }
 /* pulling the sheet down from the top opens the full map, like closing a bottom sheet */
 (function(){var sh=document.getElementById('sheet'),y0=null,pulled=false;
@@ -3625,7 +3713,7 @@ function mobFull(on){
 })();
 map.on('click',function(){if(mobMap.on&&!document.getElementById('sheet').classList.contains('full'))mobFull(true)});
 (function(){var pk=document.getElementById('shpeek'),y0=null;
-  pk.addEventListener('click',function(){mobFull(false)});
+  pk.addEventListener('click',function(e){var a=e.target.closest('[data-pk]');if(a){togglePick(Number(a.dataset.pk));return}mobFull(false)});
   pk.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
   pk.addEventListener('touchend',function(e){if(y0!=null&&e.changedTouches[0].clientY-y0<-30)mobFull(false);y0=null});
 })();
@@ -3724,11 +3812,12 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
   b.parentNode.insertBefore(m,b.nextSibling);
   function show(on){m.hidden=!on;b.setAttribute('aria-expanded',String(on))}
   b.addEventListener('click',function(){show(m.hidden)});
-  m.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();var l=a.dataset.lang,kept=false;
+  var mo=document.getElementById('mo-l');mo.innerHTML=m.innerHTML;
+  [m,mo].forEach(function(box){box.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();var l=a.dataset.lang,kept=false;
     if(l===LANG){show(false);return}
     try{localStorage.setItem('wegbier_lang',l);kept=localStorage.getItem('wegbier_lang')===l}catch(x){}
     count('lang-'+l);
-    if(kept)location.reload();else location.search='?city='+CITY.id+'&lang='+l});
+    if(kept)location.reload();else location.search='?city='+CITY.id+'&lang='+l})});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
 })();
@@ -3897,15 +3986,35 @@ document.getElementById('resume').addEventListener('click',function(e){
 renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
-/* First visit: show the intro board once. After that the app opens straight on the map and asks for the location. */
 /* First visit: show the intro board once. After that the app opens straight on the map and asks for the location.
    The logo always brings the intro board (our home) back. */
 var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
 try{SHOW_INTRO=(!localStorage.getItem(INTRO_KEY)||CITY_GUESSED)&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL}catch(e){SHOW_INTRO=false}
 var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}
-function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
-function closeIntro(){try{inVid.pause()}catch(e){}try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
-document.getElementById('in-go').addEventListener('click',function(){closeIntro();locate(false)});
+/* Home: the best bets right now and the kinds of place, straight from the list. Words only, so every bar looks right without a photo. */
+function renderHome(){
+  var a=VENUES.filter(function(v){return!v.trad&&openState(v).state==='open'}),now=a.length>0;
+  if(!now)a=VENUES.filter(function(v){return!v.trad});
+  a.sort(function(x,y){return userPos&&userInCity?dist(x)-dist(y):rating(y)-rating(x)||x.num-y.num});
+  document.getElementById('in-now').textContent=tr(now?'OPEN NOW':'TOP RATED');
+  document.getElementById('in-where').textContent=CN.toUpperCase();
+  document.getElementById('in-list').innerHTML=a.slice(0,3).map(function(v){var o=openState(v);
+    return'<li><button type="button" data-home="'+v.n+'"><span class="r"><b>'+esc(v.name)+'</b><i></i><span>'+(near(v)?fmtKm(dist(v)):v.r?'★\u00a0'+dec(esc(v.r.split(' ')[0])):'')+'</span></span><p>'+(v.lab?esc(tr(v.lab)):CATS[v.cat].label)+' · '+(o.state==='open'?'<em>'+nb(o.sub)+'</em>':nb(o.sub))+'</p></button></li>'}).join('');
+  var n={};VENUES.forEach(function(v){if(!v.trad)n[v.cat]=(n[v.cat]||0)+1});
+  document.getElementById('in-cats').innerHTML=ALLCATS.filter(function(k){return n[k]}).map(function(k){return'<button type="button" data-cat="'+k+'">'+CATS[k].label+'<span>'+n[k]+'</span></button>'}).join('')
+    +(TRAD?'<button type="button" data-cat="trad">'+esc(tr(TRAD.label||TRAD.kind+' houses'))+'<span>'+TRAD.list.length+'</span></button>':'');
+}
+document.getElementById('in-list').addEventListener('click',function(e){var b=e.target.closest('[data-home]');if(!b)return;closeIntro();goTab('map');locate(true);openSheet(Number(b.dataset.home),true)});
+document.getElementById('in-cats').addEventListener('click',function(e){
+  var b=e.target.closest('[data-cat]');if(!b)return;var k=b.dataset.cat;closeIntro();
+  if(k==='trad')state.trad=true;state.types=k==='trad'?ALLCATS.slice():[k];
+  goTab('map');locate(true);
+  if(k==='trad'){fitCity();setTimeout(function(){document.getElementById('trad').scrollIntoView({behavior:calmMotion()?'auto':'smooth',block:'start'})},80)}
+});
+document.getElementById('mo-home').addEventListener('click',function(){openIntro()});
+function openIntro(){renderHome();introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
+function closeIntro(){try{inVid.pause()}catch(e){}try{localStorage.setItem(INTRO_KEY,'1');if(!localStorage.getItem('wegbier_city'))localStorage.setItem('wegbier_city',CITY.id)}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
+document.getElementById('in-go').addEventListener('click',function(){closeIntro();goTab('map');locate(false)});
 document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
 introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
 document.getElementById('homelink').addEventListener('click',function(e){e.preventDefault();openIntro()});
