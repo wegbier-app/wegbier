@@ -379,7 +379,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .item .foot .open{display:inline-flex;align-items:center;gap:7px}
 .item .foot .open::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(217,138,43,.25)}
 .item.stop .num{font-size:1.2rem;font-weight:700;padding-top:0;line-height:1.1}
-.item .star{grid-column:3;grid-row:2/4;align-self:center;margin:0;color:var(--rosa)}
+.item .star{grid-column:3;grid-row:2/4;align-self:center;margin:0;color:var(--board-muted);width:40px;height:40px;display:grid;place-items:center}
+.item .star.on{color:var(--rosa)}
+.item .star svg{width:19px;height:19px}
 .star .ht{width:20px;height:20px;display:block}
 .leg{display:flex;align-items:center;gap:8px;padding:6px 0 6px 6px;font-family:var(--mono);font-size:.7rem;color:var(--board-muted)}
 .leg span{width:1.5px;height:18px;background:repeating-linear-gradient(#8C8782 0 3px,transparent 3px 6px)}
@@ -412,6 +414,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .sh-save{min-height:54px;border-radius:3px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:800 16px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .sh-save svg{width:17px;height:17px}
 .sh-save.on{border-color:var(--closed);color:var(--closed)}
+.sh-go{width:100%;min-height:50px;margin-top:8px;border-radius:3px;border:0;background:var(--ink);color:var(--bg);font:800 16px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.sh-go svg{width:18px;height:18px}
 .sh-addn{margin:8px 0 0;font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--muted)}
 .sh-add{width:100%;min-height:54px;margin-top:14px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 17px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .sh-add svg{width:18px;height:18px}
@@ -431,6 +435,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .tb-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tb-t b{font-size:18px;font-weight:800;line-height:1.2}
 .tb-t small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--board-muted)}
+.wfollow{position:absolute;left:12px;bottom:14px;z-index:1001;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--board);color:var(--board-ink);font:800 .85rem Chivo,sans-serif;display:flex;align-items:center;gap:6px;box-shadow:0 2px 10px rgba(43,41,39,.3);cursor:pointer}
+.wfollow[hidden]{display:none}
+.wfollow svg{width:18px;height:18px}
 .wpill{position:absolute;right:12px;bottom:14px;z-index:1001;font-family:var(--mono);font-size:10px;letter-spacing:.08em;background:#F6F1E8;color:var(--ink);border-radius:3px;padding:4px 8px}
 .wpill[hidden]{display:none}
 #walk .w-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
@@ -739,7 +746,7 @@ footer .tdc{color:var(--ink);font-weight:700}
   <div class="mapbox">
     <div id="map" aria-label="Map of craft beer places in Barcelona"></div>
     <div class="legend" id="legend"></div>
-    <div class="turn" id="turn" role="status" aria-live="polite" hidden></div><span class="wpill" id="wpill" hidden></span>
+    <div class="turn" id="turn" role="status" aria-live="polite" hidden></div><span class="wpill" id="wpill" hidden></span><button type="button" class="wfollow" id="wfollow" hidden aria-label="Follow me again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Follow me</button>
   </div>
 
   <section class="panel" aria-label="Places">
@@ -2208,6 +2215,7 @@ function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(stat
 function filtered(){
   var q=state.q.trim().toLowerCase();
   var a=VENUES.filter(function(v){
+    if(state.crawl&&walk&&walk.direct)return v.n===walk.direct;
     if(state.crawl&&!state.picks[v.n])return false;
     if(v.trad&&!state.crawl)return false;
     if(!v.trad&&state.types.indexOf(v.cat)<0)return false;
@@ -2258,7 +2266,7 @@ function renderList(fit){
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
       +'<div class="meta">'+meta+'</div>'
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
-      +(state.crawl?'<button class="star on" data-star="'+v.n+'" aria-pressed="true" aria-label="Remove from my crawl">'+HEART_FILL+'</button>':'')
+      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove '+esc(v.name)+' from':'Add '+esc(v.name)+' to')+' your next crawl">'+(on?HEART_FILL:HEART)+'</button>'
       +'</div>';
   }).join('');
   list.scrollTop=keep;
@@ -2738,30 +2746,31 @@ function renderWalk(){
   var p=lastPlan;
   document.body.classList.toggle('walking',walkOn());
   var tb=document.getElementById('turn'),pill=document.getElementById('wpill'),el=walkEl();
-  if(!walkOn()||!p||!p.rows.length){tb.hidden=true;pill.hidden=true;el.innerHTML='';return}
+  if(!walkOn()||!p||!p.rows.length){tb.hidden=true;pill.hidden=true;el.innerHTML='';document.getElementById('wfollow').hidden=true;return}
+  document.getElementById('wfollow').hidden=walkFollow||!userPos;
   if(walk.i>=p.rows.length){walk.i=p.rows.length-1;walk.at=true}
   var n=p.rows.length,i=walk.i,row=p.rows[i],v=row.v,NN=function(k){return(k<9?'0':'')+(k+1)};
   routeLayer.clearLayers();
   var stay=plan.stays[v.n]||plan.stay,t0=startAt(),today=nowBcn().d;
   if(walk.at){
     /* E: checked in */
-    tb.hidden=true;pill.hidden=false;pill.textContent='STOP '+(i+1)+' OF '+n+' · CHECKED IN';
+    tb.hidden=true;pill.hidden=false;pill.textContent=walk.direct?'YOU’RE HERE':'STOP '+(i+1)+' OF '+n+' · CHECKED IN';
     var tin=walk.t!=null?walk.t:nowMin(),st=stateAt(v,today,tin),until=st.s==='open'?tin+st.left:null;
     var hrs=st.s==='open'?'Open · until '+(until%1440===0?'midnight':hm(until))+' · stay '+stayTxt(stay).toLowerCase():st.s==='closed'?'Closed right now'+(st.wait!=null&&st.wait<=480?' · doors open at '+hm(tin+st.wait):''):'Check the hours at the door';
-    var h='<div class="w-h"><span class="w-k">STOP '+NN(i)+' OF '+n+' · YOU’RE HERE</span><span class="w-t">'+hm(tin)+'</span></div>'
+    var h='<div class="w-h"><span class="w-k">'+(walk.direct?'YOU’RE HERE':'STOP '+NN(i)+' OF '+n+' · YOU’RE HERE')+'</span><span class="w-t">'+hm(tin)+'</span></div>'
       +'<h2>'+esc(v.name)+'</h2><p class="w-hrs'+(st.s==='open'?'':' off')+'">'+hrs+'</p>'
       +'<p class="w-tdc"><b>Taste, don’t chase.</b> '+(v.trad?(TRAD.kind==='Kölsch'?'One Stange, then on. ':'One Alt, then on. ')+'Put your beer mat on the glass when you’re done, or the Köbes keeps pouring.':i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.')+'</p>';
     if(i<n-1){
       var nx=p.rows[i+1].v,lg=p.legs[i],leave=tin+stay;
       h+='<div class="w-next"><small>NEXT · STOP '+NN(i+1)+' · LEAVE BY '+hm(leave)+'</small><b>'+esc(nx.name)+'</b><span>'+Math.round(lg.min)+' min '+(plan.mode==='bike'?'ride':'walk')+(lg.sights.length?', past '+esc(andList(lg.sights.map(function(s){return s.name}))):'')+'.</span></div>'
         +'<div class="w-btns"><button type="button" class="w-go" data-w="next">Next stop</button><button type="button" class="w-end" data-w="end">End</button></div>';
-    }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">End the crawl</button></div>';
+    }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">'+(walk.direct?'Done':'End the crawl')+'</button></div>';
     el.innerHTML=h;
     markers[v.n]&&map.setView([v.lat,v.lng],Math.max(map.getZoom(),16),{animate:false});
     return;
   }
   /* D: on the way */
-  pill.hidden=false;pill.textContent=i===0?'ON THE WAY TO STOP 1 OF '+n:'STOP '+i+' OF '+n+' DONE';
+  pill.hidden=false;pill.textContent=walk.direct?'TAKE ME THERE':i===0?'ON THE WAY TO STOP 1 OF '+n:'STOP '+i+' OF '+n+' DONE';
   var L0=walkLeg(i),r=L0.pts?getSteps(L0.pts):null,geo=r&&r.geo?r.geo:L0.pts||[[v.lat,v.lng]];
   L.polyline(geo,{color:'#F6F1E8',weight:9,opacity:.95,interactive:false}).addTo(routeLayer);
   L.polyline(geo,{color:'#2B2927',weight:5,opacity:1,dashArray:r&&r.geo?null:'2 8',interactive:false}).addTo(routeLayer);
@@ -2788,7 +2797,7 @@ function renderWalk(){
   else{tb.hidden=false;tb.innerHTML='<span class="tb-i">'+turnIcon(null)+'</span><span class="tb-t"><b>Finding the way…</b><small>'+(r&&r.fail?'NO STREET DIRECTIONS RIGHT NOW. GOOGLE MAPS IS BELOW.':'ASKING OPENSTREETMAP')+'</small></span>';leftKm=pathKm(L0.pts)*1.3}
   var minLeft=leftKm!=null?Math.round(leftKm*1000/mPerMin()):null,arr=minLeft!=null?nowMin()+minLeft:null;
   var ta=arr!=null?arr:nowMin(),sa=stateAt(v,today,ta),hrs=sa.s==='open'?'OPEN UNTIL '+hm(ta+sa.left):sa.s==='closed'?'SHUT WHEN YOU GET THERE':'CHECK THE HOURS';
-  var h='<div class="w-h"><span class="w-k">ON THE WAY TO STOP '+NN(i)+'</span>'+(arr!=null?'<span class="w-t">ARRIVE '+hm(arr)+'</span>':'')+'</div>'
+  var h='<div class="w-h"><span class="w-k">'+(walk.direct?'ON THE WAY':'ON THE WAY TO STOP '+NN(i))+'</span>'+(arr!=null?'<span class="w-t">ARRIVE '+hm(arr)+'</span>':'')+'</div>'
     +'<h2>'+esc(v.name)+'</h2><p class="w-sub">'+(leftKm!=null?fmtKm(leftKm).toUpperCase().replace('\u00a0',' ')+' · '+minLeft+' MIN LEFT · ':'')+hrs+'</p>';
   if(ahead){var nd=L0.near[ahead.s.id]||[];
     h+='<div class="w-sight"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><small>'+(ahead.m<1?'RIGHT HERE':Math.round(ahead.m)+' MIN AHEAD')+'</small><b>'+esc(ahead.s.name)+'</b><span>'+esc(ahead.s.line)+'</span>'
@@ -2812,13 +2821,20 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 function startWalk(){
   /* the order is fixed from here on, so the next stop never changes under your feet */
   if(lastPlan&&lastPlan.rows.length)setOrder(lastPlan.rows.map(function(r){return r.v}));
+  beginWalk(null);
+}
+/* Take me there: straight to one place on our map, no crawl needed */
+function takeMeThere(n){closeSheet();state.crawl=true;beginWalk(Number(n))}
+function beginWalk(direct){
+  var tt=document.getElementById('toast');tt.hidden=true;clearTimeout(toastT);
   pendingWalk=null;var rs=document.getElementById('resume');rs.hidden=true;rs.innerHTML='';
-  walk={i:0,at:false,started:Date.now()};walkIdx=0;walkFollow=true;saveWalk();
+  walk={i:0,at:false,started:Date.now()};if(direct)walk.direct=direct;walkIdx=0;walkFollow=true;saveWalk();
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
 }
-function endWalk(){walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
-map.on('dragstart',function(){if(walkOn())walkFollow=false});
+function endWalk(){if(walk&&walk.direct)state.crawl=false;walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
+map.on('dragstart',function(){if(walkOn()){walkFollow=false;document.getElementById('wfollow').hidden=!userPos}});
+document.getElementById('wfollow').addEventListener('click',function(){walkFollow=true;this.hidden=true;if(!userPos)locate(true);renderWalk()});
 document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
@@ -2933,7 +2949,8 @@ function sheetHtml(v){
   var sv=isSaved(v.n);
   h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?'✓ In next crawl':HEART+' Next crawl')+'</button>'
     +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+(sv?' Saved':' Save for later')+'</button></div>'
-    +'<p class="sh-addn">Next crawl: your route, with times. Saved: places for another round, later today or any day.</p>';
+    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Take me there'+(userPos&&userInCity?' · '+Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))+(plan.mode==='bike'?' min ride':' min walk'):'')+'</button>'
+    +'<p class="sh-addn">Next crawl: your route, with times. Saved: places for another round. Take me there: straight to this place on our map.</p>';
   h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
   if(awardsOf(v).length)h+='<div class="part"><h3>Awards</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(w.m)+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(w.style):'')+'</span><small>'+esc(w.comp)+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
   if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
@@ -3145,6 +3162,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
   var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CITY.name,appUrl('&place='+pv.n),'share-place');return}
   var lt=e.target.closest('[data-later]');if(lt){toggleSaved(lt.dataset.later);return}
+  var go=e.target.closest('[data-go]');if(go){takeMeThere(go.dataset.go);return}
   var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
 });
 document.addEventListener('keydown',function(e){
@@ -3225,7 +3243,7 @@ function renderLegend(){document.getElementById('legend').innerHTML='<span><i st
 renderLegend();
 
 /* ---------- near me ---------- */
-var userInCity=false,watchId=null,accCircle=null,lastUp=0;
+var userInCity=false,watchId=null,accCircle=null,lastUp=0,lastFix=0;
 function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
   var bb=CITY.vb.split(',').map(Number);userInCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
@@ -3240,6 +3258,8 @@ function setUser(p,center){
   var o=document.querySelector('#sort option[value="near"]');o.disabled=false;
   document.getElementById('loc').setAttribute('aria-pressed','true');
   if(center){document.getElementById('sort').value='near';state.sort='near'}
+  lastFix=Date.now();
+  if(walkOn()&&lastPlan&&!center){renderWalk();return}
   renderList(false);
   if(state.sel!=null&&document.getElementById('sheet').classList.contains('show')){var sh=document.getElementById('sheet'),st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[state.sel]);sh.scrollTop=st}
   if(center==='click')zoomToMe();
@@ -3265,15 +3285,25 @@ function zoomToMe(){
     else{map.setView(CITY.center,CITY.zoom);setStatus('You seem to be outside '+CITY.name+', so the map shows the city.')}
   }
 }
+/* keep following: every fix moves the dot; while walking, a fix every few metres redraws the walk.
+   Phones pause the watch when the screen sleeps or the tab hides, so it is restarted when it goes quiet. */
+function startWatch(){
+  if(!navigator.geolocation)return;
+  try{if(watchId!=null)navigator.geolocation.clearWatch(watchId)}catch(e){}
+  try{watchId=navigator.geolocation.watchPosition(function(q){var now=Date.now(),moved=userPos?km(userPos,[q.coords.latitude,q.coords.longitude]):1;
+    if(userPos&&moved<(walk?0.004:0.02)&&now-lastUp<(walk?4000:30000))return;lastUp=now;setUser(q,false)},function(){},{enableHighAccuracy:true,maximumAge:3000,timeout:30000})}catch(e){}
+}
+setInterval(function(){if(walkOn()&&userPos&&Date.now()-lastFix>20000){lastFix=Date.now();startWatch()}},10000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&userPos)startWatch()});
 function locate(quiet){
   if(!navigator.geolocation){if(!quiet)setStatus('Location is not available in this browser.');return}
-  if(userPos&&userMarker){if(!quiet)zoomToMe();return}
+  if(userPos&&userMarker){if(watchId==null)startWatch();if(!quiet)zoomToMe();return}
   if(!quiet)setStatus('Locating you…');
   try{
     navigator.geolocation.getCurrentPosition(function(p){
       setUser(p,quiet?'auto':'click');
-      try{watchId=navigator.geolocation.watchPosition(function(q){var now=Date.now();if(userPos&&km(userPos,[q.coords.latitude,q.coords.longitude])<(walk?0.008:0.02)&&now-lastUp<(walk?5000:30000))return;lastUp=now;setUser(q,false)},function(){},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}
-    },function(err){setStatus(quiet?'':'Could not get your location ('+((err&&err.message)||'blocked')+'). Check that location is allowed for this site in your browser settings.')},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+      startWatch();
+    },function(err){if(err&&err.code!==1)startWatch();setStatus(quiet?'':'Could not get your location ('+((err&&err.message)||'blocked')+'). Check that location is allowed for this site in your browser settings.')},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
   }catch(e){if(!quiet)setStatus('Could not get your location.')}
 }
 document.getElementById('loc').addEventListener('click',function(){locate(false)});
@@ -3347,10 +3377,10 @@ if(LINK_CRAWL){
 /* a crawl that was under way when the page closed picks up where it left off */
 /* it never takes over the page by itself: a note offers to continue or end it */
 var pendingWalk=null;
-if(walk&&Object.keys(state.picks).length>0){pendingWalk=walk;walk=null;showResume()}else if(walk){walk=null;saveWalk()}
+if(walk&&(walk.direct?BYN[walk.direct]:Object.keys(state.picks).length>0)){pendingWalk=walk;walk=null;showResume()}else if(walk){walk=null;saveWalk()}
 function showResume(){
   var el=document.getElementById('resume'),n=Object.keys(state.picks).length,i=Math.min(pendingWalk.i+1,n);
-  el.innerHTML='<span><b>Your crawl is under way.</b> Stop '+i+' of '+n+'.</span><button type="button" data-r="go">Continue</button><button type="button" data-r="end">End it</button>';
+  el.innerHTML='<span>'+(pendingWalk.direct?'<b>Your walk to '+esc(BYN[pendingWalk.direct].name)+' is under way.</b>':'<b>Your crawl is under way.</b> Stop '+i+' of '+n+'.')+'</span><button type="button" data-r="go">Continue</button><button type="button" data-r="end">End it</button>';
   el.hidden=false;
 }
 document.getElementById('resume').addEventListener('click',function(e){
@@ -3470,8 +3500,10 @@ adlg.addEventListener('click',function(e){
 var NUDGE_KEY='wegbier_app_nudge';
 function appNudge(){
   if(isInstalled())return;
-  try{if(localStorage.getItem(NUDGE_KEY)||!window.matchMedia('(pointer: coarse)').matches)return;localStorage.setItem(NUDGE_KEY,'1')}catch(e){return}
+  try{if(localStorage.getItem(NUDGE_KEY)||!window.matchMedia('(pointer: coarse)').matches)return}catch(e){return}
   setTimeout(function(){
+    if(walkOn())return; /* never over the walk: it waits for the next save */
+    try{localStorage.setItem(NUDGE_KEY,'1')}catch(e){}
     var t=document.getElementById('toast');if(!t.hidden&&!t.classList.contains('out')){clearTimeout(toastT)}
     t.innerHTML='<span><b>Take wegbier with you.</b> On your home screen, works offline.</span><button type="button" id="toastapp">Get the app</button><button type="button" id="toastappx" aria-label="Not now">✕</button>';
     t.hidden=false;t.classList.remove('out');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('out');toastT=setTimeout(function(){t.hidden=true},300)},12000);
