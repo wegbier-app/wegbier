@@ -1807,14 +1807,41 @@ good:{2:'Hours for Christmas week are our best guess, as Google only shows holid
 also:{8:'Beach chairs on the pavement.',10:'Live music.',17:'Live music.'}
 };
 
-/* Awards, keyed by brewery (HOUSE name). Only results we could confirm in a published medal list. */
+/* Awards, keyed by brewery (HOUSE name). Only results we could confirm in a published medal list or in
+   the organisers’ or trade press report of it. At most four per brewery, newest first. */
 var AWARDS={
 'Maresme Brewery':[{m:'Bronze',beer:'Calima',style:'New England IPA',comp:'Barcelona Beer Challenge',y:2022}],
 'Espiga':[{m:'Silver',beer:'Tropical',style:'New-style lager',comp:'European Beer Star',y:2026}],
 'La Cervesera Artesana':[{m:'Gold',beer:'Beer Nostrum',style:'Free-style beer',comp:'European Beer Star',y:2024}],
-'La Sitgetana and Orient Street':[{m:'Silver',beer:'Weiss Subur (La Sitgetana)',style:'German wheat beer',comp:'Barcelona Beer Challenge',y:2022}]
+'La Sitgetana and Orient Street':[{m:'Silver',beer:'Weiss Subur (La Sitgetana)',style:'German wheat beer',comp:'Barcelona Beer Challenge',y:2022}],
+'Schumacher':[{m:'Silver',beer:'Schumacher Alt',style:'Altbier',comp:'European Beer Star',y:2019},{m:'Bronze',beer:'Schumacher Alt',style:'Altbier',comp:'European Beer Star',y:2016},{m:'Silver',beer:'Schumacher Alt',style:'Altbier',comp:'European Beer Star',y:2015}],
+'Zum Schlüssel':[{m:'Gold',beer:'Original Schlüssel',style:'Altbier',comp:'European Beer Star',y:2014},{m:'Gold',beer:'Original Schlüssel',style:'Altbier',comp:'European Beer Star',y:2012}],
+'BRLO':[{m:'Silver',beer:'Berlin Jam',style:'Sour and fruit sour beer',comp:'European Beer Star',y:2022},{m:'Gold',beer:'Rosinenbomber (with Lervig)',style:'Imperial stout',comp:'European Beer Star',y:2019}],
+'Ratsherrn':[{m:'Gold',beer:'Matrosenschluck',style:'New-style hefeweizen',comp:'European Beer Star',y:2020},{m:'Silver',beer:'Moby Wit',style:'Belgian-style witbier',comp:'European Beer Star',y:2019},{m:'Silver',beer:'Noctopus',style:'Imperial stout',comp:'European Beer Star',y:2019},{m:'Gold',beer:'Chardonnay Springbock',style:'Wood and barrel aged sour beer',comp:'European Beer Star',y:2015}],
+'Landgang':[{m:'Gold',beer:'Hybridantrieb',comp:'Meininger’s International Craft Beer Award',y:2019}],
+'Five Points':[{m:'Gold',beer:'Railway Porter',style:'British dark beer, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2026},{m:'Bronze',beer:'Five Points Best',style:'British bitter, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2026},{m:'Silver',beer:'Railway Porter',style:'British dark beer, cask',comp:'SIBA Indie Beer Awards, South East',y:2025}],
+'40ft':[{m:'Silver',beer:'Disco Pils',style:'Session lager, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2026},{m:'Bronze',beer:'Dalston Sunrise',style:'Session pale ale, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2026}],
+'Signature Brew':[{m:'Bronze',beer:'Studio Lager',style:'Session lager, keg',comp:'SIBA Indie Beer Awards, UK final',y:2026},{m:'Bronze',beer:'Roadie',style:'Session pale ale, cask',comp:'SIBA Indie Beer Awards, UK final',y:2026},{m:'Gold',beer:'Roadie',style:'Overall cask champion',comp:'SIBA Indie Beer Awards, South East',y:2025},{m:'Gold',beer:'Studio Lager',style:'Session lager, keg',comp:'SIBA Indie Beer Awards, South East',y:2025}],
+'Howling Hops':[{m:'Silver',beer:'Uppercrust',style:'Speciality IPA, keg',comp:'SIBA Indie Beer Awards, UK final',y:2026},{m:'Gold',beer:'Uppercrust',style:'Speciality IPA, keg',comp:'SIBA Indie Beer Awards, South East',y:2025},{m:'Silver',beer:'Party Wave',style:'Pale ale, cask',comp:'SIBA Indie Beer Awards, South East',y:2025}],
+'Hackney Church':[{m:'Gold',beer:'Halo',style:'Premium lager, keg',comp:'SIBA Indie Beer Awards, South East',y:2025},{m:'Gold',beer:'Würst Behaviour',style:'Premium lager, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2025},{m:'Silver',beer:'Superfly',style:'IPA, keg',comp:'SIBA Indie Beer Awards, South East',y:2025},{m:'Gold',beer:'St. Clements',style:'Wheat beer, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2022}],
+'Anspach & Hobday':[{m:'Silver',beer:'The Lager',style:'Lager, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2022},{m:'Silver',beer:'The Ordinary Bitter',style:'Bitter, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2022},{m:'Gold',beer:'The Porter',style:'Strong beer, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2021}],
+'Exale':[{m:'Bronze',beer:'Zorc',style:'Lager, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2022},{m:'Gold',beer:'Deep Dark Oyster',style:'Speciality dark beer, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2021}],
+'Mondo':[{m:'Silver',beer:'Sun King',style:'Imperial IPA, bottle and can',comp:'SIBA Indie Beer Awards, South East',y:2021}],
+'Hiver':[{m:'Gold',beer:'Hiver The Honey Beer',style:'Specialty honey beer',comp:'European Beer Star',y:2018}],
+'Homeland':[{m:'Gold',beer:'Lifeline',style:'Hoppy lager',comp:'Dutch Beer Challenge',y:2026},{m:'Gold',beer:'Lorre',style:'Fruit beer',comp:'Dutch Beer Challenge',y:2026},{m:'Silver',beer:'Amsterdams Wit',style:'Witbier',comp:'Dutch Beer Challenge',y:2026},{m:'Gold',beer:'Zwartbaard',style:'Imperial stout',comp:'Dutch Beer Challenge',y:2025}],
+'Oedipus':[{m:'Silver',beer:'País Tropical',style:'Session IPA',comp:'Dutch Beer Challenge',y:2026},{m:'Gold',beer:'País Tropical',style:'Session IPA',comp:'Dutch Beer Challenge',y:2025},{m:'Gold',beer:'Bride',style:'Witbier',comp:'Dutch Beer Challenge',y:2025},{m:'Gold',beer:'Oedipus Pilsner',style:'Hoppy lager',comp:'Dutch Beer Challenge',y:2024}],
+'Brouwerij ’t IJ':[{m:'Silver',beer:'PaasIJ',style:'Blond or spring bock',comp:'Dutch Beer Challenge',y:2026},{m:'Silver',beer:'IJwit',style:'Witbier',comp:'Dutch Beer Challenge',y:2025},{m:'Silver',beer:'’t Gouden IJ',style:'Light blond',comp:'Dutch Beer Challenge',y:2024},{m:'Silver',beer:'Zatte',style:'Tripel',comp:'Dutch Beer Challenge',y:2023}],
+'Troost':[{m:'Silver',beer:'New England',style:'Hazy IPA',comp:'Dutch Beer Challenge',y:2026},{m:'Bronze',beer:'Extra Stout',style:'Stout and porter',comp:'Dutch Beer Challenge',y:2023},{m:'Silver',beer:'Barleywine',style:'Barley wine',comp:'Dutch Beer Challenge',y:2022}],
+'Poesiat & Kater':[{m:'Gold',beer:'Dutch Eagle',style:'Pale ale',comp:'Dutch Beer Challenge',y:2025},{m:'Silver',beer:'Little Smuling',style:'Session IPA',comp:'Dutch Beer Challenge',y:2024},{m:'Gold',beer:'Little Smuling',style:'Session IPA',comp:'Dutch Beer Challenge',y:2023}],
+'Colorado':[{m:'Gold',beer:'Appia',style:'Specialty honey beer',comp:'Concurso Brasileiro de Cervejas',y:2026}],
+'Daoravida':[{m:'Gold',beer:'Terminus 2026',style:'Wood- and barrel-aged strong beer',comp:'World Beer Cup',y:2026},{m:'Silver',beer:'Celebration',style:'European-style farmhouse ale',comp:'European Beer Star',y:2026},{m:'Silver',beer:'Terminus 2026',style:'Wood and barrel aged',comp:'Brussels Beer Challenge',y:2026},{m:'Silver',beer:'Terminus 2025',style:'Wood- and barrel-aged strong beer',comp:'European Beer Star',y:2025}],
+'Landel':[{m:'Gold',beer:'Atrás do Bloco',style:'Juicy or hazy strong pale ale',comp:'Concurso Brasileiro de Cervejas',y:2026},{m:'Gold',beer:'Little Porter',style:'English-style dark mild ale',comp:'Copa Cerveja Brasil',y:2026},{m:'Gold',beer:'Little Porter',style:'English-style dark mild ale',comp:'Concurso Brasileiro de Cervejas',y:2024}],
+'Tesla Brewlab':[{m:'Gold',beer:'Se Leonardo Da Vinci',style:'American-style imperial or double IPA',comp:'Concurso Brasileiro de Cervejas',y:2024}],
+'Cervejaria Campinas':[{m:'Silver',beer:'Campinas Amber Ale',style:'American-style amber/red ale',comp:'Copa Cerveja Brasil',y:2026},{m:'Silver',beer:'Campinas Amber Ale',style:'American-style amber/red ale',comp:'Concurso Brasileiro de Cervejas',y:2024}]
 };
-function awardsOf(v){var h=HOUSE[v.n];return(h&&AWARDS[h])||[]}
+/* The Kölsch / Alt houses have no HOUSE entry, so they are matched by name. */
+var TRAD_AWARDS={'Brauerei Schumacher':'Schumacher','Im Goldenen Kessel':'Schumacher','Zum Schlüssel':'Zum Schlüssel'};
+function awardsOf(v){var h=v.trad?TRAD_AWARDS[v.name]:HOUSE[v.n];return(h&&AWARDS[h])||[]}
 var CATS={
   bar:{label:'Bar-restaurant',es:'Bar-Restaurant',color:'#6b4a35',fg:'#fff',desc:'Places to enjoy quality beer with food'},
   brewpub:{label:'Brewpub',es:'Brewpub',color:'#b5541c',fg:'#fff',desc:'Brews its own beer on the premises'},
@@ -3036,7 +3063,7 @@ var dlg=document.getElementById('fdlg'),form=document.getElementById('fform');
   var counts={};VENUES.forEach(function(v){counts[v.cat]=(counts[v.cat]||0)+1});
   document.getElementById('ftypes').insertAdjacentHTML('beforeend',ALLCATS.map(function(k){return'<label class="opt"><input type="checkbox" name="type" value="'+k+'"><span class="sw" style="background:'+CATS[k].color+'"></span>'+CATS[k].label+'<small>'+(counts[k]||0)+'</small></label>'}).join(''));
 })();
-document.getElementById('optaward').hidden=!VENUES.some(function(v){return awardsOf(v).length});
+document.getElementById('optaward').hidden=!VENUES.some(function(v){return !v.trad&&awardsOf(v).length});
 function formState(){
   var types=[].slice.call(form.querySelectorAll('input[name=type]:checked')).map(function(i){return i.value});
   return{types:types.length?types:ALLCATS.slice(),open:form.elements.open.checked,food:form.elements.food.checked,top:form.elements.top.checked,award:form.elements.award.checked};
