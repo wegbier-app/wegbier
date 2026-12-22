@@ -205,5 +205,18 @@ WB.add({
 "Gaudí House Museum":"Casa-Museu Gaudí",
 "Gaudí’s own house, inside Park Güell.":"A casa do próprio Gaudí, dentro do Park Güell.",
 "Casa de les Punxes":"Casa de les Punxes",
-"A castle of spikes on the Diagonal, by Puig i Cadafalch.":"Um castelo de pontas na Diagonal, de Puig i Cadafalch."
+"A castle of spikes on the Diagonal, by Puig i Cadafalch.":"Um castelo de pontas na Diagonal, de Puig i Cadafalch.",
+"A brewpub in the Raval with its own beers on tap next to guest craft beers, open until late every night.":"Um brewpub no Raval com as cervejas da casa na torneira ao lado de artesanais convidadas, aberto até tarde todas as noites.",
+"Their own beers, with guest craft beers alongside.":"As cervejas da casa, com artesanais convidadas ao lado.",
+"A small, Danish-run craft beer bar just off the Rambla near the Liceu, with a long row of rotating taps of Spanish and European craft beer and a big bottle fridge. Open until late every night.":"Um bar pequeno de cerveja artesanal, de donos dinamarqueses, logo ao lado da Rambla perto do Liceu, com uma longa fileira de torneiras rotativas de artesanais espanholas e europeias e uma geladeira grande de garrafas. Aberto até tarde todas as noites.",
+"Rotating taps of Spanish and European craft beer, and a big bottle fridge.":"Torneiras rotativas de artesanais espanholas e europeias, e uma geladeira grande de garrafas.",
+"A tiny beer shop and bar in Poblenou, one of the city’s craft beer pioneers, with a few rotating taps and a big fridge of Spanish and international bottles to drink in or take away.":"Uma lojinha de cerveja com bar no Poblenou, uma das pioneiras da cerveja artesanal na cidade, com algumas torneiras rotativas e uma geladeira grande de garrafas espanholas e internacionais para beber ali ou levar.",
+"A few rotating taps and a big fridge of Spanish and international bottles.":"Algumas torneiras rotativas e uma geladeira grande de garrafas espanholas e internacionais.",
+"Hours for a day or two around Christmas are our best guess, as Google only shows holiday hours for them right now.":"O horário de um ou dois dias perto do Natal é a nossa melhor estimativa: agora o Google só mostra o horário de feriado para eles.",
+"A craft beer bar on Plaça d’Osca in Sants, a lively neighbourhood square, with rotating taps of Catalan and Spanish craft beer, tapas and tables outside.":"Um bar de cerveja artesanal na Plaça d’Osca, em Sants, uma praça de bairro animada, com torneiras rotativas de artesanais catalãs e espanholas, tapas e mesas do lado de fora.",
+"Rotating taps of Catalan and Spanish craft beer.":"Torneiras rotativas de artesanais catalãs e espanholas.",
+"Tapas.":"Tapas.",
+"A neighbourhood bar in Sant Andreu, far from the centre, with a rotating craft beer line-up and home-style food, open from breakfast to late evening on weekdays.":"Um bar de bairro em Sant Andreu, longe do centro, com artesanais rotativas e comida caseira, aberto do café da manhã até a noite nos dias de semana.",
+"A rotating craft beer line-up.":"Artesanais rotativas.",
+"Home-style food.":"Comida caseira."
 });
