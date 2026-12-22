@@ -528,5 +528,7 @@ WB.add({
 "On iPhone: Settings › Privacy & Security › Location Services: on, and Safari Websites › While Using the App. Then reload this page.":"Auf dem iPhone: Einstellungen › Datenschutz & Sicherheit › Ortungsdienste: ein, und Safari-Websites › Beim Verwenden der App. Lade dann diese Seite neu.",
 "Tap the icon next to the web address, allow Location, then reload this page.":"Tipp auf das Symbol neben der Webadresse, erlaube den Standort und lade diese Seite neu.",
 "Your phone took too long to find you. Step outside or near a window and tap again.":"Dein Handy hat zu lange gebraucht, um dich zu finden. Geh nach draußen oder ans Fenster und tipp nochmal.",
-"Could not get your location. Tap again in a moment.":"Dein Standort ließ sich nicht ermitteln. Tipp gleich nochmal."
+"Could not get your location. Tap again in a moment.":"Dein Standort ließ sich nicht ermitteln. Tipp gleich nochmal.",
+"Open in Chrome":"In Chrome öffnen",
+"Location is blocked for the wegbier icon. On iPhone the icon runs on Safari, even if you added it from Chrome: Settings › Apps › Safari › Location › While Using the App. No Safari on your phone? Tap Open in Chrome below and walk from there.":"Der Standort ist für das wegbier-Symbol blockiert. Auf dem iPhone läuft das Symbol über Safari, auch wenn du es aus Chrome hinzugefügt hast: Einstellungen › Apps › Safari › Standort › Beim Verwenden der App. Kein Safari auf dem Handy? Tipp unten auf „In Chrome öffnen“ und lauf von dort los."
 });
