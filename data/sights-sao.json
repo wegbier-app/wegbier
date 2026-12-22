@@ -1,0 +1,650 @@
+[
+ {
+  "q": "Q42258",
+  "name": "Mirante do Vale",
+  "lat": -23.5422,
+  "lng": -46.63542,
+  "links": 71,
+  "desc": "skyscraper in São Paulo, Brazil"
+ },
+ {
+  "q": "Q82941",
+  "name": "São Paulo Museum of Art",
+  "lat": -23.56111,
+  "lng": -46.65583,
+  "links": 65,
+  "desc": "art museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q169420",
+  "name": "Edifício Altino Arantes",
+  "lat": -23.54567,
+  "lng": -46.6341,
+  "links": 50,
+  "desc": "skyscraper in São Paulo, Brazil"
+ },
+ {
+  "q": "Q170610",
+  "name": "Edifício Itália",
+  "lat": -23.54542,
+  "lng": -46.64361,
+  "links": 48,
+  "desc": "skyscraper in São Paulo, Brazil"
+ },
+ {
+  "q": "Q212248",
+  "name": "Ibirapuera Park",
+  "lat": -23.58833,
+  "lng": -46.65889,
+  "links": 36,
+  "desc": "park in São Paulo"
+ },
+ {
+  "q": "Q632566",
+  "name": "Edifício Copan",
+  "lat": -23.54661,
+  "lng": -46.64436,
+  "links": 31,
+  "desc": "skyscraper"
+ },
+ {
+  "q": "Q751824",
+  "name": "Eldorado Business Tower",
+  "lat": -23.57339,
+  "lng": -46.69767,
+  "links": 26,
+  "desc": "skyscraper in São Paulo, Brazil"
+ },
+ {
+  "q": "Q1050668",
+  "name": "São Paulo Cathedral",
+  "lat": -23.55125,
+  "lng": -46.63437,
+  "links": 25,
+  "desc": "cathedral in São Paulo city, Brazil"
+ },
+ {
+  "q": "Q971299",
+  "name": "Instituto Butantan",
+  "lat": -23.56757,
+  "lng": -46.71834,
+  "links": 21,
+  "desc": "biologic research center in Brazil"
+ },
+ {
+  "q": "Q900353",
+  "name": "E-Tower",
+  "lat": -23.59375,
+  "lng": -46.6904,
+  "links": 21,
+  "desc": "skyscraper"
+ },
+ {
+  "q": "Q2297627",
+  "name": "Municipal Theater of São Paulo",
+  "lat": -23.54528,
+  "lng": -46.63861,
+  "links": 20,
+  "desc": "theatre in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2095209",
+  "name": "Pinacoteca de São Paulo",
+  "lat": -23.53444,
+  "lng": -46.63389,
+  "links": 17,
+  "desc": "art museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2422478",
+  "name": "Museum of the Portuguese Language",
+  "lat": -23.53473,
+  "lng": -46.63521,
+  "links": 15,
+  "desc": "museum in Brazil"
+ },
+ {
+  "q": "Q5051802",
+  "name": "Catedral Metropolitana Ortodoxa",
+  "lat": -23.57563,
+  "lng": -46.64038,
+  "links": 13,
+  "desc": "church in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10328971",
+  "name": "Mesquita Brasil",
+  "lat": -23.55819,
+  "lng": -46.61821,
+  "links": 13,
+  "desc": "mosque in Brazil"
+ },
+ {
+  "q": "Q2914792",
+  "name": "Obelisk of São Paulo",
+  "lat": -23.58472,
+  "lng": -46.65472,
+  "links": 13,
+  "desc": "monument in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2916105",
+  "name": "Monument to the Bandeiras",
+  "lat": -23.58,
+  "lng": -46.6607,
+  "links": 13,
+  "desc": "sculpture in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2660837",
+  "name": "Mário de Andrade Library",
+  "lat": -23.54744,
+  "lng": -46.64208,
+  "links": 12,
+  "desc": "public library in São Paulo city, Brazil"
+ },
+ {
+  "q": "Q6777115",
+  "name": "Martinelli Building",
+  "lat": -23.5456,
+  "lng": -46.6352,
+  "links": 12,
+  "desc": "skyscraper in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2880208",
+  "name": "Praça da Sé",
+  "lat": -23.55053,
+  "lng": -46.63348,
+  "links": 11,
+  "desc": "square in Sao Paulo"
+ },
+ {
+  "q": "Q4868431",
+  "name": "Basílica de Nossa Senhora do Carmo",
+  "lat": -23.5598,
+  "lng": -46.6413,
+  "links": 10,
+  "desc": "church in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2914788",
+  "name": "Pátio do Colégio",
+  "lat": -23.54806,
+  "lng": -46.6325,
+  "links": 10,
+  "desc": "Historic building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2820368",
+  "name": "Mosteiro de São Bento",
+  "lat": -23.54356,
+  "lng": -46.63403,
+  "links": 10,
+  "desc": "monastery in São Paulo"
+ },
+ {
+  "q": "Q10353439",
+  "name": "Praça da República",
+  "lat": -23.54306,
+  "lng": -46.64333,
+  "links": 9,
+  "desc": "square in São Paulo"
+ },
+ {
+  "q": "Q8343769",
+  "name": "Centro Histórico de São Paulo",
+  "lat": -23.54217,
+  "lng": -46.63302,
+  "links": 9,
+  "desc": "historic sector in São Paulo, Brazil"
+ },
+ {
+  "q": "Q1920091",
+  "name": "Latin America Memorial",
+  "lat": -23.52731,
+  "lng": -46.66535,
+  "links": 9,
+  "desc": "cultural complex in São Paulo, Brazil"
+ },
+ {
+  "q": "Q1815994",
+  "name": "Pontifícia Universidade Católica de São Paulo",
+  "lat": -23.53789,
+  "lng": -46.67112,
+  "links": 9,
+  "desc": "Brazilian private university"
+ },
+ {
+  "q": "Q10333377",
+  "name": "Museum Afro Brasil",
+  "lat": -23.58381,
+  "lng": -46.65908,
+  "links": 9,
+  "desc": "museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q5994022",
+  "name": "Igreja Nossa Senhora da Consolação",
+  "lat": -23.5477,
+  "lng": -46.6467,
+  "links": 8,
+  "desc": "church in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10295886",
+  "name": "Basilica of the Most Blessed Sacrament, São Paulo",
+  "lat": -23.54111,
+  "lng": -46.63667,
+  "links": 8,
+  "desc": "church building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2667184",
+  "name": "Law School of the University of São Paulo",
+  "lat": -23.55,
+  "lng": -46.63722,
+  "links": 8,
+  "desc": "faculty of the University of São Paulo, Brazil"
+ },
+ {
+  "q": "Q3243994",
+  "name": "Sala São Paulo",
+  "lat": -23.53417,
+  "lng": -46.63972,
+  "links": 8,
+  "desc": "concert hall in São Paulo, Brazil"
+ },
+ {
+  "q": "Q3106847",
+  "name": "Ginásio do Ibirapuera",
+  "lat": -23.57772,
+  "lng": -46.65605,
+  "links": 8,
+  "desc": "indoor gymnasium located in the Ibirapuera Park"
+ },
+ {
+  "q": "Q492112",
+  "name": "Andraus Building",
+  "lat": -23.54151,
+  "lng": -46.64236,
+  "links": 7,
+  "desc": "skyscraper"
+ },
+ {
+  "q": "Q1954391",
+  "name": "São Paulo Museum of Sacred Art",
+  "lat": -23.53028,
+  "lng": -46.63122,
+  "links": 7,
+  "desc": "museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q28519121",
+  "name": "St. Gregory the Illuminator Cathedral, São Paulo",
+  "lat": -23.52964,
+  "lng": -46.63143,
+  "links": 7,
+  "desc": "church in São Paulo, Brazil"
+ },
+ {
+  "q": "Q3028205",
+  "name": "Jardim da Luz",
+  "lat": -23.53315,
+  "lng": -46.63393,
+  "links": 7,
+  "desc": "park in São Paulo"
+ },
+ {
+  "q": "Q9293741",
+  "name": "Edifício do Banco do Brasil",
+  "lat": -23.54514,
+  "lng": -46.63483,
+  "links": 7,
+  "desc": "building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10270245",
+  "name": "Matarazzo Building",
+  "lat": -23.54758,
+  "lng": -46.63744,
+  "links": 7,
+  "desc": "building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10353363",
+  "name": "Praça Roosevelt",
+  "lat": -23.5487,
+  "lng": -46.6466,
+  "links": 7,
+  "desc": "square in São Paulo, Brazil"
+ },
+ {
+  "q": "Q3854482",
+  "name": "Immigration Museum of the State of São Paulo",
+  "lat": -23.54917,
+  "lng": -46.61306,
+  "links": 7,
+  "desc": "museum"
+ },
+ {
+  "q": "Q758948",
+  "name": "Ibirapuera Auditorium",
+  "lat": -23.58583,
+  "lng": -46.65639,
+  "links": 7,
+  "desc": "building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q645190",
+  "name": "SESC Pompéia",
+  "lat": -23.52581,
+  "lng": -46.68299,
+  "links": 7,
+  "desc": "cultural center in São Paulo"
+ },
+ {
+  "q": "Q5051803",
+  "name": "Catedral de Nossa Senhora do Paraíso",
+  "lat": -23.5725,
+  "lng": -46.6425,
+  "links": 6,
+  "desc": "church in São Paulo, Brazil"
+ },
+ {
+  "q": "Q30938376",
+  "name": "Museu da Diversidade Sexual",
+  "lat": -23.54399,
+  "lng": -46.64286,
+  "links": 6,
+  "desc": "museum in São Paulo, São Paulo"
+ },
+ {
+  "q": "Q28677835",
+  "name": "Jewish Museum of São Paulo",
+  "lat": -23.5508,
+  "lng": -46.64562,
+  "links": 6,
+  "desc": "Jewish museum"
+ },
+ {
+  "q": "Q6592807",
+  "name": "Prestes Maia building",
+  "lat": -23.53507,
+  "lng": -46.6337,
+  "links": 6,
+  "desc": "squatted highrise building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q9092315",
+  "name": "Vale do Anhangabaú",
+  "lat": -23.54597,
+  "lng": -46.63704,
+  "links": 6,
+  "desc": "park and valley in São Paulo, Brazil"
+ },
+ {
+  "q": "Q4120323",
+  "name": "Municipal Market of São Paulo",
+  "lat": -23.54167,
+  "lng": -46.62917,
+  "links": 6,
+  "desc": "market in São Paulo"
+ },
+ {
+  "q": "Q2356412",
+  "name": "Football Museum",
+  "lat": -23.54722,
+  "lng": -46.66525,
+  "links": 6,
+  "desc": "museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q1336317",
+  "name": "São Paulo Museum of Image and Sound",
+  "lat": -23.57262,
+  "lng": -46.67618,
+  "links": 6,
+  "desc": "museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q5161188",
+  "name": "Conjunto Nacional",
+  "lat": -23.57701,
+  "lng": -46.68808,
+  "links": 6,
+  "desc": "commercial centre and residential building at Paulista Avenue"
+ },
+ {
+  "q": "Q14084282",
+  "name": "Joelma Building",
+  "lat": -23.54958,
+  "lng": -46.64069,
+  "links": 5,
+  "desc": "notable building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q4462747",
+  "name": "Triangle Building",
+  "lat": -23.54886,
+  "lng": -46.63467,
+  "links": 5,
+  "desc": "building in São Paulo"
+ },
+ {
+  "q": "Q5817032",
+  "name": "Ramos de Azevedo Park",
+  "lat": -23.5458,
+  "lng": -46.63801,
+  "links": 5,
+  "desc": "park in São Paulo, Brazil"
+ },
+ {
+  "q": "Q5994207",
+  "name": "Igreja de Santo Antônio",
+  "lat": -23.54789,
+  "lng": -46.63661,
+  "links": 5,
+  "desc": "church building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q28677901",
+  "name": "Evangelical Lutheran Church of São Paulo",
+  "lat": -23.54199,
+  "lng": -46.63791,
+  "links": 5,
+  "desc": "church building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10344070",
+  "name": "Post Office Palace",
+  "lat": -23.544,
+  "lng": -46.63653,
+  "links": 5,
+  "desc": "building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10345413",
+  "name": "Aclimação Park",
+  "lat": -23.57465,
+  "lng": -46.62898,
+  "links": 5,
+  "desc": "park in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10332144",
+  "name": "Monument to Duque de Caxias",
+  "lat": -23.53631,
+  "lng": -46.6434,
+  "links": 5,
+  "desc": "monument in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2993016",
+  "name": "Congregação Israelita Paulista",
+  "lat": -23.554,
+  "lng": -46.66,
+  "links": 5,
+  "desc": "synagogue in São Paulo, Brazil"
+ },
+ {
+  "q": "Q8341735",
+  "name": "Casa das Rosas",
+  "lat": -23.57109,
+  "lng": -46.64555,
+  "links": 5,
+  "desc": "museum and cultural centre in São Paulo, Brazil"
+ },
+ {
+  "q": "Q7691953",
+  "name": "Teatro Ruth Escobar",
+  "lat": -23.55956,
+  "lng": -46.64697,
+  "links": 5,
+  "desc": "theatre in São Paulo, Brazil"
+ },
+ {
+  "q": "Q7924455",
+  "name": "Viaduto do Chá",
+  "lat": -23.54665,
+  "lng": -46.6378,
+  "links": 5,
+  "desc": "Viaduct in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10270223",
+  "name": "Eiffel Building",
+  "lat": -23.54418,
+  "lng": -46.64466,
+  "links": 5,
+  "desc": "skyscraper"
+ },
+ {
+  "q": "Q3363931",
+  "name": "Parque Trianon",
+  "lat": -23.56291,
+  "lng": -46.65678,
+  "links": 5,
+  "desc": "park in São Paulo"
+ },
+ {
+  "q": "Q9054621",
+  "name": "Palácio das Indústrias",
+  "lat": -23.5442,
+  "lng": -46.6273,
+  "links": 5,
+  "desc": "historic 20th-century building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10270276",
+  "name": "Califórnia Building (São Paulo)",
+  "lat": -23.54495,
+  "lng": -46.64125,
+  "links": 5,
+  "desc": "Skyscraper"
+ },
+ {
+  "q": "Q18709204",
+  "name": "Museum of Art of the Parliament of São Paulo",
+  "lat": -23.58056,
+  "lng": -46.65777,
+  "links": 5,
+  "desc": "contemporary art museum in São Paulo"
+ },
+ {
+  "q": "Q51661140",
+  "name": "Monumento aos Fundadores de São Paulo",
+  "lat": -23.5781,
+  "lng": -46.65878,
+  "links": 5,
+  "desc": "monument in São Paulo city, Brazil"
+ },
+ {
+  "q": "Q10353327",
+  "name": "Marechal Cordeiro de Farias Square",
+  "lat": -23.55481,
+  "lng": -46.66398,
+  "links": 5,
+  "desc": "public square in São Paulo, Brazil"
+ },
+ {
+  "q": "Q1569524",
+  "name": "Torre TV Bandeirantes",
+  "lat": -23.55556,
+  "lng": -46.66556,
+  "links": 4,
+  "desc": "building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q2923400",
+  "name": "Museu Brasileiro da Escultura",
+  "lat": -23.57327,
+  "lng": -46.67671,
+  "links": 4,
+  "desc": "museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q5226798",
+  "name": "Daslu",
+  "lat": -23.59278,
+  "lng": -46.69167,
+  "links": 4,
+  "desc": "department store in São Paulo, Brazil"
+ },
+ {
+  "q": "Q5368756",
+  "name": "The Ema Klabin House Museum",
+  "lat": -23.57361,
+  "lng": -46.67556,
+  "links": 4,
+  "desc": "art museum in São Paulo, Brazil"
+ },
+ {
+  "q": "Q7141450",
+  "name": "Paróquia Nossa Senhora Achiropita",
+  "lat": -23.5575,
+  "lng": -46.6467,
+  "links": 4,
+  "desc": "church building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q6041264",
+  "name": "Adolfo Lutz Institute",
+  "lat": -23.55563,
+  "lng": -46.6687,
+  "links": 4,
+  "desc": "national laboratory of public health in São Paulo, Brazil"
+ },
+ {
+  "q": "Q7691898",
+  "name": "Teatro Brasileiro de Comédia",
+  "lat": -23.55392,
+  "lng": -46.64302,
+  "links": 4,
+  "desc": "theater in São Paulo"
+ },
+ {
+  "q": "Q9034945",
+  "name": "Ayrton Senna Monument",
+  "lat": -23.58264,
+  "lng": -46.65378,
+  "links": 4,
+  "desc": "monument in São Paulo city, Brazil"
+ },
+ {
+  "q": "Q43686210",
+  "name": "São Paulo Corporate Towers",
+  "lat": -23.59164,
+  "lng": -46.68783,
+  "links": 4,
+  "desc": "building in São Paulo, Brazil"
+ },
+ {
+  "q": "Q10300161",
+  "name": "Igreja Nossa Senhora do Brasil",
+  "lat": -23.5694,
+  "lng": -46.6719,
+  "links": 4,
+  "desc": "church building in São Paulo, Brazil"
+ }
+]
