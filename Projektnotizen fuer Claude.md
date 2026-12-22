@@ -32,3 +32,9 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 ## Offene Ideen (Phase 2)
 - Fotos der Bars (Google Places Photos API), Login, eigene Bewertungen, Zapflisten.
 - Mehr eigene Fotos für weitere Lokale.
+
+## App-Layout auf dem Handy (Branch `app-nav`, Dez 2026)
+- Bis 899px Breite: Karte füllt den Bildschirm, Liste als Ziehleiste (schmal, halb, voll), unten eine Navigationsleiste mit Entdecken, Tour, Gemerkt, Mehr. Ab 900px bleibt alles wie vorher.
+- Styles: Block "Phone: app shell" am Ende von `<style>`. Code: Block "phone: navigation bar and pull-up list". `state.sv` = Reiter Gemerkt, `setTab`, `setSnap`, `fitPad` (hält Pins frei von Suche und Liste).
+- Unterwegs: große Richtung oben, Karte mit dem nächsten Stopp unten.
+- Entwürfe dazu: Claude-Artefakt "Wegbier app redesign" (Richtung A plus Gehmodus aus C).
