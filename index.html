@@ -333,6 +333,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .citymenu a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font:700 .9rem Chivo,sans-serif;border-radius:2px}
 .citymenu a:hover,.citymenu a:focus{background:rgba(0,0,0,.06)}
 .citymenu a[aria-current]{text-decoration:underline}
+.citymenu .cm-h{margin:0;padding:8px 12px 2px;font:500 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.citymenu .cm-more{display:flex;align-items:center;gap:8px;width:100%;margin-top:4px;padding:10px 12px;border:0;border-top:1px solid rgba(0,0,0,.1);border-radius:0;background:none;color:var(--muted);font:500 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left;cursor:pointer}
+.citymenu .cm-more:hover,.citymenu .cm-more:focus{color:var(--ink)}
+.citymenu .cm-pm{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font:700 13px/1 system-ui,sans-serif;letter-spacing:0}
+#cm-brl[hidden]{display:none}
 .chip.crawlchip{background:var(--rosa);color:var(--ink)}
 .chip.crawlchip[aria-pressed="true"]{background:var(--ink);color:var(--rosa)}
 .chip.crawlchip svg{width:15px;height:15px}
@@ -2936,7 +2941,12 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
 (function(){
   var b=document.getElementById('city');b.firstChild.nodeValue=CITY.name+' ';b.setAttribute('aria-label','City: '+CITY.name+'. Change city');b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
   var m=document.createElement('div');m.className='citymenu';m.id='citymenu';m.hidden=true;
-  m.innerHTML=Object.keys(CITIES).map(function(k){return'<a href="?city='+k+'"'+(k===CITY.id?' aria-current="true"':'')+'>'+esc(CITIES[k].name)+'</a>'}).join('');
+  /* Europe open, Brazil folded behind a "+" (opens by itself when you're in a Brazilian city). */
+  function links(ks){return ks.map(function(k){return'<a href="?city='+k+'"'+(k===CITY.id?' aria-current="true"':'')+'>'+esc(CITIES[k].name)+'</a>'}).join('')}
+  var eu=Object.keys(CITIES).filter(function(k){return CITIES[k].cc!=='br'}),br=Object.keys(CITIES).filter(function(k){return CITIES[k].cc==='br'}),brOpen=CITY.cc==='br';
+  m.innerHTML='<p class="cm-h">Europe</p>'+links(eu)+(br.length?'<button type="button" class="cm-more" id="cm-br" aria-expanded="'+brOpen+'" aria-controls="cm-brl"><span class="cm-pm" aria-hidden="true">'+(brOpen?'\u2212':'+')+'</span>Brazil</button><div id="cm-brl"'+(brOpen?'':' hidden')+'>'+links(br)+'</div>':'');
+  var mb=m.querySelector('#cm-br');
+  if(mb)mb.addEventListener('click',function(e){e.stopPropagation();var on=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',String(on));mb.firstChild.textContent=on?'\u2212':'+';document.getElementById('cm-brl').hidden=!on;if(on){var a=document.querySelector('#cm-brl a');if(a)a.focus()}});
   b.parentNode.insertBefore(m,b.nextSibling);
   function show(on){m.hidden=!on;b.setAttribute('aria-expanded',String(on))}
   b.addEventListener('click',function(e){e.stopPropagation();show(m.hidden)});
