@@ -97,3 +97,5 @@ Languages (Dec 2026)
 - In the code, new interface texts go through tr('…') (with {x} for values) or pl(n,'one','many').
 
 Barcelona, Dec 22 2026 (double check, Carol's ok): added Ølgod Brewpub, Kælderkold, La Cervecita Nuestra de Cada Día, Homo Sibaris and Cervecería 2D2Dspuma as ids 39–43 (38 stays unused, it was a removed place). Pins, ratings and hours from Google Maps, flag 'fix'. Mikkeller Bar, BlackLab and Il Birrino in Barcelona have closed.
+
+Berlin and Hamburg, Dec 22 2026 (double check): added Vagabund Brauerei Kesselhaus (Berlin, id 15) and Q21 Gasthaus (Hamburg, id 14). Pins, ratings and hours from Google Maps, flag 'fix'. Left out for now: HOME Bar and The Castle (Berlin) and House of Superfreunde (Norderstedt, outside Hamburg).

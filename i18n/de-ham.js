@@ -145,5 +145,8 @@ WB.add({
 "Sprinkenhof":"Sprinkenhof",
 "Kontorhaus with a gold-studded brick façade, next to the Chilehaus.":"Kontorhaus mit goldverzierter Backsteinfassade, neben dem Chilehaus.",
 "Gnadenkirche":"Gnadenkirche",
-"Russian Orthodox church in a brick building by the Heiligengeistfeld.":"Russisch-orthodoxe Kirche in einem Backsteinbau am Heiligengeistfeld."
+"Russian Orthodox church in a brick building by the Heiligengeistfeld.":"Russisch-orthodoxe Kirche in einem Backsteinbau am Heiligengeistfeld.",
+"A brewpub with its own beers in Quartier 21, a former hospital site in Barmbek-Nord, with German food. Far from the centre, but open every day from late morning until midnight or later.":"Ein Brewpub mit eigenen Bieren im Quartier 21, einem früheren Krankenhausgelände in Barmbek-Nord, mit deutscher Küche. Weit vom Zentrum, aber jeden Tag vom späten Vormittag bis Mitternacht oder länger geöffnet.",
+"Their own beers, brewed in the house.":"Die eigenen Biere, im Haus gebraut.",
+"German food.":"Deutsche Küche."
 });
