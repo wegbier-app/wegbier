@@ -435,6 +435,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .tb-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tb-t b{font-size:18px;font-weight:800;line-height:1.2}
 .tb-t small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--board-muted)}
+.osm-muted{filter:grayscale(.85) sepia(.18) brightness(1.04) contrast(.92)}
 .w-locmsg{margin:8px 0 0;font-size:.86rem;line-height:1.45;color:var(--amber-l)}
 .w-locmsg[hidden]{display:none}
 .w-chrome{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--amber-l);color:var(--amber-l);font-weight:700;text-decoration:none}
@@ -843,12 +844,12 @@ var CITIES={
   sao:{id:'sao',name:'São Paulo',tz:'America/Sao_Paulo',center:[-23.56,-46.67],zoom:12,zero:[-23.561414,-46.655882],zeroName:'MASP',cc:'br',vb:'-46.83,-23.45,-46.50,-23.68'},
   cps:{id:'cps',name:'Campinas',tz:'America/Sao_Paulo',center:[-22.88,-47.06],zoom:13,zero:[-22.875274,-47.052192],zeroName:'Lagoa do Taquaral',cc:'br',vb:'-47.20,-22.78,-46.90,-23.00'}
 };
-var CITY_IN_URL=/[?&]city=\w+/.test(location.search);
+var CITY_IN_URL=/[?&]city=\w+/.test(location.search),CITY_GUESSED=false;
 var CITY=(function(){
   var q=(location.search.match(/[?&]city=(\w+)/)||[])[1];
   if(q&&CITIES[q]){try{localStorage.setItem('wegbier_city',q)}catch(e){}return CITIES[q]}
   try{var s=localStorage.getItem('wegbier_city');if(s&&CITIES[s])return CITIES[s]}catch(e){}
-  return CITIES.bcn;
+  CITY_GUESSED=true;return CITIES.bcn;
 })();
 /* Düsseldorf: craft beer places checked Dec 2026 on Google Maps, the places' own sites and Untappd. Altbier houses (plus the Fortuna-Büdchen kiosk) are listed apart as Local breweries, numbered after the craft places. */
 function T(name,addr,hood,lat,lng,h,r,web,note,lab){return{name:name,addr:addr,hood:hood,lat:lat,lng:lng,h:h,r:r,web:web,note:note,lab:lab||''}}
@@ -1949,7 +1950,7 @@ function paint01b(style){
 }
 function useOsm(){
   if(baseLayer){map.removeLayer(baseLayer);baseLayer=null}
-  baseLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM_ATTR}).addTo(map);
+  baseLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM_ATTR,className:'osm-muted'}).addTo(map);
   baseLayer.on('tileload',function(){tileOk=true});
 }
 function hasWebGL(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
@@ -1963,11 +1964,12 @@ function hasWebGL(){try{var c=document.createElement('canvas');return !!(c.getCo
     loadJs('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js').then(function(){return loadJs('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js')}),
     fetch('https://tiles.openfreemap.org/styles/positron').then(function(r){if(!r.ok)throw 0;return r.json()})
   ]).then(function(res){
-    if(done)return;
+    /* slow first load (a fresh home-screen icon downloads everything): the plain map stood in, now swap our map back in */
+    if(done){if(baseLayer){map.removeLayer(baseLayer);baseLayer=null}}
     baseLayer=L.maplibreGL({style:paint01b(res[1]),attribution:OSM_ATTR+' &copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>'}).addTo(map);
     var gl=baseLayer.getMaplibreMap();
     gl.once('load',function(){if(!done){done=true;clearTimeout(guard);tileOk=true}});
-    gl.on('error',function(){if(!gl.loaded())fail()});
+    gl.on('error',function(){if(!gl.loaded()&&!done)fail()});
   }).catch(fail);
 })();
 setTimeout(function(){if(!tileOk&&CITY.id==='bcn'){try{addSchematic()}catch(e){}}},4000);
@@ -3438,7 +3440,7 @@ var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history
 /* First visit: show the intro board once. After that the app opens straight on the map and asks for the location.
    The logo always brings the intro board (our home) back. */
 var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
-try{SHOW_INTRO=!localStorage.getItem(INTRO_KEY)&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL}catch(e){SHOW_INTRO=false}
+try{SHOW_INTRO=(!localStorage.getItem(INTRO_KEY)||CITY_GUESSED)&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL}catch(e){SHOW_INTRO=false}
 var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}
 function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
 function closeIntro(){try{inVid.pause()}catch(e){}try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
