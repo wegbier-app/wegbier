@@ -24,7 +24,7 @@ WB.add({
 "Ruhr Lock":"Eclusa do Ruhr",
 "Where the Ruhr meets the harbour. Watch barges step up and down.":"Onde o Ruhr encontra o porto. Veja as barcaças subirem e descerem.",
 "Dreigiebelhaus":"Dreigiebelhaus",
-"Duisburg’s oldest house, three gables from the 1500s.":"A casa mais antiga de Duisburg, três empenas do século 16.",
+"Duisburg’s oldest house, three gables from the 1500s.":"A casa mais antiga de Duisburg, três empenas do século XVI.",
 "Duissern Botanical Garden":"Jardim Botânico de Duissern",
 "A small, calm green corner with hothouses.":"Um cantinho verde e calmo, com estufas.",
 "Schwanentorbrücke":"Schwanentorbrücke",

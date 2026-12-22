@@ -153,5 +153,5 @@ WB.add({
 "Schauspiel Köln":"Schauspiel Köln",
 "Riphahn’s theatre beside the opera on Offenbachplatz.":"O teatro de Riphahn ao lado da ópera, na Offenbachplatz.",
 "Minoritenkirche":"Minoritenkirche",
-"13th-century Franciscan church where Adolph Kolping is buried.":"Igreja franciscana do século 13, onde está enterrado Adolph Kolping."
+"13th-century Franciscan church where Adolph Kolping is buried.":"Igreja franciscana do século XIII, onde está enterrado Adolph Kolping."
 });

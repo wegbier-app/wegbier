@@ -303,8 +303,8 @@ WB.add({
 "Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.":"Leg es auf deinen Home-Bildschirm. Es öffnet sich wie eine App und funktioniert offline, Karte und Tour sind also auch ohne Netz da.",
 "Add it to your home screen in four taps. It opens like an app and works offline, so the map and your crawl are there even without roaming.":"Leg es mit viermal Tippen auf deinen Home-Bildschirm. Es öffnet sich wie eine App und funktioniert offline, Karte und Tour sind also auch ohne Netz da.",
 "NOUN · GERMAN":"SUBSTANTIV · DEUTSCH",
-"ORIGIN":"HERKUNFT",
-", way +":"+",
+"ORIGIN":"AUS",
+", way +":" +",
 ", beer.":".",
 "LIT.":"WÖRTL.",
 "A beer to take on the way.":"Ein Bier für unterwegs.",
@@ -517,5 +517,11 @@ WB.add({
 "Keep sharp right onto {s}":"Scharf rechts halten auf {s}",
 "Carry on":"Weitergehen",
 "Carry on along {s}":"Weiter auf {s}",
-"Carry on straight along {s}":"Geradeaus weiter auf {s}"
+"Carry on straight along {s}":"Geradeaus weiter auf {s}",
+"Best order opens more of them.":"Mit der besten Reihenfolge sind mehr offen.",
+"contributors":"Mitwirkende",
+"menu":"Menü",
+"Zoom in":"Vergrößern",
+"Zoom out":"Verkleinern",
+"Best order finds every door open.":"Mit der besten Reihenfolge sind alle offen."
 });

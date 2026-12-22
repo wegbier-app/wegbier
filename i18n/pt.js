@@ -31,8 +31,8 @@ WB.add({
 "Tonight’s route":"Rolê de hoje",
 "{n} stop":"{n} parada",
 "{n} stops":"{n} paradas",
-"Craft beer near you":"Cerveja artesanal perto de você",
-"Craft beer in {c}":"Cerveja artesanal em {c}",
+"Craft beer near you":"Artesanais perto de você",
+"Craft beer in {c}":"Artesanais em {c}",
 "Nothing saved yet. Open a place and tap Next crawl. Two stops make a route.":"Nada salvo ainda. Abra um lugar e toque em Próximo rolê. Duas paradas já formam uma rota.",
 "No place matches these filters.":"Nenhum lugar com esses filtros.",
 "{n} tap":"{n} torneira",
@@ -345,7 +345,7 @@ WB.add({
 "wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.":"wegbier. · um mapa de cerveja artesanal feito a dedo, cidade por cidade. Nossa meta é simples: sentar no balcão de cada lugar deste mapa, copo na mão. Ainda não chegamos lá, mas foi para essa viagem que o wegbier nasceu, e em cada parada que a gente inclui a gente beberia com gosto.",
 "Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code:":"Horários, notas e contatos vêm do Google Maps (conferidos em dezembro de 2026) e podem mudar, então confira antes de ir. Os resumos são nossos, escritos a partir do site de cada lugar e do Google Maps. Seu rolê fica num cookie só neste aparelho. Dados do mapa © colaboradores do OpenStreetMap e OpenFreeMap. Código-fonte:",
 "SHARE":"COMPARTILHAR",
-"SCAN WITH A PHONE CAMERA":"ESCANEIE COM A CÂMERA DO CELULAR",
+"SCAN WITH A PHONE CAMERA":"APONTE A CÂMERA",
 "Send the link":"Enviar o link",
 "GET THE APP":"INSTALAR O APP",
 "NO APP STORE NEEDED":"SEM LOJA DE APPS",
@@ -517,5 +517,11 @@ WB.add({
 "Keep sharp right onto {s}":"Mantenha-se bem à direita em {s}",
 "Carry on":"Continue",
 "Carry on along {s}":"Continue por {s}",
-"Carry on straight along {s}":"Continue reto por {s}"
+"Carry on straight along {s}":"Continue reto por {s}",
+"Best order opens more of them.":"A melhor ordem abre mais portas.",
+"contributors":"colaboradores",
+"menu":"menu",
+"Zoom in":"Aproximar",
+"Zoom out":"Afastar",
+"Best order finds every door open.":"A melhor ordem pega todos abertos."
 });

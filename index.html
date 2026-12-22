@@ -1956,11 +1956,12 @@ function houseLabel(v){return tr(BREWED_HERE[v.n]?'Brewed here':'Brewery')}
 var FOOD={1:1,2:1,3:1,4:1,5:1,6:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,18:1,19:1,20:1,22:1,23:1,24:1,26:1,27:1,28:1};
 
 var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()};
-var map=L.map('map',{zoomControl:true,minZoom:12,maxZoom:18,zoomSnap:.5,attributionControl:true,preferCanvas:false});
+var map=L.map('map',{zoomControl:false,minZoom:12,maxZoom:18,zoomSnap:.5,attributionControl:true,preferCanvas:false});
+L.control.zoom({zoomInTitle:tr('Zoom in'),zoomOutTitle:tr('Zoom out')}).addTo(map);
 map.setView(CITY.center,CITY.zoom);map.attributionControl.setPrefix(false);map.attributionControl.setPosition('topright');
 var tileOk=false;
 /* ---------- base map: OpenFreeMap vector tiles painted in the 01b colours; plain OSM tiles as a fallback ---------- */
-var OSM_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+var OSM_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> '+tr('contributors');
 var baseLayer=null;
 function loadJs(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function paint01b(style){
@@ -2729,7 +2730,7 @@ function renderPlanBar(p,inBest){
   var bad=p?p.rows.filter(function(r){return r.st.s==='closed'}):[];
   if(bad.length&&n>1){
     var i=p.rows.indexOf(bad[0]),bs=scoreOf(planOf(lastBest,true)),fix=!inBest&&bs<1000*bad.length,all=bs<1000;
-    h+='<div class="cr-alert" role="status"><b>'+tr('Stop {n} is shut when you get there.',{n:pad2(i+1)})+'</b> '+tr(fix?(all?'Best order finds every door open.':'Best order opens more of them.'):'Try another start time.')+'</div>';
+    h+='<div class="cr-alert" role="status"><b>'+tr('Stop {n} is shut when you get there.',{n:pad2(i+1)})+'</b> '+tr(!fix?'Try another start time.':all?'Best order finds every door open.':'Best order opens more of them.')+'</div>';
   }
   el.innerHTML=h;
 }
@@ -3533,7 +3534,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ins
 window.addEventListener('appinstalled',function(){installEv=null;appUi();try{if(adlg.open)adlg.close()}catch(e){}count('app-installed')});
 var SHARE_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="'+tr('Share')+'"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
 var PLUS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
-var DOTS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-label="menu"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+var DOTS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-label="'+tr('menu')+'"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 var PERKS='<ul class="ad-perks"><li>'+tr('WORKS OFFLINE')+'</li><li>'+tr('YOUR CRAWL ON HAND')+'</li><li>'+tr('ONE TAP AWAY')+'</li></ul>';
 /* drawings of Safari on iPhone (iOS 26: Share hides behind the ⋯ button and View More), light like the real thing, the spot to tap in rose */
 var R='#E3A7A1',G='#F2F0EC',T='#2B2927',M='#8E8A86',F="font-family='-apple-system,Helvetica,Arial,sans-serif'";
