@@ -251,8 +251,6 @@ WB.add({
 "You seem to be outside {c}, so the map shows the city.":"Du bist wohl nicht in {c}, darum zeigt die Karte die Stadt.",
 "Location is not available in this browser.":"Der Standort ist in diesem Browser nicht verfügbar.",
 "Locating you…":"Standort wird gesucht…",
-"Could not get your location ({e}). Check that location is allowed for this site in your browser settings.":"Dein Standort ließ sich nicht abrufen ({e}). Prüf in den Browser-Einstellungen, ob er für diese Seite erlaubt ist.",
-"blocked":"blockiert",
 "Could not get your location.":"Dein Standort ließ sich nicht abrufen.",
 "<b>A friend shared a crawl</b> with {n} stop. Yours will be replaced.":"<b>Jemand hat eine Tour mit dir geteilt</b>, mit {n} Stopp. Sie ersetzt deine.",
 "<b>A friend shared a crawl</b> with {n} stops. Yours will be replaced.":"<b>Jemand hat eine Tour mit dir geteilt</b>, mit {n} Stopps. Sie ersetzt deine.",
@@ -523,5 +521,12 @@ WB.add({
 "menu":"Menü",
 "Zoom in":"Vergrößern",
 "Zoom out":"Verkleinern",
-"Best order finds every door open.":"Mit der besten Reihenfolge sind alle offen."
+"Best order finds every door open.":"Mit der besten Reihenfolge sind alle offen.",
+"Try again":"Nochmal versuchen",
+"Location is blocked for wegbier.":"Der Standort ist für wegbier blockiert.",
+"On iPhone: Settings › Chrome › Location › While Using the App, then reload this page.":"Auf dem iPhone: Einstellungen › Chrome › Standort › Beim Verwenden der App. Lade dann diese Seite neu.",
+"On iPhone: Settings › Privacy & Security › Location Services: on, and Safari Websites › While Using the App. Then reload this page.":"Auf dem iPhone: Einstellungen › Datenschutz & Sicherheit › Ortungsdienste: ein, und Safari-Websites › Beim Verwenden der App. Lade dann diese Seite neu.",
+"Tap the icon next to the web address, allow Location, then reload this page.":"Tipp auf das Symbol neben der Webadresse, erlaube den Standort und lade diese Seite neu.",
+"Your phone took too long to find you. Step outside or near a window and tap again.":"Dein Handy hat zu lange gebraucht, um dich zu finden. Geh nach draußen oder ans Fenster und tipp nochmal.",
+"Could not get your location. Tap again in a moment.":"Dein Standort ließ sich nicht ermitteln. Tipp gleich nochmal."
 });

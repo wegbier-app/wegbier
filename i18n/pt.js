@@ -251,8 +251,6 @@ WB.add({
 "You seem to be outside {c}, so the map shows the city.":"Parece que você está fora de {c}, então o mapa mostra a cidade.",
 "Location is not available in this browser.":"A localização não está disponível neste navegador.",
 "Locating you…":"Localizando você…",
-"Could not get your location ({e}). Check that location is allowed for this site in your browser settings.":"Não deu para pegar sua localização ({e}). Veja nas configurações do navegador se ela está permitida para este site.",
-"blocked":"bloqueada",
 "Could not get your location.":"Não deu para pegar sua localização.",
 "<b>A friend shared a crawl</b> with {n} stop. Yours will be replaced.":"<b>Compartilharam um rolê com você</b>, com {n} parada. Ele substitui o seu.",
 "<b>A friend shared a crawl</b> with {n} stops. Yours will be replaced.":"<b>Compartilharam um rolê com você</b>, com {n} paradas. Ele substitui o seu.",
@@ -523,5 +521,12 @@ WB.add({
 "menu":"menu",
 "Zoom in":"Aproximar",
 "Zoom out":"Afastar",
-"Best order finds every door open.":"A melhor ordem pega todos abertos."
+"Best order finds every door open.":"A melhor ordem pega todos abertos.",
+"Try again":"Tentar de novo",
+"Location is blocked for wegbier.":"A localização está bloqueada para o wegbier.",
+"On iPhone: Settings › Chrome › Location › While Using the App, then reload this page.":"No iPhone: Ajustes › Chrome › Localização › Durante o Uso do App. Depois recarregue esta página.",
+"On iPhone: Settings › Privacy & Security › Location Services: on, and Safari Websites › While Using the App. Then reload this page.":"No iPhone: Ajustes › Privacidade e Segurança › Serviços de Localização: ativado, e Sites do Safari › Durante o Uso do App. Depois recarregue esta página.",
+"Tap the icon next to the web address, allow Location, then reload this page.":"Toque no ícone ao lado do endereço do site, permita a localização e recarregue esta página.",
+"Your phone took too long to find you. Step outside or near a window and tap again.":"O celular demorou demais para achar você. Vá para fora ou perto de uma janela e toque de novo.",
+"Could not get your location. Tap again in a moment.":"Não deu para achar a sua localização. Toque de novo daqui a pouco."
 });
