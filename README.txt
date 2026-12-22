@@ -85,3 +85,13 @@ Sharing, feedback, install, stats (Dec 2026)
   (/koe, /ber…) and the events crawl-start, share-crawl, share-place, feedback and suggest. No cookies.
 
 Düsseldorf, Dec 21 2026 (Carol asked): added Sutton’s Irish Pub (Altstadt, Hunsrückenstraße 5; not on Untappd as verified), Markthalle Weinhalle Bankstraße 43 and Roßstraße 6 (market halls, beer range not listed online), and Carlsplatz Market. Labels via v.lab: Irish pub, Market hall, Market.
+
+Languages (Dec 2026)
+- English, Brazilian Portuguese and German. The app follows the phone's language (not the location), anything else gets
+  English. The EN / PT / DE button at the top changes it (localStorage wegbier_lang). ?lang=pt opens a link in that language.
+- English lives in index.html and data/sights-<city>-text.json, as before. The English text is the key of the translation:
+  i18n/pt.js and i18n/de.js (buttons, menus, messages), i18n/pt-<city>.js and i18n/de-<city>.js (places and sights).
+  A text without a translation shows in English, nothing breaks.
+- After adding a place or changing an English text, run: node tools/i18n.js
+  It lists per language and city what is missing or no longer used. "node tools/i18n.js pt koe" prints the missing texts.
+- In the code, new interface texts go through tr('…') (with {x} for values) or pl(n,'one','many').

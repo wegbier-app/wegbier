@@ -1,5 +1,6 @@
 /* wegbier service worker: the app opens and the saved crawl keeps working with a weak or no connection.
    - The page itself: network first, so a new version shows up straight away; the last copy when offline.
+   - The translations (i18n/): network first too, so they always match the page they came with.
    - Our own files (images, sights data) and the map libraries and fonts: from the cache, refreshed in the background.
    - Map tiles: cached as you look at them (up to TILE_MAX), so the parts of the map you saw stay there offline.
    - Everything else (routing, geocoding, Wikidata, stats) always goes to the network. */
@@ -27,6 +28,7 @@ self.addEventListener('fetch',function(e){
     e.respondWith(fetch(req).then(function(r){var cp=r.clone();caches.open(V).then(function(c){c.put('index.html',cp)});return r}).catch(function(){return caches.match('index.html')}));
     return;
   }
+  if(same&&/^i18n\//.test(path)){e.respondWith(caches.open(V).then(function(c){return fetch(req).then(function(r){if(r.ok)c.put(req,r.clone());return r}).catch(function(){return c.match(req).then(function(hit){return hit||Response.error()})})}));return}
   if(same&&!/\.mp4(\?|$)/.test(url)){e.respondWith(fresh(req,V));return}
   if(LIB.test(url)){e.respondWith(fresh(req,V));return}
   if(TILE.test(url)){e.respondWith(fresh(req,TILES).then(function(r){trimTiles();return r}));return}

@@ -2,6 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Language: English is written in this page; i18n/pt.js and i18n/de.js hold the app's words, i18n/<lang>-<city>.js each city's texts.
+   The key is the English text itself, so a text without a translation simply shows in English (tools/i18n.js lists those).
+   Order: ?lang=pt, then the language picked in the menu, then the device's language, then English. */
+(function(){
+  var LANGS=['en','pt','de'],store=null,url=(location.search.match(/[?&]lang=(\w\w)/)||[])[1],city=(location.search.match(/[?&]city=(\w+)/)||[])[1],lang=null;
+  function ok(x){x=String(x||'').slice(0,2).toLowerCase();return LANGS.indexOf(x)>-1?x:null}
+  try{store=localStorage.getItem('wegbier_lang');city=city||localStorage.getItem('wegbier_city');if(ok(url)){localStorage.setItem('wegbier_lang',ok(url));history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,'')+location.hash)}}catch(e){}
+  lang=ok(url)||ok(store);
+  if(!lang)(navigator.languages&&navigator.languages.length?[].slice.call(navigator.languages):[navigator.language]).some(function(x){return lang=ok(x)});
+  lang=lang||'en';
+  var dict={};
+  window.WB={lang:lang,add:function(d){Object.keys(d).forEach(function(k){dict[k]=d[k]})}};
+  function has(s){return Object.prototype.hasOwnProperty.call(dict,s)}
+  /* tr('Stay in {c}',{c:'Köln'}) */
+  window.tr=function(s,v){var t=has(s)?dict[s]:s;return v?String(t).replace(/\{(\w+)\}/g,function(m,k){return v[k]==null?m:v[k]}):t};
+  /* the texts written in the page itself: once, before the app starts */
+  WB.page=function(root){
+    if(lang==='en')return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;var k=n.nodeValue.replace(/\s+/g,' ').trim();if(k&&has(k))n.nodeValue=n.nodeValue.match(/^\s*/)[0]+dict[k]+n.nodeValue.match(/\s*$/)[0]}
+    root.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(function(e){['placeholder','aria-label','alt'].forEach(function(a){var x=e.getAttribute(a);if(x&&has(x))e.setAttribute(a,dict[x])})});
+  };
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+  if(lang!=='en')document.write('<script src="i18n/'+lang+'.js"><\/script><script src="i18n/'+lang+'-'+(/^\w+$/.test(city||'')?city:'bcn')+'.js"><\/script>');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>wegbier · craft beer maps and crawls</title>
 <meta name="description" content="Hand-picked craft beer bars, taprooms, brewpubs and bottle shops in Köln, Düsseldorf, Berlin, Hamburg, Barcelona, Duisburg, London, Amsterdam, Porto Alegre, São Paulo and Campinas. See what is open near you and plan a crawl.">
@@ -327,6 +354,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .hdr-r{display:flex;gap:8px;align-items:center}
 .citybtn{min-height:40px;padding:0 14px;border-radius:3px;border:0;background:var(--card);color:var(--ink);font:700 .85rem Chivo,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
 .citybtn svg{width:12px;height:12px}
+.langbtn{min-width:40px;min-height:40px;padding:0 6px;border-radius:3px;border:0;background:none;color:var(--ink);font:500 .75rem var(--mono);letter-spacing:.08em;cursor:pointer}
+.langbtn:hover{background:var(--card)}
 .hdr-r{position:relative}
 .citymenu{position:absolute;top:calc(100% + 6px);left:0;z-index:3000;background:var(--card);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:4px;min-width:160px}
 .citymenu[hidden]{display:none}
@@ -727,7 +756,7 @@ footer .tdc{color:var(--ink);font-weight:700}
 </section>
 <header>
   <h1><a href="./" id="homelink" aria-label="wegbier home">wegbier<span class="brand-dot">.</span></a></h1>
-  <div class="hdr-r"><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button></div>
+  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button></div>
 </header>
 
 <div class="top">
@@ -822,10 +851,16 @@ footer .tdc{color:var(--ink);font-weight:700}
 
 <div id="lb" role="dialog" aria-label="Photo"><img alt=""><span></span></div>
 
+<script>WB.page(document.body)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
+var LANG=WB.lang;
+/* one or many: pl(3,'{n} stop','{n} stops') */
+function pl(n,one,many,v){return tr(n===1?one:many,Object.assign({n:n},v))}
+/* 1.2 km in English, 1,2 km in Portuguese and German */
+function dec(x){return LANG==='en'?String(x):String(x).replace('.',',')}
 /* ---------- cities ---------- */
 var CITIES={
   bcn:{id:'bcn',name:'Barcelona',tz:'Europe/Madrid',center:[41.3925,2.1690],zoom:13,zero:[41.3870,2.1700],zeroName:'Plaça de Catalunya',cc:'es',vb:'2.05,41.47,2.25,41.32'},
@@ -847,6 +882,8 @@ var CITY=(function(){
   try{var s=localStorage.getItem('wegbier_city');if(s&&CITIES[s])return CITIES[s]}catch(e){}
   return CITIES.bcn;
 })();
+/* CITY.name goes to Google, the geocoder and the stats; CN is the name we show */
+var CN=tr(CITY.name);
 /* Düsseldorf: craft beer places checked Dec 2026 on Google Maps, the places' own sites and Untappd. Altbier houses (plus the Fortuna-Büdchen kiosk) are listed apart as Local breweries, numbered after the craft places. */
 function T(name,addr,hood,lat,lng,h,r,web,note,lab){return{name:name,addr:addr,hood:hood,lat:lat,lng:lng,h:h,r:r,web:web,note:note,lab:lab||''}}
 var DUS={
@@ -1850,11 +1887,11 @@ var AWARDS={
 var TRAD_AWARDS={'Brauerei Schumacher':'Schumacher','Im Goldenen Kessel':'Schumacher','Zum Schlüssel':'Zum Schlüssel'};
 function awardsOf(v){var h=v.trad?TRAD_AWARDS[v.name]:HOUSE[v.n];return(h&&AWARDS[h])||[]}
 var CATS={
-  bar:{label:'Bar-restaurant',es:'Bar-Restaurant',color:'#6b4a35',fg:'#fff',desc:'Places to enjoy quality beer with food'},
-  brewpub:{label:'Brewpub',es:'Brewpub',color:'#b5541c',fg:'#fff',desc:'Brews its own beer on the premises'},
-  taproom:{label:'Taproom',es:'Taproom',color:'#e0a400',fg:'#2a211b',desc:'Bar attached to a brewery'},
-  fabrica:{label:'Brewery',es:'Fàbrica',color:'#2f3a45',fg:'#fff',desc:'Tasting room next to the brewing plant'},
-  shop:{label:'Bottle shop',es:'Botiga-tienda',color:'#e2582a',fg:'#fff',desc:'Online or physical shop with hundreds of labels'}
+  bar:{label:tr('Bar-restaurant'),en:'Bar-restaurant',es:'Bar-Restaurant',color:'#6b4a35',fg:'#fff',desc:'Places to enjoy quality beer with food'},
+  brewpub:{label:tr('Brewpub'),en:'Brewpub',es:'Brewpub',color:'#b5541c',fg:'#fff',desc:'Brews its own beer on the premises'},
+  taproom:{label:tr('Taproom'),en:'Taproom',es:'Taproom',color:'#e0a400',fg:'#2a211b',desc:'Bar attached to a brewery'},
+  fabrica:{label:tr('Brewery'),en:'Brewery',es:'Fàbrica',color:'#2f3a45',fg:'#fff',desc:'Tasting room next to the brewing plant'},
+  shop:{label:tr('Bottle shop'),en:'Bottle shop',es:'Botiga-tienda',color:'#e2582a',fg:'#fff',desc:'Online or physical shop with hundreds of labels'}
 };
 function V(n,name,cat,addr,hood,taps,bottles,lat,lng,note,flag,src){return{n:n,name:name,cat:cat,addr:addr,hood:hood,taps:taps,bottles:bottles,lat:lat,lng:lng,note:note||'',flag:flag||'',src:src||''}}
 /* Untappd venue pages (checked Dec 2026); others fall back to a venue search. */
@@ -1913,7 +1950,7 @@ var TEMP_CLOSED={};
 var HOUSE={1:'Barna Brew',2:'Cerveses Pardes',11:'Espiga',21:'their own beer',22:'Garage Beer Co',23:'La Cervesera Artesana',24:'La Sitgetana and Orient Street',26:'Garage Beer Co',27:'Galactic Bear',28:'Maresme Brewery',29:'Galactic Bear',30:'La Cervesera del Poblenou',34:'Espiga',35:'Espiga'};
 /* Places where the beer is brewed on the premises; the rest belong to a brewery. */
 var BREWED_HERE={21:1,23:1,24:1,29:1,30:1};
-function houseLabel(v){return BREWED_HERE[v.n]?'Brewed here':'Brewery'}
+function houseLabel(v){return tr(BREWED_HERE[v.n]?'Brewed here':'Brewery')}
 
 /* Places that serve food (from the Google Maps and public info notes). */
 var FOOD={1:1,2:1,3:1,4:1,5:1,6:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,18:1,19:1,20:1,22:1,23:1,24:1,26:1,27:1,28:1};
@@ -2033,12 +2070,12 @@ var ALSOTXT={"31": "A relaxed bar-and-shop where you can stay for a pint.", "32"
 /* Tags from the Google Maps details (Dec 2026). */
 var TAGRULES=[['Terrace (warmer months)',/warmer months/i],['Terrace',/^(?![\s\S]*warmer months)[\s\S]*(outdoor seating|terrace|rooftop)/i],['Dogs welcome',/\bdogs?\b/i],['Vegan options',/vegan/i],['Takes reservations',/takes reservations|reserve for|reservations recommended|book via/i],['Walk-ins welcome',/no reservations|no bookings/i],['Live music',/live music|live performances|live piano/i],['Wheelchair accessible',/wheelchair/i],['Tastings',/tasting/i],['Delivery',/delivery/i]];
 function tagsOf(v){var t=(v.fx||'')+' '+(v.st||'')+' '+(SUM[v.n]||'');return TAGRULES.filter(function(r){return r[1].test(t)}).map(function(r){return r[0]})}
-function busyOf(v){var m=(v.fx||'').match(/(Busiest|Busy on)\s+([^.]*)/i);return m?'Busiest '+m[2].replace(/^on /,''):''}
+function busyOf(v){var m=(v.fx||'').match(/(Busiest|Busy on)\s+([^.]*)/i);return m?tr('Busiest '+m[2].replace(/^on /,'')):''}
 /* Today's midday break, e.g. "Closed 15:00–16:30 today". */
 function breakToday(v){
   if(!v.week||TEMP_CLOSED[v.n])return'';var r=v.week[nowBcn().d];
   if(!r||r.length<2)return'';var a=r.slice().sort(function(x,y){return x[0]-y[0]});
-  return'Midday break today '+hhmm(a[0][1])+'–'+hhmm(a[1][0]);
+  return tr('Midday break today {a}–{b}',{a:hhmm(a[0][1]),b:hhmm(a[1][0])});
 }
 function gmapsLink(v){var q=v.flag.indexOf('addr')>-1?v.name+', '+CITY.name:v.name+', '+v.addr+', '+CITY.name;return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
 
@@ -2077,21 +2114,26 @@ function nowBcn(){
     return{d:DAYS.indexOf(p.weekday),m:+p.hour*60+ +p.minute};
   }catch(e){var n=new Date();return{d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()}}
 }
-function untilLbl(r){return r[0]<=0&&r[1]>=1440?'open 24 hours today':'until '+(r[1]%1440===0?'midnight':hhmm(r[1]))}
+function untilLbl(r){return r[0]<=0&&r[1]>=1440?tr('open 24 hours today'):untilTxt(r[1])}
+function untilTxt(m){return m%1440===0?tr('until midnight'):tr('until {t}',{t:hm(m)})}
+function dayName(d){return tr(DAYS[d])}
+/* "Mon–Thu 17:00–01:00 · Daily …" with the days in the app's language */
+function hoursTxt(h){return LANG==='en'?h:h.replace(/\b(Daily|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,function(d){return tr(d)})}
 function hhmm(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-/* returns {state:'open'|'closed'|'unknown'|'temp', label} */
+/* returns {state:'open'|'closed'|'unknown'|'temp', label, sub}: sub is the label without Open / Closed in front */
 function openState(v){
-  if(TEMP_CLOSED[v.n])return{state:'temp',label:'Temporarily closed'};
-  if(!v.week)return{state:'unknown',label:'Check hours before you go'};
+  function out(st,sub){return{state:st,label:tr(st==='open'?'Open':'Closed')+' · '+sub,sub:sub}}
+  if(TEMP_CLOSED[v.n])return{state:'temp',label:tr('Temporarily closed'),sub:tr('temporarily')};
+  if(!v.week)return{state:'unknown',label:tr('Check hours before you go'),sub:tr('check before you go')};
   var t=nowBcn(),w=v.week,prev=(t.d+6)%7,i,r;
-  for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return{state:'open',label:'Open · '+untilLbl(r)}}
-  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return{state:'open',label:'Open · '+untilLbl(r)}}
+  for(i=0;w[t.d]&&i<w[t.d].length;i++){r=w[t.d][i];if(t.m>=r[0]&&t.m<r[1])return out('open',untilLbl(r))}
+  for(i=0;w[prev]&&i<w[prev].length;i++){r=w[prev][i];if(r[1]>1440&&t.m<r[1]-1440)return out('open',untilLbl(r))}
   for(var k=0;k<7;k++){
     var d=(t.d+k)%7,best=null;
     (w[d]||[]).forEach(function(r){if((k>0||r[0]>t.m)&&(best==null||r[0]<best))best=r[0]});
-    if(best!=null)return{state:'closed',label:'Closed · opens '+(k===0?'':k===1?'tomorrow ':DAYS[d]+' ')+hhmm(best)};
+    if(best!=null)return out('closed',tr(k===0?'opens {t}':k===1?'opens tomorrow {t}':'opens {d} {t}',{t:hhmm(best),d:dayName(d)}));
   }
-  return{state:'closed',label:'Closed'};
+  return{state:'closed',label:tr('Closed'),sub:tr('Closed')};
 }
 
 /* ---------- illustrations by type of place ---------- */
@@ -2102,14 +2144,14 @@ taproom:'<rect x="0" y="0" width="320" height="160" fill="#f8ecc8"/><path d="M0 
 fabrica:'<rect x="0" y="0" width="320" height="160" fill="#e3e8ec"/><path d="M0 140h320" stroke="#2f3a45" stroke-width="3"/><g fill="#c9d3dc" stroke="#2f3a45" stroke-width="3" stroke-linejoin="round"><path d="M70 40h50v60l-25 22-25-22z"/><path d="M140 30h56v70l-28 24-28-24z"/><path d="M216 44h46v56l-23 20-23-20z"/></g><g stroke="#2f3a45" stroke-width="3" stroke-linecap="round"><path d="M80 122l-6 18M110 122l6 18M150 126l-6 14M186 126l6 14M226 120l-6 20M252 120l6 20"/><path d="M95 40V28h73v2"/></g>',
 shop:'<rect x="0" y="0" width="320" height="160" fill="#f8e1d6"/><g stroke="#8a2f0d" stroke-width="3"><path d="M60 74h200M60 130h200" stroke-linecap="round"/></g><g fill="#e2582a" stroke="#8a2f0d" stroke-width="3" stroke-linejoin="round"><path d="M82 74V50l5-10V30h8v10l5 10v24z"/><path d="M118 74V46l5-10V26h8v10l5 10v28z" fill="#6b4a35"/><rect x="150" y="48" width="20" height="26" rx="3" fill="#e0a400"/><path d="M186 74V50l5-10V30h8v10l5 10v24z" fill="#2f3a45"/><rect x="220" y="50" width="20" height="24" rx="3"/><path d="M82 130v-28l5-10V84h8v8l5 10v28z" fill="#e0a400"/><rect x="118" y="104" width="20" height="26" rx="3" fill="#b5541c"/><path d="M152 130v-26l5-10v-8h8v8l5 10v26z" fill="#6b4a35"/><rect x="190" y="106" width="20" height="24" rx="3" fill="#2f3a45"/><path d="M224 130v-28l5-10V84h8v8l5 10v28z"/></g>'
 };
-function illustration(cat){return'<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a '+esc(CATS[cat].label.toLowerCase())+'">'+ILL[cat]+'</svg>'}
+function illustration(cat){return'<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(CATS[cat].label)+'">'+ILL[cat]+'</svg>'}
 
 /* ---------- state ---------- */
 var layer=L.layerGroup().addTo(map);
 var userPos=null,userMarker=null;
 function km(a,b){var r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function dist(v){return km(userPos,[v.lat,v.lng])}
-function fmtKm(d){var m=Math.round(d*1000/10)*10;return m<1000?m+'\u00a0m':d.toFixed(1)+'\u00a0km'}
+function fmtKm(d){var m=Math.round(d*1000/10)*10;return m<1000?m+'\u00a0m':dec(d.toFixed(1))+'\u00a0km'}
 /* keep numbers with their units and times with their day on one line */
 function nb(t){return String(t).replace(/(\d) (m|km|min)\b/g,'$1\u00a0$2').replace(/ (\d{1,2}:\d\d)/g,'\u00a0$1').replace(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun|tomorrow|today) /g,'$1\u00a0')}
 function near(v){return userPos&&dist(v)<30} /* only show distances when the user is in or near Barcelona */
@@ -2150,7 +2192,7 @@ if(CD){TEMP_CLOSED=CD.temp;HOUSE=CD.house;BREWED_HERE=CD.brewed;FOOD=CD.food;SUM
    They keep their own section under the craft list and never take a number there (n from 900 up). */
 var TRAD_SUM={"Fortuna-Büdchen": "Not a place for craft beer, and not a brewery either, but an all-time favourite of the locals. A red-and-white Trinkhalle on the Rhine promenade by the Tonhalle, painted in the colours of the football club Fortuna Düsseldorf. On sunny days the queue is part of the ritual: grab a cold beer and a Bockwurst and watch the sun go down over the river. Cash only.", "Uerige": "The “grumpy one” has brewed on Berger Straße since 1862: a hoppy, bitter Alt, poured straight from the barrel across a maze of dark wooden rooms. On a warm evening the crowd spills out onto the street.", "Füchschen": "Family brewery on Ratinger Straße since 1848. A lively Alt, long tables in a bright, tiled hall and a Schweinshaxe locals swear by.", "Brauerei Schumacher": "The oldest Alt in town, brewed on Oststraße since 1838. Mild and malty from the wooden barrel, in a hall that has barely changed in a century.", "Im Goldenen Kessel": "Schumacher’s outpost in the old town: the same mild Alt from the barrel, right on Bolkerstraße among the pubs of the “longest bar in the world”.", "Zum Schlüssel": "Brewing on Bolkerstraße since 1850. Its own Alt, rounder and softer than its neighbours’, served in a classic old-town Brauhaus.", "Brauerei Kürzer": "The young one: brewing its own Alt in the old town since 2010, with the copper kettles in sight of the bar. Open late on weekends.", "Früh am Dom": "Cologne’s classic Brauhaus in the shadow of the cathedral, since 1904. Room after wood-panelled room, Früh Kölsch from the barrel, and a Köbes who keeps the Stangen coming.", "Gaffel am Dom": "The big Brauhaus right outside the main station, Gaffel’s own house and the first Kölsch for many who step off the train.", "Peters Brauhaus": "Wood panelling, stained glass and Peters Kölsch from the barrel in a handsome old-town house a few steps from the Rhine.", "Brauhaus Sünner im Walfisch": "A gabled house from 1626 in the old town, pouring Sünner, brewed in Cologne since 1830.", "Brauerei zur Malzmühle": "Home of Mühlen Kölsch on the Heumarkt, family-run since 1858. A small brewery with a big local following and a softer, malty Kölsch.", "Brauhaus Sion": "A busy old-town Brauhaus by the Rathaus: Sion Kölsch from the barrel and hearty Cologne plates.", "Brauhaus Reissdorf": "Reissdorf’s own Brauhaus, a little off the tourist trail, where locals drink one of the city’s favourite Kölsch.", "Päffgen": "Brewing on Friesenstraße since 1883 and only ever poured from the barrel, in a handful of places. Beer garden in summer.", "Brauhaus zum Pfaffen": "Pfaffen Kölsch, brewed by a branch of the Malzmühle family, poured on the Heumarkt."};
 if(CD&&CD.trad){
-  CATS.trad={label:CD.trad.one||CD.trad.kind+' house',es:CD.trad.kind,color:'#E3A7A1',fg:'#2B2927',desc:'Traditional '+CD.trad.kind+' brewery tap'};
+  CATS.trad={label:tr(CD.trad.one||CD.trad.kind+' house'),en:'Local brewery',es:CD.trad.kind,color:'#E3A7A1',fg:'#2B2927',desc:'Traditional '+CD.trad.kind+' brewery tap'};
   CD.trad.list.sort(function(a,b){return km(CITY.zero,[a.lat,a.lng])-km(CITY.zero,[b.lat,b.lng])});
   var tbase=VENUES.length;
   CD.trad.list.forEach(function(t,i){
@@ -2196,11 +2238,11 @@ if(TRAD){
 function tradIcon(t){return L.divIcon({className:'pin t'+(TRAD.numbered?' r':'')+(openState(t).state==='open'?'':' off'),html:'<span>'+(TRAD.numbered?BYN[t.vn].num:TRAD.letter)+'</span>',iconSize:[28,28],iconAnchor:[14,14]})}
 function tradPop(t){
   var o=openState(t);
-  return '<div class="tp"><span class="tp-k">'+esc(t.lab||TRAD.one||TRAD.kind+' house')+' · '+esc(t.hood)+'</span><b>'+esc(t.name)+'</b>'
-    +'<span class="'+(o.state==='open'?'open':'closed')+'">'+nb(o.label)+'</span>'+(t.r?' <span class="tp-r">★\u00a0'+esc(t.r.split(' ')[0])+' on Google</span>':'')
-    +'<p>'+esc(t.note)+'</p><p class="tp-h">'+esc(t.h).replace(/ · /g,'<br>')+'</p>'
+  return '<div class="tp"><span class="tp-k">'+esc(tr(t.lab||TRAD.one||TRAD.kind+' house'))+' · '+esc(t.hood)+'</span><b>'+esc(t.name)+'</b>'
+    +'<span class="'+(o.state==='open'?'open':'closed')+'">'+nb(o.label)+'</span>'+(t.r?' <span class="tp-r">★\u00a0'+dec(esc(t.r.split(' ')[0]))+' '+tr('on Google')+'</span>':'')
+    +'<p>'+esc(tr(t.note))+'</p><p class="tp-h">'+esc(hoursTxt(t.h)).replace(/ · /g,'<br>')+'</p>'
     +'<a class="btn primary" href="'+'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.name+', '+t.addr+', '+CITY.name)+'" target="_blank" rel="noopener">Google Maps</a>'
-    +(t.web?' <a href="'+esc(t.web)+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
+    +(t.web?' <a href="'+esc(t.web)+'" target="_blank" rel="noopener">'+tr('Website')+'</a>':'')+'</div>';
 }
 function renderTrad(){
   var el=document.getElementById('trad');
@@ -2209,20 +2251,20 @@ function renderTrad(){
   tradMk.forEach(function(m,i){m.setIcon(tradIcon(TRAD.list[i]))});
   if(state.trad&&!map.hasLayer(tradLayer))map.addLayer(tradLayer);
   if(!state.trad&&map.hasLayer(tradLayer))map.removeLayer(tradLayer);
-  el.innerHTML='<div class="tr-head"><b>'+esc(TRAD.label||TRAD.kind+' houses')+' <span class="cnt">'+TRAD.list.length+'</span></b>'
-    +'<label class="tr-sw"><span>'+(TRAD.numbered?(state.trad?'On':'Off'):'On map')+'</span><input type="checkbox" id="trsw"'+(state.trad?' checked':'')+'><i aria-hidden="true"></i></label></div>'
-    +(TRAD.numbered?(state.trad?'<div class="tr-card"><h3>'+esc(TRAD.card.title)+'</h3>'+TRAD.card.text.map(function(x){return'<p>'+esc(x)+'</p>'}).join('')+'</div>':''):'<p class="tr-note">'+esc(TRAD.intro)+'</p>')
+  el.innerHTML='<div class="tr-head"><b>'+esc(tr(TRAD.label||TRAD.kind+' houses'))+' <span class="cnt">'+TRAD.list.length+'</span></b>'
+    +'<label class="tr-sw"><span>'+(TRAD.numbered?tr(state.trad?'On':'Off'):tr('On map'))+'</span><input type="checkbox" id="trsw"'+(state.trad?' checked':'')+'><i aria-hidden="true"></i></label></div>'
+    +(TRAD.numbered?(state.trad?'<div class="tr-card"><h3>'+esc(tr(TRAD.card.title))+'</h3>'+TRAD.card.text.map(function(x){return'<p>'+esc(tr(x))+'</p>'}).join('')+'</div>':''):'<p class="tr-note">'+esc(tr(TRAD.intro))+'</p>')
     +((TRAD.numbered&&!state.trad)?'':TRAD.list.map(function(t,i){var o=openState(t);
       var on=!!state.picks[t.vn];
-      if(TRAD.numbered){var v=BYN[t.vn],right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(String(v.r).split(' ')[0]):'');
+      if(TRAD.numbered){var v=BYN[t.vn],right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+dec(esc(String(v.r).split(' ')[0])):'');
         return '<div class="item tr-item" role="button" tabindex="0" data-t="'+i+'" aria-label="'+esc(t.name)+'">'
           +'<span class="num" aria-hidden="true">'+v.num+'</span>'
           +'<div class="nm"><b>'+esc(t.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
-          +'<div class="meta">'+esc(t.lab||TRAD.one)+' · '+esc(t.hood)+'</div>'
+          +'<div class="meta">'+esc(tr(t.lab||TRAD.one))+' · '+esc(t.hood)+'</div>'
           +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
-          +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(t.name)+' from':'Add '+esc(t.name)+' to')+' my crawl">'+(on?HEART_FILL:HEART)+'</button></div>'}
+          +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(t.name)})+'">'+(on?HEART_FILL:HEART)+'</button></div>'}
       return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'">'+(TRAD.numbered?'<i class="tr-n'+(o.state==='open'?'':' off')+'">'+BYN[t.vn].num+'</i>':'<i class="tr-dot'+(o.state==='open'?'':' off')+'"></i>')+'<b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span>'
-        +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(t.name)+' from':'Add '+esc(t.name)+' to')+' my crawl">'+(on?HEART_FILL:HEART)+'</button></div>'}).join(''));
+        +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(t.name)})+'">'+(on?HEART_FILL:HEART)+'</button></div>'}).join(''));
   renderLegend();
 }
 /* the map keeps showing the whole city: craft places plus, when on, the houses */
@@ -2250,7 +2292,7 @@ function filtered(){
     if(state.food&&!v.food)return false;
     if(state.top&&rating(v)<4.5)return false;
     if(state.award&&!awardsOf(v).length)return false;
-    if(q&&(v.name+' '+v.addr+' '+v.hood+' '+CATS[v.cat].label+' '+(v.house||'')+' '+v.num).toLowerCase().indexOf(q)<0)return false;
+    if(q&&(v.name+' '+v.addr+' '+v.hood+' '+CATS[v.cat].label+' '+CATS[v.cat].en+' '+(v.lab?v.lab+' '+tr(v.lab)+' ':'')+(v.house||'')+' '+v.num).toLowerCase().indexOf(q)<0)return false;
     return true});
   var s=state.sort;
   a.sort(function(x,y){
@@ -2266,9 +2308,9 @@ function renderTop(){
   document.getElementById('crawlchip').setAttribute('aria-pressed',state.crawl);
   var fc=activeFilterCount(),f=document.getElementById('fcount');f.hidden=!fc;f.textContent=fc;
   var cc=Object.keys(state.picks).length,c=document.getElementById('ccount');c.hidden=!cc;c.textContent=cc;
-  document.getElementById('crawlchipl').textContent=cc?'My crawl · '+cc:'Build a crawl';
+  document.getElementById('crawlchipl').textContent=cc?tr('My crawl')+' · '+cc:tr('Build a crawl');
 }
-function shortNote(v){var s=SUM[v.n]||v.note||'';var m=s.match(/^.*?[.!?](\s|$)/);s=m?m[0].trim():s;return s.length>110?s.slice(0,107).replace(/\s+\S*$/,'')+'…':s}
+function shortNote(v){var s=tr(SUM[v.n]||v.note||'');var m=s.match(/^.*?[.!?](\s|$)/);s=m?m[0].trim():s;return s.length>110?s.slice(0,107).replace(/\s+\S*$/,'')+'…':s}
 function renderList(fit){
   var a=filtered(),list=document.getElementById('list'),keep=list.scrollTop;
   var want={};a.forEach(function(v){want[v.n]=1});
@@ -2278,22 +2320,22 @@ function renderList(fit){
     if(want[v.n]&&!on)layer.addLayer(markers[v.n]);else if(!want[v.n]&&on)layer.removeLayer(markers[v.n]);
   });
   var hd=document.getElementById('count');
-  if(state.crawl){hd.innerHTML='Tonight’s route <span class="cnt">'+a.length+(a.length===1?' stop':' stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
+  if(state.crawl){hd.innerHTML=tr('Tonight’s route')+' <span class="cnt">'+pl(a.length,'{n} stop','{n} stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
     if(fit&&a.length&&!walkOn()){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,{padding:[34,34],maxZoom:15})}
     renderTop();renderTrad();return}
   routeLayer.clearLayers();renderLegend();
-  hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?'Craft beer near you':'Craft beer in '+CITY.name)+' <span class="cnt">'+a.length+'</span>';
-  if(!a.length){list.innerHTML='<div class="empty">'+(state.crawl?'Nothing saved yet. Open a place and tap Add to my crawl. Two stops make a route.':'No place matches these filters.')+'</div>'}
+  hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?tr('Craft beer near you'):tr('Craft beer in {c}',{c:CN}))+' <span class="cnt">'+a.length+'</span>';
+  if(!a.length){list.innerHTML='<div class="empty">'+tr(state.crawl?'Nothing saved yet. Open a place and tap Next crawl. Two stops make a route.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
-    var meta=(v.lab?esc(v.lab):c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
-    var right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+esc(v.r.split(' ')[0]):'');
+    var meta=(v.lab?esc(tr(v.lab)):c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+pl(v.taps,'{n} tap','{n} taps'):'');
+    var right=near(v)?fmtKm(dist(v)):(v.r?'★\u00a0'+dec(esc(v.r.split(' ')[0])):'');
     return '<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
       +'<span class="num" aria-hidden="true">'+(state.crawl?(i<9?'0':'')+(i+1):(v.num<10?'0':'')+v.num)+'</span>'
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
       +'<div class="meta">'+meta+'</div>'
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
-      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+(on?'Remove '+esc(v.name)+' from':'Add '+esc(v.name)+' to')+' your next crawl">'+(on?HEART_FILL:HEART)+'</button>'
+      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+tr(on?'Remove {s} from your next crawl':'Add {s} to your next crawl',{s:esc(v.name)})+'">'+(on?HEART_FILL:HEART)+'</button>'
       +'</div>';
   }).join('');
   list.scrollTop=keep;
@@ -2313,7 +2355,7 @@ function renderPicks(){
   document.querySelector('.panel').classList.toggle('crawling',state.crawl);
   if(!state.crawl){el.className='picks';el.innerHTML='';ft.innerHTML='';return}
   el.className='picks show';
-  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="Back to all places">←</button><span>Saved on this device</span></div><h2>My crawl<span class="brand-dot">.</span></h2><p>'+(n?(n===1?'One stop. Add another and we’ll plan the walk between them.':(n<=7?NUMW[n].charAt(0).toUpperCase()+NUMW[n].slice(1):n)+' stops, timed against their hours'+(SIGHTS.length?', with the sights on the way':'')+'. Drag the dots to change the order.'):'A beer walk, planned for you, from the first pour to the last.')+'</p><div id="crplan"></div>';
+  el.innerHTML='<div class="cr-top"><button type="button" class="cr-back" id="crback" aria-label="'+tr('Back to all places')+'">←</button><span>'+tr('Saved on this device')+'</span></div><h2>'+tr('My crawl')+'<span class="brand-dot">.</span></h2><p>'+(n?(n===1?tr('One stop. Add another and we’ll plan the walk between them.'):tr(SIGHTS.length?'{n} stops, timed against their hours, with the sights on the way. Drag the dots to change the order.':'{n} stops, timed against their hours. Drag the dots to change the order.',{n:numWord(n)})):tr('A beer walk, planned for you, from the first pour to the last.'))+'</p><div id="crplan"></div>';
 }
 
 /* Walking-tour sights for Düsseldorf: picked from Wikidata by tools/sights.py (see data/), text in our own words */
@@ -2341,7 +2383,7 @@ var SIGHTS_KOE=[["Cologne Cathedral",50.94139,6.95833,86,"Gothic giant, 632 year
 var SIGHTS_SAO=[["Mirante do Vale", -23.5422, -46.63542, 71, "São Paulo's tallest building for decades, towering over the Anhangabaú valley."], ["MASP", -23.56111, -46.65583, 65, "Lina Bo Bardi's red-legged museum on Avenida Paulista, with a free span underneath."], ["Farol Santander", -23.54567, -46.6341, 50, "The old Banespa tower; ride up to the viewing deck for the skyline."], ["Edifício Itália", -23.54542, -46.64361, 48, "Downtown landmark with a rooftop bar and one of the best views in the city."], ["Parque Ibirapuera", -23.58833, -46.65889, 36, "The city's big green lung, with Niemeyer buildings and museums inside."], ["Edifício Copan", -23.54661, -46.64436, 31, "Niemeyer's wavy concrete giant, home to more than 5,000 people."], ["Catedral da Sé", -23.55125, -46.63437, 25, "The neo-Gothic cathedral on Praça da Sé, at the city's marco zero."], ["Instituto Butantan", -23.56757, -46.71834, 21, "Famous research institute with a snake house and museums in a park."], ["Theatro Municipal", -23.54528, -46.63861, 20, "The 1911 opera house, inspired by the Paris Opéra."], ["Pinacoteca", -23.53444, -46.63389, 17, "The city's oldest art museum, Brazilian art in a brick building by Jardim da Luz."], ["Museu da Língua Portuguesa", -23.53473, -46.63521, 15, "A museum about the Portuguese language inside the grand Estação da Luz."], ["Catedral Ortodoxa", -23.57563, -46.64038, 13, "A Byzantine-style Orthodox cathedral in Paraíso, inspired by Hagia Sophia."], ["Mesquita Brasil", -23.55819, -46.61821, 13, "The first mosque in Latin America, opened in 1929."], ["Obelisco do Ibirapuera", -23.58472, -46.65472, 13, "The 72-metre obelisk honouring the 1932 Constitutionalist Revolution."], ["Monumento às Bandeiras", -23.58, -46.6607, 13, "Victor Brecheret's huge granite procession at the gate of Ibirapuera."], ["Biblioteca Mário de Andrade", -23.54744, -46.64208, 12, "The city's main public library, an Art Deco tower downtown."], ["Edifício Martinelli", -23.5456, -46.6352, 12, "São Paulo's first skyscraper, from 1929, with a rooftop open for visits."], ["Basílica do Carmo", -23.5598, -46.6413, 10, "A historic Carmelite church in the old centre."], ["Pátio do Colégio", -23.54806, -46.6325, 10, "Where São Paulo was founded by Jesuits in 1554."], ["Mosteiro de São Bento", -23.54356, -46.63403, 10, "Benedictine monastery downtown; the monks bake bread and sing Gregorian chant."], ["Praça da República", -23.54306, -46.64333, 9, "A leafy downtown square with a Sunday craft fair."], ["Memorial da América Latina", -23.52731, -46.66535, 9, "Niemeyer's concrete cultural complex by Barra Funda station."], ["Museu Afro Brasil", -23.58381, -46.65908, 9, "Afro-Brazilian art and history in a Niemeyer pavilion in Ibirapuera."], ["Igreja da Consolação", -23.5477, -46.6467, 8, "A neo-Romanesque church at the top of Rua da Consolação."], ["Sala São Paulo", -23.53417, -46.63972, 8, "A concert hall built inside an old railway station, home of the state orchestra."], ["Jardim da Luz", -23.53315, -46.63393, 7, "The city's oldest public park, full of sculptures, next to the Pinacoteca."], ["Praça Roosevelt", -23.5487, -46.6466, 7, "A concrete square of skaters and small theatres, ringed by bars."], ["Museu da Imigração", -23.54917, -46.61306, 7, "The old immigrants' hostel in Mooca, now a museum of who came to São Paulo."], ["Auditório Ibirapuera", -23.58583, -46.65639, 7, "Niemeyer's white wedge with a red tongue, a concert hall in the park."], ["Sesc Pompeia", -23.52581, -46.68299, 7, "Lina Bo Bardi turned an old drum factory into a cultural centre."], ["Vale do Anhangabaú", -23.54597, -46.63704, 6, "The open valley in the heart of downtown, crossed by the Viaduto do Chá."], ["Mercadão", -23.54167, -46.62917, 6, "The 1933 market hall; go for the mortadella sandwich."], ["Museu do Futebol", -23.54722, -46.66525, 6, "A football museum under the stands of the Pacaembu stadium."], ["MIS", -23.57262, -46.67618, 6, "The museum of image and sound, with big photo and film shows."], ["Conjunto Nacional", -23.57701, -46.68808, 6, "A 1950s modernist block on Avenida Paulista with a big bookshop inside."], ["Igreja de Santo Antônio", -23.54789, -46.63661, 5, "One of the oldest churches in the city, on Praça do Patriarca."], ["Palácio dos Correios", -23.544, -46.63653, 5, "The old central post office on the Anhangabaú."], ["Parque da Aclimação", -23.57465, -46.62898, 5, "A neighbourhood park around a lake, popular on weekends."], ["Casa das Rosas", -23.57109, -46.64555, 5, "A 1930s mansion left on Avenida Paulista, now a poetry centre."], ["Viaduto do Chá", -23.54665, -46.6378, 5, "The bridge over the Anhangabaú that links the old and new centres."], ["Parque Trianon", -23.56291, -46.65678, 5, "A patch of Atlantic Forest right on Avenida Paulista, across from MASP."], ["Palácio das Indústrias", -23.5442, -46.6273, 5, "An eclectic palace by Parque Dom Pedro II, now the Catavento science museum."], ["Casa Museu Ema Klabin", -23.57361, -46.67556, 4, "A collector's house in Jardim Europa, full of art."], ["Igreja Achiropita", -23.5575, -46.6467, 4, "The church of Bixiga, the Italian quarter, with a famous August festa."]];
 var SIGHTS_CPS=[["Basílica do Carmo", -22.90169, -47.06035, 7, "The neo-Gothic basilica on Largo do Carmo, where Campinas began."], ["Catedral Metropolitana", -22.90597, -47.06037, 6, "The 1883 cathedral, with an interior carved entirely from cedar wood."], ["Edifício Itatiaia", -22.90381, -47.05726, 4, "A modernist apartment block by Oscar Niemeyer downtown."], ["Colégio Culto à Ciência", -22.90081, -47.06881, 3, "A historic 1874 school building where Santos Dumont studied."], ["MACC", -22.90161, -47.05727, 3, "The city's contemporary art museum, next to the Palácio dos Azulejos."], ["Torre do Castelo", -22.89, -47.077, 3, "An old water tower with a lookout over the city."], ["Praça Carlos Gomes", -22.90341, -47.05655, 3, "A leafy square named after the Campinas-born opera composer."], ["Palácio da Mogiana", -22.9061, -47.06464, 3, "The old headquarters of the Mogiana railway company."], ["Lagoa do Taquaral", -22.8742, -47.0549, 3, "A big park around a lake, ringed by the city's beer bars."]];
 var SIGHT_DATA={koe:SIGHTS_KOE,dus:SIGHTS_DUS,ber:SIGHTS_BER,bcn:SIGHTS_BCN,dui:SIGHTS_DUI,ham:SIGHTS_HAM,lon:SIGHTS_LON,ams:SIGHTS_AMS,poa:SIGHTS_POA,sao:SIGHTS_SAO,cps:SIGHTS_CPS}[CITY.id]||[];
-var SIGHTS=SIGHT_DATA.map(function(s,i){return{id:'s'+i,name:s[0],lat:s[1],lng:s[2],links:s[3],line:s[4],rank:i}}); /* the data comes best known first */
+var SIGHTS=SIGHT_DATA.map(function(s,i){return{id:'s'+i,name:tr(s[0]),lat:s[1],lng:s[2],links:s[3],line:tr(s[4]),rank:i}}); /* the data comes best known first */
 SIGHTS.forEach(function(s){s.icon=budgetOf(s)>=10});
 var AUTO_MIN=6,DETOUR_MIN=20,MAX_SIGHTS=3,NEXT_DOOR_KM=0.2;
 /* how far out of the way a sight may pull the walk, by how well known it is (number of Wikipedias) */
@@ -2361,6 +2403,8 @@ function hm(m){return hhmm(Math.round(m))}
 function durTxt(m){m=Math.round(m);return m<60?m+' MIN':Math.floor(m/60)+' H'+(m%60?' '+(m%60)+' MIN':'')}
 function stayTxt(m){return m%60?(m>60?Math.floor(m/60)+' H '+(m%60):m)+' MIN':(m/60)+' H'}
 var NUMW=['zero','one','two','three','four','five','six'];
+/* small numbers as words in English; digits in the other languages, where words change with gender */
+function numWord(n){return LANG==='en'&&NUMW[n]?NUMW[n].charAt(0).toUpperCase()+NUMW[n].slice(1):String(n)}
 
 /* the start of the evening: a day (0 = today, 1 = tomorrow) and minutes */
 function startAt(){
@@ -2539,7 +2583,7 @@ function drawRoute(p){
 }
 function sightMarker(s,off){
   var m=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'sight'+(off?' off':''),html:'<span>'+LAND_SVG+'</span>',iconSize:[26,26],iconAnchor:[13,13]}),title:s.name,alt:s.name,keyboard:false});
-  m.bindPopup('<div class="tp"><span class="tp-k">'+(off?'Worth the detour':'On the way')+'</span><b>'+esc(s.name)+'</b><p>'+esc(s.line)+'</p></div>',{className:'tpop',maxWidth:240});
+  m.bindPopup('<div class="tp"><span class="tp-k">'+tr(off?'Worth the detour':'On the way')+'</span><b>'+esc(s.name)+'</b><p>'+esc(s.line)+'</p></div>',{className:'tpop',maxWidth:240});
   m.addTo(routeLayer);
 }
 
@@ -2559,47 +2603,47 @@ function gmapsMode(l,m){return'https://www.google.com/maps/dir/?api=1&origin='+l
 function longHtml(l){
   if(plan.mode==='bike'||!(l.km>LONG_WALK_KM))return'';
   var bike=Math.max(5,Math.round(l.km*4));
-  return'<div class="ch-long"><small>LONG WALK · '+durTxt(l.min)+'</small><span>Save your legs for the next pour. Faster by bike or transit.</span>'
-    +'<div><a href="'+gmapsMode(l,'transit')+'" target="_blank" rel="noopener">Transit '+OUT_SVG+'</a><a href="'+gmapsMode(l,'bicycling')+'" target="_blank" rel="noopener">Bike · about '+bike+' min '+OUT_SVG+'</a></div></div>';
+  return'<div class="ch-long"><small>'+tr('LONG WALK')+' · '+durTxt(l.min)+'</small><span>'+tr('Save your legs for the next pour. Faster by bike or transit.')+'</span>'
+    +'<div><a href="'+gmapsMode(l,'transit')+'" target="_blank" rel="noopener">'+tr('Transit')+' '+OUT_SVG+'</a><a href="'+gmapsMode(l,'bicycling')+'" target="_blank" rel="noopener">'+tr('Bike · about {n} min',{n:bike})+' '+OUT_SVG+'</a></div></div>';
 }
 function stopHtml(r,i,n,inBest,end){
   var v=r.v,c=CATS[v.cat],st=r.st,until=st.s==='open'?r.arr+st.left:null;
-  var meta=(v.lab?esc(v.lab):c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+v.taps+(v.taps===1?' tap':' taps'):'');
-  var lab=st.s==='open'?'Open · until '+(until%1440===0?'midnight':hm(until)):st.s==='closed'?'Closed at '+hm(r.arr):st.s==='temp'?'Temporarily closed':'Check hours before you go';
+  var meta=(v.lab?esc(tr(v.lab)):c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+pl(v.taps,'{n} tap','{n} taps'):'');
+  var lab=st.s==='open'?tr('Open')+' · '+untilTxt(until):st.s==='closed'?tr('Closed at {t}',{t:hm(r.arr)}):tr(st.s==='temp'?'Temporarily closed':'Check hours before you go');
   var note='';
-  if(st.s==='closed')note='<span class="cn cn-bad">'+(st.wait!=null&&st.wait<=480?'Shut when you get there. Doors open at '+hm(r.arr+st.wait)+'.':'Shut when you get there.')+'</span>';
-  else if(st.s==='temp')note='<span class="cn cn-bad">Google lists it as temporarily closed.</span>';
-  else if(st.s==='open'&&st.left<r.stay)note='<span class="cn cn-warn">Closes at '+hm(until)+', you get '+Math.max(0,st.left)+' min.</span>';
-  else if(st.s==='open'&&inBest&&i<n-1&&until<end)note='<span class="cn cn-warn">Closes early, so it comes '+(i===0?'first':'early')+'.</span>';
-  else if(st.s==='open'&&i===n-1&&n>1&&st.left>=r.stay+60)note='<span class="cn cn-ok">Open late, a good last stop.</span>';
+  if(st.s==='closed')note='<span class="cn cn-bad">'+(st.wait!=null&&st.wait<=480?tr('Shut when you get there. Doors open at {t}.',{t:hm(r.arr+st.wait)}):tr('Shut when you get there.'))+'</span>';
+  else if(st.s==='temp')note='<span class="cn cn-bad">'+tr('Google lists it as temporarily closed.')+'</span>';
+  else if(st.s==='open'&&st.left<r.stay)note='<span class="cn cn-warn">'+tr('Closes at {t}, you get {n} min.',{t:hm(until),n:Math.max(0,Math.round(st.left))})+'</span>';
+  else if(st.s==='open'&&inBest&&i<n-1&&until<end)note='<span class="cn cn-warn">'+tr(i===0?'Closes early, so it comes first.':'Closes early, so it comes early.')+'</span>';
+  else if(st.s==='open'&&i===n-1&&n>1&&st.left>=r.stay+60)note='<span class="cn cn-ok">'+tr('Open late, a good last stop.')+'</span>';
   return'<div class="item stop cstop" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
     +'<span class="num" aria-hidden="true">'+(i<9?'0':'')+(i+1)+'</span>'
-    +'<div class="arr">ARRIVE '+hm(r.arr)+' · <button type="button" class="stay" data-stay="'+v.n+'" aria-label="Time at this stop: '+stayTxt(r.stay).toLowerCase()+'. Tap to change">STAY '+stayTxt(r.stay)+'</button></div>'
+    +'<div class="arr">'+tr('ARRIVE {t}',{t:hm(r.arr)})+' · <button type="button" class="stay" data-stay="'+v.n+'" aria-label="'+tr('Time at this stop: {d}. Tap to change',{d:stayTxt(r.stay).toLowerCase()})+'">'+tr('STAY {d}',{d:stayTxt(r.stay)})+'</button></div>'
     +'<div class="nm"><b>'+esc(v.name)+'</b></div>'
     +'<div class="meta">'+meta+'</div>'
     +'<div class="foot"><span class="'+(st.s==='open'?'open':'closed')+'">'+lab+'</span></div>'+note
-    +'<span class="ctl"><button type="button" class="later" data-later="'+v.n+'" aria-label="Move '+esc(v.name)+' to Saved for later">Later</button>'
-    +(n>1?'<button type="button" class="grip" data-grip="'+v.n+'" aria-label="Move '+esc(v.name)+'. Drag, or use the arrow keys">'+GRIP+'</button>':'')+'</span>'
+    +'<span class="ctl"><button type="button" class="later" data-later="'+v.n+'" aria-label="'+tr('Move {s} to Saved for later',{s:esc(v.name)})+'">'+tr('Later')+'</button>'
+    +(n>1?'<button type="button" class="grip" data-grip="'+v.n+'" aria-label="'+tr('Move {s}. Drag, or use the arrow keys',{s:esc(v.name)})+'">'+GRIP+'</button>':'')+'</span>'
     +'</div>';
 }
 function legHtml(l){
-  var walk=plan.mode==='bike'?'THE RIDE':'THE WALK';
-  var sub=l.sights.length?'+'+l.extra+' MIN FOR '+NUMW[l.sights.length].toUpperCase()+(l.sights.length===1?' SIGHT':' SIGHTS'):(l.direct&&l.hasSights?'THE SHORTEST WAY':'');
+  var walk=tr(plan.mode==='bike'?'THE RIDE':'THE WALK');
+  var sub=l.sights.length?pl(l.sights.length,'+{m} MIN FOR {w} SIGHT','+{m} MIN FOR {w} SIGHTS',{m:l.extra,w:numWord(l.sights.length).toUpperCase()}):(l.direct&&l.hasSights?tr('THE SHORTEST WAY'):'');
   var h='<div class="chap"><div class="ch-h"><span><b>'+walk+' · '+fmtKm(l.km).toUpperCase()+' · '+durTxt(l.min)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'
-    +'<a href="'+gmapsLeg(l)+'" target="_blank" rel="noopener">Directions '+OUT_SVG+'</a></div>'+longHtml(l);
+    +'<a href="'+gmapsLeg(l)+'" target="_blank" rel="noopener">'+tr('Directions')+' '+OUT_SVG+'</a></div>'+longHtml(l);
   l.sights.forEach(function(s){h+='<div class="ch-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(s.name)+'</b><span>'+esc(s.line)+'</span>'
-    +((l.near&&l.near[s.id])||[]).map(function(n){return'<span class="nd"><small>RIGHT NEXT DOOR</small><b>'+esc(n.name)+'</b> '+esc(n.line)+'</span>'}).join('')+'</span></div>'});
-  l.offers.forEach(function(o){h+='<div class="ch-o"><small>WORTH THE DETOUR · +'+o.ex+' MIN</small><b>'+esc(o.s.name)+'</b><span>'+esc(o.s.line)+'</span><button type="button" data-add="'+l.key+'" data-sight="'+o.s.id+'">+ Add to the walk</button></div>'});
-  if(l.sights.length)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">Shortest way · '+Math.round(l.directMin)+' min</button>';
-  else if(l.direct&&l.hasSights)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">Walk past the sights</button>';
+    +((l.near&&l.near[s.id])||[]).map(function(n){return'<span class="nd"><small>'+tr('RIGHT NEXT DOOR')+'</small><b>'+esc(n.name)+'</b> '+esc(n.line)+'</span>'}).join('')+'</span></div>'});
+  l.offers.forEach(function(o){h+='<div class="ch-o"><small>'+tr('WORTH THE DETOUR')+' · +'+o.ex+' MIN</small><b>'+esc(o.s.name)+'</b><span>'+esc(o.s.line)+'</span><button type="button" data-add="'+l.key+'" data-sight="'+o.s.id+'">'+tr('+ Add to the walk')+'</button></div>'});
+  if(l.sights.length)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">'+tr('Shortest way · {n} min',{n:Math.round(l.directMin)})+'</button>';
+  else if(l.direct&&l.hasSights)h+='<button type="button" class="ch-btn" data-direct="'+l.key+'">'+tr('Walk past the sights')+'</button>';
   return h+'</div>';
 }
 /* empty crawl: what it does, in three steps */
-var HOWTO='<div class="howto"><small>HOW MY CRAWL WORKS</small><b>Your beer walk, planned.</b><ol>'
-  +'<li><span>01</span><p><b>Pick your stops.</b> Open any place and tap <em>Add to my crawl</em>. Two stops make a route.</p></li>'
-  +'<li><span>02</span><p><b>We plan the evening.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.</p></li>'
-  +'<li><span>03</span><p><b>Walk it.</b> Tap <em>Start the crawl</em> and we guide you turn by turn, from one pour to the next.</p></li>'
-  +'</ol><p class="howto-t">Taste, don’t chase. Saved on this device, no sign-up.</p></div>';
+var HOWTO='<div class="howto"><small>'+tr('HOW MY CRAWL WORKS')+'</small><b>'+tr('Your beer walk, planned.')+'</b><ol>'
+  +'<li><span>01</span><p>'+tr('<b>Pick your stops.</b> Open any place and tap <em>Next crawl</em>. Two stops make a route.')+'</p></li>'
+  +'<li><span>02</span><p>'+tr('<b>We plan the evening.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.')+'</p></li>'
+  +'<li><span>03</span><p>'+tr('<b>Walk it.</b> Tap <em>Start the crawl</em> and we guide you turn by turn, from one pour to the next.')+'</p></li>'
+  +'</ol><p class="howto-t">'+tr('Taste, don’t chase. Saved on this device, no sign-up.')+'</p></div>';
 /* Worth seeing on this crawl: what the walk already passes, and the best known a few minutes off it */
 function worthHtml(p){
   if(!SIGHTS.length||p.legs.length<1)return'';
@@ -2608,9 +2652,9 @@ function worthHtml(p){
   on.sort(function(x,y){return y.s.links-x.s.links});on=on.slice(0,3);
   var off=[];p.legs.forEach(function(l,i){l.offers.forEach(function(o){off.push({o:o,l:l,i:i})})});
   if(!on.length&&!off.length)return'';
-  var h='<div class="worth"><small>WORTH SEEING ON THIS CRAWL</small><p>Between the pours. Tap to bend the walk past them.</p>';
-  on.forEach(function(x){h+='<div class="w-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(x.s.name)+'</b><span>'+esc(x.s.line)+'</span><em>BETWEEN STOPS '+pad2(x.i+1)+' AND '+pad2(x.i+2)+'</em></span><i>ON THE WAY</i></div>'});
-  off.forEach(function(x){h+='<div class="w-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(x.o.s.name)+'</b><span>'+esc(x.o.s.line)+'</span><em>+'+x.o.ex+' MIN BETWEEN STOPS '+pad2(x.i+1)+' AND '+pad2(x.i+2)+'</em></span><button type="button" data-add="'+x.l.key+'" data-sight="'+x.o.s.id+'">+ Add</button></div>'});
+  var h='<div class="worth"><small>'+tr('WORTH SEEING ON THIS CRAWL')+'</small><p>'+tr('Between the pours. Tap to bend the walk past them.')+'</p>';
+  on.forEach(function(x){h+='<div class="w-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(x.s.name)+'</b><span>'+esc(x.s.line)+'</span><em>'+tr('BETWEEN STOPS {a} AND {b}',{a:pad2(x.i+1),b:pad2(x.i+2)})+'</em></span><i>'+tr('ON THE WAY')+'</i></div>'});
+  off.forEach(function(x){h+='<div class="w-s"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><b>'+esc(x.o.s.name)+'</b><span>'+esc(x.o.s.line)+'</span><em>+'+x.o.ex+' MIN '+tr('BETWEEN STOPS {a} AND {b}',{a:pad2(x.i+1),b:pad2(x.i+2)})+'</em></span><button type="button" data-add="'+x.l.key+'" data-sight="'+x.o.s.id+'">'+tr('+ Add')+'</button></div>'});
   return h+'</div>';
 }
 function pad2(i){return(i<10?'0':'')+i}
@@ -2634,21 +2678,21 @@ function suggestions(){
     var sights=[];if(SIGHTS.length)for(var i=1;i<o.length;i++){var u={};pickSights([o[i-1].lat,o[i-1].lng],[o[i].lat,o[i].lng],u,[]).all.forEach(function(x){if(sights.indexOf(x.name)<0)sights.push(x.name)})}
     var why='',shut=p.rows.filter(function(r){return r.st.s==='closed'||r.st.s==='temp'});
     var early=p.rows.filter(function(r){return r.st.s==='open'&&r.st.left<240}).sort(function(a,b){return(a.arr+a.st.left)-(b.arr+b.st.left)})[0];
-    if(shut.length){var r0=shut[0];why=esc(r0.v.name)+(r0.st.wait!=null&&r0.st.wait<=480?' opens at '+hm(r0.arr+r0.st.wait)+', so start a little later.':' is shut on '+(plan.date?'that day':'this day')+'. Try another one.')}
-    else if(early&&early===p.rows[0])why=esc(early.v.name)+' closes at '+hm(early.arr+early.st.left)+', so it goes first.';
-    else if(p.rows.every(function(r){return r.st.s==='open'}))why='Every door open from '+hm(p.t0.m)+'.';
-    return{ns:o.map(function(v){return v.n}),title:title,meta:o.length+' STOPS · '+fmtKm(kmT).toUpperCase()+' · '+durTxt(minT),stops:o.map(function(v){return esc(v.name)}).join(' → ')+(sights.length?', past '+esc(sights.slice(0,2).join(' and '))+'.':'.'),why:why};
+    if(shut.length){var r0=shut[0];why=(r0.st.wait!=null&&r0.st.wait<=480?tr('{s} opens at {t}, so start a little later.',{s:esc(r0.v.name),t:hm(r0.arr+r0.st.wait)}):tr(plan.date?'{s} is shut on that day. Try another one.':'{s} is shut on this day. Try another one.',{s:esc(r0.v.name)}))}
+    else if(early&&early===p.rows[0])why=tr('{s} closes at {t}, so it goes first.',{s:esc(early.v.name),t:hm(early.arr+early.st.left)});
+    else if(p.rows.every(function(r){return r.st.s==='open'}))why=tr('Every door open from {t}.',{t:hm(p.t0.m)});
+    return{ns:o.map(function(v){return v.n}),title:title,meta:tr('{n} STOPS',{n:o.length})+' · '+fmtKm(kmT).toUpperCase()+' · '+durTxt(minT),stops:o.map(function(v){return esc(v.name)}).join(' → ')+(sights.length?tr(', past {s}.',{s:esc(andList(sights.slice(0,2)))}):'.'),why:why};
   });
 }
 var lastSugg=[];
 function savedHtml(){
   var sv=state.saved.map(function(n){return BYN[n]}).filter(Boolean);
   if(!sv.length)return'';
-  var h='<div class="saved"><div class="sv-h"><b>SAVED FOR LATER</b><span>'+sv.length+(sv.length===1?' PLACE':' PLACES')+'</span></div>'
-    +'<p>Places for another round: later today, tomorrow or someday.'+(sv.length>1?' We group the ones that walk well together.':'')+'</p>';
+  var h='<div class="saved"><div class="sv-h"><b>'+tr('SAVED FOR LATER')+'</b><span>'+pl(sv.length,'{n} PLACE','{n} PLACES')+'</span></div>'
+    +'<p>'+tr('Places for another round: later today, tomorrow or someday.')+(sv.length>1?' '+tr('We group the ones that walk well together.'):'')+'</p>';
   lastSugg=suggestions();
-  lastSugg.forEach(function(g,i){h+='<div class="sugg"><small>SUGGESTED ROUTE</small><b>'+esc(g.title)+'</b><em>'+g.meta+'</em><span>'+g.stops+'</span>'+(g.why?'<span class="why">'+g.why+'</span>':'')+'<button type="button" data-sugg="'+i+'">Make it my next crawl</button></div>'});
-  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" data-tonext="'+v.n+'">→ Next crawl</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="Remove '+esc(v.name)+' from Saved">✕</button></div>'});
+  lastSugg.forEach(function(g,i){h+='<div class="sugg"><small>'+tr('SUGGESTED ROUTE')+'</small><b>'+esc(g.title)+'</b><em>'+g.meta+'</em><span>'+g.stops+'</span>'+(g.why?'<span class="why">'+g.why+'</span>':'')+'<button type="button" data-sugg="'+i+'">'+tr('Make it my next crawl')+'</button></div>'});
+  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" data-tonext="'+v.n+'">→ '+tr('Next crawl')+'</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="'+tr('Remove {s} from Saved',{s:esc(v.name)})+'">✕</button></div>'});
   return h+'</div>';
 }
 function useSuggestion(i){
@@ -2658,7 +2702,7 @@ function useSuggestion(i){
   state.picks={};g.ns.forEach(function(n){state.picks[n]=1;var k=state.saved.indexOf(n);if(k>-1)state.saved.splice(k,1)});
   savePicks();writeSaved();setOrder(g.ns.map(function(n){return BYN[n]}));plan.add={};plan.direct={};savePlan();
   state.crawl=true;renderList(true);window.scrollTo(0,0);
-  toast('<b>✓ '+esc(g.title)+'</b> is your next crawl.'+(old.length?' The stops you had went to Saved.':''),false);
+  toast(tr('<b>✓ {s}</b> is your next crawl.',{s:esc(g.title)})+(old.length?' '+tr('The stops you had went to Saved.'):''),false);
 }
 function renderCrawl(a,list){
   var stops=crawlStops(a);
@@ -2668,7 +2712,7 @@ function renderCrawl(a,list){
   stops.forEach(function(v,i){markers[v.n].setIcon(L.divIcon({className:'pin'+(p.rows[i].st.s==='open'||p.rows[i].st.s==='unknown'?'':' off'),html:'<span>'+(i+1)+'</span>',iconSize:[28,28],iconAnchor:[14,14]}))});
   if(!stops.length){list.innerHTML=HOWTO+savedHtml();renderPlanBar(null,true);return}
   var kmT=0,minT=0,nS=0;p.legs.forEach(function(l){kmT+=l.km;minT+=l.min;nS+=l.sights.length;Object.keys(l.near||{}).forEach(function(k){nS+=l.near[k].length})});
-  var sum=stops.length>1?fmtKm(kmT).toUpperCase()+' · '+durTxt(minT)+(plan.mode==='bike'?' BY BIKE':' ON FOOT')+(nS?' · '+nS+(nS===1?' SIGHT':' SIGHTS'):'')+' · OUT BY '+hm(p.end):'OUT BY '+hm(p.end);
+  var sum=stops.length>1?fmtKm(kmT).toUpperCase()+' · '+durTxt(minT)+' '+tr(plan.mode==='bike'?'BY BIKE':'ON FOOT')+(nS?' · '+pl(nS,'{n} SIGHT','{n} SIGHTS'):'')+' · '+tr('OUT BY {t}',{t:hm(p.end)}):tr('OUT BY {t}',{t:hm(p.end)});
   var h='<p class="cr-sum">'+sum+'</p>';
   p.rows.forEach(function(r,i){if(i>0)h+=legHtml(p.legs[i-1]);h+=stopHtml(r,i,stops.length,inBest&&stops.length>1,p.end)});
   if(!walkOn())h+=worthHtml(p)+savedHtml();
@@ -2678,23 +2722,23 @@ function renderCrawl(a,list){
 function renderPlanBar(p,inBest){
   var el=document.getElementById('crplan');if(!el)return;
   var t0=startAt(),n=p?p.rows.length:0;
-  var when=(t0.date?(t0.date===cityISO(1)?'Tomorrow ':DAYS[t0.d]+' '+(+t0.date.slice(8))+' '+MONTHS[+t0.date.slice(5,7)-1]+' '):t0.now?'Now · ':'Today ')+hm(t0.m);
-  var h='<div class="cr-plan"><button type="button" data-plan><small>START</small><b>'+when+' <i aria-hidden="true">▾</i></b></button>'
-    +'<button type="button" data-plan><small>GETTING AROUND</small><b>'+(plan.mode==='bike'?'Bike':'Walk')+' <i aria-hidden="true">▾</i></b></button></div>';
-  if(n>1)h+=inBest?'<button type="button" class="cr-best done" disabled>✓ In best order</button>':'<button type="button" class="cr-best" id="crbest">Best order</button>';
+  var when=(t0.date?(t0.date===cityISO(1)?tr('Tomorrow')+' ':tr('{d} {n} {m}',{d:dayName(t0.d),n:+t0.date.slice(8),m:tr(MONTHS[+t0.date.slice(5,7)-1])})+' '):t0.now?tr('Now')+' · ':tr('Today')+' ')+hm(t0.m);
+  var h='<div class="cr-plan"><button type="button" data-plan><small>'+tr('START')+'</small><b>'+when+' <i aria-hidden="true">▾</i></b></button>'
+    +'<button type="button" data-plan><small>'+tr('GETTING AROUND')+'</small><b>'+tr(plan.mode==='bike'?'Bike':'Walk')+' <i aria-hidden="true">▾</i></b></button></div>';
+  if(n>1)h+=inBest?'<button type="button" class="cr-best done" disabled>'+tr('✓ In best order')+'</button>':'<button type="button" class="cr-best" id="crbest">'+tr('Best order')+'</button>';
   var bad=p?p.rows.filter(function(r){return r.st.s==='closed'}):[];
   if(bad.length&&n>1){
     var i=p.rows.indexOf(bad[0]),bs=scoreOf(planOf(lastBest,true)),fix=!inBest&&bs<1000*bad.length,all=bs<1000;
-    h+='<div class="cr-alert" role="status"><b>Stop '+(i<9?'0':'')+(i+1)+' is shut when you get there.</b> '+(fix?(all?'Best order finds every door open.':'Best order opens more of them.'):'Try another start time.')+'</div>';
+    h+='<div class="cr-alert" role="status"><b>'+tr('Stop {n} is shut when you get there.',{n:pad2(i+1)})+'</b> '+tr(fix?(all?'Best order finds every door open.':'Best order opens more of them.'):'Try another start time.')+'</div>';
   }
   el.innerHTML=h;
 }
 function renderCrawlFoot(){
   var ft=document.getElementById('crawlfoot'),p=lastPlan;
   if(!p||!p.rows.length){ft.innerHTML='';return}
-  ft.innerHTML='<div class="lastcall"><small>LAST CALL</small>Out by '+hm(p.end)+'. <b>Taste, don’t chase:</b> '+(p.rows.length>1?'the walks are the water break.':'one good pour beats three quick ones.')+'</div>'
-    +'<button type="button" class="btn primary" id="wstart">Start the crawl</button><button type="button" class="btn" id="share">Share</button><textarea id="pta" hidden readonly aria-label="Crawl list"></textarea>'
-    +'<p class="cr-note">Start the crawl guides you stop by stop on our map. Directions open Google Maps, one walk at a time. Route data © OpenStreetMap, routing by FOSSGIS.</p>';
+  ft.innerHTML='<div class="lastcall"><small>'+tr('LAST CALL')+'</small>'+tr('Out by {t}.',{t:hm(p.end)})+' '+tr(p.rows.length>1?'<b>Taste, don’t chase:</b> the walks are the water break.':'<b>Taste, don’t chase:</b> one good pour beats three quick ones.')+'</div>'
+    +'<button type="button" class="btn primary" id="wstart">'+tr('Start the crawl')+'</button><button type="button" class="btn" id="share">'+tr('Share')+'</button><textarea id="pta" hidden readonly aria-label="'+tr('Crawl list')+'"></textarea>'
+    +'<p class="cr-note">'+tr('Start the crawl guides you stop by stop on our map. Directions open Google Maps, one walk at a time. Route data © OpenStreetMap, routing by FOSSGIS.')+'</p>';
 }
 
 /* ---------- Start the crawl: we guide, stop by stop ----------
@@ -2740,15 +2784,16 @@ function turnIcon(s){
 }
 /* one step in words; sights are the in-between waypoints */
 function stepTxt(s,ctx){
-  var on=s.name?' onto '+s.name:'',mod=s.mod.replace('slight ','slightly ').replace('sharp ','sharp ');
-  if(s.type==='arrive')return s.last?'Arrive at '+ctx.stop.name:'Pass '+(ctx.sights[s.leg]?ctx.sights[s.leg].name:'the sight');
-  if(s.type==='depart')return s.name?'Start on '+s.name:'Head off';
-  if(s.type==='roundabout'||s.type==='rotary')return'At the roundabout, take exit '+(s.exit||1)+(s.name?' to '+s.name:'');
-  if(s.mod==='straight')return s.name?'Straight on '+s.name:'Keep straight';
-  if(s.mod==='uturn')return'Turn around'+(s.name?' on '+s.name:'');
-  if(s.type==='fork')return'Keep '+s.mod.replace('slight ','')+on;
-  if(s.type==='new name'||s.type==='continue')return'Carry on'+(s.mod&&s.mod!=='straight'?' '+mod:'')+(s.name?' along '+s.name:'');
-  return'Turn '+mod+on;
+  /* whole sentences as keys ('Turn left onto {s}'), so every language can order the words its own way */
+  var o={s:s.name},mod=s.mod.replace('slight ','slightly ');
+  if(s.type==='arrive')return s.last?tr('Arrive at {s}',{s:ctx.stop.name}):ctx.sights[s.leg]?tr('Pass {s}',{s:ctx.sights[s.leg].name}):tr('Pass the sight');
+  if(s.type==='depart')return tr(s.name?'Start on {s}':'Head off',o);
+  if(s.type==='roundabout'||s.type==='rotary')return tr(s.name?'At the roundabout, take exit {n} to {s}':'At the roundabout, take exit {n}',{n:s.exit||1,s:s.name});
+  if(s.mod==='straight')return tr(s.name?'Straight on {s}':'Keep straight',o);
+  if(s.mod==='uturn')return tr(s.name?'Turn around on {s}':'Turn around',o);
+  if(s.type==='fork')return tr('Keep '+s.mod.replace('slight ','')+(s.name?' onto {s}':''),o);
+  if(s.type==='new name'||s.type==='continue')return tr('Carry on'+(mod?' '+mod:'')+(s.name?' along {s}':''),o);
+  return tr('Turn '+mod+(s.name?' onto {s}':''),o);
 }
 /* the walk to stop i: from your dot to the first stop, then the planned walks with their sights */
 function walkLeg(i){
@@ -2781,23 +2826,23 @@ function renderWalk(){
   var stay=plan.stays[v.n]||plan.stay,t0=startAt(),today=nowBcn().d;
   if(walk.at){
     /* E: checked in */
-    tb.hidden=true;pill.hidden=false;pill.textContent=walk.direct?'YOU’RE HERE':'STOP '+(i+1)+' OF '+n+' · CHECKED IN';
+    tb.hidden=true;pill.hidden=false;pill.textContent=walk.direct?tr('YOU’RE HERE'):tr('STOP {i} OF {n} · CHECKED IN',{i:i+1,n:n});
     var tin=walk.t!=null?walk.t:nowMin(),st=stateAt(v,today,tin),until=st.s==='open'?tin+st.left:null;
-    var hrs=st.s==='open'?'Open · until '+(until%1440===0?'midnight':hm(until))+' · stay '+stayTxt(stay).toLowerCase():st.s==='closed'?'Closed right now'+(st.wait!=null&&st.wait<=480?' · doors open at '+hm(tin+st.wait):''):'Check the hours at the door';
-    var h='<div class="w-h"><span class="w-k">'+(walk.direct?'YOU’RE HERE':'STOP '+NN(i)+' OF '+n+' · YOU’RE HERE')+'</span><span class="w-t">'+hm(tin)+'</span></div>'
+    var hrs=st.s==='open'?tr('Open')+' · '+untilTxt(until)+' · '+tr('stay {d}',{d:stayTxt(stay).toLowerCase()}):st.s==='closed'?tr('Closed right now')+(st.wait!=null&&st.wait<=480?' · '+tr('doors open at {t}',{t:hm(tin+st.wait)}):''):tr('Check the hours at the door');
+    var h='<div class="w-h"><span class="w-k">'+(walk.direct?tr('YOU’RE HERE'):tr('STOP {i} OF {n} · YOU’RE HERE',{i:NN(i),n:n}))+'</span><span class="w-t">'+hm(tin)+'</span></div>'
       +'<h2>'+esc(v.name)+'</h2><p class="w-hrs'+(st.s==='open'?'':' off')+'">'+hrs+'</p>'
-      +'<p class="w-tdc"><b>Taste, don’t chase.</b> '+(v.trad?(TRAD.kind==='Kölsch'?'One Stange, then on. ':'One Alt, then on. ')+'Put your beer mat on the glass when you’re done, or the Köbes keeps pouring.':i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.')+'</p>';
+      +'<p class="w-tdc"><b>'+tr('Taste, don’t chase.')+'</b> '+(v.trad?tr(TRAD.kind==='Kölsch'?'One Stange, then on.':'One Alt, then on.')+' '+tr('Put your beer mat on the glass when you’re done, or the Köbes keeps pouring.'):tr(i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.'))+'</p>';
     if(i<n-1){
       var nx=p.rows[i+1].v,lg=p.legs[i],leave=tin+stay;
-      h+='<div class="w-next"><small>NEXT · STOP '+NN(i+1)+' · LEAVE BY '+hm(leave)+'</small><b>'+esc(nx.name)+'</b><span>'+Math.round(lg.min)+' min '+(plan.mode==='bike'?'ride':'walk')+(lg.sights.length?', past '+esc(andList(lg.sights.map(function(s){return s.name}))):'')+'.</span></div>'
-        +'<div class="w-btns"><button type="button" class="w-go" data-w="next">Next stop</button><button type="button" class="w-end" data-w="end">End</button></div>';
-    }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">'+(walk.direct?'Done':'End the crawl')+'</button></div>';
+      h+='<div class="w-next"><small>'+tr('NEXT · STOP {i} · LEAVE BY {t}',{i:NN(i+1),t:hm(leave)})+'</small><b>'+esc(nx.name)+'</b><span>'+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.round(lg.min)})+(lg.sights.length?tr(', past {s}.',{s:esc(andList(lg.sights.map(function(s){return s.name})))}):'.')+'</span></div>'
+        +'<div class="w-btns"><button type="button" class="w-go" data-w="next">'+tr('Next stop')+'</button><button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>';
+    }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">'+tr(walk.direct?'Done':'End the crawl')+'</button></div>';
     el.innerHTML=h;
     markers[v.n]&&map.setView([v.lat,v.lng],Math.max(map.getZoom(),16),{animate:false});
     return;
   }
   /* D: on the way */
-  pill.hidden=false;pill.textContent=walk.direct?'TAKE ME THERE':i===0?'ON THE WAY TO STOP 1 OF '+n:'STOP '+i+' OF '+n+' DONE';
+  pill.hidden=false;pill.textContent=walk.direct?tr('TAKE ME THERE'):i===0?tr('ON THE WAY TO STOP 1 OF {n}',{n:n}):tr('STOP {i} OF {n} DONE',{i:i,n:n});
   var L0=walkLeg(i),r=L0.pts?getSteps(L0.pts):null,geo=r&&r.geo?r.geo:L0.pts||[[v.lat,v.lng]];
   L.polyline(geo,{color:'#F6F1E8',weight:9,opacity:.95,interactive:false}).addTo(routeLayer);
   L.polyline(geo,{color:'#2B2927',weight:5,opacity:1,dashArray:r&&r.geo?null:'2 8',interactive:false}).addTo(routeLayer);
@@ -2819,19 +2864,19 @@ function renderWalk(){
     /* the next sight not yet behind you */
     L0.sights.some(function(s){var q=nearestIdx({geo:geo},[s.lat,s.lng],true).i;if(q+2>=ui){ahead={s:s,m:Math.max(0,(r.cum[q]-r.cum[ui])*1000/mPerMin())};return true}return false});
     tb.hidden=false;
-    tb.innerHTML='<span class="tb-i">'+turnIcon(cur)+'</span><span class="tb-t"><b>'+esc(stepTxt(cur,ctx))+'</b><small>'+(fmtKm(dist).toUpperCase().replace('\u00a0',' ')+(then?' · ':''))+(then?'THEN '+esc(stepTxt(then,ctx)).toUpperCase():'')+'</small></span>';
+    tb.innerHTML='<span class="tb-i">'+turnIcon(cur)+'</span><span class="tb-t"><b>'+esc(stepTxt(cur,ctx))+'</b><small>'+(fmtKm(dist).toUpperCase().replace('\u00a0',' ')+(then?' · ':''))+(then?tr('THEN {s}',{s:esc(stepTxt(then,ctx).toUpperCase())}):'')+'</small></span>';
   }else if(!L0.pts){tb.hidden=true}
-  else{tb.hidden=false;tb.innerHTML='<span class="tb-i">'+turnIcon(null)+'</span><span class="tb-t"><b>Finding the way…</b><small>'+(r&&r.fail?'NO STREET DIRECTIONS RIGHT NOW. GOOGLE MAPS IS BELOW.':'ASKING OPENSTREETMAP')+'</small></span>';leftKm=pathKm(L0.pts)*1.3}
+  else{tb.hidden=false;tb.innerHTML='<span class="tb-i">'+turnIcon(null)+'</span><span class="tb-t"><b>'+tr('Finding the way…')+'</b><small>'+tr(r&&r.fail?'NO STREET DIRECTIONS RIGHT NOW. GOOGLE MAPS IS BELOW.':'ASKING OPENSTREETMAP')+'</small></span>';leftKm=pathKm(L0.pts)*1.3}
   var minLeft=leftKm!=null?Math.round(leftKm*1000/mPerMin()):null,arr=minLeft!=null?nowMin()+minLeft:null;
-  var ta=arr!=null?arr:nowMin(),sa=stateAt(v,today,ta),hrs=sa.s==='open'?'OPEN UNTIL '+hm(ta+sa.left):sa.s==='closed'?'SHUT WHEN YOU GET THERE':'CHECK THE HOURS';
-  var h='<div class="w-h"><span class="w-k">'+(walk.direct?'ON THE WAY':'ON THE WAY TO STOP '+NN(i))+'</span>'+(arr!=null?'<span class="w-t">ARRIVE '+hm(arr)+'</span>':'')+'</div>'
-    +'<h2>'+esc(v.name)+'</h2><p class="w-sub">'+(leftKm!=null?fmtKm(leftKm).toUpperCase().replace('\u00a0',' ')+' · '+minLeft+' MIN LEFT · ':'')+hrs+'</p>';
+  var ta=arr!=null?arr:nowMin(),sa=stateAt(v,today,ta),hrs=sa.s==='open'?tr('OPEN UNTIL {t}',{t:hm(ta+sa.left)}):tr(sa.s==='closed'?'SHUT WHEN YOU GET THERE':'CHECK THE HOURS');
+  var h='<div class="w-h"><span class="w-k">'+(walk.direct?tr('ON THE WAY'):tr('ON THE WAY TO STOP {i}',{i:NN(i)}))+'</span>'+(arr!=null?'<span class="w-t">'+tr('ARRIVE {t}',{t:hm(arr)})+'</span>':'')+'</div>'
+    +'<h2>'+esc(v.name)+'</h2><p class="w-sub">'+(leftKm!=null?fmtKm(leftKm).toUpperCase().replace('\u00a0',' ')+' · '+tr('{n} MIN LEFT',{n:minLeft})+' · ':'')+hrs+'</p>';
   if(ahead){var nd=L0.near[ahead.s.id]||[];
-    h+='<div class="w-sight"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><small>'+(ahead.m<1?'RIGHT HERE':Math.round(ahead.m)+' MIN AHEAD')+'</small><b>'+esc(ahead.s.name)+'</b><span>'+esc(ahead.s.line)+'</span>'
-      +(nd.length?'<span class="w-nd"><b>Right next door:</b> '+nd.map(function(x){return esc(x.name)}).join(', ')+'.</span>':'')+'</span></div>'}
-  if(!userPos)h+='<button type="button" class="w-loc" data-w="loc">Turn on location and we’ll follow you</button>';
-  h+='<div class="w-btns"><button type="button" class="w-go" data-w="here">I’m here</button><button type="button" class="w-end" data-w="end">End</button></div>'
-    +'<a class="w-gm" href="'+(i===0?directions(v):gmapsLeg(L0.leg))+'" target="_blank" rel="noopener">Open this '+(plan.mode==='bike'?'ride':'walk')+' in Google Maps '+OUT_SVG+'</a>';
+    h+='<div class="w-sight"><span class="si" aria-hidden="true">'+LAND_SVG+'</span><span><small>'+(ahead.m<1?tr('RIGHT HERE'):tr('{n} MIN AHEAD',{n:Math.round(ahead.m)}))+'</small><b>'+esc(ahead.s.name)+'</b><span>'+esc(ahead.s.line)+'</span>'
+      +(nd.length?'<span class="w-nd"><b>'+tr('Right next door:')+'</b> '+nd.map(function(x){return esc(x.name)}).join(', ')+'.</span>':'')+'</span></div>'}
+  if(!userPos)h+='<button type="button" class="w-loc" data-w="loc">'+tr('Turn on location and we’ll follow you')+'</button>';
+  h+='<div class="w-btns"><button type="button" class="w-go" data-w="here">'+tr('I’m here')+'</button><button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>'
+    +'<a class="w-gm" href="'+(i===0?directions(v):gmapsLeg(L0.leg))+'" target="_blank" rel="noopener">'+tr(plan.mode==='bike'?'Open this ride in Google Maps':'Open this walk in Google Maps')+' '+OUT_SVG+'</a>';
   el.innerHTML=h;
   if(walkFollow){
     if(userPos&&r&&r.geo&&km(userPos,geo[0])<3)map.setView(userPos,Math.max(map.getZoom(),16),{animate:true});
@@ -2841,7 +2886,7 @@ function renderWalk(){
   /* close enough: check in by itself */
   if(userPos&&km(userPos,[v.lat,v.lng])<0.03&&walk.auto!==i){walk.auto=i;walkArrive()}
 }
-function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function andList(a){return a.length<2?a.join(''):tr('{a} and {b}',{a:a.slice(0,-1).join(', '),b:a[a.length-1]})}
 function walkArrive(){walk.at=true;walk.t=nowMin();saveWalk();walkFollow=true;renderWalk()}
 function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&walkOn())keepAwake()});
@@ -2878,13 +2923,13 @@ function chipRow(name,items,cur){return items.map(function(it){return'<button ty
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function renderPlanDlg(){
   var t0=startAt(),now=!plan.start&&!plan.date,today=cityISO(0);
-  document.getElementById('pd-when').innerHTML='<div class="pseg">'+chipRow('when',[['now','Leave now'],['at','Depart at']],now?'now':'at')+'</div>'
-    +(now?'':'<div class="pfields"><label><span>DAY</span><input type="date" id="pd-date" min="'+today+'" value="'+(plan.date||today)+'" required></label>'
-    +'<label><span>TIME</span><input type="time" id="pd-time" step="300" value="'+(plan.start||hm(t0.m))+'" required></label></div>');
+  document.getElementById('pd-when').innerHTML='<div class="pseg">'+chipRow('when',[['now',tr('Leave now')],['at',tr('Depart at')]],now?'now':'at')+'</div>'
+    +(now?'':'<div class="pfields"><label><span>'+tr('DAY')+'</span><input type="date" id="pd-date" min="'+today+'" value="'+(plan.date||today)+'" required></label>'
+    +'<label><span>'+tr('TIME')+'</span><input type="time" id="pd-time" step="300" value="'+(plan.start||hm(t0.m))+'" required></label></div>');
   document.getElementById('pd-stay').innerHTML=chipRow('stay',[[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1 h 30']],plan.stay);
   var first=lastPlan&&lastPlan.rows[0]?lastPlan.rows[0].v:null;
-  document.getElementById('pd-mode').innerHTML=chipRow('mode',[['foot','Walk'],['bike','Bike']],plan.mode)
-    +(first?'<a class="pchip" href="https://www.google.com/maps/dir/?api=1&destination='+first.lat+','+first.lng+'&travelmode=transit" target="_blank" rel="noopener">Transit '+OUT_SVG+'</a>':'');
+  document.getElementById('pd-mode').innerHTML=chipRow('mode',[['foot',tr('Walk')],['bike',tr('Bike')]],plan.mode)
+    +(first?'<a class="pchip" href="https://www.google.com/maps/dir/?api=1&destination='+first.lat+','+first.lng+'&travelmode=transit" target="_blank" rel="noopener">'+tr('Transit')+' '+OUT_SVG+'</a>':'');
 }
 document.getElementById('pdlg').addEventListener('click',function(e){
   if(e.target===pdlg){pdlg.close();return}
@@ -2930,7 +2975,7 @@ document.getElementById('list').addEventListener('click',function(e){
     if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
     e.preventDefault();e.stopPropagation();
     var n=+g.dataset.grip,s=stopsNow(),i=s.findIndex(function(v){return v.n===n});
-    if(move(n,i+(e.key==='ArrowUp'?-1:1))){renderList(false);var ng=list.querySelector('[data-grip="'+n+'"]');if(ng)ng.focus();setStatus('Moved to stop '+(i+(e.key==='ArrowUp'?0:2)))}
+    if(move(n,i+(e.key==='ArrowUp'?-1:1))){renderList(false);var ng=list.querySelector('[data-grip="'+n+'"]');if(ng)ng.focus();setStatus(tr('Moved to stop {n}',{n:i+(e.key==='ArrowUp'?0:2)}))}
   },true);
   list.addEventListener('pointerdown',function(e){
     var g=e.target.closest('.grip');if(!g||!state.crawl)return;
@@ -2958,41 +3003,41 @@ var lastFocus=null;
 var HEART='<svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',HEART_FILL=HEART.replace('fill="none"','fill="currentColor"');
 function sheetHtml(v){
   var c=CATS[v.cat],on=state.picks[v.n],o=openState(v),h='';
-  h+='<div class="sh-bar"><button type="button" data-close aria-label="Close">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span></div>';
+  h+='<div class="sh-bar"><button type="button" data-close aria-label="'+tr('Close')+'">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span></div>';
   if(PHOTOS[v.n]&&PHOTOS[v.n].length){
-    h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(p.c)+'" data-ph="'+v.n+'-'+i+'">'}).join('')+'</div><span class="cap">'+PHOTOS[v.n].length+' photos · swipe · Photo: Wegbier</span></div>';
-  }else h+='<div class="hero tbd"><span>Image TBD</span></div>';
-  h+='<div class="sh-body"><div class="tags"><span class="tag cat">'+(v.lab?esc(v.lab):c.label)+'</span>'+(v.food?'<span class="tag">Serves food</span>':'')+(v.taps?'<span class="tag">'+v.taps+' taps</span>':'')+'</div>';
+    h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(tr(p.c))+'" data-ph="'+v.n+'-'+i+'">'}).join('')+'</div><span class="cap">'+tr('{n} photos · swipe · Photo: Wegbier',{n:PHOTOS[v.n].length})+'</span></div>';
+  }else h+='<div class="hero tbd"><span>'+tr('Image TBD')+'</span></div>';
+  h+='<div class="sh-body"><div class="tags"><span class="tag cat">'+(v.lab?esc(tr(v.lab)):c.label)+'</span>'+(v.food?'<span class="tag">'+tr('Serves food')+'</span>':'')+(v.taps?'<span class="tag">'+pl(v.taps,'{n} tap','{n} taps')+'</span>':'')+'</div>';
   h+='<h2 id="sh-title">'+esc(v.name)+'</h2><div class="hood2">'+esc(v.hood)+'</div>';
-  if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(v.status)+'</div>';
+  if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(tr(v.status))+'</div>';
   var tg=tagsOf(v),bz=busyOf(v),br=breakToday(v);
-  if(SUM[v.n]||v.note){h+='<div class="sec"><h3>Summary</h3><p>'+esc(SUM[v.n]||v.note)+'</p></div>'}
-  if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
+  if(SUM[v.n]||v.note){h+='<div class="sec"><h3>'+tr('Summary')+'</h3><p>'+esc(tr(SUM[v.n]||v.note))+'</p></div>'}
+  if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(tr(t))+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
-    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>away':userPos?'<b>–</b>You are not in '+CITY.name:'<b>–</b>Tap Near me')+'</div>'
-    +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.label.replace(/^Open · /,'').replace(/^Closed · /,'').replace(/^Closed now$/,'today').replace(/^Temporarily closed$/,'temporarily').replace(/^Check hours before you go$/,'check before you go'))+'</div>'
-    +'<div>'+(v.r?'<b>★ '+esc(v.r.split(' ')[0])+'</b>on Google':'<b>–</b>no rating')+'</div>'
+    +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+tr('away'):userPos?'<b>–</b>'+tr('You are not in {c}',{c:CN}):'<b>–</b>'+tr('Tap Near me'))+'</div>'
+    +'<div><b class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+tr(o.state==='open'?'Open':o.state==='unknown'?'Hours':'Closed')+'</b>'+nb(o.sub)+'</div>'
+    +'<div>'+(v.r?'<b>★ '+dec(esc(v.r.split(' ')[0]))+'</b>'+tr('on Google'):'<b>–</b>'+tr('no rating'))+'</div>'
     +'</div>';
   var sv=isSaved(v.n);
-  h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?'✓ In next crawl':HEART+' Next crawl')+'</button>'
-    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+(sv?' Saved':' Save for later')+'</button></div>'
-    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Take me there'+(userPos&&userInCity?' · '+Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))+(plan.mode==='bike'?' min ride':' min walk'):'')+'</button>'
-    +'<p class="sh-addn">Next crawl: your route, with times. Saved: places for another round. Take me there: straight to this place on our map.</p>';
-  h+='<div class="sec board"><div class="part"><h3>Beer'+(v.taps?'<span class="h3r">'+v.taps+(v.taps===1?' tap':' taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(BEERTXT[v.n])+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(v.house)+'</p>':'')+'</div>';
-  if(awardsOf(v).length)h+='<div class="part"><h3>Awards</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(w.m)+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(w.style):'')+'</span><small>'+esc(w.comp)+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
-  if(FOODTXT[v.n])h+='<div class="part"><h3>Food</h3><p>'+esc(FOODTXT[v.n])+(v.pr?' <span class="src">'+esc(v.pr)+' per person</span>':'')+'</p></div>';
-  if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>Also</h3><p>'+esc(ALSOTXT[v.n])+'</p></div>';
+  h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?tr('✓ In next crawl'):HEART+' '+tr('Next crawl'))+'</button>'
+    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+' '+tr(sv?'Saved':'Save for later')+'</button></div>'
+    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>'+tr('Take me there')+(userPos&&userInCity?' · '+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))}):'')+'</button>'
+    +'<p class="sh-addn">'+tr('Next crawl: your route, with times. Saved: places for another round. Take me there: straight to this place on our map.')+'</p>';
+  h+='<div class="sec board"><div class="part"><h3>'+tr('Beer')+(v.taps?'<span class="h3r">'+pl(v.taps,'{n} tap','{n} taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(tr(BEERTXT[v.n]))+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(tr(v.house))+'</p>':'')+'</div>';
+  if(awardsOf(v).length)h+='<div class="part"><h3>'+tr('Awards')+'</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(tr(w.m))+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(tr(w.style)):'')+'</span><small>'+esc(tr(w.comp))+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
+  if(FOODTXT[v.n])h+='<div class="part"><h3>'+tr('Food')+'</h3><p>'+esc(tr(FOODTXT[v.n]))+(v.pr?' <span class="src">'+esc(v.pr)+' '+tr('per person')+'</span>':'')+'</p></div>';
+  if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>'+tr('Also')+'</h3><p>'+esc(tr(ALSOTXT[v.n]))+'</p></div>';
   h+='</div>';
-  if(v.trad)h+='<div class="good"><h3>Taste, don’t chase</h3><p>'+(TRAD.kind==='Kölsch'?'One Stange, then on. The Köbes, the waiter in the blue apron, keeps refilling until you put your beer mat on top of the glass.':'One Alt, then on. The Köbes, the waiter in the blue apron, keeps bringing fresh glasses until you put your beer mat on top.')+'</p></div>';
-  else if(GOODTXT[v.n])h+='<div class="good"><h3>Good to know</h3><p>'+esc(GOODTXT[v.n])+'</p></div>';
-  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.unt?'<a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a>':'')+'<button type="button" class="btn" data-shareplace="'+v.n+'">Share</button></div>';
-  h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
-  if(v.flag.indexOf('addr')>-1)h+='<div class="src">The address is partly unclear, so the pin is a rough guess.</div>';
+  if(v.trad)h+='<div class="good"><h3>'+tr('Taste, don’t chase')+'</h3><p>'+tr(TRAD.kind==='Kölsch'?'One Stange, then on. The Köbes, the waiter in the blue apron, keeps refilling until you put your beer mat on top of the glass.':'One Alt, then on. The Köbes, the waiter in the blue apron, keeps bringing fresh glasses until you put your beer mat on top.')+'</p></div>';
+  else if(GOODTXT[v.n])h+='<div class="good"><h3>'+tr('Good to know')+'</h3><p>'+esc(tr(GOODTXT[v.n]))+'</p></div>';
+  h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.unt?'<a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a>':'')+'<button type="button" class="btn" data-shareplace="'+v.n+'">'+tr('Share')+'</button></div>';
+  h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">'+tr('Website')+'</a>':'')+'</div>';
+  if(v.flag.indexOf('addr')>-1)h+='<div class="src">'+tr('The address is partly unclear, so the pin is a rough guess.')+'</div>';
   if(br||bz)h+='<p class="src" style="margin-top:10px">'+esc([br,bz].filter(Boolean).join(' · '))+'</p>';
-  if(v.h)h+='<details><summary>Opening hours</summary><p class="hrs">'+esc(v.h).replace(/ · /g,'<br>')+'</p></details>';
+  if(v.h)h+='<details><summary>'+tr('Opening hours')+'</summary><p class="hrs">'+esc(hoursTxt(v.h)).replace(/ · /g,'<br>')+'</p></details>';
   h+=relatedHtml(v);
-  h+='<p class="src" style="margin-top:14px">Hours and rating from Google. Checked Dec 2026.</p>';
-  if(FEEDBACK_URL)h+='<a class="fb-link" href="'+esc(feedbackLink('correction',v))+'" target="_blank" rel="noopener" data-count="feedback">Something wrong here? Closed, new hours, other beers: tell us</a>';
+  h+='<p class="src" style="margin-top:14px">'+tr('Hours and rating from Google. Checked Dec 2026.')+'</p>';
+  if(FEEDBACK_URL)h+='<a class="fb-link" href="'+esc(feedbackLink('correction',v))+'" target="_blank" rel="noopener" data-count="feedback">'+tr('Something wrong here? Closed, new hours, other beers: tell us')+'</a>';
   h+='</div>';
   return h;
 }
@@ -3008,15 +3053,15 @@ function relatedOf(v){
 }
 function relCard(v,from){
   var d=km([from.lat,from.lng],[v.lat,v.lng]);var c=CATS[v.cat];
-  return '<button type="button" class="rel-card" data-rel="'+v.n+'"><b>'+esc(v.name)+'</b><span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span><span>'+esc(v.hood)+'</span><span>'+fmtKm(d)+'\u00a0away</span></button>';
+  return '<button type="button" class="rel-card" data-rel="'+v.n+'"><b>'+esc(v.name)+'</b><span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span><span>'+esc(v.hood)+'</span><span>'+tr('{d} away',{d:fmtKm(d)}).replace(/ /g,'\u00a0')+'</span></button>';
 }
 function relatedHtml(v){
   if(v.trad){var here=[v.lat,v.lng],o=VENUES.filter(function(x){return x.trad&&x.n!==v.n}).sort(function(a,b){return km(here,[a.lat,a.lng])-km(here,[b.lat,b.lng])}).slice(0,3);
-    return o.length?'<div class="rel"><h3>More '+(TRAD.numbered?'local breweries':esc(TRAD.kind)+' houses')+'</h3><p class="rel-sub">Nearby, for the next '+(TRAD.kind==='Kölsch'?'Stange':'Alt')+'</p><div class="rel-row">'+o.map(function(x){return relCard(x,v)}).join('')+'</div></div>':''}
+    return o.length?'<div class="rel"><h3>'+(TRAD.numbered?tr('More local breweries'):tr('More '+TRAD.kind+' houses'))+'</h3><p class="rel-sub">'+tr('Nearby, for the next {s}',{s:TRAD.kind==='Kölsch'?'Stange':'Alt'})+'</p><div class="rel-row">'+o.map(function(x){return relCard(x,v)}).join('')+'</div></div>':''}
   var r=relatedOf(v);if(!r.same.length&&!r.near.length)return '';
-  var h='<div class="rel"><h3>Related</h3>';
-  if(r.same.length)h+='<p class="rel-sub">More from '+esc(r.brand)+'</p><div class="rel-row">'+r.same.map(function(o){return relCard(o,v)}).join('')+'</div>';
-  if(r.near.length)h+='<p class="rel-sub">Nearby, for your next round</p><div class="rel-row">'+r.near.map(function(o){return relCard(o,v)}).join('')+'</div>';
+  var h='<div class="rel"><h3>'+tr('Related')+'</h3>';
+  if(r.same.length)h+='<p class="rel-sub">'+tr('More from {s}',{s:esc(r.brand)})+'</p><div class="rel-row">'+r.same.map(function(o){return relCard(o,v)}).join('')+'</div>';
+  if(r.near.length)h+='<p class="rel-sub">'+tr('Nearby, for your next round')+'</p><div class="rel-row">'+r.near.map(function(o){return relCard(o,v)}).join('')+'</div>';
   return h+'</div>';
 }
 function openSheet(n,fly){
@@ -3047,7 +3092,7 @@ function toggleSaved(n){
   if(was)state.saved.splice(state.saved.indexOf(n),1);else{state.saved.push(n);if(state.picks[n]){delete state.picks[n];savePicks()}}
   writeSaved();renderList(false);
   var k=state.saved.length;
-  toast(was?'Taken off Saved.':'<b>Saved for later.</b> '+k+(k===1?' place':' places')+' saved.',false);
+  toast(was?tr('Taken off Saved.'):pl(k,'<b>Saved for later.</b> {n} place saved.','<b>Saved for later.</b> {n} places saved.'),false);
   if(!was)appNudge();
   refreshSheet(n);
 }
@@ -3057,7 +3102,7 @@ function togglePick(n){
   if(add){state.picks[n]=1;if(isSaved(n)){state.saved.splice(state.saved.indexOf(Number(n)),1);writeSaved()}}else delete state.picks[n];
   savePicks();renderList(false);
   var k=Object.keys(state.picks).length;
-  toast(add?'<b>✓ Added.</b> '+k+(k===1?' stop':' stops')+' in your next crawl':'Taken off your next crawl.',add&&!state.crawl);
+  toast(add?pl(k,'<b>✓ Added.</b> {n} stop in your next crawl','<b>✓ Added.</b> {n} stops in your next crawl'):tr('Taken off your next crawl.'),add&&!state.crawl);
   if(add)appNudge();
   var sh=document.getElementById('sheet');
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
@@ -3067,7 +3112,7 @@ function togglePick(n){
 var toastT=null;
 function toast(html,link){
   var t=document.getElementById('toast');
-  t.innerHTML='<span>'+html+'</span>'+(link?'<button type="button" id="toastgo">See route</button>':'');
+  t.innerHTML='<span>'+html+'</span>'+(link?'<button type="button" id="toastgo">'+tr('See route')+'</button>':'');
   t.hidden=false;t.classList.remove('out');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('out');toastT=setTimeout(function(){t.hidden=true},300)},4000);
 }
 document.getElementById('toast').addEventListener('click',function(e){
@@ -3088,7 +3133,7 @@ function formState(){
 function previewCount(){
   var keep={types:state.types,open:state.open,food:state.food,top:state.top,award:state.award},f=formState();
   Object.assign(state,f);var n=filtered().length;Object.assign(state,keep);
-  document.getElementById('fshow').textContent='Show '+n+(n===1?' place':' places');
+  document.getElementById('fshow').textContent=pl(n,'Show {n} place','Show {n} places');
 }
 document.getElementById('filters').addEventListener('click',function(){
   form.querySelectorAll('input[name=type]').forEach(function(i){i.checked=state.types.length<ALLCATS.length&&state.types.indexOf(i.value)>-1});
@@ -3151,7 +3196,7 @@ function mobMapIn(v){
   if(!layer.hasLayer(markers[v.n]))layer.addLayer(markers[v.n]);
   flyToPlace(v,Math.max(Math.min(map.getZoom(),17),16));
   var c=CATS[v.cat],o=openState(v);
-  document.getElementById('shpeek').innerHTML='<span class="grab"></span><b>'+esc(v.name)+'</b><span>'+esc(v.lab||c.label)+(v.r?' · ★ '+esc(v.r.split(' ')[0]):'')+' · '+esc(o.label)+'</span>';
+  document.getElementById('shpeek').innerHTML='<span class="grab"></span><b>'+esc(v.name)+'</b><span>'+esc(v.lab?tr(v.lab):c.label)+(v.r?' · ★ '+dec(esc(v.r.split(' ')[0])):'')+' · '+esc(o.label)+'</span>';
 }
 function mobMapSize(now){
   var go=function(){mobMap.raf=0;var sh=document.getElementById('sheet'),full=sh.classList.contains('full');
@@ -3187,7 +3232,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   if(e.target.closest('[data-close]')){closeSheet();return}
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
-  var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CITY.name,appUrl('&place='+pv.n),'share-place');return}
+  var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CN,appUrl('&place='+pv.n),'share-place');return}
   var lt=e.target.closest('[data-later]');if(lt){toggleSaved(lt.dataset.later);return}
   var go=e.target.closest('[data-go]');if(go){takeMeThere(go.dataset.go);return}
   var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
@@ -3218,13 +3263,13 @@ function shareOut(btn,title,text,url,ev){
   count(ev);
   qShare={title:title,text:text,url:url,ev:ev};
   document.getElementById('qdlg-t').textContent=title.replace(/ · wegbier$/,'');
-  document.getElementById('qdlg-sub').textContent=ev==='share-app'?'Craft beer maps and crawls, city by city.':'Opens straight on wegbier.';
+  document.getElementById('qdlg-sub').textContent=tr(ev==='share-app'?'Craft beer maps and crawls, city by city.':'Opens straight on wegbier.');
   var box=document.getElementById('qdlg-qr'),svg=qrSvg(url);
-  box.classList.toggle('off',!svg);box.innerHTML=svg||'The QR code needs a connection the first time. Send or copy the link instead.';
-  box.setAttribute('aria-label','QR code that opens '+url);
+  box.classList.toggle('off',!svg);box.innerHTML=svg||tr('The QR code needs a connection the first time. Send or copy the link instead.');
+  box.setAttribute('aria-label',tr('QR code that opens {s}',{s:url}));
   document.getElementById('qdlg-url').textContent=url.replace(/^https?:\/\//,'');
   var send=document.getElementById('qdlg-send');send.hidden=!navigator.share;
-  var cp=document.getElementById('qdlg-copy');cp.textContent='Copy link';cp.classList.toggle('alt',!!navigator.share);
+  var cp=document.getElementById('qdlg-copy');cp.textContent=tr('Copy link');cp.classList.toggle('alt',!!navigator.share);
   try{qdlg.showModal()}catch(e){qdlg.setAttribute('open','')}
 }
 document.getElementById('qdlg-send').addEventListener('click',function(){
@@ -3233,26 +3278,26 @@ document.getElementById('qdlg-send').addEventListener('click',function(){
 });
 document.getElementById('qdlg-copy').addEventListener('click',function(){
   if(!qShare)return;var b=this,url=qShare.url;count(qShare.ev+'-copy');
-  function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},2500)}
-  function fallback(){window.prompt('Copy this link',url)}
+  function done(){b.textContent=tr('Link copied');setTimeout(function(){b.textContent=tr('Copy link')},2500)}
+  function fallback(){window.prompt(tr('Copy this link'),url)}
   try{navigator.clipboard.writeText(qShare.text+'\n'+url).then(done,fallback)}catch(err){fallback()}
 });
-document.getElementById('shareapp').addEventListener('click',function(){shareOut(this,'wegbier.','wegbier · craft beer maps and crawls, city by city.',appUrl(),'share-app')});
+document.getElementById('shareapp').addEventListener('click',function(){shareOut(this,'wegbier.',tr('wegbier · craft beer maps and crawls, city by city.'),appUrl(),'share-app')});
 
 document.getElementById('crawlfoot').addEventListener('click',function(e){
   if(e.target.id==='wstart'){count('crawl-start');startWalk();return}
   if(e.target.id!=='share')return;
   var rows=lastPlan?lastPlan.rows:[];
-  var txt='My crawl · wegbier.\n'+rows.map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CITY.name}).join('\n');
-  shareOut(e.target,'My crawl · wegbier',txt,appUrl('&crawl='+rows.map(function(r){return r.v.n}).join('.')),'share-crawl');
+  var txt=tr('My crawl')+' · wegbier.\n'+rows.map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CN}).join('\n');
+  shareOut(e.target,tr('My crawl')+' · wegbier',txt,appUrl('&crawl='+rows.map(function(r){return r.v.n}).join('.')),'share-crawl');
 });
 (function(){
-  var b=document.getElementById('city');b.firstChild.nodeValue=CITY.name+' ';b.setAttribute('aria-label','City: '+CITY.name+'. Change city');b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
+  var b=document.getElementById('city');b.firstChild.nodeValue=CN+' ';b.setAttribute('aria-label',tr('City: {c}. Change city',{c:CN}));b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
   var m=document.createElement('div');m.className='citymenu';m.id='citymenu';m.hidden=true;
   /* Europe open, Brazil folded behind a "+" (opens by itself when you're in a Brazilian city). */
-  function links(ks){return ks.map(function(k){return'<a href="?city='+k+'"'+(k===CITY.id?' aria-current="true"':'')+'>'+esc(CITIES[k].name)+'</a>'}).join('')}
+  function links(ks){return ks.map(function(k){return'<a href="?city='+k+'"'+(k===CITY.id?' aria-current="true"':'')+'>'+esc(tr(CITIES[k].name))+'</a>'}).join('')}
   var eu=Object.keys(CITIES).filter(function(k){return CITIES[k].cc!=='br'}),br=Object.keys(CITIES).filter(function(k){return CITIES[k].cc==='br'}),brOpen=CITY.cc==='br';
-  m.innerHTML='<p class="cm-h">Europe</p>'+links(eu)+(br.length?'<button type="button" class="cm-more" id="cm-br" aria-expanded="'+brOpen+'" aria-controls="cm-brl"><span class="cm-pm" aria-hidden="true">'+(brOpen?'\u2212':'+')+'</span>Brazil</button><div id="cm-brl"'+(brOpen?'':' hidden')+'>'+links(br)+'</div>':'');
+  m.innerHTML='<p class="cm-h">'+tr('Europe')+'</p>'+links(eu)+(br.length?'<button type="button" class="cm-more" id="cm-br" aria-expanded="'+brOpen+'" aria-controls="cm-brl"><span class="cm-pm" aria-hidden="true">'+(brOpen?'\u2212':'+')+'</span>'+tr('Brazil')+'</button><div id="cm-brl"'+(brOpen?'':' hidden')+'>'+links(br)+'</div>':'');
   var mb=m.querySelector('#cm-br');
   if(mb)mb.addEventListener('click',function(e){e.stopPropagation();var on=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',String(on));mb.firstChild.textContent=on?'\u2212':'+';document.getElementById('cm-brl').hidden=!on;if(on){var a=document.querySelector('#cm-brl a');if(a)a.focus()}});
   b.parentNode.insertBefore(m,b.nextSibling);
@@ -3260,13 +3305,30 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
   b.addEventListener('click',function(e){e.stopPropagation();show(m.hidden)});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
-  document.title='wegbier · craft beer in '+CITY.name;
+  document.title=tr('wegbier · craft beer in {c}',{c:CN});
   if(CITY.id!=='bcn'){
-    document.getElementById('map').setAttribute('aria-label','Map of craft beer places in '+CITY.name);
+    document.getElementById('map').setAttribute('aria-label',tr('Map of craft beer places in {c}',{c:CN}));
     /* footer text is the same for every city */
   }
 })();
-function renderLegend(){document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>Open</span> <span><i style="background:#A59D94"></i>Closed</span>'+(TRAD&&state.trad&&!state.crawl?' <span><i '+(TRAD.numbered?'style="background:#D98A2B;border:1.5px solid #F6F1E8;border-radius:3px;box-shadow:0 0 0 1px #A59D94;margin:0 6px 0 2px"':'class="tr"')+'></i>'+(TRAD.one||TRAD.kind+' house')+'</span>':'')+(state.crawl&&SIGHTS.length?' <span><i class="tr"></i>Sight</span>':'')}
+/* language menu: the choice stays on this device and the page reloads in it, on the same place or city */
+(function(){
+  var b=document.getElementById('lang'),m=document.createElement('div');
+  b.textContent=LANG.toUpperCase();b.setAttribute('aria-label',tr('Language')+': '+{en:'English',pt:'Português',de:'Deutsch'}[LANG]);
+  m.className='citymenu langmenu';m.id='langmenu';m.hidden=true;
+  m.innerHTML=[['pt','Português'],['de','Deutsch'],['en','English']].map(function(l){return'<a href="?lang='+l[0]+'" lang="'+l[0]+'" data-lang="'+l[0]+'"'+(l[0]===LANG?' aria-current="true"':'')+'>'+l[1]+'</a>'}).join('');
+  b.parentNode.insertBefore(m,b.nextSibling);
+  function show(on){m.hidden=!on;b.setAttribute('aria-expanded',String(on))}
+  b.addEventListener('click',function(){show(m.hidden)});
+  m.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();var l=a.dataset.lang,kept=false;
+    if(l===LANG){show(false);return}
+    try{localStorage.setItem('wegbier_lang',l);kept=localStorage.getItem('wegbier_lang')===l}catch(x){}
+    count('lang-'+l);
+    if(kept)location.reload();else location.search='?city='+CITY.id+'&lang='+l});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)show(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
+})();
+function renderLegend(){document.getElementById('legend').innerHTML='<span><i style="background:#D98A2B"></i>'+tr('Open')+'</span> <span><i style="background:#A59D94"></i>'+tr('Closed')+'</span>'+(TRAD&&state.trad&&!state.crawl?' <span><i '+(TRAD.numbered?'style="background:#D98A2B;border:1.5px solid #F6F1E8;border-radius:3px;box-shadow:0 0 0 1px #A59D94;margin:0 6px 0 2px"':'class="tr"')+'></i>'+tr(TRAD.one||TRAD.kind+' house')+'</span>':'')+(state.crawl&&SIGHTS.length?' <span><i class="tr"></i>'+tr('Sight')+'</span>':'')}
 renderLegend();
 
 /* ---------- near me ---------- */
@@ -3279,7 +3341,7 @@ function setUser(p,center){
     if(center==='auto'){var seen=false;try{seen=sessionStorage.getItem('wegbier_citylist')}catch(e){}if(!seen){try{sessionStorage.setItem('wegbier_citylist','1')}catch(e){}showCityList()}}}
   var acc=p.coords.accuracy||50;
   if(!userMarker){
-    userMarker=L.marker(userPos,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:2000,keyboard:false}).addTo(map).bindTooltip('You are here');
+    userMarker=L.marker(userPos,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:2000,keyboard:false}).addTo(map).bindTooltip(tr('You are here'));
     try{accCircle=L.circle(userPos,{radius:acc,color:'#1a73e8',weight:1,fillColor:'#1a73e8',fillOpacity:.1,interactive:false}).addTo(map)}catch(e){accCircle=null}
   }else{userMarker.setLatLng(userPos);if(accCircle){accCircle.setLatLng(userPos);accCircle.setRadius(acc)}}
   var o=document.querySelector('#sort option[value="near"]');o.disabled=false;
@@ -3297,19 +3359,19 @@ function cityAt(pos){var hit=null;Object.keys(CITIES).forEach(function(k){var bb
 function showCityList(){
   var d=document.getElementById('cdlg');if(!d)return;
   var ks=Object.keys(CITIES).sort(function(a,b){return km(userPos,CITIES[a].center)-km(userPos,CITIES[b].center)});
-  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var c=CITIES[k],dd=km(userPos,c.center);return'<a href="?city='+k+'"><b>'+esc(c.name)+'</b><i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span></a>'}).join('');
-  document.getElementById('cdlg-stay').textContent='Stay in '+CITY.name;
+  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var c=CITIES[k],dd=km(userPos,c.center);return'<a href="?city='+k+'"><b>'+esc(tr(c.name))+'</b><i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span></a>'}).join('');
+  document.getElementById('cdlg-stay').textContent=tr('Stay in {c}',{c:CN});
   try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
 function nearestCity(){var best=CITY,bd=Infinity;Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});return best}
 function zoomToMe(){
   if(!userInCity){var here=cityAt(userPos);
-    if(here&&here.id!==CITY.id){setStatus('Taking you to '+here.name+'.');try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.href='?city='+here.id+'&near=1';return}
+    if(here&&here.id!==CITY.id){setStatus(tr('Taking you to {c}.',{c:tr(here.name)}));try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.href='?city='+here.id+'&near=1';return}
     if(!here){showCityList();map.setView(CITY.center,CITY.zoom);return}}
   {
     var near=filtered()[0],d=near?dist(near):null;
-    if(near&&userInCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus('Nearest: '+near.name+', '+fmtKm(d)+'\u00a0away.')}
-    else{map.setView(CITY.center,CITY.zoom);setStatus('You seem to be outside '+CITY.name+', so the map shows the city.')}
+    if(near&&userInCity&&d<15){map.fitBounds(L.latLngBounds([userPos,[near.lat,near.lng]]),{padding:[60,60],maxZoom:16});setStatus(tr('Nearest: {s}, {d} away.',{s:near.name,d:fmtKm(d)}))}
+    else{map.setView(CITY.center,CITY.zoom);setStatus(tr('You seem to be outside {c}, so the map shows the city.',{c:CN}))}
   }
 }
 /* keep following: every fix moves the dot; while walking, a fix every few metres redraws the walk.
@@ -3323,15 +3385,15 @@ function startWatch(){
 setInterval(function(){if(walkOn()&&userPos&&Date.now()-lastFix>20000){lastFix=Date.now();startWatch()}},10000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&userPos)startWatch()});
 function locate(quiet){
-  if(!navigator.geolocation){if(!quiet)setStatus('Location is not available in this browser.');return}
+  if(!navigator.geolocation){if(!quiet)setStatus(tr('Location is not available in this browser.'));return}
   if(userPos&&userMarker){if(watchId==null)startWatch();if(!quiet)zoomToMe();return}
-  if(!quiet)setStatus('Locating you…');
+  if(!quiet)setStatus(tr('Locating you…'));
   try{
     navigator.geolocation.getCurrentPosition(function(p){
       setUser(p,quiet?'auto':'click');
       startWatch();
-    },function(err){if(err&&err.code!==1)startWatch();setStatus(quiet?'':'Could not get your location ('+((err&&err.message)||'blocked')+'). Check that location is allowed for this site in your browser settings.')},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
-  }catch(e){if(!quiet)setStatus('Could not get your location.')}
+    },function(err){if(err&&err.code!==1)startWatch();setStatus(quiet?'':tr('Could not get your location ({e}). Check that location is allowed for this site in your browser settings.',{e:(LANG==='en'&&err&&err.message)||tr('blocked')}))},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+  }catch(e){if(!quiet)setStatus(tr('Could not get your location.'))}
 }
 document.getElementById('loc').addEventListener('click',function(){locate(false)});
 
@@ -3392,7 +3454,7 @@ if(LINK_CRAWL){
   else{
     /* they already have a crawl of their own here: ask before replacing it */
     var t=document.getElementById('toast');
-    t.innerHTML='<span><b>A friend shared a crawl</b> with '+LINK_CRAWL.length+(LINK_CRAWL.length===1?' stop.':' stops.')+' Yours will be replaced.</span><button type="button" id="toastshared">Open it</button><button type="button" id="toastkeep" aria-label="Keep my crawl">✕</button>';
+    t.innerHTML='<span>'+pl(LINK_CRAWL.length,'<b>A friend shared a crawl</b> with {n} stop. Yours will be replaced.','<b>A friend shared a crawl</b> with {n} stops. Yours will be replaced.')+'</span><button type="button" id="toastshared">'+tr('Open it')+'</button><button type="button" id="toastkeep" aria-label="'+tr('Keep my crawl')+'">✕</button>';
     t.hidden=false;t.classList.remove('out');
     t.addEventListener('click',function(e){
       if(e.target.id==='toastshared'){t.hidden=true;useSharedCrawl(LINK_CRAWL)}
@@ -3407,7 +3469,7 @@ var pendingWalk=null;
 if(walk&&(walk.direct?BYN[walk.direct]:Object.keys(state.picks).length>0)){pendingWalk=walk;walk=null;showResume()}else if(walk){walk=null;saveWalk()}
 function showResume(){
   var el=document.getElementById('resume'),n=Object.keys(state.picks).length,i=Math.min(pendingWalk.i+1,n);
-  el.innerHTML='<span>'+(pendingWalk.direct?'<b>Your walk to '+esc(BYN[pendingWalk.direct].name)+' is under way.</b>':'<b>Your crawl is under way.</b> Stop '+i+' of '+n+'.')+'</span><button type="button" data-r="go">Continue</button><button type="button" data-r="end">End it</button>';
+  el.innerHTML='<span>'+(pendingWalk.direct?tr('<b>Your walk to {s} is under way.</b>',{s:esc(BYN[pendingWalk.direct].name)}):tr('<b>Your crawl is under way.</b> Stop {i} of {n}.',{i:i,n:n}))+'</span><button type="button" data-r="go">'+tr('Continue')+'</button><button type="button" data-r="end">'+tr('End it')+'</button>';
   el.hidden=false;
 }
 document.getElementById('resume').addEventListener('click',function(e){
@@ -3444,7 +3506,7 @@ window.addEventListener('resize',function(){map.invalidateSize()});
 setInterval(function(){renderList(false)},60000);
 
 /* "Suggest a place" under the footer, when the form is set up */
-if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.innerHTML='Know a craft beer place we are missing in '+esc(CITY.name)+'? <a href="'+esc(feedbackLink('suggestion'))+'" target="_blank" rel="noopener" data-count="suggest">Suggest it</a>';document.querySelector('footer').appendChild(fp)}
+if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.innerHTML=tr('Know a craft beer place we are missing in {c}?',{c:esc(CN)})+' <a href="'+esc(feedbackLink('suggestion'))+'" target="_blank" rel="noopener" data-count="suggest">'+tr('Suggest it')+'</a>';document.querySelector('footer').appendChild(fp)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-count]');if(a)count(a.dataset.count)});
 
 /* visitor stats: GoatCounter, no cookies. One visit per city; events for crawls started, shares and feedback. */
@@ -3469,45 +3531,42 @@ function appUi(){appRow.hidden=isInstalled()}
 appUi();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEv=e});
 window.addEventListener('appinstalled',function(){installEv=null;appUi();try{if(adlg.open)adlg.close()}catch(e){}count('app-installed')});
-var SHARE_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+var SHARE_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="'+tr('Share')+'"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
 var PLUS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
 var DOTS_ICO='<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-label="menu"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
-var PERKS='<ul class="ad-perks"><li>WORKS OFFLINE</li><li>YOUR CRAWL ON HAND</li><li>ONE TAP AWAY</li></ul>';
+var PERKS='<ul class="ad-perks"><li>'+tr('WORKS OFFLINE')+'</li><li>'+tr('YOUR CRAWL ON HAND')+'</li><li>'+tr('ONE TAP AWAY')+'</li></ul>';
 /* drawings of Safari on iPhone (iOS 26: Share hides behind the ⋯ button and View More), light like the real thing, the spot to tap in rose */
 var R='#E3A7A1',G='#F2F0EC',T='#2B2927',M='#8E8A86',F="font-family='-apple-system,Helvetica,Arial,sans-serif'";
 function ring(x,y,w,h,r){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="none" stroke="'+R+'" stroke-width="3"/>'}
 function row(y,label,on,ico){return'<rect x="6" y="'+y+'" width="288" height="30" rx="'+(on?8:0)+'" fill="'+(on?'#fff':G)+'"/><text x="44" y="'+(y+20)+'" '+F+' font-size="13" fill="'+(on?T:M)+'"'+(on?' font-weight="600"':'')+'>'+label+'</text>'+(ico||'')+(on?ring(6,y,288,30,8):'')}
 var IOS_PIC={
   dots:'<svg viewBox="0 0 300 64" aria-hidden="true"><rect x="0" y="6" width="300" height="52" rx="26" fill="'+G+'"/><text x="26" y="39" '+F+' font-size="22" fill="'+M+'">‹</text><rect x="60" y="18" width="170" height="28" rx="14" fill="#fff"/><text x="145" y="37" '+F+' font-size="12" fill="'+M+'" text-anchor="middle">wegbier.eu</text><circle cx="265" cy="32" r="17" fill="#fff"/><circle cx="257" cy="32" r="2.2" fill="'+T+'"/><circle cx="265" cy="32" r="2.2" fill="'+T+'"/><circle cx="273" cy="32" r="2.2" fill="'+T+'"/><circle cx="265" cy="32" r="22" fill="none" stroke="'+R+'" stroke-width="3"/></svg>',
-  share:'<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="0" width="300" height="100" rx="14" fill="'+G+'"/>'+row(6,'Share',true,'<path d="M24 26v-12M19 18l5-5 5 5M18 22h-2v10h16V22h-2" fill="none" stroke="'+T+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')+row(38,'Add to Bookmarks',false)+row(66,'New Tab',false)+'</svg>',
+  share:'<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="0" width="300" height="100" rx="14" fill="'+G+'"/>'+row(6,tr('Share'),true,'<path d="M24 26v-12M19 18l5-5 5 5M18 22h-2v10h16V22h-2" fill="none" stroke="'+T+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')+row(38,tr('Add to Bookmarks'),false)+row(66,tr('New Tab'),false)+'</svg>',
   more:'<svg viewBox="0 0 300 74" aria-hidden="true"><rect x="0" y="0" width="300" height="74" rx="14" fill="'+G+'"/>'
-    +[['Copy',38],['AirDrop',112],['Reading List',186]].map(function(c){return'<circle cx="'+c[1]+'" cy="28" r="18" fill="#fff"/><text x="'+c[1]+'" y="64" '+F+' font-size="10" fill="'+M+'" text-anchor="middle">'+c[0]+'</text>'}).join('')
-    +'<circle cx="260" cy="28" r="18" fill="#fff"/><path d="M252 25l8 8 8-8" fill="none" stroke="'+T+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="260" y="64" '+F+' font-size="10" font-weight="600" fill="'+T+'" text-anchor="middle">View More</text><circle cx="260" cy="28" r="23" fill="none" stroke="'+R+'" stroke-width="3"/></svg>',
-  home:'<svg viewBox="0 0 300 72" aria-hidden="true"><rect x="0" y="0" width="300" height="72" rx="14" fill="'+G+'"/>'+row(6,'Add to Bookmarks',false)+row(36,'Add to Home Screen',true,'<rect x="17" y="43" width="14" height="14" rx="3" fill="none" stroke="'+T+'" stroke-width="1.8"/><path d="M24 46v8M20 50h8" stroke="'+T+'" stroke-width="1.8" stroke-linecap="round"/>')+'</svg>',
+    +[[tr('Copy'),38],['AirDrop',112],[tr('Reading List'),186]].map(function(c){return'<circle cx="'+c[1]+'" cy="28" r="18" fill="#fff"/><text x="'+c[1]+'" y="64" '+F+' font-size="10" fill="'+M+'" text-anchor="middle">'+c[0]+'</text>'}).join('')
+    +'<circle cx="260" cy="28" r="18" fill="#fff"/><path d="M252 25l8 8 8-8" fill="none" stroke="'+T+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="260" y="64" '+F+' font-size="10" font-weight="600" fill="'+T+'" text-anchor="middle">'+tr('View More')+'</text><circle cx="260" cy="28" r="23" fill="none" stroke="'+R+'" stroke-width="3"/></svg>',
+  home:'<svg viewBox="0 0 300 72" aria-hidden="true"><rect x="0" y="0" width="300" height="72" rx="14" fill="'+G+'"/>'+row(6,tr('Add to Bookmarks'),false)+row(36,tr('Add to Home Screen'),true,'<rect x="17" y="43" width="14" height="14" rx="3" fill="none" stroke="'+T+'" stroke-width="1.8"/><path d="M24 46v8M20 50h8" stroke="'+T+'" stroke-width="1.8" stroke-linecap="round"/>')+'</svg>',
   crshare:'<svg viewBox="0 0 300 64" aria-hidden="true"><rect x="0" y="6" width="300" height="52" rx="26" fill="'+G+'"/><rect x="14" y="16" width="220" height="32" rx="16" fill="#fff"/><text x="124" y="37" '+F+' font-size="12" fill="'+M+'" text-anchor="middle">wegbier.eu</text><circle cx="265" cy="32" r="17" fill="#fff"/><path d="M265 37v-13M260 28l5-5 5 5M258 32h-1v10h16V32h-1" fill="none" stroke="'+T+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="265" cy="32" r="22" fill="none" stroke="'+R+'" stroke-width="3"/></svg>',
-  add:'<svg viewBox="0 0 300 56" aria-hidden="true"><rect x="0" y="0" width="300" height="56" rx="14" fill="'+G+'"/><text x="20" y="33" '+F+' font-size="13" fill="'+M+'">Cancel</text><text x="150" y="33" '+F+' font-size="13" font-weight="600" fill="'+T+'" text-anchor="middle">Add to Home Screen</text><rect x="240" y="14" width="46" height="28" rx="14" fill="#fff"/><text x="263" y="33" '+F+' font-size="13" font-weight="600" fill="#0A7AFF" text-anchor="middle">Add</text>'+ring(236,10,54,36,18)+'</svg>'
+  add:'<svg viewBox="0 0 300 56" aria-hidden="true"><rect x="0" y="0" width="300" height="56" rx="14" fill="'+G+'"/><text x="20" y="33" '+F+' font-size="13" fill="'+M+'">'+tr('Cancel')+'</text><text x="150" y="33" '+F+' font-size="13" font-weight="600" fill="'+T+'" text-anchor="middle">'+tr('Add to Home Screen')+'</text><rect x="240" y="14" width="46" height="28" rx="14" fill="#fff"/><text x="263" y="33" '+F+' font-size="13" font-weight="600" fill="#0A7AFF" text-anchor="middle">'+tr('Add')+'</text>'+ring(236,10,54,36,18)+'</svg>'
 };
 function pic(k){return'<div class="shot">'+IOS_PIC[k]+'</div>'}
 function appHtml(){
-  if(INAPP)return'<h2 id="adlg-t">Open wegbier in your browser first.</h2><p>Apps like WhatsApp and Instagram open links in their own little browser, and that one can\'t add apps to your home screen.</p>'
-    +'<ol><li><span>Tap '+DOTS_ICO+' or '+SHARE_ICO+' at the '+(IOS?'bottom or top':'top')+' of this screen.</span></li><li><span>Choose <b>Open in '+(IOS?'Safari':'browser')+'</b>.</span></li><li><span>Tap <b>Get the app</b> again there.</span></li></ol>'
-    +'<button type="button" class="ad-go" id="adcopy">Copy the link</button>';
-  if(installEv)return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'+PERKS
-    +'<button type="button" class="ad-go" id="adinstall">Install</button>';
-  if(IOS&&/CriOS|FxiOS|EdgiOS/.test(UA))return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen in four taps. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'
-    +'<ol><li class="pic"><span>Tap '+SHARE_ICO+' <b>Share</b> at the top, next to the address.</span>'+pic('crshare')+'</li>'
-    +'<li class="pic"><span>Tap <b>View More</b>.</span>'+pic('more')+'</li>'
-    +'<li class="pic"><span>Tap <b>Add to Home Screen</b>.</span>'+pic('home')+'</li>'
-    +'<li class="pic"><span>Tap <b>Add</b>. Done.</span>'+pic('add')+'</li></ol>';
-  if(IOS)return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen in four taps. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'
-    +'<ol><li class="pic"><span>Tap <b>⋯</b> at the bottom right of Safari.</span>'+pic('dots')+'</li>'
-    +'<li class="pic"><span>Tap <b>Share</b>.</span>'+pic('share')+'</li>'
-    +'<li class="pic"><span>Tap <b>View More</b>.</span>'+pic('more')+'</li>'
-    +'<li class="pic"><span>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</span>'+pic('home')+'</li></ol>'
-    +'<p class="older">Don\'t see ⋯? On older iPhones, tap '+SHARE_ICO+' in the bar at the bottom and scroll down to <b>Add to Home Screen</b>.</p>';
-  return'<h2 id="adlg-t">Take wegbier with you.</h2><p>Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.</p>'
-    +'<ol><li><span>Open your browser menu '+DOTS_ICO+'.</span></li><li><span>Choose <b>Install app</b> or <b>Add to Home Screen</b>.</span></li></ol>'
-    +'<p>On a computer: Chrome and Edge show an install icon in the address bar. In Safari on a Mac, use <b>File › Add to Dock</b>.</p>';
+  var ic={dots:DOTS_ICO,share:SHARE_ICO};
+  function li(s,p){return'<li'+(p?' class="pic"':'')+'><span>'+tr(s,ic)+'</span>'+(p?pic(p):'')+'</li>'}
+  function top(s){return'<h2 id="adlg-t">'+tr('Take wegbier with you.')+'</h2><p>'+tr(s)+'</p>'}
+  var ANY='Add it to your home screen. It opens like an app and works offline, so the map and your crawl are there even without roaming.',FOUR='Add it to your home screen in four taps. It opens like an app and works offline, so the map and your crawl are there even without roaming.';
+  if(INAPP)return'<h2 id="adlg-t">'+tr('Open wegbier in your browser first.')+'</h2><p>'+tr('Apps like WhatsApp and Instagram open links in their own little browser, and that one can’t add apps to your home screen.')+'</p>'
+    +'<ol>'+li(IOS?'Tap {dots} or {share} at the bottom or top of this screen.':'Tap {dots} or {share} at the top of this screen.')+li(IOS?'Choose <b>Open in Safari</b>.':'Choose <b>Open in browser</b>.')+li('Tap <b>Get the app</b> again there.')+'</ol>'
+    +'<button type="button" class="ad-go" id="adcopy">'+tr('Copy the link')+'</button>';
+  if(installEv)return top(ANY)+PERKS+'<button type="button" class="ad-go" id="adinstall">'+tr('Install')+'</button>';
+  if(IOS&&/CriOS|FxiOS|EdgiOS/.test(UA))return top(FOUR)
+    +'<ol>'+li('Tap {share} <b>Share</b> at the top, next to the address.','crshare')+li('Tap <b>View More</b>.','more')+li('Tap <b>Add to Home Screen</b>.','home')+li('Tap <b>Add</b>. Done.','add')+'</ol>';
+  if(IOS)return top(FOUR)
+    +'<ol>'+li('Tap <b>⋯</b> at the bottom right of Safari.','dots')+li('Tap <b>Share</b>.','share')+li('Tap <b>View More</b>.','more')+li('Tap <b>Add to Home Screen</b>, then <b>Add</b>.','home')+'</ol>'
+    +'<p class="older">'+tr('Don’t see ⋯? On older iPhones, tap {share} in the bar at the bottom and scroll down to <b>Add to Home Screen</b>.',ic)+'</p>';
+  return top(ANY)
+    +'<ol>'+li('Open your browser menu {dots}.')+li('Choose <b>Install app</b> or <b>Add to Home Screen</b>.')+'</ol>'
+    +'<p>'+tr('On a computer: Chrome and Edge show an install icon in the address bar. In Safari on a Mac, use <b>File › Add to Dock</b>.')+'</p>';
 }
 function openApp(from){
   document.getElementById('adlg-body').innerHTML=appHtml();
@@ -3520,7 +3579,7 @@ adlg.addEventListener('click',function(e){
   if(e.target===adlg){adlg.close();return}
   if(e.target.id==='adinstall'&&installEv){var ev=installEv;installEv=null;adlg.close();ev.prompt();(ev.userChoice||Promise.resolve({})).then(function(r){count('app-prompt-'+(r&&r.outcome||'unknown'))})}
   else if(e.target.id==='adcopy'){var b=e.target,u=location.origin+location.pathname+'?city='+CITY.id;
-    var done=function(){b.textContent='Link copied. Paste it in your browser.'};
+    var done=function(){b.textContent=tr('Link copied. Paste it in your browser.')};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){b.textContent=u});else b.textContent=u}
 });
 /* the one-time nudge, after the first place goes into a crawl or Saved, on phones only */
@@ -3532,7 +3591,7 @@ function appNudge(){
     if(walkOn())return; /* never over the walk: it waits for the next save */
     try{localStorage.setItem(NUDGE_KEY,'1')}catch(e){}
     var t=document.getElementById('toast');if(!t.hidden&&!t.classList.contains('out')){clearTimeout(toastT)}
-    t.innerHTML='<span><b>Take wegbier with you.</b> On your home screen, works offline.</span><button type="button" id="toastapp">Get the app</button><button type="button" id="toastappx" aria-label="Not now">✕</button>';
+    t.innerHTML='<span>'+tr('<b>Take wegbier with you.</b> On your home screen, works offline.')+'</span><button type="button" id="toastapp">'+tr('Get the app')+'</button><button type="button" id="toastappx" aria-label="'+tr('Not now')+'">✕</button>';
     t.hidden=false;t.classList.remove('out');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('out');toastT=setTimeout(function(){t.hidden=true},300)},12000);
     count('app-nudge');
   },4600);
