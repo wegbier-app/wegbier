@@ -1,0 +1,13 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": null,
+   "name": "Lagoa do Taquaral",
+   "lat": -22.875274,
+   "lng": -47.052192,
+   "links": 3,
+   "line": "A big park around a lake, ringed by the city's beer bars."
+  }
+ ]
+}

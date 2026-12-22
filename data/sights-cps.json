@@ -1,0 +1,82 @@
+[
+ {
+  "q": "Q16497095",
+  "name": "Basilica of Our Lady of Carmel, Campinas",
+  "lat": -22.90169,
+  "lng": -47.06035,
+  "links": 7,
+  "desc": "church building in Campinas, Brazil"
+ },
+ {
+  "q": "Q8342816",
+  "name": "Our Lady of the Conception Cathedral, Campinas",
+  "lat": -22.90597,
+  "lng": -47.06037,
+  "links": 6,
+  "desc": "church in Campinas, Brazil"
+ },
+ {
+  "q": "Q3845311",
+  "name": "Campinas Brazil Temple",
+  "lat": -22.89653,
+  "lng": -47.00113,
+  "links": 6,
+  "desc": "temple of the LDS Church"
+ },
+ {
+  "q": "Q3057944",
+  "name": "Preparatory School of the Brazilian Army",
+  "lat": -22.88256,
+  "lng": -47.08105,
+  "links": 5,
+  "desc": "school in Campinas, São Paulo, Brazil"
+ },
+ {
+  "q": "Q10270232",
+  "name": "Edifício Itatiaia",
+  "lat": -22.90381,
+  "lng": -47.05726,
+  "links": 4,
+  "desc": "Modernist building designed by Oscar Niemeyer"
+ },
+ {
+  "q": "Q5150401",
+  "name": "Colégio Culto à Ciência",
+  "lat": -22.90081,
+  "lng": -47.06881,
+  "links": 3,
+  "desc": "school in Campinas, Brazil"
+ },
+ {
+  "q": "Q3329579",
+  "name": "Museu de Arte Contemporânea de Campinas-José Pancetti",
+  "lat": -22.90161,
+  "lng": -47.05727,
+  "links": 3,
+  "desc": "museum in Campinas, São Paulo"
+ },
+ {
+  "q": "Q3532459",
+  "name": "Torre do Castelo",
+  "lat": -22.89,
+  "lng": -47.077,
+  "links": 3,
+  "desc": "water tower located in Campinas, São Paulo state, Brazil"
+ },
+ {
+  "q": "Q10353255",
+  "name": "Carlos Gomes Square",
+  "lat": -22.90341,
+  "lng": -47.05655,
+  "links": 3,
+  "desc": "square in Campinas, São Paulo, Brazil"
+ },
+ {
+  "q": "Q3361726",
+  "name": "Palácio da Mogiana",
+  "lat": -22.9061,
+  "lng": -47.06464,
+  "links": 3,
+  "desc": ""
+ }
+]
