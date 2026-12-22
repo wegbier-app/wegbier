@@ -1,0 +1,117 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses (cemeteries, streets, markets, the stadium).",
+ "extras": [
+  {
+   "q": "Q499855",
+   "name": "La Bombonera",
+   "lat": -34.63565,
+   "lng": -58.36465,
+   "links": 39,
+   "line": "The steep blue-and-yellow stadium of Boca Juniors."
+  },
+  {
+   "q": "Q831322",
+   "name": "Cementerio de la Recoleta",
+   "lat": -34.58806,
+   "lng": -58.39306,
+   "links": 24,
+   "line": "A city of marble tombs, Evita’s among them."
+  },
+  {
+   "q": "Q790459",
+   "name": "Avenida Corrientes",
+   "lat": -34.60398,
+   "lng": -58.3862,
+   "links": 13,
+   "line": "Theatres, bookshops and late-night pizza on the avenue that never sleeps."
+  },
+  {
+   "q": "Q831300",
+   "name": "Cementerio de la Chacarita",
+   "lat": -34.59083,
+   "lng": -58.45972,
+   "links": 13,
+   "line": "The city’s largest cemetery; fans still leave a lit cigarette for Carlos Gardel."
+  },
+  {
+   "q": "Q1029566",
+   "name": "Caminito",
+   "lat": -34.6393,
+   "lng": -58.3628,
+   "links": 11,
+   "line": "The painted tin houses of La Boca, and a tango on every corner."
+  },
+  {
+   "q": "Q5240318",
+   "name": "Floralis Genérica",
+   "lat": -34.58302,
+   "lng": -58.39326,
+   "links": 9,
+   "line": "A giant steel flower made to open and close with the sun."
+  },
+  {
+   "q": "Q831232",
+   "name": "Abasto",
+   "lat": -34.60361,
+   "lng": -58.41083,
+   "links": 9,
+   "line": "The old Art Deco produce market in Gardel’s neighbourhood, now a shopping centre."
+  },
+  {
+   "q": "Q1034280",
+   "name": "Reserva Ecológica Costanera Sur",
+   "lat": -34.60389,
+   "lng": -58.3525,
+   "links": 8,
+   "line": "Wild wetlands and river paths, right behind the skyscrapers."
+  },
+  {
+   "q": "Q1087747",
+   "name": "Galerías Pacífico",
+   "lat": -34.59917,
+   "lng": -58.37472,
+   "links": 8,
+   "line": "A grand old arcade on Calle Florida, with murals on its dome."
+  },
+  {
+   "q": "Q64764217",
+   "name": "Museo Evita",
+   "lat": -34.58068,
+   "lng": -58.41466,
+   "links": 4,
+   "line": "The life of Eva Perón, in a mansion she turned into a shelter for women."
+  },
+  {
+   "q": "Q6010497",
+   "name": "Mercado de San Telmo",
+   "lat": -34.61953,
+   "lng": -58.37283,
+   "links": 3,
+   "line": "An 1897 iron market hall with coffee, food stalls and antiques."
+  },
+  {
+   "q": "Q11104866",
+   "name": "Plaza Serrano",
+   "lat": -34.58873,
+   "lng": -58.43015,
+   "links": 2,
+   "line": "The small round square at the centre of Palermo Soho, officially Plazoleta Cortázar."
+  },
+  {
+   "q": "Q5719936",
+   "name": "Barrancas de Belgrano",
+   "lat": -34.55963,
+   "lng": -58.44918,
+   "links": 2,
+   "line": "A green slope with a bandstand, next to Chinatown."
+  },
+  {
+   "q": "Q61889705",
+   "name": "Ciudad Cultural Konex",
+   "lat": -34.60637,
+   "lng": -58.41053,
+   "links": 2,
+   "line": "An old oil factory turned arts centre, with percussion nights on Mondays."
+  }
+ ]
+}

@@ -65,7 +65,7 @@ function uiTexts(){
   return[...out].filter(t=>t&&!SAME.has(t));
 }
 /* names and words that stay as they are in every language */
-const SAME=new Set(['wegbier','wegbier.','.','WEG·BIER','Weg','Bier','github.com/wegbier-app/wegbier','ORIGIN_','foot','bike','EN','Barcelona','Düsseldorf','Duisburg','Porto Alegre','São Paulo','Campinas']);
+const SAME=new Set(['wegbier','wegbier.','.','WEG·BIER','Weg','Bier','github.com/wegbier-app/wegbier','ORIGIN_','foot','bike','EN','Barcelona','Düsseldorf','Duisburg','Porto Alegre','São Paulo','Campinas','Buenos Aires']);
 const dict=f=>{const d={},p=path.join(ROOT,'i18n',f+'.js');if(fs.existsSync(p))vm.runInNewContext(fs.readFileSync(p,'utf8'),{WB:{add:o=>Object.assign(d,o)}});return d};
 const texts=c=>c==='ui'?uiTexts():cityTexts(c),file=(l,c)=>c==='ui'?l:l+'-'+c;
 module.exports={texts,dict,file,CITY_IDS,LANGS};
