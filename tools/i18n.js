@@ -27,7 +27,7 @@ function cityTexts(id){
     if(/^their /.test(x.HOUSE[v.n]||''))add(x.HOUSE[v.n]);
   });
   const t=x.CD&&x.CD.trad;
-  if(t){add(t.card.title);t.card.text.forEach(add);add(t.intro);t.list.forEach(p=>{add(x.TRAD_SUM[p.name]||p.note);add(p.note);add(p.lab)})}
+  if(t){add(t.card.title);t.card.text.forEach(add);add(t.intro);t.list.forEach(p=>{add(x.TRAD_SUM[p.name]||p.note);add(p.note);add(p.lab);((x.CD.photos||{})[p.name]||[]).forEach(q=>add(q.c))})}
   x.SIGHT_DATA.forEach(s=>{add(s[0]);add(s[4])});
   return[...out];
 }

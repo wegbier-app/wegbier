@@ -156,5 +156,7 @@ WB.add({
 "13th-century Franciscan church where Adolph Kolping is buried.":"Franziskanerkirche aus dem 13. Jahrhundert, Grabstätte von Adolph Kolping.",
 "The shop window and the Biermuseum sign":"Das Schaufenster und das Biermuseum-Schild",
 "Beers from around the world in the window":"Biere aus aller Welt im Schaufenster",
-"The kiosk door next to the window":"Die Kiosktür neben dem Schaufenster"
+"The kiosk door next to the window":"Die Kiosktür neben dem Schaufenster",
+"The entrance on Friesenstraße":"Der Eingang an der Friesenstraße",
+"Kölsch straight from the wooden barrel":"Kölsch direkt aus dem Holzfass"
 });
