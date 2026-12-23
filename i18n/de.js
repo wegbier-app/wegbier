@@ -571,5 +571,6 @@ WB.add({
 "Delete {n} stop?":"{n} Stopp löschen?",
 "Delete all {n} stops?":"Alle {n} Stopps löschen?",
 "Your crawl is empty.":"Deine Tour ist leer.",
-"Selected place":"Ausgewählter Ort"
+"Selected place":"Ausgewählter Ort",
+"Home":"Start"
 });

@@ -737,7 +737,7 @@ footer .tdc{color:var(--ink);font-weight:700}
 .tabs,.ponly,.tb-d,.w-prog,.more-top{display:none}
 .tb-t small{text-transform:uppercase}
 @media(max-width:899px){
-:root{--navh:calc(68px + env(safe-area-inset-bottom,0px));--st:env(safe-area-inset-top,0px);--sheeth:44vh;--headh:118px;--lift:0 2px 10px rgba(43,41,39,.22)}
+:root{--navh:calc(68px + env(safe-area-inset-bottom,0px));--st:env(safe-area-inset-top,0px);--sheeth:44vh;--bar:52px;--headh:170px;--lift:0 2px 10px rgba(43,41,39,.22)}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;background:var(--land)}
 .wrap{display:block;padding:0;margin:0}
@@ -750,13 +750,15 @@ body{position:fixed;inset:0;background:var(--land)}
 .legend{left:12px;right:auto;bottom:calc(var(--sheeth) + 12px);max-width:calc(100% - 84px);box-shadow:var(--lift);transition:bottom .32s cubic-bezier(.2,.8,.2,1),opacity .15s}
 
 /* search, city and filters float on the map */
-header{position:fixed;z-index:31;top:calc(var(--st) + 14px);right:16px;left:auto;margin:0;padding:0;display:block}
-header h1,.hdr-r .langbtn,.hdr-r .crawlbtn{display:none}
+header{position:fixed;z-index:31;top:0;left:0;right:0;box-sizing:border-box;height:calc(var(--st) + var(--bar));margin:0;padding:var(--st) 10px 0 16px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);box-shadow:0 1px 0 rgba(43,41,39,.14)}
+header h1{margin:0;font-size:1.72rem;line-height:1}
+header h1 a{display:flex;align-items:center;min-height:44px}
+.hdr-r .langbtn,.hdr-r .crawlbtn{display:none}
 .citybtn{min-height:42px;padding:0 12px;background:var(--bg)}
 .citymenu{top:calc(100% + 8px);left:auto;right:0;min-width:200px;max-height:calc(100dvh - var(--navh) - 100px);overflow:auto}
-.top{position:fixed;z-index:30;top:calc(var(--st) + 10px);left:12px;right:12px;margin:0;padding:0;gap:8px;pointer-events:none}
+.top{position:fixed;z-index:30;top:calc(var(--st) + var(--bar) + 10px);left:12px;right:12px;margin:0;padding:0;gap:8px;pointer-events:none}
 .top>*{pointer-events:auto}
-.searchbox{min-height:50px;padding:0 calc(var(--cityw,96px) + 12px) 0 14px;box-shadow:var(--lift)}
+.searchbox{min-height:50px;padding:0 14px;box-shadow:var(--lift)}
 .searchbox .search{font-size:16px;min-width:0}
 .top .chips{margin:0 -12px;padding:0 12px 6px}
 .chip,.chip.ponly{display:inline-flex;min-height:42px;box-shadow:var(--lift)}
@@ -768,7 +770,7 @@ header h1,.hdr-r .langbtn,.hdr-r .crawlbtn{display:none}
 #loc[aria-pressed="true"]{color:var(--amber-l)}
 #loc .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sheet-full #loc,.sheet-full .legend,.sheet-drag #loc,.sheet-drag .legend{opacity:0;pointer-events:none}
-.tab-crawl header,.tab-saved header,.tab-crawl .searchbox,.tab-saved .searchbox,.tab-crawl .chip:not(#loc),.tab-saved .chip:not(#loc){display:none}
+.tab-crawl .searchbox,.tab-saved .searchbox,.tab-crawl .chip:not(#loc),.tab-saved .chip:not(#loc){display:none}
 
 /* the tap board, now a pull-up sheet */
 .panel{position:fixed;z-index:10;left:0;right:0;bottom:var(--navh);height:calc(100% - var(--navh) - var(--st) - var(--headh));margin:0;padding:0 20px 20px;box-shadow:0 -4px 18px rgba(43,41,39,.25);
@@ -856,7 +858,7 @@ footer a,footer .tdc{color:var(--board-ink)}
 .w-prog i.done{background:var(--board-ink)}.w-prog i.now{background:var(--amber)}
 
 /* phone on its side: little height, so the filters step back */
-@media(max-height:480px){:root{--headh:72px}.top .chip:not(#loc),.legend{display:none}}
+@media(max-height:480px){:root{--headh:124px}.top .chip:not(#loc),.legend{display:none}}
 }
 
 /* ===== Navigation mode and bottom bar =====
@@ -870,7 +872,7 @@ footer a,footer .tdc{color:var(--board-ink)}
 .hdr-r{gap:6px}
 .more-top{position:relative}
 .more-x{display:grid;place-items:center;position:absolute;right:-6px;top:-8px;width:46px;height:46px;border:0;background:none;color:var(--board-ink);font:500 1.7rem/1 Chivo,sans-serif;cursor:pointer}
-.tab-nav header,.tab-nav .searchbox,.tab-nav .chip:not(#loc){display:none}
+.walking header,.tab-nav .searchbox,.tab-nav .chip:not(#loc){display:none}
 .panel.savedv .listhead select{display:none}
 .nv-go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin:14px 0 6px;border:0;border-radius:3px;background:var(--amber);color:var(--ink);font:800 1rem Chivo,sans-serif;cursor:pointer}
 .nv-h{margin:16px 0 0;padding-bottom:6px;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--board-muted)}
@@ -882,8 +884,8 @@ footer a,footer .tdc{color:var(--board-ink)}
 
 /* the bar */
 .tabs{display:block;padding:0;border:0;border-top:1px solid #4A4643;background:var(--board)}
-.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px 0}
-.tabs button{height:60px;justify-content:center;gap:4px;border-radius:4px;background:#3A3735;color:#D8D0C4;font:700 .78rem/1.15 Chivo,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;transition:background .15s,color .15s}
+.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 8px 0}
+.tabs button{height:60px;justify-content:center;gap:4px;border-radius:4px;background:#3A3735;color:#D8D0C4;font:700 .75rem/1.15 Chivo,sans-serif;letter-spacing:-.01em;text-transform:none;white-space:nowrap;transition:background .15s,color .15s}
 .tabs i,.tabs button[aria-current] i{width:auto;height:auto;background:none;color:inherit}
 .tabs svg{width:24px;height:24px}
 .tabs button[aria-current]{background:var(--bg);color:var(--ink);font-weight:800}
@@ -934,6 +936,8 @@ footer a,footer .tdc{color:var(--board-ink)}
 #sheet.growing{overflow:hidden}
 .pk-ghost{position:absolute;z-index:3;top:0;pointer-events:none}
 .pk-ghost img{visibility:hidden}
+/* landing page: a tab of its own, the bar stays */
+#intro{z-index:2050;bottom:var(--navh)}
 /* the card that comes up when you tap a pin */
 .peeking #peek{display:block;position:fixed;z-index:12;left:12px;right:12px;bottom:calc(var(--navh) + 12px);border-radius:6px 24px 6px 6px;background:var(--board);color:var(--board-ink);box-shadow:0 8px 28px rgba(43,41,39,.45);overflow:hidden;animation:pkIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes pkIn{from{transform:translateY(40px);opacity:0}}
@@ -1059,6 +1063,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 <button type="button" id="startbar" class="ponly" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Start the crawl</span></button>
 <div id="peek" role="region" aria-label="Selected place"></div>
 <nav class="tabs" id="tabs" aria-label="Main menu"><div class="in">
+  <button type="button" data-tab="home"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg></i><span>Home</span></button>
   <button type="button" data-tab="explore" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span>Explore</span></button>
   <button type="button" data-tab="crawl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg></i><span>Crawl</span><b class="n" id="tcount" hidden></b></button>
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
@@ -4139,7 +4144,7 @@ function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
   var bb=CITY.vb.split(',').map(Number);userInCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
   if(center&&!CITY_IN_URL&&!userInCity){var here=cityAt(userPos);
-    if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.replace('?city='+here.id);return}
+    if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}if(!document.body.classList.contains('intro-open'))try{sessionStorage.setItem('wegbier_inapp','1')}catch(e){}location.replace('?city='+here.id);return}
     if(center==='auto'){var seen=false;try{seen=sessionStorage.getItem('wegbier_citylist')}catch(e){}if(!seen){try{sessionStorage.setItem('wegbier_citylist','1')}catch(e){}showCityList()}}}
   var acc=p.coords.accuracy||50;
   if(p.coords.heading!=null&&!isNaN(p.coords.heading)&&p.coords.speed>.6){nav.gps=p.coords.heading;nav.gpsT=Date.now()}
@@ -4267,8 +4272,8 @@ function shellPx(name){var d=document.createElement('div');d.style.cssText='posi
 function fitPad(extra,maxZoom){
   var e=extra||0,m=maxZoom||15;
   if(!isPhone()||mobMap.on)return{padding:[34+e,34+e],maxZoom:m};
-  var top=walkOn()?120:shell.tab==='crawl'||shell.tab==='saved'||shell.tab==='nav'?34:130,h=map.getSize().y,bot=walkOn()?Math.min(panelEl.offsetHeight+12,h*.72):Math.min(shell.h,h*.62);
-  return{paddingTopLeft:[36,Math.min(top+e,h*.3)],paddingBottomRight:[36,bot+(walkOn()?24:56)],maxZoom:m};
+  var top=walkOn()?120:shell.tab==='crawl'||shell.tab==='saved'||shell.tab==='nav'?86:182,h=map.getSize().y,bot=walkOn()?Math.min(panelEl.offsetHeight+12,h*.72):Math.min(shell.h,h*.62);
+  return{paddingTopLeft:[36,Math.min(top+e,h*.34)],paddingBottomRight:[36,bot+(walkOn()?24:56)],maxZoom:m};
 }
 /* put a point in the middle of the part of the map you can see */
 function viewAt(ll,z,anim){
@@ -4288,8 +4293,8 @@ function syncShell(n){
   var b=document.body,was=shell.tab,t=shell.more?'more':walkOn()||state.nv?'nav':state.crawl?'crawl':state.sv?'saved':'explore';
   shell.tab=t;
   ['explore','crawl','nav','saved','more'].forEach(function(k){b.classList.toggle('tab-'+k,k===t)});
-  b.style.setProperty('--headh',t==='crawl'||t==='saved'||t==='nav'?'20px':'');
-  shEl('tabs').querySelectorAll('button').forEach(function(x){if(x.dataset.tab===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  b.style.setProperty('--headh',walkOn()?'20px':t==='crawl'||t==='saved'||t==='nav'?'60px':'');
+  markTab();
   var c=shEl('tcount');c.hidden=!n;c.textContent=n;shEl('tlive').hidden=!walk;
   shEl('startbar').querySelector('span').textContent=tr(walk&&!walk.direct?'Back to the navigation':'Start the crawl');
   shEl('startbar').hidden=!n;
@@ -4299,7 +4304,11 @@ function syncShell(n){
   if(!isPhone())return;
   if(t!==was&&was)setSnap('half');else if(walkOn()||peek.n!=null||shell.h!==snapH(shell.snap))setSnap(shell.snap);
 }
+function homeOn(){return document.body.classList.contains('intro-open')}
+function markTab(){var t=homeOn()?'home':shell.tab;shEl('tabs').querySelectorAll('button').forEach(function(x){if(x.dataset.tab===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 function setTab(t){
+  if(t==='home'){if(homeOn()){introEl.scrollTo({top:0,behavior:calmMotion()?'auto':'smooth'});return}closeSheet();closePeek();openIntro();return}
+  if(homeOn()){closeIntro();if(!userPos)locate(true);if(t===shell.tab)return}
   var pk=peek.n!=null,same=t===shell.tab;var sheetUp=document.getElementById('sheet').classList.contains('show');closeSheet(same);if(same&&sheetUp)return;closePeek();if(same&&pk)return;
   if(same){if(t==='more'){document.querySelector('footer').scrollTop=0;return}if(!walkOn())setSnap(shell.snap==='half'?'full':'half');return}
   shell.more=t==='more';
@@ -4355,7 +4364,7 @@ shEl('morelang').addEventListener('click',function(e){var b=e.target.closest('[d
 (function(){
   var q=shEl('q');
   function fitShell(){
-    var c=shEl('city');if(isPhone()){document.body.style.setProperty('--cityw',(c.offsetWidth?c.offsetWidth+50:146)+'px');q.placeholder=tr('Search places')}
+    var c=shEl('city');if(isPhone()){q.placeholder=tr('Search places')}
     else{q.placeholder=tr('Bars, breweries, neighbourhoods');if(state.sv||state.nv||shell.more){state.sv=false;state.nv=false;shell.more=false;renderList(false)}}
     if(isPhone())setSnap(shell.snap);
   }
@@ -4534,16 +4543,18 @@ document.getElementById('resume').addEventListener('click',function(e){
 renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
-/* First visit: show the intro board once. After that the app opens straight on the map and asks for the location. */
-/* First visit: show the intro board once. After that the app opens straight on the map and asks for the location.
-   The logo always brings the intro board (our home) back. */
-var INTRO_KEY='wegbier_intro_seen',introEl=document.getElementById('intro'),SHOW_INTRO=false;
-try{SHOW_INTRO=(!localStorage.getItem(INTRO_KEY)||CITY_GUESSED)&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL}catch(e){SHOW_INTRO=false}
+/* Opening the app always starts on the landing page (tab "Home", and behind the logo).
+   Not when a link names a place or a crawl, after switching city or language inside the app, or while a crawl is under way. */
+var introEl=document.getElementById('intro'),IN_APP=false;
+try{IN_APP=sessionStorage.getItem('wegbier_inapp')==='1';sessionStorage.removeItem('wegbier_inapp')}catch(e){}
+document.addEventListener('click',function(e){if(e.target.closest('#citymenu a,[data-lang]'))try{sessionStorage.setItem('wegbier_inapp','1')}catch(x){}},true);
+var FROM_SITE=CITY_IN_URL&&/\/about\//.test(document.referrer);
+var SHOW_INTRO=!IN_APP&&!FROM_SITE&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL&&!pendingWalk;
 var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}
-function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
-function closeIntro(){try{inVid.pause()}catch(e){}try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');setTimeout(function(){map.invalidateSize()},50)}
-document.getElementById('in-go').addEventListener('click',function(){closeIntro();locate(false)});
-document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
+function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');markTab();if(isPhone())introEl.removeAttribute('aria-modal');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
+function closeIntro(){try{inVid.pause()}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');markTab();setTimeout(function(){map.invalidateSize()},50)}
+document.getElementById('in-go').addEventListener('click',function(){closeIntro();if(isPhone()&&shell.tab!=='explore')setTab('explore');locate(false)});
+document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();if(isPhone()&&shell.tab!=='explore')setTab('explore');var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
 introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
 document.getElementById('homelink').addEventListener('click',function(e){e.preventDefault();openIntro()});
 if(SHOW_INTRO){

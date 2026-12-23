@@ -571,5 +571,6 @@ WB.add({
 "Delete {n} stop?":"Apagar {n} parada?",
 "Delete all {n} stops?":"Apagar as {n} paradas?",
 "Your crawl is empty.":"Seu rolê está vazio.",
-"Selected place":"Lugar selecionado"
+"Selected place":"Lugar selecionado",
+"Home":"Início"
 });
