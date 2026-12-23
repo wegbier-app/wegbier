@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wegbier</title>
-<meta name="claude:search" content="Homepage for Wegbier, a hand-picked craft beer map with walking routes for twelve cities in Europe and South America. Visitors and locals learn how the app works, pick a city and open the map; bar owners use an embedded form to send updates and photos. Warm cream and dark board colours with amber accents, a looping video hero and an English and German switch.">
+<meta name="claude:search" content="Homepage for Wegbier, a hand-picked craft beer map. A looping video opens the page; bar owners see what a bar looks like in the app and use an embedded form to get on the map or send updates and photos. English and German.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ nav .links a{text-decoration:none}
 </style>
 <nav><div class="wrap">
 <a class="logo" href="#top">wegbier<span class="dot">.</span></a>
-<div class="links"><a href="#how" data-i="navHow">How it works</a><a href="#cities" data-i="navCities">Cities</a><a href="#bars" data-i="navBars">For bars</a></div>
+<div class="links"><a href="#bars" data-i="navBars">For bars</a></div>
 <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-de" aria-pressed="false">DE</button></div>
 </div></nav>
 
@@ -56,86 +56,10 @@ nav .links a{text-decoration:none}
 <video src="../img/intro.mp4" poster="../img/intro-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
 <div class="ov">
 <h1>wegbier<span class="dot">.</span></h1>
-<p data-i="heroP">A new way to explore the city, one stop at a time.</p>
+<p data-i="heroP">A new way to explore the city.</p>
 <div class="cta"><a class="btn a" href="../" data-i="heroOpen">Open the map</a><a class="btn g" href="#bars" data-i="heroBars">For bar owners</a></div>
 </div>
 </header>
-
-<style>
-.def{background:var(--board);color:var(--bink);padding:64px 0}
-.def .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.def .head{display:flex;justify-content:space-between;font:500 13px var(--mono);letter-spacing:.2em;color:var(--bmut);border-bottom:1.5px solid var(--rosa);padding-bottom:10px;margin-bottom:18px}
-.def .head b{color:var(--bink);font-weight:500}
-.def dl{display:grid;grid-template-columns:76px 1fr;gap:14px 10px;margin:0;font-size:20px}
-.def dt{font:13px var(--mono);letter-spacing:.12em;color:var(--bmut);padding-top:6px}
-.def dd{margin:0;color:var(--bmut)}.def dd em{font-style:normal;color:var(--bink)}
-.def dt.o{color:var(--amber-l)}.def dd.o{color:var(--bink);font-weight:700}
-.def .say{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.12;letter-spacing:-.03em}
-.def .say span{color:var(--amber-l)}
-.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px;border-top:1px solid var(--bline);padding-top:20px}
-.who b{display:block;font-size:19px;color:var(--amber-l)}
-.who span{color:var(--bmut);font-size:16px}
-@media(max-width:800px){.def .wrap{grid-template-columns:1fr;gap:32px}}
-@media(max-width:520px){.who{grid-template-columns:1fr}}
-</style>
-<section class="def"><div class="wrap">
-<div>
-<div class="head"><b>WEG·BIER</b><span data-i="noun">NOUN · GERMAN</span></div>
-<dl>
-<dt data-i="dOrig">ORIGIN</dt><dd><em>Weg</em>, <span data-i="way">way</span> + <em>Bier</em>, <span data-i="beer">beer</span>.</dd>
-<dt data-i="dLit">LIT.</dt><dd data-i="lit">A beer to take on the way.</dd>
-<dt class="o" data-i="dOurs">OURS</dt><dd class="o" data-i="ours">A new way to explore the city, one stop at a time.</dd>
-</dl>
-</div>
-<div><p class="say" data-i="say">Hand-picked craft beer, the city's own brewing tradition and the streets in between. <span>Taste, don't chase.</span></p>
-<div class="who"><div><b data-i="w1b">For visitors</b><span data-i="w1s">New in town? Find the good beer fast and see the city on the way.</span></div><div><b data-i="w2b">For locals</b><span data-i="w2s">Know your city? Discover the bars and kiosks you have walked past for years.</span></div></div></div>
-</div></section>
-
-<style>
-.how{padding:80px 0}
-.how h2{margin-bottom:36px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
-.step .k{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#2B2927;font:700 15px var(--mono);border:2px solid #F6F1E8;box-shadow:0 1px 4px rgba(43,41,39,.3)}
-.step h3{font-size:24px;font-weight:900;margin:16px 0 8px}
-.step p{margin:0;color:var(--muted)}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:48px;border-top:2px solid var(--ink)}
-.feat div{padding:18px 0;border-bottom:1px solid var(--line)}
-.feat b{display:block;font-size:19px}
-.feat span{color:var(--muted)}
-@media(max-width:800px){.steps,.feat{grid-template-columns:1fr}}
-</style>
-<section class="how" id="how"><div class="wrap">
-<h2 data-i="howH">Pick, plan, walk.</h2>
-<div class="steps">
-<div class="step"><span class="k">1</span><h3 data-i="s1h">Pick your stops</h3><p data-i="s1p">Browse a hand-checked map of craft beer bars, taprooms, brewpubs and bottle shops. Tap the heart on the ones you like.</p></div>
-<div class="step"><span class="k">2</span><h3 data-i="s2h">Get your route</h3><p data-i="s2p">Crawl puts your stops in a sensible order, with walking and arrival times and a warning when a place will be closed. Then the map guides you there and turns with your phone.</p></div>
-<div class="step"><span class="k">3</span><h3 data-i="s3h">See the city on the way</h3><p data-i="s3p">Historic sites along the route come with a short story, like a free walking tour where every stop has a beer.</p></div>
-</div>
-<div class="feat">
-<div><b data-i="f1b">Checked by hand</b><span data-i="f1s">Opening hours, ratings, taps and a short summary for every place.</span></div>
-<div><b data-i="f2b">Open now</b><span data-i="f2s">See at a glance which places are open, and until when.</span></div>
-<div><b data-i="f3b">Brewhouses and kiosks</b><span data-i="f3s">Traditional brewhouses and cult kiosks the locals love.</span></div>
-<div><b data-i="f4b">Near me</b><span data-i="f4s">Sort by distance and head to the closest good beer.</span></div>
-</div>
-</div></section>
-
-<style>
-.cities{padding:0 0 88px}
-.cities h2{margin-bottom:8px}
-.cities .sub{color:var(--muted);margin:0 0 28px}
-.clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1.5px solid var(--rosa)}
-.clist a{display:flex;align-items:baseline;gap:10px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:24px;font-weight:900;letter-spacing:-.02em}
-.clist a i{flex:1;border-bottom:1.5px dotted var(--muted)}
-.clist a span{font:500 13px var(--mono);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
-.clist a:hover b{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:4px}
-@media(max-width:800px){.clist{grid-template-columns:1fr}}
-</style>
-<section class="cities" id="cities"><div class="wrap">
-<h2 data-i="citiesH">Twelve cities and counting.</h2>
-<p class="sub" data-i="citiesP">More than 300 places in six countries. Open a city and start walking.</p>
-<div class="clist" id="clist"></div>
-</div></section>
 
 <style>
 .own{background:var(--board);color:var(--bink);padding:80px 0;overflow:hidden}
@@ -147,16 +71,7 @@ nav .links a{text-decoration:none}
 .own li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--bline)}
 .own li b{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
 .own li span{color:var(--bmut)}
-.door{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:72px;align-items:center;margin-top:96px}
-.door h3{font-size:clamp(30px,4.4vw,46px);font-weight:900}
-.door p{color:var(--bmut);font-size:19px;max-width:32em;margin:16px 0 24px}
-.badge{container-type:inline-size}
-.badge>div{position:relative;aspect-ratio:1;background:var(--rosa);color:#2B2927;box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.badge .big{position:absolute;left:6.2cqw;top:5cqw;font-size:24.8cqw;line-height:21.8cqw;font-weight:900;letter-spacing:-.05em;white-space:nowrap}
-.badge .lg2{position:absolute;left:71.9cqw;top:59cqw;font-size:5.4cqw;line-height:1;font-weight:900;letter-spacing:-.055em;white-space:nowrap}
-.badge .lg2 i{font-style:normal;color:#EDE6DA}
-.badge svg{position:absolute;left:72cqw;top:68.8cqw;width:21cqw;height:21cqw}
-@media(max-width:860px){.own .top,.door{grid-template-columns:1fr;gap:40px}.own .top .phone{order:2;max-width:320px;margin:0 auto}.door{margin-top:72px}.badge{width:100%;max-width:360px}}
+@media(max-width:860px){.own .top{grid-template-columns:1fr;gap:40px}.own .top .phone{order:2;max-width:320px;margin:0 auto}}
 @media(max-width:520px){.own li{grid-template-columns:1fr}}
 </style>
 <section class="own" id="bars"><div class="wrap">
@@ -167,21 +82,40 @@ nav .links a{text-decoration:none}
 <p class="lead" data-i="ownP">People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.</p>
 <ul>
 <li><b data-i="o1b">Your place, front and centre</b><span data-i="o1s">Photos, name, number of taps and a short description.</span></li>
-<li><b data-i="o2b">Open or closed</b><span data-i="o2s">Guests see right away whether you are open, and until when.</span></li>
 <li><b data-i="o3b">Part of the crawl</b><span data-i="o3s">One tap puts your bar on the route for the evening.</span></li>
-<li><b data-i="o4b">The way to your door</b><span data-i="o4s">The app leads guests to you on foot, turn by turn.</span></li>
+<li><b data-i="o4b">The way to your door</b><span data-i="o4s">The app leads guests to you on foot.</span></li>
 </ul>
 <a class="btn a" href="#form" data-i="ownBtn">Get your bar on the map</a>
 </div>
 </div>
-<div class="door">
-<div>
-<h3 data-i="doorH">A sticker for your door.</h3>
-<p data-i="doorP">It tells people passing by that there is good beer inside. Guests scan the code and land on the map. Want one? Tell us in the form.</p>
-<a class="btn g" href="#form" data-i="doorBtn">Ask for a sticker</a>
+</div></section>
+
+<style>
+.kit{background:var(--board);color:var(--bink);padding:0 0 88px}
+.kit h2{margin-bottom:28px}
+.kit .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+.kit figure{margin:0;display:flex;flex-direction:column}
+.kit .s{flex:1;display:flex;align-items:center;justify-content:center;gap:4%;padding:36px 28px;border-radius:8px;overflow:hidden}
+.kit .s img{display:block;height:auto;border-radius:50%;box-shadow:0 10px 26px rgba(20,18,17,.4)}
+.kit .door{grid-row:span 2}
+.kit .door .s{background:linear-gradient(118deg,#8FA3A0 0 22%,#A9B9B4 22% 36%,#8FA3A0 36% 52%,#A9B9B4 52% 60%,#8FA3A0 60%)}
+.kit .door img{width:min(84%,400px)}
+.kit .mat .s{background:#4A433E}.kit .mat img{width:min(46%,270px)}
+.kit .stk .s{background:#F6F1E8 repeating-linear-gradient(0deg,transparent 0 84px,#CFC6B7 84px 88px);background-image:repeating-linear-gradient(0deg,transparent 0 84px,#CFC6B7 84px 88px),repeating-linear-gradient(90deg,transparent 0 84px,#CFC6B7 84px 88px)}
+.kit .stk img{width:min(31%,200px)}
+.kit figcaption{padding:12px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:20px;font-weight:900;letter-spacing:-.02em}
+.kit figcaption span:last-child{font:500 13px var(--mono);letter-spacing:.04em;color:var(--bmut);white-space:nowrap}
+.kit .btn{margin-top:28px}
+@media(max-width:860px){.kit{padding-bottom:72px}.kit .g{grid-template-columns:1fr}.kit .door{grid-row:auto}.kit .s{padding:28px 18px}.kit .door img{width:min(78%,320px)}}
+</style>
+<section class="kit" id="kit"><div class="wrap">
+<h2 data-i="kitH">For your bar.</h2>
+<div class="g">
+<figure class="door"><div class="s"><img src="../img/bar/door-seal.webp" width="720" height="720" loading="lazy" alt="Round door sign, pink and cream: Good beer lives here. With QR code, hand-picked by wegbier"></div><figcaption><span data-i="k1">Door sign</span><span>10 cm</span></figcaption></figure>
+<figure class="mat"><div class="s"><img src="../img/bar/coaster-front.webp" width="720" height="720" loading="lazy" alt="Dark beer mat, front: wegbier logo and QR code, Explore the city by beer"><img src="../img/bar/coaster-back.webp" width="720" height="720" loading="lazy" alt="Cream beer mat, back: The beer that shows you the way. Enjoy your stay"></div><figcaption><span data-i="k2">Beer mats</span><span data-i="k2c">9.5 cm</span></figcaption></figure>
+<figure class="stk"><div class="s"><img src="../img/bar/sticker-pink.webp" width="720" height="720" loading="lazy" alt="Pink sticker: Good beer knows the way, with QR code"><img src="../img/bar/sticker-navy.webp" width="720" height="720" loading="lazy" alt="Navy sticker: Good beer knows the way, with QR code"><img src="../img/bar/sticker-logo.webp" width="720" height="720" loading="lazy" alt="Pink sticker with the wegbier logo"></div><figcaption><span data-i="k3">Stickers</span><span>8 cm</span></figcaption></figure>
 </div>
-<div class="badge"><div role="img" aria-label="Pink square sticker: Good beer lives here. wegbier. With a QR code to wegbier.eu"><div class="big" aria-hidden="true">Good<br>beer<br>lives<br>here.</div><div class="lg2" aria-hidden="true">wegbier<i>.</i></div><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2927" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h3v1h-3zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h4v1h-4zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h2v1h-2zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM12 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM9 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM0 9h3v1h-3zM7 9h1v1h-1zM9 9h2v1h-2zM14 9h2v1h-2zM18 9h1v1h-1zM20 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h8v1h-8zM16 10h2v1h-2zM19 10h1v1h-1zM0 11h2v1h-2zM5 11h1v1h-1zM7 11h3v1h-3zM13 11h1v1h-1zM16 11h2v1h-2zM19 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h2v1h-2zM11 12h3v1h-3zM17 12h1v1h-1zM19 12h2v1h-2zM8 13h2v1h-2zM13 13h2v1h-2zM16 13h2v1h-2zM19 13h2v1h-2zM0 14h7v1h-7zM8 14h1v1h-1zM12 14h4v1h-4zM18 14h3v1h-3zM0 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h3v1h-3zM17 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h3v1h-3zM13 16h1v1h-1zM16 16h4v1h-4zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM19 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM20 19h1v1h-1zM0 20h7v1h-7zM8 20h3v1h-3zM12 20h1v1h-1zM19 20h2v1h-2z"></path></svg></div></div>
-</div>
+<a class="btn a" href="#form" data-i="kitBtn">Ask for yours</a>
 </div></section>
 
 <style>
@@ -195,26 +129,7 @@ nav .links a{text-decoration:none}
 .tally{background:#2B2927;color:#EDE6DA;border-radius:8px;padding:12px 12px 18px;overflow:hidden}
 .tally .hint{color:#B5AEA6;padding:0 16px}.tally .hint a{color:#EDE6DA}
 .tally iframe{display:block;width:100%;border:0}
-.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
-label,.lg{font-weight:700;font-size:15px}
-.req{color:var(--amber)}
-input[type=text],input[type=email],input[type=url],select,textarea{font:16px Chivo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
-textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--amber);outline:none}
-fieldset{border:0;padding:0;margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chips label{display:flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--line);border-radius:6px;padding:0 12px;min-height:44px;cursor:pointer}
-.chips input{accent-color:var(--amber);width:18px;height:18px}
-.drop{border:2px dashed var(--line);border-radius:8px;padding:18px;text-align:center;color:var(--muted);cursor:pointer}
-.drop.on{border-color:var(--amber)}
-.drop input{display:block;margin:10px auto 0;font-size:14px;max-width:100%}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:6px}
 .hint{font-size:14px;color:var(--muted)}
-.err{color:#C0392B;font-size:14px;min-height:0}
-.ok{grid-column:1/-1;background:#E8A24A22;border-left:4px solid var(--amber);padding:12px 14px;border-radius:0}
-.cons{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400}
-.cons input{accent-color:var(--amber);width:20px;height:20px;margin-top:2px;flex:none}
 @media(max-width:860px){.bars .wrap{grid-template-columns:1fr}}
 </style>
 <section class="bars" id="form"><div class="wrap">
@@ -250,28 +165,24 @@ footer .r{margin-left:auto;font-family:var(--mono);font-size:13px}
 </style>
 <footer><div class="wrap">
 <a class="logo" href="#top">wegbier<span class="dot">.</span></a>
-<span data-i="foot">Taste, don't chase. Please drink responsibly.</span>
+<span data-i="foot">Please drink responsibly.</span>
 <a href="mailto:app.wegbier@gmail.com">app.wegbier@gmail.com</a>
 <span class="r">© 2026 Wegbier</span>
 </div></footer>
 
 <script>
 {
-const APP='../';
-const CITIES=[['bcn','Barcelona',39],['koe','Köln',20],['dus','Düsseldorf',16],['dui','Duisburg',2],['ber','Berlin',14],['ham','Hamburg',13],['lon','London',67],['ams','Amsterdam',17],['poa','Porto Alegre',26],['sao','São Paulo',34],['cps','Campinas',20],['bue','Buenos Aires',59]]; /* pins on the map, Dec 2026 */
 const T={
-en:{navHow:'How it works',navCities:'Cities',navBars:'For bars',heroP:'A new way to explore the city, one stop at a time.',w1b:'For visitors',w1s:'New in town? Find the good beer fast and see the city on the way.',w2b:'For locals',w2s:'Know your city? Discover the bars and kiosks you have walked past for years.',heroOpen:'Open the map',heroBars:'For bar owners',noun:'NOUN · GERMAN',dOrig:'ORIGIN',way:'way',beer:'beer',dLit:'LIT.',lit:'A beer to take on the way.',dOurs:'OURS',ours:'A new way to explore the city, one stop at a time.',say:"Hand-picked craft beer, the city's own brewing tradition and the streets in between. <span>Taste, don't chase.</span>",howH:'Pick, plan, walk.',s1h:'Pick your stops',s1p:'Browse a hand-checked map of craft beer bars, taprooms, brewpubs and bottle shops. Tap the heart on the ones you like.',s2h:'Get your route',s2p:'Crawl puts your stops in a sensible order, with walking and arrival times and a warning when a place will be closed. Then the map guides you there and turns with your phone.',s3h:'See the city on the way',s3p:'Historic sites along the route come with a short story, like a free walking tour where every stop has a beer.',f1b:'Checked by hand',f1s:'Opening hours, ratings, taps and a short summary for every place.',f2b:'Open now',f2s:'See at a glance which places are open, and until when.',f3b:'Brewhouses and kiosks',f3s:'Traditional brewhouses and cult kiosks the locals love.',f4b:'Near me',f4s:'Sort by distance and head to the closest good beer.',citiesH:'Twelve cities and counting.',citiesP:'More than 300 places in six countries. Open a city and start walking.',places:'places',barsH:'Three steps to the map.',barsP:'Already on Wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',lVenue:'Name of your place',lCity:'City',lAddr:'Address',lName:'Your name',lRole:'Your role',lMail:'Email',lWeb:'Website or Instagram',lWhat:'What would you like to update?',lMsg:'Your message',lPhotos:'Photos',dropT:'Drop photos here or choose them. JPG or PNG, up to 10 MB in total.',cons:'I run or work at this place, I hold the rights to the photos, and Wegbier may show them in the app.',send:'Send to Wegbier',foot:"Taste, don't chase. Please drink responsibly.",choose:'Choose…',other:'Other city',roles:['Owner','Manager','Staff','Brewer','Other'],what:['Opening hours','Beer and taps','Food','Events','Photos','Something else'],eReq:'Please fill in the fields marked with *.',eMail:'Please enter a valid email address.',eCons:'Please confirm the last box.',eSize:'Your photos add up to {mb} MB. Please keep them under 10 MB in total.',eType:'Only JPG, PNG or WebP images, please.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',okPrev:'Preview: in this preview nothing is sent. On the live site this message goes to app.wegbier@gmail.com.',okSent:'Thank you! Your message is on its way to us.',sending:'Sending…',ownH:'Your bar on Wegbier.',ownP:'People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o2b:'Open or closed',o2s:'Guests see right away whether you are open, and until when.',o3b:'Part of the crawl',o3s:'One tap puts your bar on the route for the evening.',o4b:'The way to your door',o4s:'The app leads guests to you on foot, turn by turn.',ownBtn:'Get your bar on the map',doorH:'A sticker for your door.',doorP:'It tells people passing by that there is good beer inside. Guests scan the code and land on the map. Want one? Tell us in the form.',doorBtn:'Ask for a sticker',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The page of the bar Tipsy Monk in the Wegbier app'},
-de:{navHow:"So geht's",navCities:'Städte',navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.',w1b:'Für Gäste',w1s:'Neu in der Stadt? Finde schnell gutes Bier und sieh unterwegs die Stadt.',w2b:'Für Einheimische',w2s:'Du kennst deine Stadt? Entdecke die Bars und Kioske, an denen du seit Jahren vorbeiläufst.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',noun:'SUBSTANTIV · DEUTSCH',dOrig:'HERKUNFT',way:'Weg',beer:'Bier',dLit:'WÖRTL.',lit:'Ein Bier für unterwegs.',dOurs:'UNSERS',ours:'Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.',say:'Handverlesenes Craft Beer, die Brautradition der Stadt und die Straßen dazwischen. <span>Genießen statt jagen.</span>',howH:'Aussuchen, planen, loslaufen.',s1h:'Stopps aussuchen',s1p:'Stöbere auf einer von Hand geprüften Karte mit Craft-Beer-Bars, Taprooms, Brewpubs und Bottle Shops. Tipp aufs Herz bei denen, die dir gefallen.',s2h:'Route bekommen',s2p:'Die Tour bringt deine Stopps in eine sinnvolle Reihenfolge, mit Geh- und Ankunftszeiten und einem Hinweis, wenn ein Ort geschlossen hat. Danach führt dich die Karte hin und dreht sich mit deinem Handy.',s3h:'Unterwegs die Stadt sehen',s3p:'Sehenswürdigkeiten entlang der Route kommen mit einer kurzen Geschichte, wie eine Free Walking Tour, bei der jeder Stopp ein Bier hat.',f1b:'Von Hand geprüft',f1s:'Öffnungszeiten, Bewertungen, Zapfhähne und eine kurze Beschreibung für jeden Ort.',f2b:'Jetzt geöffnet',f2s:'Sieh auf einen Blick, was offen hat und bis wann.',f3b:'Brauhäuser und Kioske',f3s:'Traditionelle Brauhäuser und Kult-Kioske, die Einheimische lieben.',f4b:'In der Nähe',f4s:'Nach Entfernung sortieren und zum nächsten guten Bier.',citiesH:'Zwölf Städte, mehr kommen.',citiesP:'Mehr als 300 Orte in sechs Ländern. Stadt öffnen und loslaufen.',places:'Orte',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf Wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',lVenue:'Name deines Ladens',lCity:'Stadt',lAddr:'Adresse',lName:'Dein Name',lRole:'Deine Rolle',lMail:'E-Mail',lWeb:'Website oder Instagram',lWhat:'Was möchtest du aktualisieren?',lMsg:'Deine Nachricht',lPhotos:'Fotos',dropT:'Fotos hierher ziehen oder auswählen. JPG oder PNG, insgesamt bis 10 MB.',cons:'Ich betreibe diesen Ort oder arbeite dort, ich habe die Rechte an den Fotos, und Wegbier darf sie in der App zeigen.',send:'An Wegbier senden',foot:'Genießen statt jagen. Bitte trink verantwortungsvoll.',choose:'Auswählen…',other:'Andere Stadt',roles:['Inhaber:in','Geschäftsführung','Team','Brauer:in','Andere'],what:['Öffnungszeiten','Bier und Zapfhähne','Essen','Events','Fotos','Etwas anderes'],eReq:'Bitte fülle die mit * markierten Felder aus.',eMail:'Bitte gib eine gültige E-Mail-Adresse ein.',eCons:'Bitte bestätige das letzte Kästchen.',eSize:'Deine Fotos haben zusammen {mb} MB. Bitte bleib insgesamt unter 10 MB.',eType:'Bitte nur Bilder als JPG, PNG oder WebP.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',okPrev:'Vorschau: Hier wird nichts gesendet. Auf der Live-Seite geht diese Nachricht an app.wegbier@gmail.com.',okSent:'Danke! Deine Nachricht ist bei uns unterwegs.',sending:'Wird gesendet…',ownH:'Deine Bar auf Wegbier.',ownP:'Wer Wegbier öffnet, sucht gerade ein gutes Bier in der Nähe. So sieht eine Bar in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o2b:'Offen oder zu',o2s:'Gäste sehen sofort, ob du geöffnet hast und bis wann.',o3b:'Teil der Tour',o3s:'Ein Tipp, und deine Bar ist auf der Route für den Abend.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste zu Fuß bis zu dir, Abzweig für Abzweig.',ownBtn:'Bring deine Bar auf die Karte',doorH:'Ein Aufkleber für deine Tür.',doorP:'Er zeigt allen, die vorbeilaufen: Hier gibt es gutes Bier. Gäste scannen den Code und landen auf der Karte. Du möchtest einen? Schreib es ins Formular.',doorBtn:'Aufkleber anfragen',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Seite der Bar Tipsy Monk in der Wegbier-App'}
+en:{kitH:'For your bar.',k1:'Door sign',k2:'Beer mats',k2c:'9.5 cm',k3:'Stickers',kitBtn:'Ask for yours',navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on Wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on Wegbier.',ownP:'People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'One tap puts your bar on the route for the evening.',o4b:'The way to your door',o4s:'The app leads guests to you on foot.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The page of the bar Tipsy Monk in the Wegbier app'},
+de:{kitH:'Für deine Bar.',k1:'Türschild',k2:'Bierdeckel',k2c:'9,5 cm',k3:'Sticker',kitBtn:'Jetzt anfragen',navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf Wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf Wegbier.',ownP:'Wer Wegbier öffnet, sucht gerade ein gutes Bier in der Nähe. So sieht eine Bar in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Ein Tipp, und deine Bar ist auf der Route für den Abend.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste zu Fuß bis zu dir.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Seite der Bar Tipsy Monk in der Wegbier-App'}
 };
-const WHATV=['hours','beer','food','events','photos','other'],ROLEV=['owner','manager','staff','brewer','other'];
 let lang='en';try{lang=localStorage.getItem('wb_lang')||(navigator.language||'').slice(0,2)==='de'&&'de'||'en'}catch(e){}
 const $=i=>document.getElementById(i);
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;if(el.dataset.i==='say')el.innerHTML=v;else el.textContent=v});
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;el.textContent=v});
   $('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
   $('shot').src=$('shot').src.replace(/app-bar-\w+/,'app-bar-'+lang);$('shot').alt=t.shotAlt;
-  $('clist').innerHTML=CITIES.map(c=>'<a href="'+APP+'?city='+c[0]+'&go=1"><b>'+c[1]+'</b><i></i><span>'+c[2]+' '+t.places+'</span></a>').join('');
 }
 function setLang(l){lang=l;try{localStorage.setItem('wb_lang',l)}catch(e){}render()}
 $('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
