@@ -554,7 +554,6 @@ WB.add({
 "Crawl":"Tour",
 "Nothing saved yet. Open a place and tap Save for later.":"Noch nichts gemerkt. Öffne einen Ort und tippe auf Für später merken.",
 "What is wegbier?":"Was ist wegbier?",
-"Run a bar? Get in touch":"Du hast eine Bar? Schreib uns",
 "Show more or less of the list":"Mehr oder weniger von der Liste zeigen",
 "Main menu":"Hauptmenü",
 "Navigate":"Navi",
