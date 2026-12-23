@@ -84,7 +84,9 @@ Sharing, feedback, install, stats (Dec 2026)
   and falls back to the last copy; images, libraries and the map tiles you have seen are cached.
   Routing, geocoding and Wikidata still need a connection. Bump V in sw.js when a cached file changes name.
 - Stats: set GOATCOUNTER in index.html to the GoatCounter code. It counts one visit per city
-  (/koe, /ber…) and the events crawl-start, share-crawl, share-place, feedback and suggest. No cookies.
+  (/koe, /ber…), "/" when no city is chosen yet, and /about. Events: place-<city>-<id> (place page opened),
+  crawl-add-<city>-<id>, crawl-start, share-crawl, share-place, feedback and suggest. No cookies.
+  A link with ?ref=name (printed QR codes, a post) shows up under that name in the referrers.
 
 Düsseldorf, Dec 21 2026 (Carol asked): added Sutton’s Irish Pub (Altstadt, Hunsrückenstraße 5; not on Untappd as verified), Markthalle Weinhalle Bankstraße 43 and Roßstraße 6 (market halls, beer range not listed online), and Carlsplatz Market. Labels via v.lab: Irish pub, Market hall, Market.
 
