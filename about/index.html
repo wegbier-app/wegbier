@@ -63,23 +63,27 @@ nav .links a{text-decoration:none}
 
 <style>
 .own{background:var(--board);color:var(--bink);padding:80px 0;overflow:hidden}
-.own .top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px;align-items:center}
-.phone{margin:0;padding:10px;border-radius:44px;background:#171615;border:1px solid #5A5653;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.phone img{display:block;width:100%;height:auto;border-radius:34px}
+.own .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:56px}
+.phones .phone+.phone{transform:translateY(56px)}
+.phone{margin:0;padding:8px;border-radius:36px;background:#171615;border:1px solid #5A5653;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.phone img{display:block;width:100%;height:auto;border-radius:28px}
 .own .lead{color:var(--bmut);font-size:20px;max-width:34em;margin:16px 0 28px}
 .own ul{list-style:none;margin:0 0 32px;padding:0;border-top:1.5px solid var(--rosa)}
-.own li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--bline)}
+.own li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--bline)}
 .own li b{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
 .own li span{color:var(--bmut)}
-@media(max-width:860px){.own .top{grid-template-columns:1fr;gap:40px}.own .top .phone{order:2;max-width:320px;margin:0 auto}}
-@media(max-width:520px){.own li{grid-template-columns:1fr}}
+@media(max-width:860px){.own .top{grid-template-columns:1fr;gap:40px}.own .top .phones{order:2;gap:12px;padding-bottom:28px;max-width:520px;margin:0 auto}.phones .phone+.phone{transform:translateY(28px)}.phone{padding:5px;border-radius:24px}.phone img{border-radius:19px}}
 </style>
 <section class="own" id="bars"><div class="wrap">
 <div class="top">
+<div class="phones">
 <figure class="phone"><img id="shot" src="../img/app-bar-en.jpg" width="780" height="1560" loading="lazy" alt="The page of the bar Tipsy Monk in the Wegbier app"></figure>
+<figure class="phone"><img id="shot2" src="../img/app-bar2-en.jpg" width="780" height="1560" loading="lazy" alt="The page of the bar Craftbeer Corner Coeln in the Wegbier app"></figure>
+</div>
 <div>
 <h2 data-i="ownH">Your bar on Wegbier.</h2>
-<p class="lead" data-i="ownP">People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.</p>
+<p class="lead" data-i="ownP">People open Wegbier when they are looking for a good beer nearby. This is what bars look like in the app.</p>
 <ul>
 <li><b data-i="o1b">Your place, front and centre</b><span data-i="o1s">Photos, name, number of taps and a short description.</span></li>
 <li><b data-i="o3b">Part of the crawl</b><span data-i="o3s">One tap puts your bar on the route for the evening.</span></li>
@@ -145,8 +149,8 @@ footer .r{margin-left:auto;font-family:var(--mono);font-size:13px}
 <script>
 {
 const T={
-en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on Wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on Wegbier.',ownP:'People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'One tap puts your bar on the route for the evening.',o4b:'The way to your door',o4s:'The app leads guests to you on foot.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The page of the bar Tipsy Monk in the Wegbier app'},
-de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf Wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf Wegbier.',ownP:'Wer Wegbier öffnet, sucht gerade ein gutes Bier in der Nähe. So sieht eine Bar in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Ein Tipp, und deine Bar ist auf der Route für den Abend.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste zu Fuß bis zu dir.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Seite der Bar Tipsy Monk in der Wegbier-App'}
+en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on Wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on Wegbier.',ownP:'People open Wegbier when they are looking for a good beer nearby. This is what bars look like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'One tap puts your bar on the route for the evening.',o4b:'The way to your door',o4s:'The app leads guests to you on foot.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The page of the bar Tipsy Monk in the Wegbier app',shot2Alt:'The page of the bar Craftbeer Corner Coeln in the Wegbier app'},
+de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf Wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf Wegbier.',ownP:'Wer Wegbier öffnet, sucht gerade ein gutes Bier in der Nähe. So sehen Bars in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Ein Tipp, und deine Bar ist auf der Route für den Abend.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste zu Fuß bis zu dir.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Seite der Bar Tipsy Monk in der Wegbier-App',shot2Alt:'Die Seite der Bar Craftbeer Corner Coeln in der Wegbier-App'}
 };
 let lang='en';try{lang=localStorage.getItem('wb_lang')||(navigator.language||'').slice(0,2)==='de'&&'de'||'en'}catch(e){}
 const $=i=>document.getElementById(i);
@@ -154,7 +158,7 @@ function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;el.textContent=v});
   $('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
-  $('shot').src=$('shot').src.replace(/app-bar-\w+/,'app-bar-'+lang);$('shot').alt=t.shotAlt;
+  ['shot','shot2'].forEach(i=>{$(i).src=$(i).src.replace(/-(en|de)\.jpg/,'-'+lang+'.jpg');$(i).alt=t[i+'Alt']});
 }
 function setLang(l){lang=l;try{localStorage.setItem('wb_lang',l)}catch(e){}render()}
 $('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
