@@ -861,11 +861,10 @@ footer a,footer .tdc{color:var(--board-ink)}
 
 /* ===== Navigation mode and bottom bar =====
    Four tabs: Explore, Crawl, Navigate, Favorites. The menu (language, share, about) opens from the button next to the city.
-   body.bar-1 floating pill, the open tab unfolds its name · bar-2 floating board, all names · bar-3 full bar, Navigate as a big round button.
    body.walking.nav3d: the turning, tilted map (#navmap) lies over the flat one. */
 #navmap,.compass,.nav-attr,.menubtn,.more-x{display:none}
 @media(max-width:899px){
-:root{--navh:calc(86px + env(safe-area-inset-bottom,0px))}
+:root{--navh:calc(76px + env(safe-area-inset-bottom,0px))}
 .menubtn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
 .menubtn svg{width:20px;height:20px}
 .hdr-r{gap:6px}
@@ -882,41 +881,13 @@ footer a,footer .tdc{color:var(--board-ink)}
 .nv-r svg{flex:none;width:22px;height:22px;color:var(--amber-l)}
 
 /* the bar */
-.tabs{padding:0;border:0;display:flex;justify-content:center;align-items:flex-start;background:var(--board)}
-.tabs button{color:var(--ink)}
-.tabs i{width:auto;height:auto;background:none!important}
+.tabs{display:block;padding:0;border:0;border-top:1px solid #4A4643;background:var(--board)}
+.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px 0}
+.tabs button{height:60px;justify-content:center;gap:4px;border-radius:4px;background:#3A3735;color:#D8D0C4;font:700 .78rem/1.15 Chivo,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;transition:background .15s,color .15s}
+.tabs i,.tabs button[aria-current] i{width:auto;height:auto;background:none;color:inherit}
 .tabs svg{width:24px;height:24px}
-body:has(#sheet.show) .tabs{background:var(--bg)}
-.tabs .in{display:flex;box-sizing:border-box}
-.bar-1 .tabs .in{gap:4px;height:64px;margin-top:8px;padding:6px;border-radius:32px;background:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.bar-1 .tabs button{flex-direction:row;justify-content:center;gap:9px;width:60px;height:52px;border-radius:26px;font:800 .98rem Chivo,sans-serif;letter-spacing:0;text-transform:none}
-.bar-1 .tabs button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.bar-1 .tabs button[aria-current]{width:auto;padding:0 20px 0 16px;background:var(--ink);color:var(--amber-l)}
-.bar-1 .tabs button[aria-current] i{color:var(--amber-l)}
-.bar-1 .tabs button[aria-current]>span{position:static;width:auto;height:auto;clip-path:none}
-.bar-1 .tabs .n{left:34px;top:3px;border-radius:9px}
-.bar-1 .tabs button[aria-current] .n{left:28px}
-.bar-2 .tabs .in{width:calc(100% - 24px);height:66px;margin-top:8px;padding:5px;border-radius:6px 24px 6px 6px;background:#3A3735;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.bar-2 .tabs button{flex:1;justify-content:center;gap:3px;height:56px;border-radius:4px;color:#D8D0C4;letter-spacing:.03em}
-.bar-2 .tabs button:last-child{border-radius:4px 20px 4px 4px}
-.bar-2 .tabs button[aria-current]{background:var(--amber);color:var(--ink)}
-.bar-2 .tabs button[aria-current] i{color:var(--ink)}
-.bar-3 .tabs{background:var(--bg);border-top:1.5px solid var(--rosa)}
-.bar-3 .tabs .in{width:100%;padding:9px 6px 0}
-.bar-3 .tabs button{flex:1;letter-spacing:.03em;gap:5px;padding-top:4px;color:#5E5955}
-.bar-3 .tabs button[aria-current]{color:var(--ink)}
-.bar-3 .tabs button[aria-current] i{color:#8A5410}
-.bar-3 .tabs [data-tab=nav]{padding-top:32px}
-.bar-3 .tabs [data-tab=nav] i{position:absolute;top:-36px;width:60px;height:60px;border-radius:50%;background:var(--amber)!important;color:var(--ink);box-shadow:0 0 0 5px var(--bg),0 6px 14px rgba(0,0,0,.35)}
-.bar-3 .tabs [data-tab=nav][aria-current] i{background:var(--ink)!important;color:var(--amber-l)}
-.bar-3 .tabs [data-tab=nav] svg{width:28px;height:28px}
-.bar-2 .tabs .n{left:calc(50% + 10px);top:4px}
-.bar-3 .tabs [data-tab=nav] .n{top:-34px;left:calc(50% + 16px)}
-.more-lang+h3{margin-top:22px}
-.bar-3.walking .panel.crawling{padding-bottom:40px}
-.walking .panel.crawling{padding-bottom:16px}
-.bar-3 #startbar{bottom:calc(var(--navh) + 36px)}
-.bar-3 .panel{padding-bottom:44px}.bar-3:not(.walking) .panel.crawling{padding-bottom:112px}
+.tabs button[aria-current]{background:var(--bg);color:var(--ink);font-weight:800}
+.tabs .n{left:calc(50% + 8px);top:4px}
 .tabs button:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
 
 /* navigation mode */
@@ -958,6 +929,11 @@ body:has(#sheet.show) .tabs{background:var(--bg)}
 .pin.sel em{width:max-content;max-width:146px;white-space:normal}
 .navpin em{position:absolute;left:50%;top:44px;transform:translateX(-50%);padding:4px 9px;border-radius:4px;background:#FBF8F2;color:#2B2927;font:800 14px/1.2 Chivo,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 
+/* the full page grows out of the card or the list row, and shrinks back into it */
+#sheet.closing{display:block;pointer-events:none;overflow:hidden}
+#sheet.growing{overflow:hidden}
+.pk-ghost{position:absolute;z-index:3;top:0;pointer-events:none}
+.pk-ghost img{visibility:hidden}
 /* the card that comes up when you tap a pin */
 .peeking #peek{display:block;position:fixed;z-index:12;left:12px;right:12px;bottom:calc(var(--navh) + 12px);border-radius:6px 24px 6px 6px;background:var(--board);color:var(--board-ink);box-shadow:0 8px 28px rgba(43,41,39,.45);overflow:hidden;animation:pkIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes pkIn{from{transform:translateY(40px);opacity:0}}
@@ -974,9 +950,9 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 .pk-t .open{font:700 .9rem Chivo,sans-serif;color:var(--amber-l)}.pk-t .closed{font:700 .9rem Chivo,sans-serif;color:var(--board-muted)}
 .pk-x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--board-ink);font:500 1.5rem/1 Chivo,sans-serif;cursor:pointer}
 .pk-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 12px}
-#peek .sh-add,#peek .sh-go{min-height:48px;margin:0;font-size:.95rem}
-#peek .sh-go{background:var(--board-ink);color:var(--ink)}
-#peek .sh-add.on{border-color:var(--board-ink);color:var(--board-ink)}
+:is(#peek,.pk-ghost) .sh-add,:is(#peek,.pk-ghost) .sh-go{min-height:48px;margin:0;font-size:.95rem}
+:is(#peek,.pk-ghost) .sh-go{background:var(--board-ink);color:var(--ink)}
+:is(#peek,.pk-ghost) .sh-add.on{border-color:var(--board-ink);color:var(--board-ink)}
 @media(prefers-reduced-motion:reduce){.peeking #peek{animation:none}}
 
 /* photo page: the picture melts into the board, name and buttons sit right on it */
@@ -1088,7 +1064,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
   <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Favorites</span></button>
 </div></nav>
-<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div><h3>Bottom bar (test)</h3><div class="more-lang" id="morebar"><button type="button" data-bar="1">1</button><button type="button" data-bar="2">2</button><button type="button" data-bar="3">3</button></div><p class="more-row"><button type="button" id="moreabout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>What is wegbier?</button></p><p class="more-row"><a href="about/index.html#bars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Run a bar? Get in touch</a></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
+<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div><p class="more-row"><button type="button" id="moreabout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>What is wegbier?</button></p><p class="more-row"><a href="about/index.html#bars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Run a bar? Get in touch</a></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
@@ -3781,11 +3757,45 @@ function relatedHtml(v){
   if(r.near.length)h+='<p class="rel-sub">'+tr('Nearby, for your next round')+'</p><div class="rel-row">'+r.near.map(function(o){return relCard(o,v)}).join('')+'</div>';
   return h+'</div>';
 }
+/* Phones: the place page grows out of what you tapped (card or list row) and shrinks back into it.
+   One clip on the page, one transform on the photo, both cheap enough for a steady 60 frames. */
+var grow={list:[],t:0};
+function stopGrow(){grow.list.forEach(function(a){try{a.cancel()}catch(e){}});grow.list=[];clearTimeout(grow.t);document.querySelectorAll('.pk-ghost').forEach(function(x){x.remove()});document.getElementById('sheet').classList.remove('growing','closing')}
+function growFrom(n){
+  var W=window.innerWidth,H=document.getElementById('tabs').getBoundingClientRect().top,e=peek.n===n?document.getElementById('peek'):null,im=null;
+  if(e)im=e.querySelector('img');
+  else e=[].slice.call(document.querySelectorAll('#list .item,#trad .tr-item,#trad .tr-row')).filter(function(x){return Number(x.dataset.n)===n||(x.dataset.t!=null&&TRAD&&TRAD.list[+x.dataset.t]&&TRAD.list[+x.dataset.t].vn===n)})[0];
+  var q=e&&e.getBoundingClientRect(),top=q?Math.max(q.top,0):0,bot=q?Math.min(q.bottom,H):0;
+  if(!q||!q.width||bot-top<20)return{t:H*.72,r:12,b:0,l:12,img:null,card:''};
+  return{t:top,r:Math.max(0,W-q.right),b:Math.max(0,H-bot),l:Math.max(0,q.left),img:im?im.getBoundingClientRect():null,card:peek.n===n&&e?e.innerHTML:''};
+}
+function growSheet(f,back){
+  var sh=document.getElementById('sheet');if(!sh.animate||calmMotion())return;
+  var small='inset('+f.t+'px '+f.r+'px '+f.b+'px '+f.l+'px round 6px 24px 6px 6px)',big='inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
+  var o={duration:back?300:420,easing:back?'cubic-bezier(.4,0,.2,1)':'cubic-bezier(.2,.85,.2,1)',fill:'both'};
+  var run=function(el,k,op){if(!el)return;grow.list.push(el.animate(back?k.slice().reverse().map(function(x){return x.offset==null?x:Object.assign({},x,{offset:1-x.offset})}):k,op||o))};
+  sh.classList.add(back?'closing':'growing');
+  run(sh,[{clipPath:small},{clipPath:big}]);
+  /* page and card move as one: the top of the page sits on the top edge of the card all the way */
+  var hero=sh.querySelector('.ph-hero'),g=sh.querySelector('.ph-g');
+  if(sh.scrollTop<40&&hero){
+    run(document.getElementById('shc'),[{transform:'translateY('+f.t+'px)'},{transform:'none'}]);
+    if(g){var w=g.offsetWidth,h=g.offsetHeight,i=f.img&&f.img.width?f.img:{left:f.l,top:f.t,width:122,height:Math.max(100,Math.min(140,document.getElementById('tabs').getBoundingClientRect().top-f.b-f.t))},k=Math.max(i.width/w,i.height/h);
+      run(g,[{transformOrigin:'0 0',transform:'translate('+(i.left+i.width/2-w*k/2)+'px,'+(i.top-f.t+i.height/2-h*k/2)+'px) scale('+k+')'},{transformOrigin:'0 0',transform:'none'}])}
+    if(f.card){var gh=document.createElement('div');gh.className='pk-ghost';gh.setAttribute('aria-hidden','true');gh.inert=true;gh.style.left=f.l+'px';gh.style.right=f.r+'px';gh.innerHTML=f.card;hero.appendChild(gh);
+      run(gh,[{opacity:1},{opacity:0,offset:.35},{opacity:0}])}
+    ['.ph-t','.ph-b','.ph-n'].forEach(function(c){run(sh.querySelector(c),[{opacity:0},{opacity:0,offset:.2},{opacity:1,offset:.75},{opacity:1}])});
+  }
+  run(sh.querySelector('.sh-bar'),[{opacity:0},{opacity:0,offset:.4},{opacity:1}]);
+  if(back&&!f.card)grow.list.push(sh.animate([{opacity:1},{opacity:1,offset:.88},{opacity:0}],o));
+  grow.t=setTimeout(stopGrow,o.duration+60);
+}
 function openSheet(n,fly){
   var v=BYN[n];if(!v)return;
   state.sel=n;setUrl('&place='+n);
   var sh=document.getElementById('sheet');
-  if(!sh.classList.contains('show'))lastFocus=document.activeElement;
+  var fresh=!sh.classList.contains('show'),from=fresh&&isPhone()?growFrom(n):null;stopGrow();
+  if(fresh)lastFocus=document.activeElement;
   document.getElementById('shc').innerHTML=sheetHtml(v);sh.classList.add('show');sh.classList.remove('full');sh.scrollTop=0;sh.classList.toggle('page',isPhone()); /* phones: photo page, the map waits behind it */
   document.body.style.overflow=window.matchMedia('(min-width:900px)').matches?'':'hidden';
   selPins(n);
@@ -3793,10 +3803,12 @@ function openSheet(n,fly){
   if(isPhone()){if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);viewAt([v.lat,v.lng],Math.max(map.getZoom(),15),false)}
   else{if(!layer.hasLayer(markers[n]))layer.addLayer(markers[n]);flyToPlace(v,fly?Math.max(map.getZoom(),16):map.getZoom())}
   var b=sh.querySelector('[data-close]');if(b)b.focus();
+  if(fresh&&isPhone())growSheet(from,false);
 }
-function closeSheet(){
+function closeSheet(anim){
   var sh=document.getElementById('sheet');if(!sh.classList.contains('show'))return;
-  var wasMob=mobMap.on;setUrl('');
+  var wasMob=mobMap.on;setUrl('');stopGrow();
+  if(anim===true&&isPhone())growSheet(growFrom(state.sel),true);
   sh.classList.remove('show','full');document.body.style.overflow='';mobMapOut();
   if(wasMob){
     /* phone: back to the start screen, the whole city on the map with the list below */
@@ -3874,6 +3886,10 @@ map.on('click',function(){if(isPhone())closePeek()});
 (function(){var p=document.getElementById('peek'),y=null;
   p.addEventListener('touchstart',function(e){y=e.touches[0].clientY},{passive:true});
   p.addEventListener('touchend',function(e){if(y==null)return;var d=e.changedTouches[0].clientY-y;y=null;if(d>45){e.preventDefault();closePeek()}else if(d<-45&&peek.n!=null){e.preventDefault();openSheet(peek.n,false)}});
+})();
+(function(){var sh=document.getElementById('sheet'),y=null,x=0;
+  sh.addEventListener('touchstart',function(e){var t=e.touches[0];y=sh.classList.contains('page')&&sh.scrollTop<=0&&e.touches.length===1?t.clientY:null;x=t.clientX},{passive:true});
+  sh.addEventListener('touchend',function(e){if(y==null)return;var t=e.changedTouches[0],d=t.clientY-y;y=null;if(d>90&&d>2*Math.abs(t.clientX-x)&&sh.scrollTop<=0)closeSheet(true)});
 })();
 /* top of the place page on phones: photo, name, facts and buttons in one view */
 function heroHtml(v){
@@ -4013,7 +4029,7 @@ map.on('click',function(){if(mobMap.on&&!document.getElementById('sheet').classL
 })();
 window.addEventListener('resize',function(){if(mobMap.on){if(!isPhone()){mobMapOut()}else{document.getElementById('sheet').style.setProperty('--mtop',mobTop()+'px');mobMap.h=-1;mobMapSize()}}});
 document.getElementById('sheet').addEventListener('click',function(e){
-  if(e.target.closest('[data-close]')){closeSheet();return}
+  if(e.target.closest('[data-close]')){closeSheet(true);return}
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
   var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CN,appUrl('&place='+pv.n),'share-place');return}
@@ -4024,7 +4040,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
   var lb=document.getElementById('lb');if(lb.classList.contains('show')){lb.classList.remove('show');return}
-  if(!dlg.open&&!qdlg.open){if(document.getElementById('sheet').classList.contains('show'))closeSheet();else closePeek()}
+  if(!dlg.open&&!qdlg.open){if(document.getElementById('sheet').classList.contains('show'))closeSheet(true);else closePeek()}
 });
 document.getElementById('lb').addEventListener('click',function(){this.classList.remove('show')});
 document.getElementById('picks').addEventListener('click',function(e){if(e.target.id==='crback'){state.crawl=false;renderList(true)}});
@@ -4284,7 +4300,7 @@ function syncShell(n){
   if(t!==was&&was)setSnap('half');else if(walkOn()||peek.n!=null||shell.h!==snapH(shell.snap))setSnap(shell.snap);
 }
 function setTab(t){
-  var pk=peek.n!=null,same=t===shell.tab;closeSheet();closePeek();if(same&&pk)return;
+  var pk=peek.n!=null,same=t===shell.tab;var sheetUp=document.getElementById('sheet').classList.contains('show');closeSheet(same);if(same&&sheetUp)return;closePeek();if(same&&pk)return;
   if(same){if(t==='more'){document.querySelector('footer').scrollTop=0;return}if(!walkOn())setSnap(shell.snap==='half'?'full':'half');return}
   shell.more=t==='more';
   if(t!=='more'){state.crawl=t==='crawl'||(t==='nav'&&!!walk);state.nav=t==='nav'&&!!walk;state.nv=t==='nav'&&!walk;state.sv=t==='saved'}
@@ -4469,9 +4485,6 @@ shEl('list').addEventListener('click',function(e){
   else{state.nv=false;askCompass();takeMeThere(w)}
 });
 /* which bar: three to try, ?bar=1 to 3 or in the menu */
-function setBar(k){['1','2','3'].forEach(function(x){document.body.classList.toggle('bar-'+x,x===k)});shEl('morebar').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bar===k)});try{localStorage.setItem('wegbier_bar',k)}catch(e){}}
-(function(){var k=(location.search.match(/[?&]bar=([123])/)||[])[1];if(!k)try{k=localStorage.getItem('wegbier_bar')}catch(e){}setBar(/^[123]$/.test(k||'')?k:'1')})();
-shEl('morebar').addEventListener('click',function(e){var b=e.target.closest('[data-bar]');if(b)setBar(b.dataset.bar)});
 shEl('menubtn').addEventListener('click',function(){setTab('more')});
 shEl('morex').addEventListener('click',function(){setTab('explore')});
 

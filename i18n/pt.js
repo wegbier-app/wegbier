@@ -560,7 +560,6 @@ WB.add({
 "Navigate":"Navegar",
 "Favorites":"Favoritos",
 "Menu":"Menu",
-"Bottom bar (test)":"Barra inferior (teste)",
 "Or straight to one place":"Ou direto para um lugar",
 "Back to the navigation":"Voltar à navegação",
 "Navigation map":"Mapa de navegação",
