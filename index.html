@@ -1111,7 +1111,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 
 <dialog id="pdlg" aria-labelledby="pd-title">
   <div class="dlg pdlg">
-    <div class="dlg-head"><h2 id="pd-title">Plan the evening<span class="brand-dot">.</span></h2><form method="dialog"><button class="linkbtn" aria-label="Close">Done</button></form></div>
+    <div class="dlg-head"><h2 id="pd-title">Plan the crawl<span class="brand-dot">.</span></h2><form method="dialog"><button class="linkbtn" aria-label="Close">Done</button></form></div>
     <p class="pd-sub">Tell us when you head out. We’ll time every stop against its hours.</p>
     <fieldset><legend>When</legend><div id="pd-when"></div><p class="pd-note">Any day, any minute. We time every stop against its hours.</p></fieldset>
     <fieldset><legend>Time at each stop</legend><div class="pchips" id="pd-stay"></div><p class="pd-note">Want longer somewhere? Tap STAY on that stop.</p></fieldset>
@@ -1203,7 +1203,7 @@ sum:{
 4:'A beer bar on a Bilk street corner with about 30 beers on tap and 49 in all. Mostly German classics, from Helles to Hefeweizen, with a few craft picks like Uiltje and some Belgian and Trappist bottles. Big terrace under parasols, proper food and brunch every morning.',
 6:'Düsseldorf’s smallest brewery, as it calls itself, making organic beers since 2019: an American Pale Ale, Helles, Pils, Weizen, a Maibock and more. There is no taproom to drop into, so book one of their tastings, brewing courses or food-pairing evenings.',
 7:'An Irish pub in the heart of the Altstadt since 1988, open until the small hours. Pull a pint of Guinness, try a pale ale or a cider, or stay local with an Altbier, then pick a whiskey from the shelf. On match days every screen shows the football, and there is a dartboard when it doesn’t.',
-8:'A little market hall in Pempelfort that never takes a day off, Sundays and holidays included. Wine is the big draw, at fair prices, but the fridge holds Maisel & Friends beers, IPA and Pale Ale included, with fresh sausage, cheese and warm rolls at the counter. The place to stock up for a night in when every other shop is shut.',
+8:'A little market hall in Pempelfort that never takes a day off, Sundays and holidays included. Wine is the big draw, at fair prices, but the fridge holds Maisel & Friends beers, IPA and Pale Ale included, with fresh sausage, cheese and warm rolls at the counter. The place to stock up when every other shop is shut.',
 9:'The Derendorf sister of the Bankstraße market hall, open every day and until midnight on Friday and Saturday. Wines, groceries, snacks and a cold Maisel & Friends IPA or Pale Ale for the walk home.',
 10:'Düsseldorf’s oldest market square still in use, a few steps from the Altstadt lanes. More than 60 stalls of fresh produce, deli food and coffee from a market roastery, and a classic Altbier from a Düsseldorf house brewery to wash it down. Come hungry, around lunchtime.'
 },
@@ -1379,7 +1379,7 @@ sum:{
 3:'BRLO’s bar in Mitte, open from morning coffee to late-night pints. Up to 14 taps from small craft breweries, a shuffleboard table you can book, and a happy hour on weekdays from 17:00 to 18:00.',
 4:'Where Berlin’s craft beer story started: opened in 2014 as the city’s first craft beer bar, grown out of the BrauFest festival. 22 rotating taps from Berlin and around the world, right by Görlitzer Park.',
 5:'An independent beer bar and bottle shop in Neukölln with 22 taps that run the whole map: crisp lagers, sours, hazy and West Coast IPAs, big stouts and barrel-aged beers. Check the fridges before you leave.',
-6:'A cosy Friedrichshain taproom near Boxhagener Platz with its own tap list of handcrafted beers and limited releases, inspired by the international craft scene. A good first or last stop of a Friedrichshain night.',
+6:'A cosy Friedrichshain taproom near Boxhagener Platz with its own tap list of handcrafted beers and limited releases, inspired by the international craft scene. A good first or last stop on a Friedrichshain crawl.',
 7:'A small house brewery near Boxhagener Platz, brewing unfiltered beer since 2008. Pilsner, Bernstein, Dunkel and Weizen are always on, with rotating IPA, Pale Ale, Bock and Stout, plus a cask-matured cider. Football on the screens, no reservations.',
 8:'The taproom of Straßenbräu, a Berlin craft brewery since 2015, a short hop from Ostkreuz. Their own beers on tap, a new beer of the month, and cans to take home. Ask about tastings and brewing courses.',
 9:'Brewing inside the historic Markthalle Neun since 2012, with a brewery the team built themselves. 15 taps pour straight from the cellar below: Hazy Heidi, Pale Ale, Black IPA, Pils, Stout. Book a brewery tour and see where it all happens.',
@@ -2700,7 +2700,7 @@ var SUM={
 2:'Tucked into the heart of Gràcia, right next to La Rovira, this cosy bar pours its own Cerveses Pardes, including a black beer, alongside eleven taps of guest craft beer. Keep an eye out for its meet-the-brewer nights.',
 3:'A beer lover\'s pilgrimage. Every bottle and tap is hand-picked, so local craft breweries share the bar with legends like Cantillon, Schneider and Schlenkerla. From stouts and hazy IPAs to Czech lagers and gueuze, with rare releases rotating through, there is always something new to discover.',
 4:'A true neighbourhood bodega in Barceloneta, where craft beer and house vermouth go hand in hand. Seven rotating taps run from crisp Pils to juicy NEIPA, sours and stouts, with Belgian lambics for the curious. Grab the house banderilla and a seat on the terrace on Plaça del Poeta Boscà, and let the afternoon slow down.',
-5:'A charming hideaway in the Gothic Quarter with nine taps and a fridge of craft bottles, all ready to pair with a fully vegan menu. Doors open at 18:15. Book ahead and make an evening of it.',
+5:'A charming hideaway in the Gothic Quarter with nine taps and a fridge of craft bottles, all ready to pair with a fully vegan menu. Doors open at 18:15. Book ahead and take your time.',
 6:'Raise a glass where Barcelona\'s art history was made. Founded in 1897 by Pere Romeu with painters Rusiñol, Casas and Utrillo, Els 4Gats hosted Picasso\'s very first solo show in 1899. One tap and a bottle list of around 34 beers, enjoyed in a stunning Modernist room.',
 8:'Wander the narrow lanes of the Gothic Quarter to find ten taps and a fridge stocked with around 100 bottles of craft beer. Open from 14:00 until late, the perfect stop between sightseeing and dinner.',
 9:'Twelve taps of craft and local ales in Les Corts\' own public house, where coffee, food and beer share the bar. A tap list worth a detour.',
@@ -3006,7 +3006,7 @@ function renderList(fit){
     if(want[v.n]&&!on)layer.addLayer(markers[v.n]);else if(!want[v.n]&&on)layer.removeLayer(markers[v.n]);
   });
   var hd=document.getElementById('count');
-  if(state.crawl){state.sv=false;state.nv=false;document.querySelector('.panel').classList.remove('savedv');hd.innerHTML=tr('Tonight’s route')+' <span class="cnt">'+pl(a.length,'{n} stop','{n} stops')+'</span>'+(a.length?'<button type="button" class="clrall">'+tr('Clear all')+'</button>':'');renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
+  if(state.crawl){state.sv=false;state.nv=false;document.querySelector('.panel').classList.remove('savedv');hd.innerHTML=tr('Today’s route')+' <span class="cnt">'+pl(a.length,'{n} stop','{n} stops')+'</span>'+(a.length?'<button type="button" class="clrall">'+tr('Clear all')+'</button>':'');renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
     if(fit&&a.length&&!walkOn()){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,fitPad())}
     renderTop();renderTrad();return}
   routeLayer.clearLayers();renderLegend();
@@ -3337,7 +3337,7 @@ function legHtml(l){
 /* empty crawl: what it does, in three steps */
 var HOWTO='<div class="howto"><small>'+tr('HOW MY CRAWL WORKS')+'</small><b>'+tr('Your beer walk, planned.')+'</b><ol>'
   +'<li><span>01</span><p>'+tr('<b>Pick your stops.</b> Open any place and tap <em>Next crawl</em>. Two stops make a route.')+'</p></li>'
-  +'<li><span>02</span><p>'+tr('<b>We plan the evening.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.')+'</p></li>'
+  +'<li><span>02</span><p>'+tr('<b>We plan the crawl.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.')+'</p></li>'
   +'<li><span>03</span><p>'+tr('<b>Walk it.</b> Tap <em>Start the crawl</em> and we guide you turn by turn, from one pour to the next.')+'</p></li>'
   +'</ol><p class="howto-t">'+tr('Taste, don’t chase. Saved on this device, no sign-up.')+'</p></div>';
 /* Worth seeing on this crawl: what the walk already passes, and the best known a few minutes off it */
@@ -3619,7 +3619,7 @@ document.getElementById('walk').addEventListener('click',function(e){
 
 function setOrder(stops){plan.order=stops.map(function(v){return v.n});savePlan()}
 
-/* ---------- plan the evening ---------- */
+/* ---------- plan the crawl ---------- */
 var pdlg=document.getElementById('pdlg');
 function chipRow(name,items,cur){return items.map(function(it){return'<button type="button" class="pchip" data-k="'+name+'" data-v="'+it[0]+'" aria-pressed="'+(String(cur)===String(it[0]))+'">'+it[1]+'</button>'}).join('')}
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
