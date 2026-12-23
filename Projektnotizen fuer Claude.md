@@ -33,19 +33,19 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Fotos der Bars (Google Places Photos API), Login, eigene Bewertungen, Zapflisten.
 - Mehr eigene Fotos für weitere Lokale.
 
-## App-Layout auf dem Handy (Branch `app-nav`, Dez 2026)
+## App-Layout auf dem Handy (seit 23.12.2026 auf main)
 - Bis 899px Breite: Karte füllt den Bildschirm, Liste als Ziehleiste (schmal, halb, voll), unten eine Navigationsleiste mit Entdecken, Tour, Gemerkt, Mehr. Ab 900px bleibt alles wie vorher.
 - Styles: Block "Phone: app shell" am Ende von `<style>`. Code: Block "phone: navigation bar and pull-up list". `state.sv` = Reiter Gemerkt, `setTab`, `setSnap`, `fitPad` (hält Pins frei von Suche und Liste).
 - Unterwegs: große Richtung oben, Karte mit dem nächsten Stopp unten.
 - Aussehen bleibt Identität 01b (dunkle Zapftafel, Chivo Mono, Rosa und Bernstein, eckige Kanten). Die helle, runde Variante wurde getestet und verworfen: Yves will das eigene, craftbierige Design behalten, nur mit der neuen Leiste und Navigation.
-- Navi (Branch `app-nav`, 23.12.2026): vier Reiter Entdecken, Tour, Navi, Favoriten; Menü (Sprache, Teilen) als Knopf neben der Stadt. `state.nav` = Weg läuft und Navi offen, `state.nv` = Navi ohne laufenden Weg.
+- Navi (23.12.2026): vier Reiter Entdecken, Tour, Navi, Favoriten; Menü (Sprache, Teilen) als Knopf neben der Stadt. `state.nav` = Weg läuft und Navi offen, `state.nv` = Navi ohne laufenden Weg.
 - Gehmodus auf dem Handy: zweite, gekippte Nachtkarte (`#navmap`, MapLibre), dreht sich mit dem Handykompass (Code-Block "navigation mode"). Reihenfolge der Richtung: Kompass, GPS-Kurs, Verlauf der Route. iPhone gibt den Kompass erst nach einem Tipp frei (`askCompass`).
 
-## Test-Branch app-nav: Stopps löschen, Namen auf der Karte, Fotoseite (Dez 2026)
+## Stopps löschen, Namen auf der Karte, Fotoseite (Dez 2026)
 - Tour: × löscht einen Stopp (`dropStop`, auch während der Tour), "Alle löschen" fragt einmal nach (`.clrall`).
 - Gewählter Ort: Name steht neben dem Pin (`<em>` in `mkIcon`), im Navi unter dem Ziel.
 - Handy: Pin antippen öffnet eine kleine Karte unten (`openPeek`/`closePeek`, `#peek`), die Landkarte bleibt. Karte oder Listeneintrag antippen öffnet die ganze Seite mit weich auslaufendem Foto (`heroHtml`, `#sheet.page`), ohne Landkarte.
-- `mobMap*` (Landkarte im Ortsblatt) wird auf dem Handy nicht mehr benutzt, vor main entfernen.
+- `mobMap*` (Landkarte im Ortsblatt) wird auf dem Handy nicht mehr benutzt und kann später entfernt werden.
 - Untere Leiste entschieden (23.12.): vier gleich große Rechtecke, immer Symbol + Name, nie verkleinert, auf jeder Seite gleich. Die drei Test-Leisten und die Auswahl im Menü sind entfernt.
 - Animation: die kleine Karte wächst zur ganzen Seite und schrumpft beim Schließen zurück (`growSheet`, `growFrom`, `stopGrow`). Vom Seitenanfang nach unten wischen schließt. Bei "Bewegung reduzieren" ohne Animation.
 - Start (23.12.): Die App öffnet immer mit der Startseite (`#intro`, Tab "Home", auch über das Logo). Ausnahmen: Link zu einem Ort oder einer Tour, Stadt-/Sprachwechsel in der App (Links tragen `&go=1`, nicht im Browser-Speicher, weil manche Browser den sperren), Stadt-Link von /about/, laufende Tour.
