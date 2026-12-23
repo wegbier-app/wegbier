@@ -50,3 +50,7 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Animation: die kleine Karte wächst zur ganzen Seite und schrumpft beim Schließen zurück (`growSheet`, `growFrom`, `stopGrow`). Vom Seitenanfang nach unten wischen schließt. Bei "Bewegung reduzieren" ohne Animation.
 - Start (23.12.): Die App öffnet immer mit der Startseite (`#intro`, Tab "Home", auch über das Logo). Ausnahmen: Link zu einem Ort oder einer Tour, Stadt-/Sprachwechsel in der App (Links tragen `&go=1`, nicht im Browser-Speicher, weil manche Browser den sperren), Stadt-Link von /about/, laufende Tour.
 - Handy: oben feste Kopfzeile mit Wortmarke links, Stadt und Menü rechts (`--bar`), nur in der laufenden Navigation ausgeblendet. Die untere Leiste hat jetzt fünf Tabs, die Startseite liegt über der Karte, die Leiste bleibt sichtbar.
+
+## Homepage (/about/): Teil für Barbesitzer (23.12.2026)
+- `#bars` zeigt eine echte Barseite aus der App (`img/app-bar-de.jpg`, `img/app-bar-en.jpg`, Tipsy Monk), die Vorteile und den Tür-Aufkleber (Design T1). `#form` hat die drei Schritte und das Tally-Formular.
+- Die Zahl der Orte pro Stadt steht fest in `CITIES` (Pins auf der Karte, Stand Dez 2026). Bei neuen Städten oder Orten hier und in `citiesH`/`citiesP` nachziehen.
