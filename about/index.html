@@ -91,34 +91,6 @@ nav .links a{text-decoration:none}
 </div></section>
 
 <style>
-.kit{background:var(--board);color:var(--bink);padding:0 0 88px}
-.kit h2{margin-bottom:28px}
-.kit .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
-.kit figure{margin:0;display:flex;flex-direction:column}
-.kit .s{flex:1;display:flex;align-items:center;justify-content:center;gap:4%;padding:36px 28px;border-radius:8px;overflow:hidden}
-.kit .s img{display:block;height:auto;border-radius:50%;box-shadow:0 10px 26px rgba(20,18,17,.4)}
-.kit .door{grid-row:span 2}
-.kit .door .s{background:linear-gradient(118deg,#8FA3A0 0 22%,#A9B9B4 22% 36%,#8FA3A0 36% 52%,#A9B9B4 52% 60%,#8FA3A0 60%)}
-.kit .door img{width:min(84%,400px)}
-.kit .mat .s{background:#4A433E}.kit .mat img{width:min(46%,270px)}
-.kit .stk .s{background:#F6F1E8 repeating-linear-gradient(0deg,transparent 0 84px,#CFC6B7 84px 88px);background-image:repeating-linear-gradient(0deg,transparent 0 84px,#CFC6B7 84px 88px),repeating-linear-gradient(90deg,transparent 0 84px,#CFC6B7 84px 88px)}
-.kit .stk img{width:min(31%,200px)}
-.kit figcaption{padding:12px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:20px;font-weight:900;letter-spacing:-.02em}
-.kit figcaption span:last-child{font:500 13px var(--mono);letter-spacing:.04em;color:var(--bmut);white-space:nowrap}
-.kit .btn{margin-top:28px}
-@media(max-width:860px){.kit{padding-bottom:72px}.kit .g{grid-template-columns:1fr}.kit .door{grid-row:auto}.kit .s{padding:28px 18px}.kit .door img{width:min(78%,320px)}}
-</style>
-<section class="kit" id="kit"><div class="wrap">
-<h2 data-i="kitH">For your bar.</h2>
-<div class="g">
-<figure class="door"><div class="s"><img src="../img/bar/door-seal.webp" width="720" height="720" loading="lazy" alt="Round door sign, pink and cream: Good beer lives here. With QR code, hand-picked by wegbier"></div><figcaption><span data-i="k1">Door sign</span><span>10 cm</span></figcaption></figure>
-<figure class="mat"><div class="s"><img src="../img/bar/coaster-front.webp" width="720" height="720" loading="lazy" alt="Dark beer mat, front: wegbier logo and QR code, Explore the city by beer"><img src="../img/bar/coaster-back.webp" width="720" height="720" loading="lazy" alt="Cream beer mat, back: The beer that shows you the way. Enjoy your stay"></div><figcaption><span data-i="k2">Beer mats</span><span data-i="k2c">9.5 cm</span></figcaption></figure>
-<figure class="stk"><div class="s"><img src="../img/bar/sticker-pink.webp" width="720" height="720" loading="lazy" alt="Pink sticker: Good beer knows the way, with QR code"><img src="../img/bar/sticker-navy.webp" width="720" height="720" loading="lazy" alt="Navy sticker: Good beer knows the way, with QR code"><img src="../img/bar/sticker-logo.webp" width="720" height="720" loading="lazy" alt="Pink sticker with the wegbier logo"></div><figcaption><span data-i="k3">Stickers</span><span>8 cm</span></figcaption></figure>
-</div>
-<a class="btn a" href="#form" data-i="kitBtn">Ask for yours</a>
-</div></section>
-
-<style>
 .bars{padding:80px 0}
 .bars .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .bars .intro p{color:var(--muted);margin:16px 0}
@@ -173,8 +145,8 @@ footer .r{margin-left:auto;font-family:var(--mono);font-size:13px}
 <script>
 {
 const T={
-en:{kitH:'For your bar.',k1:'Door sign',k2:'Beer mats',k2c:'9.5 cm',k3:'Stickers',kitBtn:'Ask for yours',navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on Wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on Wegbier.',ownP:'People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'One tap puts your bar on the route for the evening.',o4b:'The way to your door',o4s:'The app leads guests to you on foot.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The page of the bar Tipsy Monk in the Wegbier app'},
-de:{kitH:'Für deine Bar.',k1:'Türschild',k2:'Bierdeckel',k2c:'9,5 cm',k3:'Sticker',kitBtn:'Jetzt anfragen',navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf Wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf Wegbier.',ownP:'Wer Wegbier öffnet, sucht gerade ein gutes Bier in der Nähe. So sieht eine Bar in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Ein Tipp, und deine Bar ist auf der Route für den Abend.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste zu Fuß bis zu dir.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Seite der Bar Tipsy Monk in der Wegbier-App'}
+en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on Wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on Wegbier.',ownP:'People open Wegbier when they are looking for a good beer nearby. This is what a bar looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'One tap puts your bar on the route for the evening.',o4b:'The way to your door',o4s:'The app leads guests to you on foot.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The page of the bar Tipsy Monk in the Wegbier app'},
+de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf Wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf Wegbier.',ownP:'Wer Wegbier öffnet, sucht gerade ein gutes Bier in der Nähe. So sieht eine Bar in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Ein Tipp, und deine Bar ist auf der Route für den Abend.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste zu Fuß bis zu dir.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Seite der Bar Tipsy Monk in der Wegbier-App'}
 };
 let lang='en';try{lang=localStorage.getItem('wb_lang')||(navigator.language||'').slice(0,2)==='de'&&'de'||'en'}catch(e){}
 const $=i=>document.getElementById(i);

@@ -52,5 +52,5 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Handy: oben feste Kopfzeile mit Wortmarke links, Stadt und Menü rechts (`--bar`), nur in der laufenden Navigation ausgeblendet. Die untere Leiste hat jetzt fünf Tabs, die Startseite liegt über der Karte, die Leiste bleibt sichtbar.
 
 ## Homepage (/about/): nur noch für Barbesitzer (23.12.2026)
-- Aufbau: Film, `#bars` (echte Barseite aus der App, `img/app-bar-de.jpg`/`-en.jpg`), `#kit` (Türschild, Bierdeckel, Sticker), `#form` (drei Schritte und Tally). Wort-Erklärung, "So geht's" und die Städteliste sind auf Wunsch raus, ebenso "Stopp für Stopp" und "Genießen statt jagen".
-- Bilder in `img/bar/` kommen aus Caros finaler PDF "bolachas e adesivos completo" (erste Auflage). Die Türsiegel-Varianten von Seite 5 sind nicht in der ersten Auflage.
+- Aufbau: Film, `#bars` (echte Barseite aus der App, `img/app-bar-de.jpg`/`-en.jpg`), `#form` (drei Schritte und Tally). Wort-Erklärung, "So geht's" und die Städteliste sind auf Wunsch raus, ebenso "Stopp für Stopp" und "Genießen statt jagen".
+- Der Abschnitt mit Caros Türschild, Bierdeckeln und Stickern ist auf Wunsch wieder raus (liegt in Commit bb47e67, Bilder dort in `img/bar/`).
