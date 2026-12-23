@@ -554,7 +554,6 @@ WB.add({
 "Crawl":"Rolê",
 "Nothing saved yet. Open a place and tap Save for later.":"Nada salvo ainda. Abra um lugar e toque em Salvar para depois.",
 "What is wegbier?":"O que é o wegbier?",
-"Run a bar? Get in touch":"Tem um bar? Fale com a gente",
 "Show more or less of the list":"Mostrar mais ou menos da lista",
 "Main menu":"Menu principal",
 "Navigate":"Navegar",
