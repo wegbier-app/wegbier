@@ -2849,7 +2849,12 @@ var markers={};
 var FEEDBACK_URL='';
 var GOATCOUNTER='wegbier';
 function feedbackLink(kind,v){return FEEDBACK_URL+(FEEDBACK_URL.indexOf('?')<0?'?':'&')+'kind='+encodeURIComponent(kind)+'&city='+encodeURIComponent(CITY.name)+(v?'&place='+encodeURIComponent(v.name):'')}
-function count(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name+' · '+CITY.name,event:true})}catch(e){}}
+var countQ=[]; /* events from before the counter has loaded, sent when it is ready */
+function count(name,title){
+  if(!GOATCOUNTER||location.protocol!=='https:')return;
+  var ev={path:name,title:title||name+' · '+CITY.name,event:true};
+  try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(ev);else if(countQ.length<20)countQ.push(ev)}catch(e){}
+}
 
 /* My crawl lives in a cookie on the user's device (no account needed). */
 var COOKIE=CITY.id==='bcn'?'wegbier_crawl':'wegbier_crawl_'+CITY.id;
@@ -3798,6 +3803,7 @@ function growSheet(f,back){
 function openSheet(n,fly){
   var v=BYN[n];if(!v)return;
   state.sel=n;setUrl('&place='+n);
+  count('place-'+CITY.id+'-'+n,v.name+' · '+CITY.name);
   var sh=document.getElementById('sheet');
   var fresh=!sh.classList.contains('show'),from=fresh&&isPhone()?growFrom(n):null;stopGrow();
   if(fresh)lastFocus=document.activeElement;
@@ -3838,7 +3844,7 @@ function togglePick(n){
   savePicks();renderList(false);
   var k=Object.keys(state.picks).length;
   toast(add?pl(k,'<b>✓ Added.</b> {n} stop in your next crawl','<b>✓ Added.</b> {n} stops in your next crawl'):tr('Taken off your next crawl.'),add&&!state.crawl);
-  if(add)appNudge();
+  if(add){count('crawl-add-'+CITY.id+'-'+n,'Added to crawl: '+BYN[n].name+' · '+CITY.name);appNudge()}
   var sh=document.getElementById('sheet');
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
   if(peek.n===n)document.getElementById('peek').innerHTML=peekHtml(BYN[n]);
@@ -4573,11 +4579,12 @@ setInterval(function(){renderList(false)},60000);
 if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.innerHTML=tr('Know a craft beer place we are missing in {c}?',{c:esc(CN)})+' <a href="'+esc(feedbackLink('suggestion'))+'" target="_blank" rel="noopener" data-count="suggest">'+tr('Suggest it')+'</a>';document.querySelector('footer').appendChild(fp)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-count]');if(a)count(a.dataset.count)});
 
-/* visitor stats: GoatCounter, no cookies. One visit per city; events for crawls started, shares and feedback. */
+/* visitor stats: GoatCounter, no cookies. One visit per city, or "/" when nobody has chosen a city yet (Barcelona is only the stand-in then).
+   Events for places opened, places added to a crawl, crawls started, shares and feedback. */
 if(GOATCOUNTER&&location.protocol==='https:'){
   window.goatcounter={no_onload:true};
   var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';
-  gs.onload=function(){try{window.goatcounter.count({path:'/'+CITY.id,title:CITY.name})}catch(e){}};
+  gs.onload=function(){try{window.goatcounter.count(CITY_GUESSED?{path:'/',title:'Start, no city chosen'}:{path:'/'+CITY.id,title:CITY.name});countQ.splice(0).forEach(function(ev){window.goatcounter.count(ev)})}catch(e){}};
   document.head.appendChild(gs);
 }
 
