@@ -858,6 +858,90 @@ footer a,footer .tdc{color:var(--board-ink)}
 /* phone on its side: little height, so the filters step back */
 @media(max-height:480px){:root{--headh:72px}.top .chip:not(#loc),.legend{display:none}}
 }
+
+/* ===== Navigation mode and bottom bar =====
+   Four tabs: Explore, Crawl, Navigate, Favorites. The menu (language, share, about) opens from the button next to the city.
+   body.bar-1 floating pill, the open tab unfolds its name · bar-2 floating board, all names · bar-3 full bar, Navigate as a big round button.
+   body.walking.nav3d: the turning, tilted map (#navmap) lies over the flat one. */
+#navmap,.compass,.nav-attr,.menubtn,.more-x{display:none}
+@media(max-width:899px){
+:root{--navh:calc(86px + env(safe-area-inset-bottom,0px))}
+.menubtn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.menubtn svg{width:20px;height:20px}
+.hdr-r{gap:6px}
+.more-top{position:relative}
+.more-x{display:grid;place-items:center;position:absolute;right:-6px;top:-8px;width:46px;height:46px;border:0;background:none;color:var(--board-ink);font:500 1.7rem/1 Chivo,sans-serif;cursor:pointer}
+.tab-nav header,.tab-nav .searchbox,.tab-nav .chip:not(#loc){display:none}
+.panel.savedv .listhead select{display:none}
+.nv-go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin:14px 0 6px;border:0;border-radius:3px;background:var(--amber);color:var(--ink);font:800 1rem Chivo,sans-serif;cursor:pointer}
+.nv-h{margin:16px 0 0;padding-bottom:6px;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--board-muted)}
+.nv-r{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 0;border:0;border-bottom:1px solid var(--board-line);background:none;color:var(--board-ink);text-align:left;font:inherit;cursor:pointer}
+.nv-r b{display:block;font-size:1.06rem;font-weight:800}
+.nv-r small{display:block;margin-top:2px;font:500 .7rem var(--mono);letter-spacing:.04em;color:var(--board-muted)}
+.nv-r>span{flex:1;min-width:0}
+.nv-r svg{flex:none;width:22px;height:22px;color:var(--amber-l)}
+
+/* the bar */
+.tabs{padding:0;border:0;display:flex;justify-content:center;align-items:flex-start;background:var(--board)}
+.tabs button{color:var(--ink)}
+.tabs i{width:auto;height:auto;background:none!important}
+.tabs svg{width:24px;height:24px}
+body:has(#sheet.show) .tabs{background:var(--bg)}
+.tabs .in{display:flex;box-sizing:border-box}
+.bar-1 .tabs .in{gap:4px;height:64px;margin-top:8px;padding:6px;border-radius:32px;background:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.bar-1 .tabs button{flex-direction:row;justify-content:center;gap:9px;width:60px;height:52px;border-radius:26px;font:800 .98rem Chivo,sans-serif;letter-spacing:0;text-transform:none}
+.bar-1 .tabs button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar-1 .tabs button[aria-current]{width:auto;padding:0 20px 0 16px;background:var(--ink);color:var(--amber-l)}
+.bar-1 .tabs button[aria-current] i{color:var(--amber-l)}
+.bar-1 .tabs button[aria-current]>span{position:static;width:auto;height:auto;clip-path:none}
+.bar-1 .tabs .n{left:34px;top:3px;border-radius:9px}
+.bar-1 .tabs button[aria-current] .n{left:28px}
+.bar-2 .tabs .in{width:calc(100% - 24px);height:66px;margin-top:8px;padding:5px;border-radius:6px 24px 6px 6px;background:#3A3735;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.bar-2 .tabs button{flex:1;justify-content:center;gap:3px;height:56px;border-radius:4px;color:#D8D0C4;letter-spacing:.03em}
+.bar-2 .tabs button:last-child{border-radius:4px 20px 4px 4px}
+.bar-2 .tabs button[aria-current]{background:var(--amber);color:var(--ink)}
+.bar-2 .tabs button[aria-current] i{color:var(--ink)}
+.bar-3 .tabs{background:var(--bg);border-top:1.5px solid var(--rosa)}
+.bar-3 .tabs .in{width:100%;padding:9px 6px 0}
+.bar-3 .tabs button{flex:1;letter-spacing:.03em;gap:5px;padding-top:4px;color:#5E5955}
+.bar-3 .tabs button[aria-current]{color:var(--ink)}
+.bar-3 .tabs button[aria-current] i{color:#8A5410}
+.bar-3 .tabs [data-tab=nav]{padding-top:32px}
+.bar-3 .tabs [data-tab=nav] i{position:absolute;top:-36px;width:60px;height:60px;border-radius:50%;background:var(--amber)!important;color:var(--ink);box-shadow:0 0 0 5px var(--bg),0 6px 14px rgba(0,0,0,.35)}
+.bar-3 .tabs [data-tab=nav][aria-current] i{background:var(--ink)!important;color:var(--amber-l)}
+.bar-3 .tabs [data-tab=nav] svg{width:28px;height:28px}
+.bar-2 .tabs .n{left:calc(50% + 10px);top:4px}
+.bar-3 .tabs [data-tab=nav] .n{top:-34px;left:calc(50% + 16px)}
+.more-lang+h3{margin-top:22px}
+.bar-3.walking .panel.crawling{padding-bottom:40px}
+.walking .panel.crawling{padding-bottom:16px}
+.bar-3 #startbar{bottom:calc(var(--navh) + 36px)}
+.bar-3 .panel{padding-bottom:44px}.bar-3:not(.walking) .panel.crawling{padding-bottom:112px}
+.tabs button:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+
+/* navigation mode */
+.nav3d.walking .mapbox{inset:0}
+.nav3d.walking #navmap{display:block;position:absolute;inset:0;z-index:1001;background:#262321}
+.nav3d.walking .legend,.nav3d.walking #map{visibility:hidden}
+.walking .legend{display:none}
+.walking .turn,.walking .wfollow{z-index:1100}
+.walking .wfollow{bottom:calc(var(--sheeth) + 12px)}
+.nav3d.walking .wfollow{bottom:calc(var(--navh) + var(--sheeth) + 12px);background:var(--bg);color:var(--ink)}
+.walking .compass{display:block;position:absolute;z-index:1100;right:12px;top:calc(var(--st) + 122px);width:72px;height:72px;padding:0;border:0;border-radius:50%;background:var(--board);color:var(--board-ink);box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.compass svg{display:block;width:72px;height:72px}
+.compass .deg{position:absolute;left:50%;top:78px;transform:translateX(-50%);padding:2px 7px;border-radius:3px;background:var(--board);font:700 .68rem/1.4 var(--mono);white-space:nowrap}
+.nav3d.walking .nav-attr{display:block;position:absolute;z-index:1100;left:10px;bottom:calc(var(--navh) + var(--sheeth) + 2px);font:500 9px var(--mono);color:#CFC7BB}
+.nav-attr a{color:inherit}
+.walking .panel{max-height:min(46%,400px)}
+.walking #walk h2{font-size:1.5rem;margin:4px 0 2px}
+.walking #walk .w-sight>span:last-child>span:not(.w-nd){display:none}
+.walking #walk .w-sight{padding:8px 10px;margin:10px 0}
+.navpin{display:grid;place-items:center;width:42px;height:42px;border:3px solid #FBF8F2;border-radius:50%;background:#E3A7A1;color:#2B2927;font:800 16px Chivo,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.navpin.sq{border-radius:12px}
+.navsight{width:14px;height:14px;border:3px solid #FBF8F2;border-radius:3px;background:#2B2927}
+.navpuck svg{display:block;width:120px;height:120px}
+@media(max-height:480px){.walking .compass{top:calc(var(--st) + 10px);right:auto;left:12px}}
+}
 </style>
 </head>
 <body>
@@ -891,7 +975,7 @@ footer a,footer .tdc{color:var(--board-ink)}
 </section>
 <header>
   <h1><a href="./" id="homelink" aria-label="wegbier home">wegbier<span class="brand-dot">.</span></a></h1>
-  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button></div>
+  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button><button type="button" class="menubtn" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 </header>
 
 <div class="top">
@@ -910,7 +994,8 @@ footer a,footer .tdc{color:var(--board-ink)}
 
 <main class="wrap">
   <div class="mapbox">
-    <div id="map" aria-label="Map of craft beer places in Barcelona"></div>
+    <div id="navmap" aria-label="Navigation map"></div><button type="button" class="compass" id="compass" aria-label="Compass: switch between your direction and north"><svg viewBox="0 0 72 72" aria-hidden="true"><g id="cdial"><path d="M36 5v3" transform="rotate(30 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(60 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(120 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(150 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(210 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(240 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(300 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(330 36 36)" stroke="#8A8178" stroke-width="1.500"/><text x="36" y="17" text-anchor="middle" transform="rotate(0 36 36)" fill="#F0B25E" font-family="Chivo,sans-serif" font-weight="800" font-size="13">N</text><text x="36" y="17" text-anchor="middle" transform="rotate(90 36 36)" fill="#CFC7BB" font-family="Chivo,sans-serif" font-weight="800" font-size="10">E</text><text x="36" y="17" text-anchor="middle" transform="rotate(180 36 36)" fill="#CFC7BB" font-family="Chivo,sans-serif" font-weight="800" font-size="10">S</text><text x="36" y="17" text-anchor="middle" transform="rotate(270 36 36)" fill="#CFC7BB" font-family="Chivo,sans-serif" font-weight="800" font-size="10">W</text><path d="M36 21l5 15H31z" fill="#E3A7A1"/><path d="M36 51l5-15H31z" fill="#6A625A"/></g><path d="M36 0l4.500 6h-9z" fill="#FBF8F2"/></svg><span class="deg" id="cdeg"></span></button><div class="nav-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div>
+<div id="map" aria-label="Map of craft beer places in Barcelona"></div>
     <div class="legend" id="legend"></div>
     <div class="turn" id="turn" role="status" aria-live="polite" hidden></div><span class="wpill" id="wpill" hidden></span><button type="button" class="wfollow" id="wfollow" hidden aria-label="Follow me again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Follow me</button>
   </div>
@@ -936,13 +1021,13 @@ footer a,footer .tdc{color:var(--board-ink)}
   </section>
 </main>
 <button type="button" id="startbar" class="ponly" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Start the crawl</span></button>
-<nav class="tabs" id="tabs" aria-label="Main menu">
+<nav class="tabs" id="tabs" aria-label="Main menu"><div class="in">
   <button type="button" data-tab="explore" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span>Explore</span></button>
   <button type="button" data-tab="crawl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg></i><span>Crawl</span><b class="n" id="tcount" hidden></b></button>
-  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Saved</span></button>
-  <button type="button" data-tab="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i><span>More</span></button>
-</nav>
-<footer><div class="more-top"><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div><p class="more-row"><button type="button" id="moreabout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>What is wegbier?</button></p><p class="more-row"><a href="about/index.html#bars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Run a bar? Get in touch</a></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
+  <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
+  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Favorites</span></button>
+</div></nav>
+<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div><h3>Bottom bar (test)</h3><div class="more-lang" id="morebar"><button type="button" data-bar="1">1</button><button type="button" data-bar="2">2</button><button type="button" data-bar="3">3</button></div><p class="more-row"><button type="button" id="moreabout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>What is wegbier?</button></p><p class="more-row"><a href="about/index.html#bars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Run a bar? Get in touch</a></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · a hand-picked map of craft beer, city by city. Our goal is simple: to pull up a stool at every place on this map ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
@@ -2503,6 +2588,8 @@ var tileOk=false;
 /* ---------- base map: OpenFreeMap vector tiles painted in the 01b colours; plain OSM tiles as a fallback ---------- */
 var OSM_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> '+tr('contributors');
 var baseLayer=null;
+var NAVSTYLE=null; /* the untouched map style, for the navigation map */
+var nav={gl:null,ready:false,follow:true,north:false,head:null,headT:0,gps:null,gpsT:0,route:null,b:null,c:null,data:null,raf:0,asked:false,key:''};
 function loadJs(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function paint01b(style){
   style.layers.forEach(function(l){
@@ -2540,6 +2627,7 @@ function hasWebGL(){try{var c=document.createElement('canvas');return !!(c.getCo
   ]).then(function(res){
     /* slow first load (a fresh home-screen icon downloads everything): the plain map stood in, now swap our map back in */
     if(done){if(baseLayer){map.removeLayer(baseLayer);baseLayer=null}}
+    NAVSTYLE=JSON.parse(JSON.stringify(res[1]));if(walkOn())renderWalk();
     baseLayer=L.maplibreGL({style:paint01b(res[1]),attribution:OSM_ATTR+' &copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>'}).addTo(map);
     var gl=baseLayer.getMaplibreMap();
     gl.once('load',function(){if(!done){done=true;clearTimeout(guard);tileOk=true}});
@@ -2794,7 +2882,7 @@ function tradPop(t){
 }
 function renderTrad(){
   var el=document.getElementById('trad');
-  if(!TRAD||state.crawl||state.sv){el.hidden=true;if(map.hasLayer(tradLayer))map.removeLayer(tradLayer);return}
+  if(!TRAD||state.crawl||state.sv||state.nv){el.hidden=true;if(map.hasLayer(tradLayer))map.removeLayer(tradLayer);return}
   el.hidden=false;
   tradMk.forEach(function(m,i){m.setIcon(tradIcon(TRAD.list[i]))});
   if(state.trad&&!map.hasLayer(tradLayer))map.addLayer(tradLayer);
@@ -2830,10 +2918,11 @@ document.getElementById('trad').addEventListener('keydown',function(e){var r=e.t
 /* ---------- filtering ---------- */
 function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(state.food?1:0)+(state.top?1:0)+(state.award?1:0)}
 function filtered(){
+  if(state.nv&&!state.crawl)return navNear();
   if(state.sv&&!state.crawl)return state.saved.map(function(n){return BYN[n]}).filter(Boolean);
   var q=state.q.trim().toLowerCase();
   var a=VENUES.filter(function(v){
-    if(state.crawl&&walk&&walk.direct)return v.n===walk.direct;
+    if(walkOn()&&walk.direct)return v.n===walk.direct;
     if(state.crawl&&!state.picks[v.n])return false;
     if(v.trad&&!state.crawl)return false;
     if(!v.trad&&state.types.indexOf(v.cat)<0)return false;
@@ -2870,14 +2959,15 @@ function renderList(fit){
     if(want[v.n]&&!on)layer.addLayer(markers[v.n]);else if(!want[v.n]&&on)layer.removeLayer(markers[v.n]);
   });
   var hd=document.getElementById('count');
-  if(state.crawl){state.sv=false;document.querySelector('.panel').classList.remove('savedv');hd.innerHTML=tr('Tonight’s route')+' <span class="cnt">'+pl(a.length,'{n} stop','{n} stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
+  if(state.crawl){state.sv=false;state.nv=false;document.querySelector('.panel').classList.remove('savedv');hd.innerHTML=tr('Tonight’s route')+' <span class="cnt">'+pl(a.length,'{n} stop','{n} stops')+'</span>';renderPicks();renderCrawl(a,list);renderCrawlFoot();list.scrollTop=keep;renderWalk();
     if(fit&&a.length&&!walkOn()){var bb=L.latLngBounds(a.map(function(v){return[v.lat,v.lng]}));if(lastPlan)lastPlan.legs.forEach(function(l){l.sights.forEach(function(x){bb.extend([x.lat,x.lng])})});map.fitBounds(bb,fitPad())}
     renderTop();renderTrad();return}
   routeLayer.clearLayers();renderLegend();
   if(document.body.classList.contains('walking'))renderWalk(); /* left the walk for another tab: it waits under Crawl */
-  document.querySelector('.panel').classList.toggle('savedv',!!state.sv);
+  document.querySelector('.panel').classList.toggle('savedv',!!(state.sv||state.nv));
+  if(state.nv){hd.innerHTML=tr('Navigate');list.innerHTML=navIdle();if(fit&&a.length)map.fitBounds(L.latLngBounds(a.map(function(v){return[v.lat,v.lng]})),fitPad());renderPicks();renderTrad();renderTop();return}
   if(state.sv){
-    hd.innerHTML=tr('Saved')+' <span class="cnt">'+a.length+'</span>';
+    hd.innerHTML=tr('Favorites')+' <span class="cnt">'+a.length+'</span>';
     list.innerHTML=savedHtml()||'<div class="empty">'+tr('Nothing saved yet. Open a place and tap Save for later.')+'</div>';
     if(fit&&a.length)map.fitBounds(L.latLngBounds(a.map(function(v){return[v.lat,v.lng]})),fitPad());else if(fit)viewAt(CITY.center,CITY.zoom,false);
     renderPicks();renderTrad();renderTop();return}
@@ -3307,7 +3397,7 @@ function renderCrawlFoot(){
    locked, so Google Maps stays one tap away. */
 var walk=(function(){var w=plan.walk;return w&&typeof w==='object'&&typeof w.i==='number'&&Date.now()-(w.started||0)<6*3600e3&&new Date(w.started).toDateString()===new Date().toDateString()?w:null})();
 var STEPS={},STEP_WAIT={},wakeLock=null,walkFollow=true,walkIdx=0;
-function walkOn(){return!!(walk&&state.crawl)}
+function walkOn(){return!!(walk&&state.crawl&&(state.nav||!isPhone()))}
 function saveWalk(){plan.walk=walk;savePlan()}
 function getSteps(pts){
   var k=routeKey(pts);
@@ -3378,7 +3468,7 @@ function renderWalk(){
   document.body.classList.toggle('walking',walkOn());
   var tb=document.getElementById('turn'),pill=document.getElementById('wpill'),el=walkEl();
   if(!walkOn()||!p||!p.rows.length){tb.hidden=true;pill.hidden=true;el.innerHTML='';document.getElementById('wfollow').hidden=true;return}
-  document.getElementById('wfollow').hidden=walkFollow||!userPos;
+  document.getElementById('wfollow').hidden=isPhone()&&nav.gl?nav.follow:walkFollow||!userPos;
   if(walk.i>=p.rows.length){walk.i=p.rows.length-1;walk.at=true}
   var n=p.rows.length,i=walk.i,row=p.rows[i],v=row.v,NN=function(k){return(k<9?'0':'')+(k+1)};
   routeLayer.clearLayers();
@@ -3397,6 +3487,7 @@ function renderWalk(){
         +'<div class="w-btns"><button type="button" class="w-go" data-w="next">'+tr('Next stop')+'</button><button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>';
     }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">'+tr(walk.direct?'Done':'End the crawl')+'</button></div>';
     el.innerHTML=h;
+    navShow({at:true,v:v,i:i,geo:null,ui:0,sights:[],on:false});
     markers[v.n]&&viewAt([v.lat,v.lng],Math.max(map.getZoom(),16),false);
     return;
   }
@@ -3437,6 +3528,7 @@ function renderWalk(){
   h+='<div class="w-btns"><button type="button" class="w-go" data-w="here">'+tr('I’m here')+'</button><button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>'
     +'<a class="w-gm" href="'+(i===0?directions(v):gmapsLeg(L0.leg))+'" target="_blank" rel="noopener">'+tr(plan.mode==='bike'?'Open this ride in Google Maps':'Open this walk in Google Maps')+' '+OUT_SVG+'</a>';
   el.innerHTML=h;
+  navShow({at:false,v:v,i:i,geo:geo,ui:r&&r.geo&&userPos?walkIdx:0,sights:L0.sights,on:!!(userPos&&geo.length&&km(userPos,geo[Math.min(walkIdx,geo.length-1)])<3)});
   if(walkFollow){
     if(userPos&&r&&r.geo&&km(userPos,geo[0])<3)viewAt(userPos,Math.max(map.getZoom(),16),true);
     else if(geo.length>1)map.fitBounds(L.latLngBounds(geo),fitPad(26,17));
@@ -3461,13 +3553,14 @@ function takeMeThere(n){closeSheet();state.crawl=true;beginWalk(Number(n))}
 function beginWalk(direct){
   var tt=document.getElementById('toast');tt.hidden=true;clearTimeout(toastT);
   pendingWalk=null;var rs=document.getElementById('resume');rs.hidden=true;rs.innerHTML='';
+  state.nav=true;state.nv=false;askCompass();nav.follow=true;nav.north=false;nav.key='';
   walk={i:0,at:false,started:Date.now()};if(direct)walk.direct=direct;walkIdx=0;walkFollow=true;saveWalk();
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
 }
-function endWalk(){if(walk&&walk.direct)state.crawl=false;walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
+function endWalk(){if(walk&&walk.direct)state.crawl=false;state.nav=false;walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
 map.on('dragstart',function(){if(walkOn()){walkFollow=false;document.getElementById('wfollow').hidden=!userPos}});
-document.getElementById('wfollow').addEventListener('click',function(){walkFollow=true;this.hidden=true;if(!userPos)locate(true);renderWalk()});
+document.getElementById('wfollow').addEventListener('click',function(){walkFollow=true;nav.follow=true;nav.north=false;askCompass();this.hidden=true;if(!userPos)locate(true);renderWalk()});
 document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
@@ -3903,6 +3996,7 @@ function setUser(p,center){
     if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.replace('?city='+here.id);return}
     if(center==='auto'){var seen=false;try{seen=sessionStorage.getItem('wegbier_citylist')}catch(e){}if(!seen){try{sessionStorage.setItem('wegbier_citylist','1')}catch(e){}showCityList()}}}
   var acc=p.coords.accuracy||50;
+  if(p.coords.heading!=null&&!isNaN(p.coords.heading)&&p.coords.speed>.6){nav.gps=p.coords.heading;nav.gpsT=Date.now()}
   if(!userMarker){
     userMarker=L.marker(userPos,{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:2000,keyboard:false}).addTo(map).bindTooltip(tr('You are here'));
     try{accCircle=L.circle(userPos,{radius:acc,color:'#1a73e8',weight:1,fillColor:'#1a73e8',fillOpacity:.1,interactive:false}).addTo(map)}catch(e){accCircle=null}
@@ -4027,7 +4121,7 @@ function shellPx(name){var d=document.createElement('div');d.style.cssText='posi
 function fitPad(extra,maxZoom){
   var e=extra||0,m=maxZoom||15;
   if(!isPhone()||mobMap.on)return{padding:[34+e,34+e],maxZoom:m};
-  var top=walkOn()?120:shell.tab==='crawl'||shell.tab==='saved'?34:130,h=map.getSize().y,bot=walkOn()?Math.min(panelEl.offsetHeight+12,h*.72):Math.min(shell.h,h*.62);
+  var top=walkOn()?120:shell.tab==='crawl'||shell.tab==='saved'||shell.tab==='nav'?34:130,h=map.getSize().y,bot=walkOn()?Math.min(panelEl.offsetHeight+12,h*.72):Math.min(shell.h,h*.62);
   return{paddingTopLeft:[36,Math.min(top+e,h*.3)],paddingBottomRight:[36,bot+(walkOn()?24:56)],maxZoom:m};
 }
 /* put a point in the middle of the part of the map you can see */
@@ -4045,12 +4139,13 @@ function setSnap(s){
 }
 /* called after every render: which tab are we in, how many stops, what the bar shows */
 function syncShell(n){
-  var b=document.body,was=shell.tab,t=shell.more?'more':state.crawl?'crawl':state.sv?'saved':'explore';
+  var b=document.body,was=shell.tab,t=shell.more?'more':walkOn()||state.nv?'nav':state.crawl?'crawl':state.sv?'saved':'explore';
   shell.tab=t;
-  ['explore','crawl','saved','more'].forEach(function(k){b.classList.toggle('tab-'+k,k===t)});
-  b.style.setProperty('--headh',t==='crawl'||t==='saved'?'20px':'');
+  ['explore','crawl','nav','saved','more'].forEach(function(k){b.classList.toggle('tab-'+k,k===t)});
+  b.style.setProperty('--headh',t==='crawl'||t==='saved'||t==='nav'?'20px':'');
   shEl('tabs').querySelectorAll('button').forEach(function(x){if(x.dataset.tab===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  var c=shEl('tcount');c.hidden=!n&&!walk;c.textContent=n||'·';c.classList.toggle('live',!!walk);
+  var c=shEl('tcount');c.hidden=!n;c.textContent=n;shEl('tlive').hidden=!walk;
+  shEl('startbar').querySelector('span').textContent=tr(walk&&!walk.direct?'Back to the navigation':'Start the crawl');
   shEl('startbar').hidden=!n;
   shEl('foodchip').setAttribute('aria-pressed',state.food);
   var tc=shEl('tradchip');tc.hidden=!(TRAD&&TRAD.numbered);if(!tc.hidden){tc.textContent=tr(TRAD.label);tc.setAttribute('aria-pressed',state.trad)}
@@ -4062,7 +4157,8 @@ function setTab(t){
   var same=t===shell.tab;closeSheet();
   if(same){if(t==='more'){document.querySelector('footer').scrollTop=0;return}if(!walkOn())setSnap(shell.snap==='half'?'full':'half');return}
   shell.more=t==='more';
-  if(t!=='more'){state.crawl=t==='crawl';state.sv=t==='saved'}
+  if(t!=='more'){state.crawl=t==='crawl'||(t==='nav'&&!!walk);state.nav=t==='nav'&&!!walk;state.nv=t==='nav'&&!walk;state.sv=t==='saved'}
+  if(state.nav){askCompass();nav.follow=true}
   shell.tab=shell.tab||'explore';
   if(t==='more'){syncShell(Object.keys(state.picks).length);return}
   /* fit after the sheet has its new height */
@@ -4070,7 +4166,7 @@ function setTab(t){
   if(t==='explore'&&userPos&&userInCity&&!state.q)aroundMe();
 }
 shEl('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
-shEl('startbar').addEventListener('click',function(){count('crawl-start');startWalk()});
+shEl('startbar').addEventListener('click',function(){if(walk&&!walk.direct){setTab('nav');return}count('crawl-start');startWalk()});
 shEl('foodchip').addEventListener('click',function(){state.food=!state.food;renderList(true)});
 shEl('tradchip').addEventListener('click',function(){state.trad=!state.trad;renderTrad();renderTop();if(state.trad)fitCity()});
 shEl('moreabout').addEventListener('click',function(){openIntro()});
@@ -4113,8 +4209,8 @@ shEl('morelang').addEventListener('click',function(e){var b=e.target.closest('[d
 (function(){
   var q=shEl('q');
   function fitShell(){
-    var c=shEl('city');if(isPhone()){document.body.style.setProperty('--cityw',c.offsetWidth+'px');q.placeholder=tr('Search places')}
-    else{q.placeholder=tr('Bars, breweries, neighbourhoods');if(state.sv||shell.more){state.sv=false;shell.more=false;renderList(false)}}
+    var c=shEl('city');if(isPhone()){document.body.style.setProperty('--cityw',(c.offsetWidth?c.offsetWidth+50:146)+'px');q.placeholder=tr('Search places')}
+    else{q.placeholder=tr('Bars, breweries, neighbourhoods');if(state.sv||state.nv||shell.more){state.sv=false;state.nv=false;shell.more=false;renderList(false)}}
     if(isPhone())setSnap(shell.snap);
   }
   q.addEventListener('focus',function(){if(isPhone())setSnap('full')});
@@ -4123,6 +4219,131 @@ shEl('morelang').addEventListener('click',function(e){var b=e.target.closest('[d
   /* the walking card grows and shrinks with its text: the buttons above it follow */
   if(window.ResizeObserver)new ResizeObserver(function(){if(isPhone()&&walkOn()){shell.h=panelEl.offsetHeight+12;document.body.style.setProperty('--sheeth',shell.h+'px')}}).observe(panelEl);
 })();
+
+/* ---------- navigation mode ----------
+   While a crawl or a walk runs, phones get a second map that tilts and turns: up on the screen is where the phone points.
+   Direction, best first: the phone's compass, the GPS course while moving, the way the route runs.
+   iPhones only hand out the compass after a tap, so askCompass() is called from the buttons that start a walk. */
+function paintNight(style){
+  style.layers.forEach(function(l){
+    var id=l.id,p=l.paint=l.paint||{};
+    if(l.type==='background'){p['background-color']='#262321';return}
+    if(l.type==='fill'){
+      p['fill-color']=/water/.test(id)?'#1D3541':/park|wood|grass|landcover|nature/.test(id)?'#2E3529':/building/.test(id)?'#332F2C':'#2B2725';
+      if(/park|wood/.test(id))p['fill-opacity']=1;if('fill-outline-color' in p)p['fill-outline-color']='#3D3834';return}
+    if(l.type==='line'){p['line-color']=/water/.test(id)?'#1D3541':/rail|transit/.test(id)?'#4A443F':/boundary|admin/.test(id)?'#6A625A':/casing/.test(id)?'#262321':/motorway|trunk|primary|major/.test(id)?'#6E655D':'#4F4842';return}
+    if(l.type==='symbol'){p['text-color']='#D8D0C4';p['text-halo-color']='#262321';p['text-halo-width']=1.4}
+  });
+  return style;
+}
+function brg(a,b){var r=Math.PI/180,y=Math.sin((b[1]-a[1])*r)*Math.cos(b[0]*r),x=Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r);return(Math.atan2(y,x)/r+360)%360}
+function angD(a,b){return((b-a+540)%360)-180}
+function onTilt(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0)h=e.webkitCompassHeading;
+  else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null){
+    /* the top edge plus the back of the phone, both laid flat: right in the hand, flat or held upright */
+    var r=Math.PI/180,a=e.alpha*r,b=(e.beta||0)*r,g=(e.gamma||0)*r;
+    var E=-Math.cos(b)*Math.sin(a)-(Math.cos(a)*Math.sin(g)+Math.sin(a)*Math.sin(b)*Math.cos(g)),N=Math.cos(b)*Math.cos(a)-(Math.sin(a)*Math.sin(g)-Math.cos(a)*Math.sin(b)*Math.cos(g));
+    h=Math.atan2(E,N)/r;
+  }
+  if(h==null||isNaN(h))return;
+  h+=(screen.orientation&&screen.orientation.angle)||window.orientation||0;h=(h+720)%360;
+  /* calm the needle: small shakes barely move it, a real turn comes through at once */
+  if(nav.head==null||Date.now()-nav.headT>3000)nav.head=h;else{var d=angD(nav.head,h);nav.head=(nav.head+d*(Math.abs(d)>25?.5:.18)+360)%360}
+  nav.headT=Date.now();navTick();
+}
+function askCompass(){
+  if(!isPhone())return;
+  function on(){if(nav.asked)return;nav.asked=true;window.addEventListener('deviceorientationabsolute',onTilt);window.addEventListener('deviceorientation',onTilt)}
+  try{var D=window.DeviceOrientationEvent;if(!D)return;
+    on(); /* listening is free: without permission nothing arrives */
+    if(typeof D.requestPermission==='function'&&!(nav.head!=null&&Date.now()-nav.headT<4000)){var q=D.requestPermission();if(q&&q.catch)q.catch(function(){})}}catch(e){}
+}
+function navHeading(){var n=Date.now();return nav.head!=null&&n-nav.headT<4000?nav.head:nav.gps!=null&&n-nav.gpsT<8000?nav.gps:nav.route!=null?nav.route:0}
+function navPad(){var h=window.innerHeight,bot=(parseFloat(getComputedStyle(shEl('tabs')).height)||86)+panelEl.offsetHeight,top=110,free=h-bot-top;return{top:nav.data&&nav.data.at?top:top+Math.max(0,free*.42),bottom:bot,left:0,right:0}}
+function navInit(){
+  if(nav.gl||!NAVSTYLE||!window.maplibregl)return;
+  var s=paintNight(JSON.parse(JSON.stringify(NAVSTYLE)));
+  document.body.classList.add('nav3d');
+  try{nav.gl=new maplibregl.Map({container:'navmap',style:s,center:[CITY.center[1],CITY.center[0]],zoom:17.3,pitch:58,maxPitch:70,attributionControl:false,fadeDuration:0})}catch(e){document.body.classList.remove('nav3d');NAVSTYLE=null;return}
+  var g=nav.gl;
+  g.on('load',function(){
+    var bl=s.layers.filter(function(l){return l['source-layer']==='building'})[0],sym=(s.layers.filter(function(l){return l.type==='symbol'})[0]||{}).id;
+    if(bl)try{g.addLayer({id:'nav-3d',type:'fill-extrusion',source:bl.source,'source-layer':'building',minzoom:15,paint:{'fill-extrusion-color':'#3B3632','fill-extrusion-height':['*',.6,['coalesce',['get','render_height'],8]],'fill-extrusion-opacity':.7}},sym)}catch(e){}
+    var empty={type:'FeatureCollection',features:[]};
+    ['nav-done','nav-go'].forEach(function(id){g.addSource(id,{type:'geojson',data:empty})});
+    var L0={'line-cap':'round','line-join':'round'};
+    g.addLayer({id:'nav-done',type:'line',source:'nav-done',layout:L0,paint:{'line-color':'#8A8178','line-width':8}},sym);
+    g.addLayer({id:'nav-case',type:'line',source:'nav-go',layout:L0,paint:{'line-color':'#6B430F','line-width':16}},sym);
+    g.addLayer({id:'nav-go',type:'line',source:'nav-go',layout:L0,paint:{'line-color':'#F0B25E','line-width':10}},sym);
+    nav.ready=true;nav.key='';navDraw();
+  });
+  g.on('dragstart',function(){nav.follow=false;shEl('wfollow').hidden=false});
+}
+function navMark(cls,html,ll){var e=document.createElement('div');e.className=cls;e.innerHTML=html;return new maplibregl.Marker({element:e}).setLngLat([ll[1],ll[0]]).addTo(nav.gl)}
+/* called by renderWalk with the walk as it stands */
+function navShow(d){
+  nav.data=d;if(!isPhone())return;navInit();
+  var g=d.geo,i=d.ui||0;nav.route=null;
+  if(g&&g.length>1){var j=i;while(j<g.length-1&&km(g[i],g[j])<.02)j++;if(j>i)nav.route=brg(g[i],g[j])}
+  navDraw();
+}
+function navDraw(){
+  var d=nav.data,g=nav.gl;if(!d||!nav.ready||!walkOn())return;
+  var ln=function(a){return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:a.map(function(p){return[p[1],p[0]]})}}},none={type:'FeatureCollection',features:[]};
+  var a=d.at?[]:d.geo||[],cut=a.slice(d.ui||0);if(cut.length&&userPos&&d.on)cut=[userPos].concat(cut.slice(1));
+  g.getSource('nav-go').setData(cut.length>1?ln(cut):none);g.getSource('nav-done').setData((d.ui||0)>0&&a.length?ln(a.slice(0,d.ui+1)):none);
+  var key=d.v.n+'/'+d.i+'/'+(d.sights||[]).length;
+  if(key!==nav.key){nav.key=key;(nav.marks||[]).forEach(function(m){m.remove()});
+    nav.marks=[navMark('navpin'+(d.v.trad?' sq':''),walk.direct?'★':String(d.i+1),[d.v.lat,d.v.lng])].concat((d.sights||[]).map(function(s){return navMark('navsight','',[s.lat,s.lng])}));nav.follow=true;nav.c=null}
+  if(!nav.puck&&userPos){var e=document.createElement('div');e.className='navpuck';
+    e.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 60L34 8a58 58 0 0 1 52 0z" fill="#F0B25E" opacity=".38"/><circle cx="60" cy="60" r="19" fill="#FBF8F2"/><path d="M60 45l11 26-11-6-11 6z" fill="#2E6BA8"/></svg>';
+    nav.puck=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([userPos[1],userPos[0]]).addTo(g)}
+  g.resize();navTick();
+}
+/* glide camera, arrow and compass towards where you are and where you look */
+function navTick(){if(!nav.raf&&walkOn()&&isPhone())nav.raf=requestAnimationFrame(navFrame)}
+function navFrame(){
+  nav.raf=0;if(!walkOn()||!nav.data)return;
+  var h=navHeading(),d=nav.data,to=nav.north?0:h,more=false;
+  if(nav.b==null)nav.b=to;var db=angD(nav.b,to);if(Math.abs(db)>.4){nav.b=(nav.b+db*.16+360)%360;more=true}else nav.b=to;
+  var t=d.at?[d.v.lat,d.v.lng]:userPos&&(d.on||!d.geo)?userPos:(d.geo&&d.geo[0])||[d.v.lat,d.v.lng];
+  if(!nav.c||km(nav.c,t)>.4)nav.c=t.slice();else if(km(nav.c,t)>.0003){nav.c=[nav.c[0]+(t[0]-nav.c[0])*.12,nav.c[1]+(t[1]-nav.c[1])*.12];more=true}
+  if(nav.ready){
+    if(nav.follow)nav.gl.jumpTo({center:[nav.c[1],nav.c[0]],bearing:nav.b,pitch:nav.north?0:d.at?45:58,zoom:nav.north?16.6:17.3,padding:navPad()});
+    if(nav.puck&&userPos){nav.puck.setLngLat(d.at?[userPos[1],userPos[0]]:d.on?[nav.c[1],nav.c[0]]:[userPos[1],userPos[0]]);nav.puck.setRotation(h)}
+  }
+  var dial=shEl('cdial'),shown=nav.ready?(nav.follow?nav.b:nav.gl.getBearing()):h;
+  dial.setAttribute('transform','rotate('+(-shown).toFixed(1)+' 36 36)');
+  shEl('cdeg').textContent=tr('N,NE,E,SE,S,SW,W,NW').split(',')[Math.round(h/45)%8]+' '+(Math.round(h)%360)+'°';
+  if(more)navTick();
+}
+setInterval(navTick,1000);
+shEl('compass').addEventListener('click',function(){askCompass();nav.north=nav.follow?!nav.north:false;nav.follow=true;shEl('wfollow').hidden=true;navTick()});
+
+/* the Navigate tab before a walk: start the crawl, or go straight to a place nearby */
+function navIdle(){
+  var n=Object.keys(state.picks).length,go='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
+  var h=n?'<button type="button" class="nv-go" data-nv="start">'+tr('Start the crawl')+' · '+n+'</button>':'<button type="button" class="nv-go" data-nv="plan">'+tr('Build a crawl')+'</button>';
+  h+='<p class="nv-h">'+tr('Or straight to one place')+'</p>';
+  if(!userPos)h+='<button type="button" class="nv-r" data-nv="loc"><span><b>'+tr('Near me')+'</b><small>'+tr('Turn on location and we’ll follow you')+'</small></span>'+go+'</button>';
+  return h+navNear().map(function(v){return'<button type="button" class="nv-r" data-nv="'+v.n+'"><span><b>'+esc(v.name)+'</b><small>'+(near(v)?fmtKm(dist(v))+' · ':'')+esc(v.hood)+'</small></span>'+go+'</button>'}).join('');
+}
+function navNear(){var a=VENUES.filter(function(v){return !v.trad||state.trad});if(userPos&&userInCity)a=a.slice().sort(function(x,y){return dist(x)-dist(y)});return a.slice(0,8)}
+shEl('list').addEventListener('click',function(e){
+  var b=e.target.closest('[data-nv]');if(!b)return;var w=b.dataset.nv;
+  if(w==='start'){state.nv=false;state.crawl=true;renderList(false);askCompass();startWalk()}
+  else if(w==='plan')setTab('explore');
+  else if(w==='loc')locate(false);
+  else{state.nv=false;askCompass();takeMeThere(w)}
+});
+/* which bar: three to try, ?bar=1 to 3 or in the menu */
+function setBar(k){['1','2','3'].forEach(function(x){document.body.classList.toggle('bar-'+x,x===k)});shEl('morebar').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bar===k)});try{localStorage.setItem('wegbier_bar',k)}catch(e){}}
+(function(){var k=(location.search.match(/[?&]bar=([123])/)||[])[1];if(!k)try{k=localStorage.getItem('wegbier_bar')}catch(e){}setBar(/^[123]$/.test(k||'')?k:'1')})();
+shEl('morebar').addEventListener('click',function(e){var b=e.target.closest('[data-bar]');if(b)setBar(b.dataset.bar)});
+shEl('menubtn').addEventListener('click',function(){setTab('more')});
+shEl('morex').addEventListener('click',function(){setTab('explore')});
 
 /* a shared link: ?place= opens that page, ?crawl= offers that crawl */
 var LINK_PLACE=(location.search.match(/[?&]place=(\d+)/)||[])[1],LINK_CRAWL=(location.search.match(/[?&]crawl=([\d.]+)/)||[])[1];
@@ -4164,7 +4385,7 @@ function showResume(){
 document.getElementById('resume').addEventListener('click',function(e){
   var b=e.target.closest('[data-r]');if(!b)return;
   var el=document.getElementById('resume');el.hidden=true;el.innerHTML='';
-  if(b.getAttribute('data-r')==='go'&&pendingWalk){walk=pendingWalk;pendingWalk=null;state.crawl=true;keepAwake();renderList(true);setTimeout(function(){locate(true)},300)}
+  if(b.getAttribute('data-r')==='go'&&pendingWalk){walk=pendingWalk;pendingWalk=null;state.crawl=true;state.nav=true;askCompass();keepAwake();renderList(true);setTimeout(function(){locate(true)},300)}
   else{pendingWalk=null;walk=null;saveWalk()}
 });
 renderList(true);

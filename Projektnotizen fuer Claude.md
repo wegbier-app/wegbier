@@ -38,3 +38,6 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Styles: Block "Phone: app shell" am Ende von `<style>`. Code: Block "phone: navigation bar and pull-up list". `state.sv` = Reiter Gemerkt, `setTab`, `setSnap`, `fitPad` (hält Pins frei von Suche und Liste).
 - Unterwegs: große Richtung oben, Karte mit dem nächsten Stopp unten.
 - Aussehen bleibt Identität 01b (dunkle Zapftafel, Chivo Mono, Rosa und Bernstein, eckige Kanten). Die helle, runde Variante wurde getestet und verworfen: Yves will das eigene, craftbierige Design behalten, nur mit der neuen Leiste und Navigation.
+- Navi (Branch `app-nav`, 23.12.2026): vier Reiter Entdecken, Tour, Navi, Favoriten; Menü (Sprache, Teilen) als Knopf neben der Stadt. `state.nav` = Weg läuft und Navi offen, `state.nv` = Navi ohne laufenden Weg.
+- Gehmodus auf dem Handy: zweite, gekippte Nachtkarte (`#navmap`, MapLibre), dreht sich mit dem Handykompass (Code-Block "navigation mode"). Reihenfolge der Richtung: Kompass, GPS-Kurs, Verlauf der Route. iPhone gibt den Kompass erst nach einem Tipp frei (`askCompass`).
+- Drei Leisten zum Testen: `?bar=1` bis `3` oder im Menü. Vor main: eine auswählen, die Auswahl und die anderen Stile löschen.

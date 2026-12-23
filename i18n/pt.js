@@ -556,5 +556,16 @@ WB.add({
 "What is wegbier?":"O que é o wegbier?",
 "Run a bar? Get in touch":"Tem um bar? Fale com a gente",
 "Show more or less of the list":"Mostrar mais ou menos da lista",
-"Main menu":"Menu principal"
+"Main menu":"Menu principal",
+"Navigate":"Navegar",
+"Favorites":"Favoritos",
+"Menu":"Menu",
+"Bottom bar (test)":"Barra inferior (teste)",
+"Or straight to one place":"Ou direto para um lugar",
+"Back to the navigation":"Voltar à navegação",
+"Navigation map":"Mapa de navegação",
+"Compass: switch between your direction and north":"Bússola: alternar entre a sua direção e o norte",
+"N,NE,E,SE,S,SW,W,NW":"N,NE,L,SE,S,SO,O,NO",
+"OpenStreetMap":"OpenStreetMap",
+"OpenFreeMap":"OpenFreeMap"
 });
