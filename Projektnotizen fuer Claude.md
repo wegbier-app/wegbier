@@ -48,5 +48,5 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - `mobMap*` (Landkarte im Ortsblatt) wird auf dem Handy nicht mehr benutzt, vor main entfernen.
 - Untere Leiste entschieden (23.12.): vier gleich große Rechtecke, immer Symbol + Name, nie verkleinert, auf jeder Seite gleich. Die drei Test-Leisten und die Auswahl im Menü sind entfernt.
 - Animation: die kleine Karte wächst zur ganzen Seite und schrumpft beim Schließen zurück (`growSheet`, `growFrom`, `stopGrow`). Vom Seitenanfang nach unten wischen schließt. Bei "Bewegung reduzieren" ohne Animation.
-- Start (23.12.): Die App öffnet immer mit der Startseite (`#intro`, Tab "Home", auch über das Logo). Ausnahmen: Link zu einem Ort oder einer Tour, Stadt-/Sprachwechsel in der App (`wegbier_inapp` in sessionStorage), Stadt-Link von /about/, laufende Tour.
+- Start (23.12.): Die App öffnet immer mit der Startseite (`#intro`, Tab "Home", auch über das Logo). Ausnahmen: Link zu einem Ort oder einer Tour, Stadt-/Sprachwechsel in der App (Links tragen `&go=1`, nicht im Browser-Speicher, weil manche Browser den sperren), Stadt-Link von /about/, laufende Tour.
 - Handy: oben feste Kopfzeile mit Wortmarke links, Stadt und Menü rechts (`--bar`), nur in der laufenden Navigation ausgeblendet. Die untere Leiste hat jetzt fünf Tabs, die Startseite liegt über der Karte, die Leiste bleibt sichtbar.

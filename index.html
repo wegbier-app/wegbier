@@ -4100,7 +4100,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
   var b=document.getElementById('city');b.firstChild.nodeValue=CN+' ';b.setAttribute('aria-label',tr('City: {c}. Change city',{c:CN}));b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
   var m=document.createElement('div');m.className='citymenu';m.id='citymenu';m.hidden=true;
   /* Europe open, Brazil and Argentina each folded behind a "+" (a group opens by itself when you're in one of its cities). */
-  function links(ks){return ks.map(function(k){return'<a href="?city='+k+'"'+(k===CITY.id?' aria-current="true"':'')+'>'+esc(tr(CITIES[k].name))+'</a>'}).join('')}
+  function links(ks){return ks.map(function(k){return'<a href="?city='+k+'&go=1"'+(k===CITY.id?' aria-current="true"':'')+'>'+esc(tr(CITIES[k].name))+'</a>'}).join('')}
   function inCc(cc){return Object.keys(CITIES).filter(function(k){return CITIES[k].cc===cc})}
   var FOLDED=[['br',tr('Brazil')],['ar',tr('Argentina')]],foldedCc=FOLDED.map(function(g){return g[0]});
   var eu=Object.keys(CITIES).filter(function(k){return foldedCc.indexOf(CITIES[k].cc)<0});
@@ -4131,7 +4131,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
     if(l===LANG){show(false);return}
     try{localStorage.setItem('wegbier_lang',l);kept=localStorage.getItem('wegbier_lang')===l}catch(x){}
     count('lang-'+l);
-    if(kept)location.reload();else location.search='?city='+CITY.id+'&lang='+l});
+    var q=location.search.replace(/[?&](go|lang|city)=[^&]*/g,'').replace(/^\?/,'&');location.search='?city='+CITY.id+(q&&q[0]!=='&'?'&':'')+q+(kept?'':'&lang='+l)+'&go=1'});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
 })();
@@ -4144,7 +4144,7 @@ function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
   var bb=CITY.vb.split(',').map(Number);userInCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
   if(center&&!CITY_IN_URL&&!userInCity){var here=cityAt(userPos);
-    if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}if(!document.body.classList.contains('intro-open'))try{sessionStorage.setItem('wegbier_inapp','1')}catch(e){}location.replace('?city='+here.id);return}
+    if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.replace('?city='+here.id+(document.body.classList.contains('intro-open')?'':'&go=1'));return}
     if(center==='auto'){var seen=false;try{seen=sessionStorage.getItem('wegbier_citylist')}catch(e){}if(!seen){try{sessionStorage.setItem('wegbier_citylist','1')}catch(e){}showCityList()}}}
   var acc=p.coords.accuracy||50;
   if(p.coords.heading!=null&&!isNaN(p.coords.heading)&&p.coords.speed>.6){nav.gps=p.coords.heading;nav.gpsT=Date.now()}
@@ -4173,7 +4173,7 @@ function cityAt(pos){var hit=null;Object.keys(CITIES).forEach(function(k){var bb
 function showCityList(){
   var d=document.getElementById('cdlg');if(!d)return;
   var ks=Object.keys(CITIES).sort(function(a,b){return km(userPos,CITIES[a].center)-km(userPos,CITIES[b].center)});
-  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var c=CITIES[k],dd=km(userPos,c.center);return'<a href="?city='+k+'"><b>'+esc(tr(c.name))+'</b><i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span></a>'}).join('');
+  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var c=CITIES[k],dd=km(userPos,c.center);return'<a href="?city='+k+'&go=1"><b>'+esc(tr(c.name))+'</b><i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span></a>'}).join('');
   document.getElementById('cdlg-stay').textContent=tr('Stay in {c}',{c:CN});
   try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
@@ -4544,10 +4544,10 @@ renderList(true);
 /* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
 /* Opening the app always starts on the landing page (tab "Home", and behind the logo).
-   Not when a link names a place or a crawl, after switching city or language inside the app, or while a crawl is under way. */
-var introEl=document.getElementById('intro'),IN_APP=false;
-try{IN_APP=sessionStorage.getItem('wegbier_inapp')==='1';sessionStorage.removeItem('wegbier_inapp')}catch(e){}
-document.addEventListener('click',function(e){if(e.target.closest('#citymenu a,[data-lang]'))try{sessionStorage.setItem('wegbier_inapp','1')}catch(x){}},true);
+   Not when a link names a place or a crawl, after switching city or language inside the app, or while a crawl is under way.
+   Those links carry go=1. It sits in the address, not in browser storage, because some browsers block storage; it is removed again right away. */
+var introEl=document.getElementById('intro'),IN_APP=/[?&]go=1/.test(location.search);
+if(IN_APP)try{history.replaceState(null,'',location.search.replace(/&go=1/,''))}catch(e){}
 var FROM_SITE=CITY_IN_URL&&/\/about\//.test(document.referrer);
 var SHOW_INTRO=!IN_APP&&!FROM_SITE&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL&&!pendingWalk;
 var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}

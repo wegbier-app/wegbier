@@ -219,7 +219,7 @@ function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;if(el.dataset.i==='say')el.innerHTML=v;else el.textContent=v});
   $('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
-  $('clist').innerHTML=CITIES.map(c=>'<a href="'+APP+'?city='+c[0]+'"><b>'+c[1]+'</b><i></i><span>'+c[2]+' '+t.places+'</span></a>').join('');
+  $('clist').innerHTML=CITIES.map(c=>'<a href="'+APP+'?city='+c[0]+'&go=1"><b>'+c[1]+'</b><i></i><span>'+c[2]+' '+t.places+'</span></a>').join('');
 }
 function setLang(l){lang=l;try{localStorage.setItem('wb_lang',l)}catch(e){}render()}
 $('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
