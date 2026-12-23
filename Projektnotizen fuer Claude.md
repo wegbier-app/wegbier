@@ -52,5 +52,6 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Handy: oben feste Kopfzeile mit Wortmarke links, Stadt und Menü rechts (`--bar`), nur in der laufenden Navigation ausgeblendet. Die untere Leiste hat jetzt fünf Tabs, die Startseite liegt über der Karte, die Leiste bleibt sichtbar.
 
 ## Homepage (/about/): nur noch für Barbesitzer (23.12.2026)
+- Der Name wird auf der Homepage immer klein geschrieben: wegbier.
 - Aufbau: Film, `#bars` (zwei echte Seiten aus der App, Tipsy Monk `img/app-bar-*.jpg` und Brunne vun Kölle `img/app-bar2-*.jpg`), `#form` (drei Schritte und Tally). Wort-Erklärung, "So geht's" und die Städteliste sind auf Wunsch raus, ebenso "Stopp für Stopp" und "Genießen statt jagen".
 - Der Abschnitt mit Caros Türschild, Bierdeckeln und Stickern ist auf Wunsch wieder raus (liegt in Commit bb47e67, Bilder dort in `img/bar/`).
