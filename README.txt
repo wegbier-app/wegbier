@@ -101,3 +101,14 @@ Languages (Dec 2026)
 - In the code, new interface texts go through tr('…') (with {x} for values) or pl(n,'one','many').
 
 Barcelona, Dec 22 2026 (double check, Carol's ok): added Ølgod Brewpub, Kælderkold, La Cervecita Nuestra de Cada Día, Homo Sibaris and Cervecería 2D2Dspuma as ids 39–43 (38 stays unused, it was a removed place). Pins, ratings and hours from Google Maps, flag 'fix'. Mikkeller Bar, BlackLab and Il Birrino in Barcelona have closed.
+
+City pages for search engines and AI assistants (Dec 2026)
+- /pt/, /en/ and /de/ list the cities; /pt/berlim/, /en/berlin/, /de/berlin/ and so on are plain pages with every place as text.
+  They are made by "node tools/pages.js" (also sitemap.xml and robots.txt). Never edit them by hand: run it again after adding a place
+  or changing a text. A new city needs an intro and an address (INTRO, SLUG) in that file.
+- The app only links to them from the small "Cities" link in the footer.
+- Each intro names the breweries with the best Untappd averages among our places, without mentioning Untappd.
+
+Voice (Carol)
+- wegbier is not "a map": it is a way to get to know cities and find new places through beer, where you travel or where you live.
+- Exploring is not always on foot (also bike and public transport), and a crawl is not always at night.
