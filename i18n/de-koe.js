@@ -162,5 +162,10 @@ WB.add({
 "A quiet table by candlelight":"Ein ruhiger Tisch bei Kerzenlicht",
 "The front with the wooden sign":"Von außen mit dem Holzschild",
 "The bar, with the name spelled out on the taps":"Die Theke, der Name steht auf den Zapfhähnen",
-"The fridge full of bottles and cans":"Der Kühlschrank voller Flaschen und Dosen"
+"The fridge full of bottles and cans":"Der Kühlschrank voller Flaschen und Dosen",
+"A Belgian Quarter kiosk since 1984 that takes the name of its neighbourhood seriously: Delirium, Duvel, Chouffe, Orval, Westmalle, St. Bernardus and Rochefort sit cold in the fridge, next to a couple of IPAs, Zappes Pils from Cologne and the German classics. Coffee and vegan banana bread too. A kiosk, not a bar: pick a bottle and keep walking.":"Ein Kiosk im Belgischen Viertel seit 1984, der den Namen seines Viertels ernst nimmt: Delirium, Duvel, Chouffe, Orval, Westmalle, St. Bernardus und Rochefort stehen kalt im Kühlschrank, daneben ein paar IPAs, Zappes Pils aus Köln und die deutschen Klassiker. Dazu Kaffee und veganes Bananenbrot. Ein Kiosk, keine Bar: Flasche aussuchen und weiterlaufen.",
+"Cold from the fridge: Delirium Tremens, Duvel, Chouffe, Orval, Westmalle Tripel, St. Bernardus, Rochefort 10, Vedett IPA, Delta IPA, Lindemans Kriek and Zappes Pils from Cologne.":"Kalt aus dem Kühlschrank: Delirium Tremens, Duvel, Chouffe, Orval, Westmalle Tripel, St. Bernardus, Rochefort 10, Vedett IPA, Delta IPA, Lindemans Kriek und Zappes Pils aus Köln.",
+"Pitstop: a kiosk, not a bar. Cold beer from the fridge.":"Zwischenstopp: ein Kiosk, keine Bar. Kaltes Bier aus dem Kühlschrank.",
+"The kiosk front in the evening":"Der Kiosk am Abend",
+"The fridge, with a lot of Belgian beer":"Der Kühlschrank mit viel belgischem Bier"
 });
