@@ -567,5 +567,10 @@ WB.add({
 "Compass: switch between your direction and north":"Bússola: alternar entre a sua direção e o norte",
 "N,NE,E,SE,S,SW,W,NW":"N,NE,L,SE,S,SO,O,NO",
 "OpenStreetMap":"OpenStreetMap",
-"OpenFreeMap":"OpenFreeMap"
+"OpenFreeMap":"OpenFreeMap",
+"Clear all":"Apagar tudo",
+"Delete {n} stop?":"Apagar {n} parada?",
+"Delete all {n} stops?":"Apagar as {n} paradas?",
+"Your crawl is empty.":"Seu rolê está vazio.",
+"Selected place":"Lugar selecionado"
 });

@@ -41,3 +41,9 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Navi (Branch `app-nav`, 23.12.2026): vier Reiter Entdecken, Tour, Navi, Favoriten; Menü (Sprache, Teilen) als Knopf neben der Stadt. `state.nav` = Weg läuft und Navi offen, `state.nv` = Navi ohne laufenden Weg.
 - Gehmodus auf dem Handy: zweite, gekippte Nachtkarte (`#navmap`, MapLibre), dreht sich mit dem Handykompass (Code-Block "navigation mode"). Reihenfolge der Richtung: Kompass, GPS-Kurs, Verlauf der Route. iPhone gibt den Kompass erst nach einem Tipp frei (`askCompass`).
 - Drei Leisten zum Testen: `?bar=1` bis `3` oder im Menü. Vor main: eine auswählen, die Auswahl und die anderen Stile löschen.
+
+## Test-Branch app-nav: Stopps löschen, Namen auf der Karte, Fotoseite (Dez 2026)
+- Tour: × löscht einen Stopp (`dropStop`, auch während der Tour), "Alle löschen" fragt einmal nach (`.clrall`).
+- Gewählter Ort: Name steht neben dem Pin (`<em>` in `mkIcon`), im Navi unter dem Ziel.
+- Handy: Pin antippen öffnet eine kleine Karte unten (`openPeek`/`closePeek`, `#peek`), die Landkarte bleibt. Karte oder Listeneintrag antippen öffnet die ganze Seite mit weich auslaufendem Foto (`heroHtml`, `#sheet.page`), ohne Landkarte.
+- `mobMap*` (Landkarte im Ortsblatt) wird auf dem Handy nicht mehr benutzt, vor main entfernen.
