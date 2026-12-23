@@ -155,5 +155,17 @@ WB.add({
 "Beers from around the world in the window":"Cervejas do mundo todo na vitrine",
 "The kiosk door next to the window":"A porta do quiosque ao lado da vitrine",
 "The entrance on Friesenstraße":"A entrada na Friesenstraße",
-"Kölsch straight from the wooden barrel":"Kölsch direto do barril de madeira"
+"Kölsch straight from the wooden barrel":"Kölsch direto do barril de madeira",
+"The front, with 30 beers on tap":"A fachada, com 30 cervejas na torneira",
+"The bar and its long row of taps":"O balcão com a longa fila de torneiras",
+"High tables by the window":"Mesas altas junto à janela",
+"A quiet table by candlelight":"Uma mesa tranquila à luz de velas",
+"The front with the wooden sign":"A fachada com a placa de madeira",
+"The bar, with the name spelled out on the taps":"O balcão, com o nome escrito nas torneiras",
+"The fridge full of bottles and cans":"A geladeira cheia de garrafas e latas",
+"A Belgian Quarter kiosk since 1984 that takes the name of its neighbourhood seriously: Delirium, Duvel, Chouffe, Orval, Westmalle, St. Bernardus and Rochefort sit cold in the fridge, next to a couple of IPAs, Zappes Pils from Cologne and the German classics. Coffee and vegan banana bread too. A kiosk, not a bar: pick a bottle and keep walking.":"Um quiosque no Bairro Belga desde 1984 que leva a sério o nome do bairro: Delirium, Duvel, Chouffe, Orval, Westmalle, St. Bernardus e Rochefort estão gelados na geladeira, ao lado de algumas IPAs, da Zappes Pils de Colônia e dos clássicos alemães. Também tem café e bolo de banana vegano. É um quiosque, não um bar: escolha uma garrafa e siga andando.",
+"Cold from the fridge: Delirium Tremens, Duvel, Chouffe, Orval, Westmalle Tripel, St. Bernardus, Rochefort 10, Vedett IPA, Delta IPA, Lindemans Kriek and Zappes Pils from Cologne.":"Geladas, direto da geladeira: Delirium Tremens, Duvel, Chouffe, Orval, Westmalle Tripel, St. Bernardus, Rochefort 10, Vedett IPA, Delta IPA, Lindemans Kriek e Zappes Pils de Colônia.",
+"Pitstop: a kiosk, not a bar. Cold beer from the fridge.":"Parada rápida: um quiosque, não um bar. Cerveja gelada da geladeira.",
+"The kiosk front in the evening":"A fachada do quiosque à noite",
+"The fridge, with a lot of Belgian beer":"A geladeira, com muita cerveja belga"
 });
