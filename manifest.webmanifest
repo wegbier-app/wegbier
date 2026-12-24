@@ -1,7 +1,7 @@
 {
-  "name": "wegbier · craft beer maps and crawls",
+  "name": "wegbier · explore the city through beer",
   "short_name": "wegbier",
-  "description": "Hand-picked craft beer bars, taprooms and bottle shops, city by city, and a crawl planner to walk between them.",
+  "description": "Hand-picked craft beer spots, city by city. Build your crawl and we put it all on one route.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

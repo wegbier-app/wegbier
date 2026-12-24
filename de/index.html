@@ -21,44 +21,49 @@
 <meta name="theme-color" content="#2B2927">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,700;0,900;1,400&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;800;900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"wegbier","url":"https://wegbier.eu/","inLanguage":["pt-BR","en","de"],"description":"Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 12 Städten."}</script>
 <style>
-:root{--board:#2B2927;--ink:#EDE6DA;--mut:#B5AEA6;--line:#45413E;--amber:#E8A24A;--rosa:#E3A7A1;--mono:'Chivo Mono',ui-monospace,monospace}
+:root{--board:#2B2927;--ink:#EDE6DA;--mut:#B5AEA6;--line:#3A3735;--dots:#5A5653;--amber:#D98A2B;--rosa:#E3A7A1;--mono:'Chivo Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--board);color:var(--ink);font:17px/1.55 Chivo,system-ui,sans-serif;overflow-wrap:break-word}
+body{margin:0;background:var(--board);color:var(--ink);font:17px/1.5 Chivo,system-ui,sans-serif;overflow-wrap:break-word}
 a{color:inherit}.dot{color:var(--rosa)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:900;font-size:26px;letter-spacing:-.045em;text-decoration:none}
-.bar .wrap>a:last-child{font-weight:700;font-size:15px;color:var(--amber);padding:10px 0}
-.top{padding:52px 0 40px}
-h1{font-size:clamp(38px,8vw,72px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:0 0 18px;max-width:13ch}
-.top p{max-width:58ch;margin:0 0 26px;color:var(--mut);font-size:19px}.top .we{color:var(--ink);margin-bottom:16px}.we b{font-weight:900}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:6px;background:var(--amber);color:#2B2927;font-weight:700;text-decoration:none}
-section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px;border-top:1.5px solid var(--rosa);padding:22px 0 30px}
-h2{font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:0}
-article{padding:0 0 20px}article+article{border-top:1px solid var(--line);padding-top:18px}
-h3{font-size:21px;font-weight:700;line-height:1.2;margin:0 0 4px}h3 a{text-decoration-color:var(--amber);text-underline-offset:4px;text-decoration-thickness:2px}
-.m{font:14px/1.5 var(--mono);color:var(--amber);margin:0 0 8px}
-article p:last-child{margin:0;color:var(--mut);max-width:64ch}
-.end{border-top:1.5px solid var(--rosa);padding:40px 0 48px}.end p{max-width:56ch;color:var(--mut);margin:12px 0 24px}
-.cl{list-style:none;margin:0 0 48px;padding:0;border-top:1.5px solid var(--rosa)}.cl li{border-bottom:1px solid var(--line)}
-.cl a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;font-size:24px;font-weight:900;letter-spacing:-.02em}.cl a:hover{color:var(--amber)}
-.cl span{font:500 14px var(--mono);color:var(--amber);letter-spacing:0;white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--mut)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}footer nav a{padding:8px 0}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-@media(max-width:760px){.top{padding:36px 0 32px}section{grid-template-columns:minmax(0,1fr);gap:18px}}
+.bar .wrap>a:last-child{font-weight:800;font-size:15px;padding:11px 0;text-underline-offset:4px}
+.top{padding:56px 0 64px}
+h1{font-size:clamp(36px,8vw,50px);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0 0 22px;max-width:16ch}
+.top p{max-width:58ch;margin:0 0 24px;color:var(--mut)}.top .we{color:var(--ink);font-size:20px;line-height:1.45;margin-bottom:12px}.we b{font-weight:900}.we+p:not(.we){margin-top:24px}
+.top .resp{font-size:15px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;background:var(--amber);color:var(--board);font-weight:800;font-size:16px;text-decoration:none}
+.btn.out{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+section{padding:0 0 48px}
+.label{display:flex;justify-content:space-between;gap:16px;margin:0;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}.label span{color:var(--mut)}
+article{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.5fr);column-gap:0;border-bottom:1px solid var(--line);padding:16px 0}
+.n{font:500 12px/26px var(--mono);color:var(--rosa)}
+h3{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:26px;margin:0}h3 a{text-decoration-color:var(--dots);text-underline-offset:4px;text-decoration-thickness:1.5px}h3 a:hover{text-decoration-color:var(--ink)}
+.m{font:12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 0}
+.t{margin:0;padding-left:32px;color:var(--ink)}
+.end{padding:16px 0 64px}.end h2{font-size:32px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:0}.end p{max-width:56ch;color:var(--mut);margin:12px 0 24px}
+.cl{list-style:none;margin:0 0 64px;padding:0}.cl li{border-bottom:1px solid var(--line)}
+.cl a{display:flex;align-items:baseline;gap:8px;padding:14px 0;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:-.02em}.cl a:hover{background:#332F2D}
+.cl i{flex:1;min-width:12px;border-bottom:1.5px dotted var(--dots)}.cl span{font:500 12px var(--mono);letter-spacing:0;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--mut)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}footer nav a{padding:11px 0}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+@media(max-width:760px){.top{padding:36px 0 48px}article{grid-template-columns:30px minmax(0,1fr)}.t{grid-column:2;padding:8px 0 0}.btn{width:100%}}
 </style>
 </head>
 <body>
 <div class="bar"><div class="wrap"><a class="logo" href="../">wegbier<span class="dot">.</span></a><a href="../?lang=de">Stadt entdecken</a></div></div>
 <main class="wrap">
-<div class="top"><h1>Craft Beer, Stadt für Stadt</h1><p class="we">Manche lernen eine Stadt über ihre Museen kennen. Wir auch. Nur mit einem IPA dazwischen, in der Straße, von der wir dir erzählt haben.</p>
-<p class="we">Hallo, wir sind <b>wegbier</b>: eine neue Art, die Stadt durch Craft Beer zu entdecken. Jeder Ort handverlesen.</p></div>
-<ul class="cl"><li><a href="barcelona/">Barcelona<span>39 Orte</span></a></li><li><a href="duesseldorf/">Düsseldorf<span>9 Orte</span></a></li><li><a href="koeln/">Köln<span>11 Orte</span></a></li><li><a href="duisburg/">Duisburg<span>2 Orte</span></a></li><li><a href="berlin/">Berlin<span>14 Orte</span></a></li><li><a href="hamburg/">Hamburg<span>13 Orte</span></a></li><li><a href="london/">London<span>67 Orte</span></a></li><li><a href="amsterdam/">Amsterdam<span>17 Orte</span></a></li><li><a href="porto-alegre/">Porto Alegre<span>26 Orte</span></a></li><li><a href="sao-paulo/">São Paulo<span>34 Orte</span></a></li><li><a href="campinas/">Campinas<span>20 Orte</span></a></li><li><a href="buenos-aires/">Buenos Aires<span>59 Orte</span></a></li></ul>
+<div class="top"><h1>Craft Beer, Stadt für Stadt<span class="dot">.</span></h1><p class="we"><b>Von den Sehenswürdigkeiten hast du schon gehört. Von den guten Bieradressen erzählen wir dir.</b></p>
+<p class="we">Wir packen alles in eine Route, und du entdeckst Straßen, in die du ohne uns nie eingebogen wärst.</p>
+<p class="we">Das ist <b>wegbier</b>: eine neue Art, die Stadt über ihre Craft-Beer-Adressen kennenzulernen. Alle handverlesen.</p><p class="resp">Genießen statt kippen.</p></div>
+<h2 class="label">Städte<span>12</span></h2>
+<ul class="cl"><li><a href="barcelona/">Barcelona<i></i><span>39 Orte</span></a></li><li><a href="duesseldorf/">Düsseldorf<i></i><span>9 Orte</span></a></li><li><a href="koeln/">Köln<i></i><span>11 Orte</span></a></li><li><a href="duisburg/">Duisburg<i></i><span>2 Orte</span></a></li><li><a href="berlin/">Berlin<i></i><span>14 Orte</span></a></li><li><a href="hamburg/">Hamburg<i></i><span>13 Orte</span></a></li><li><a href="london/">London<i></i><span>67 Orte</span></a></li><li><a href="amsterdam/">Amsterdam<i></i><span>17 Orte</span></a></li><li><a href="porto-alegre/">Porto Alegre<i></i><span>26 Orte</span></a></li><li><a href="sao-paulo/">São Paulo<i></i><span>34 Orte</span></a></li><li><a href="campinas/">Campinas<i></i><span>20 Orte</span></a></li><li><a href="buenos-aires/">Buenos Aires<i></i><span>59 Orte</span></a></li></ul>
 </main>
-<footer><div class="wrap">Geprüft im Dezember 2026. Trink mit Maß und fahr nie nach dem Trinken.<nav><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../en/" lang="en" hreflang="en">English</a></nav></div></footer>
+<footer><div class="wrap">Geprüft im Dezember 2026. Genießen statt kippen, und nie nach dem Trinken fahren.<nav><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../en/" lang="en" hreflang="en">English</a></nav></div></footer>
 <!-- visitor stats: GoatCounter, no cookies -->
 <script data-goatcounter="https://wegbier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

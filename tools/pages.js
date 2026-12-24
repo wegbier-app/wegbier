@@ -4,6 +4,7 @@
    Run it after adding a place or changing a text. Names, addresses and summaries come from index.html and i18n/; only the short city intros live here.
    The intros name the breweries with the best Untappd averages among the city's places (read Dec 2026), without mentioning Untappd (Carol).
    Voice (Carol): wegbier is not "a map". It is a way to get to know cities and find new places through beer, where you travel or where you live. Same words as the home page and the coasters.
+   Texts and look follow the brand guide (link in CLAUDE.md). The intro (we) is option B, approved by Carol on Dec 24 2026: do not reword it.
    Getting around is always on foot, by bike or by public transport, never only on foot (Carol). */
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..'),OUT=process.argv[2]||ROOT,SITE='https://wegbier.eu/';
@@ -62,56 +63,59 @@ bue:{pt:'Tem as NEIPAs, sours e saisons da Strange Brewing, feitas no próprio p
 };
 const L={
 pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja artesanal em {c}: {n} lugares para conhecer | wegbier',
-  desc:'Explore {c} através da cerveja: {n} lugares escolhidos a dedo, bairro por bairro, para quem está de visita e para quem mora na cidade.',
-  we:'Tem gente que conhece a cidade pelos museus. A gente também. Só que com uma IPA no meio, naquela rua que a gente te falou pra entrar.</p>\n<p class="we">Prazer, <b>wegbier</b>: um jeito novo de explorar a cidade através de cervejas craft. Cada lugar, escolhido a dedo.',
+  desc:'Explore {c} através da cerveja: {n} lugares com a nossa curadoria, bairro por bairro, para quem está de visita e para quem mora na cidade.',
+  we:'<b>Dos pontos turísticos você já ouviu falar. Das cervejarias, a gente te conta.</b></p>\n<p class="we">A gente junta tudo na mesma rota, e você vai descobrir ruas em que não entraria sem a gente.</p>\n<p class="we">Isso é <b>wegbier</b>: um jeito novo de explorar a cidade através de lugares de cerveja craft. A curadoria é nossa.',cities:'Cidades',resp:'Beba com moderação.',
   count:'Em {c} são {n} bares, cervejarias e lojas.',two:'Em {c} são {n} endereços.',open:'Começar a explorar',see:'Explorar {c}',
   endH:'Monte a sua rota',end:'Veja o que está aberto agora, escolha as paradas e siga do seu jeito: a pé, de bicicleta ou de transporte público, passando pelo que vale a pena ver. É grátis e não precisa de cadastro.',plan:'Montar minha rota',
   checked:'Informações conferidas em dezembro de 2026. Beba com moderação e nunca dirija depois de beber.',all:'Todas as cidades',
-  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 12 cidades, escolhidos a dedo.',places:'lugares',
+  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 12 cidades. A curadoria é nossa.',places:'lugares',
   cat:{bar:'Bar',brewpub:'Cervejaria com bar',taproom:'Taproom',fabrica:'Cervejaria',shop:'Loja de cervejas'}},
 en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n} places to try | wegbier',
   desc:'Explore {c} through beer: {n} hand-picked places, neighbourhood by neighbourhood, for visitors and for locals.',
-  we:'Some people get to know a city through its museums. So do we. Just with an IPA in between, on that street we told you to turn into.</p>\n<p class="we">Hi, we’re <b>wegbier</b>: a new way to explore the city through craft beer. Every place, hand-picked.',
+  we:'<b>You’ve heard about the sights. Let us tell you about the beer spots.</b></p>\n<p class="we">We put it all on one route, and you’ll discover streets you’d never have turned into without us.</p>\n<p class="we">That’s <b>wegbier</b>: a new way to explore the city through its craft beer spots. All hand-picked.',cities:'Cities',resp:'Taste, don’t chase.',
   count:'In {c} that’s {n} bars, breweries and shops.',two:'In {c} that’s {n} addresses.',open:'Start exploring',see:'Explore {c}',
-  endH:'Plan your route',end:'See what’s open now, pick your stops and go your way: on foot, by bike or by public transport, past the sights worth seeing. It’s free and there’s no sign-up.',plan:'Plan my route',
-  checked:'Checked in December 2026. Drink responsibly and never drink and drive.',all:'All cities',
+  endH:'Plan your crawl',end:'See what’s open now, pick your stops and go your way: on foot, by bike or by public transport, past the sights worth seeing. It’s free and there’s no sign-up.',plan:'Plan my crawl',
+  checked:'Checked in December 2026. Taste, don’t chase, and never drink and drive.',all:'All cities',
   hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 12 cities.',places:'places',
   cat:{bar:'Bar',brewpub:'Brewpub',taproom:'Taproom',fabrica:'Brewery',shop:'Bottle shop'}},
 de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n} Orte zum Entdecken | wegbier',
   desc:'Entdecke {c} durch Bier: {n} handverlesene Orte, Viertel für Viertel, für Gäste und für alle, die hier wohnen.',
-  we:'Manche lernen eine Stadt über ihre Museen kennen. Wir auch. Nur mit einem IPA dazwischen, in der Straße, von der wir dir erzählt haben.</p>\n<p class="we">Hallo, wir sind <b>wegbier</b>: eine neue Art, die Stadt durch Craft Beer zu entdecken. Jeder Ort handverlesen.',
+  we:'<b>Von den Sehenswürdigkeiten hast du schon gehört. Von den guten Bieradressen erzählen wir dir.</b></p>\n<p class="we">Wir packen alles in eine Route, und du entdeckst Straßen, in die du ohne uns nie eingebogen wärst.</p>\n<p class="we">Das ist <b>wegbier</b>: eine neue Art, die Stadt über ihre Craft-Beer-Adressen kennenzulernen. Alle handverlesen.',cities:'Städte',resp:'Genießen statt kippen.',
   count:'In {c} sind es {n} Bars, Brauereien und Läden.',two:'In {c} sind es {n} Adressen.',open:'Stadt entdecken',see:'{c} entdecken',
-  endH:'Plane deine Route',end:'Schau, was gerade offen hat, wähl deine Stopps und zieh los, wie du magst: zu Fuß, mit dem Rad oder mit Bus und Bahn, vorbei an allem, was sehenswert ist. Kostenlos und ohne Anmeldung.',plan:'Meine Route planen',
-  checked:'Geprüft im Dezember 2026. Trink mit Maß und fahr nie nach dem Trinken.',all:'Alle Städte',
+  endH:'Plane deine Tour',end:'Schau, was gerade offen hat, wähl deine Stopps und zieh los, wie du magst: zu Fuß, mit dem Rad oder mit Bus und Bahn, vorbei an allem, was sehenswert ist. Kostenlos und ohne Anmeldung.',plan:'Meine Tour planen',
+  checked:'Geprüft im Dezember 2026. Genießen statt kippen, und nie nach dem Trinken fahren.',all:'Alle Städte',
   hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 12 Städten.',places:'Orte',
   cat:{bar:'Bar',brewpub:'Brauerei mit Bar',taproom:'Taproom',fabrica:'Brauerei',shop:'Bierladen'}}};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]);
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const CSS=`:root{--board:#2B2927;--ink:#EDE6DA;--mut:#B5AEA6;--line:#45413E;--amber:#E8A24A;--rosa:#E3A7A1;--mono:'Chivo Mono',ui-monospace,monospace}
+const CSS=`:root{--board:#2B2927;--ink:#EDE6DA;--mut:#B5AEA6;--line:#3A3735;--dots:#5A5653;--amber:#D98A2B;--rosa:#E3A7A1;--mono:'Chivo Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--board);color:var(--ink);font:17px/1.55 Chivo,system-ui,sans-serif;overflow-wrap:break-word}
+body{margin:0;background:var(--board);color:var(--ink);font:17px/1.5 Chivo,system-ui,sans-serif;overflow-wrap:break-word}
 a{color:inherit}.dot{color:var(--rosa)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:900;font-size:26px;letter-spacing:-.045em;text-decoration:none}
-.bar .wrap>a:last-child{font-weight:700;font-size:15px;color:var(--amber);padding:10px 0}
-.top{padding:52px 0 40px}
-h1{font-size:clamp(38px,8vw,72px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:0 0 18px;max-width:13ch}
-.top p{max-width:58ch;margin:0 0 26px;color:var(--mut);font-size:19px}.top .we{color:var(--ink);margin-bottom:16px}.we b{font-weight:900}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:6px;background:var(--amber);color:#2B2927;font-weight:700;text-decoration:none}
-section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px;border-top:1.5px solid var(--rosa);padding:22px 0 30px}
-h2{font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:0}
-article{padding:0 0 20px}article+article{border-top:1px solid var(--line);padding-top:18px}
-h3{font-size:21px;font-weight:700;line-height:1.2;margin:0 0 4px}h3 a{text-decoration-color:var(--amber);text-underline-offset:4px;text-decoration-thickness:2px}
-.m{font:14px/1.5 var(--mono);color:var(--amber);margin:0 0 8px}
-article p:last-child{margin:0;color:var(--mut);max-width:64ch}
-.end{border-top:1.5px solid var(--rosa);padding:40px 0 48px}.end p{max-width:56ch;color:var(--mut);margin:12px 0 24px}
-.cl{list-style:none;margin:0 0 48px;padding:0;border-top:1.5px solid var(--rosa)}.cl li{border-bottom:1px solid var(--line)}
-.cl a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;font-size:24px;font-weight:900;letter-spacing:-.02em}.cl a:hover{color:var(--amber)}
-.cl span{font:500 14px var(--mono);color:var(--amber);letter-spacing:0;white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--mut)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}footer nav a{padding:8px 0}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-@media(max-width:760px){.top{padding:36px 0 32px}section{grid-template-columns:minmax(0,1fr);gap:18px}}`;
+.bar .wrap>a:last-child{font-weight:800;font-size:15px;padding:11px 0;text-underline-offset:4px}
+.top{padding:56px 0 64px}
+h1{font-size:clamp(36px,8vw,50px);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0 0 22px;max-width:16ch}
+.top p{max-width:58ch;margin:0 0 24px;color:var(--mut)}.top .we{color:var(--ink);font-size:20px;line-height:1.45;margin-bottom:12px}.we b{font-weight:900}.we+p:not(.we){margin-top:24px}
+.top .resp{font-size:15px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;background:var(--amber);color:var(--board);font-weight:800;font-size:16px;text-decoration:none}
+.btn.out{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+section{padding:0 0 48px}
+.label{display:flex;justify-content:space-between;gap:16px;margin:0;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}.label span{color:var(--mut)}
+article{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.5fr);column-gap:0;border-bottom:1px solid var(--line);padding:16px 0}
+.n{font:500 12px/26px var(--mono);color:var(--rosa)}
+h3{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:26px;margin:0}h3 a{text-decoration-color:var(--dots);text-underline-offset:4px;text-decoration-thickness:1.5px}h3 a:hover{text-decoration-color:var(--ink)}
+.m{font:12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 0}
+.t{margin:0;padding-left:32px;color:var(--ink)}
+.end{padding:16px 0 64px}.end h2{font-size:32px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:0}.end p{max-width:56ch;color:var(--mut);margin:12px 0 24px}
+.cl{list-style:none;margin:0 0 64px;padding:0}.cl li{border-bottom:1px solid var(--line)}
+.cl a{display:flex;align-items:baseline;gap:8px;padding:14px 0;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:-.02em}.cl a:hover{background:#332F2D}
+.cl i{flex:1;min-width:12px;border-bottom:1.5px dotted var(--dots)}.cl span{font:500 12px var(--mono);letter-spacing:0;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--mut)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}footer nav a{padding:11px 0}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+@media(max-width:760px){.top{padding:36px 0 48px}article{grid-template-columns:30px minmax(0,1fr)}.t{grid-column:2;padding:8px 0 0}.btn{width:100%}}`;
 function page({l,title,desc,url,alts,up,ld,open,body}){const t=L[l];return`<!DOCTYPE html>
 <!-- made by tools/pages.js, do not edit by hand -->
 <html lang="${t.html}">
@@ -133,7 +137,7 @@ ${LANGS.map(k=>`<link rel="alternate" hreflang="${L[k].html}" href="${SITE+alts[
 <meta name="theme-color" content="#2B2927">
 <link rel="icon" type="image/png" href="${up}img/icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,700;0,900;1,400&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;800;900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 <style>
 ${CSS}
@@ -157,26 +161,30 @@ for(const l of LANGS){
   for(const c of ids){
     if(!INTRO[c]||!SLUG[c])throw new Error('new city '+c+': add INTRO and SLUG in tools/pages.js');
     const x=data(c),C=x.CITIES[c],vs=x.VENUES,d=l==='en'?null:dict(l+'-'+c),name=(NAME[c]||{})[l]||ui[C.name]||C.name,n=vs.length;
+    /* same numbers as the app: counted from the city's centre point */
+    const z=C.zero,far=v=>((v.lat-z[0])*111.32)**2+((v.lng-z[1])*111.32*Math.cos(z[0]*Math.PI/180))**2,num={};
+    vs.slice().sort((a,b)=>far(a)-far(b)||a.n-b.n).forEach((v,i)=>num[v.n]=i+1);
     const text=s=>{if(!d)return s;if(!(s in d))throw new Error(l+' '+c+' has no translation: '+s);return d[s]};
     const url=l+'/'+slug(c,l)+'/',alts={city:1};LANGS.forEach(k=>alts[k]=k+'/'+slug(c,k)+'/');
     const app='../../?city='+c+'&amp;lang='+l,v0={c:name,n};
-    const by={};vs.forEach(v=>(by[v.hood]=by[v.hood]||[]).push(v));const hoods=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
+    const by={};vs.sort((a,b)=>num[a.n]-num[b.n]).forEach(v=>(by[v.hood]=by[v.hood]||[]).push(v));const hoods=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
     const ld={'@context':'https://schema.org','@type':'ItemList',name:fill(t.h1,v0),url:SITE+url,numberOfItems:n,itemListElement:hoods.flatMap(q=>q[1]).map((v,i)=>({'@type':'ListItem',position:i+1,item:{'@type':v.cat==='shop'?'LiquorStore':v.cat==='bar'?'BarOrPub':'Brewery',name:v.name,address:{'@type':'PostalAddress',streetAddress:v.addr,addressLocality:C.name,addressCountry:C.cc.toUpperCase()},geo:{'@type':'GeoCoordinates',latitude:v.lat,longitude:v.lng}}}))};
-    write(url+'index.html',page({l,title:fill(t.title,v0),desc:fill(t.desc,v0),url,alts,up:'../../',ld,open:app+'&amp;go=1',body:`<div class="top"><h1>${e(fill(t.h1,v0))}</h1>
+    write(url+'index.html',page({l,title:fill(t.title,v0),desc:fill(t.desc,v0),url,alts,up:'../../',ld,open:app+'&amp;go=1',body:`<div class="top"><h1>${e(fill(t.h1,v0))}<span class="dot">.</span></h1>
 <p class="we">${t.we}</p>
 <p>${e(fill(n<5?t.two:t.count,v0))} ${e(INTRO[c][l])}</p>
-<a class="btn" href="${app}&amp;go=1">${e(fill(t.see,v0))}</a></div>
-${hoods.map(([q,ps])=>`<section><h2>${e(q)}</h2><div>
-${ps.map(v=>`<article><h3><a href="${app}&amp;place=${v.n}">${e(v.name)}</a></h3><p class="m">${t.cat[v.cat]} · ${e(v.addr)}</p><p>${e(text(x.SUM[v.n]||v.note))}</p></article>`).join('\n')}
-</div></section>`).join('\n')}
-<div class="end"><h2>${t.endH}</h2><p>${t.end}</p><a class="btn" href="${app}&amp;go=1">${t.plan}</a></div>`}));
+<a class="btn" href="${app}&amp;go=1">${e(fill(t.see,v0))}</a><p class="resp">${t.resp}</p></div>
+${hoods.map(([q,ps])=>`<section><h2 class="label">${e(q)}<span>${ps.length}</span></h2>
+${ps.map(v=>`<article><span class="n">${String(num[v.n]).padStart(2,'0')}</span><div><h3><a href="${app}&amp;place=${v.n}">${e(v.name)}</a></h3><p class="m">${t.cat[v.cat]} · ${e(v.addr)}</p></div><p class="t">${e(text(x.SUM[v.n]||v.note))}</p></article>`).join('\n')}
+</section>`).join('\n')}
+<div class="end"><h2>${t.endH}</h2><p>${t.end}</p><a class="btn out" href="${app}&amp;go=1">${t.plan}</a></div>`}));
     urls.push([url,alts]);cities.push([name,slug(c,l),n]);sum[c]=n;
   }
   const alts={pt:'pt/',en:'en/',de:'de/'};
   write(l+'/index.html',page({l,title:t.hubT,desc:t.hubD.replace('12',ids.length),url:l+'/',alts,up:'../',open:'../?lang='+l,
     ld:{'@context':'https://schema.org','@type':'WebSite',name:'wegbier',url:SITE,inLanguage:LANGS.map(k=>L[k].html),description:t.hubD.replace('12',ids.length)},
-    body:`<div class="top"><h1>${t.hubH}</h1><p class="we">${t.we}</p></div>
-<ul class="cl">${cities.map(([a,b,n])=>`<li><a href="${b}/">${e(a)}<span>${n} ${t.places}</span></a></li>`).join('')}</ul>`}));
+    body:`<div class="top"><h1>${t.hubH}<span class="dot">.</span></h1><p class="we">${t.we}</p><p class="resp">${t.resp}</p></div>
+<h2 class="label">${t.cities}<span>${ids.length}</span></h2>
+<ul class="cl">${cities.map(([a,b,n])=>`<li><a href="${b}/">${e(a)}<i></i><span>${n} ${t.places}</span></a></li>`).join('')}</ul>`}));
   urls.push([l+'/',alts]);
 }
 const alt=a=>LANGS.map(k=>`<xhtml:link rel="alternate" hreflang="${L[k].html}" href="${SITE+a[k]}"/>`).join('');
