@@ -107,6 +107,7 @@ City pages for search engines and AI assistants (Dec 2026)
   They are made by "node tools/pages.js" (also sitemap.xml and robots.txt). Never edit them by hand: run it again after adding a place
   or changing a text. A new city needs an intro and an address (INTRO, SLUG) in that file.
 - The app only links to them from the small "Cities" link in the footer.
+- google2cfab1dec33f9f52.html proves to Google Search Console that the site is ours. Never delete or rename it.
 - Each intro names the breweries with the best Untappd averages among our places, without mentioning Untappd.
 
 Voice (Carol): the brand guide linked in CLAUDE.md is the source of truth
