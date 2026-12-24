@@ -54,7 +54,7 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 ## Homepage (/about/): nur noch für Barbesitzer (23.12.2026)
 - Die App verlinkt bewusst nicht auf die Homepage (24.12.). Sie ist nur über wegbier.eu/about/ erreichbar.
 - Der Name wird auf der Homepage immer klein geschrieben: wegbier.
-- Aufbau: Film, `#bars` (zwei echte Seiten aus der App, Tipsy Monk `img/app-bar-*.jpg` und Brunne vun Kölle `img/app-bar2-*.jpg`), `#form` (drei Schritte und Tally). Wort-Erklärung, "So geht's" und die Städteliste sind auf Wunsch raus, ebenso "Stopp für Stopp" und "Genießen statt jagen".
+- Aufbau: Film, `#bars` (zwei echte Seiten aus der App, Tipsy Monk `img/app-bar-*.jpg` und Brunne vun Kölle `img/app-bar2-*.jpg`), `#form` (drei Schritte und Tally). Listen nach der Markenanleitung: die drei Vorteile ohne Nummern, die Schritte auf der Tafel mit 01, 02, 03 in Rosa; Bernstein-Kreise nur für Pins auf der Karte. Wort-Erklärung, "So geht's" und die Städteliste sind auf Wunsch raus, ebenso "Stopp für Stopp" und "Genießen statt jagen".
 - Der Abschnitt mit Caros Türschild, Bierdeckeln und Stickern ist auf Wunsch wieder raus (liegt in Commit bb47e67, Bilder dort in `img/bar/`).
 
 ## Unterstützen: feste Beträge (24.12.2026)
