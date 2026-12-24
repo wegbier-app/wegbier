@@ -646,6 +646,17 @@ footer a{color:var(--ink)}
 .in-foot{margin-top:14px;padding:18px 0 26px;border-top:1px solid var(--board-line);font-family:var(--mono);font-size:11px;line-height:1.65;color:var(--board-muted)}
 .in-foot b{display:block;font-family:Chivo,sans-serif;font-size:15px;color:var(--amber-l);margin-bottom:6px}
 .in-foot p{margin:0 0 10px}
+/* Home ends with the two things about wegbier itself: get the app, share it. Then the fine print. */
+.in-row{margin:0;padding:14px 0;border-bottom:1px solid var(--board-line)}
+.in-row:first-of-type{margin-top:8px;border-top:1px solid var(--board-line)}
+.in-row[hidden]{display:none}
+.in-row button{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;padding:0;border:0;background:none;color:var(--board-ink);font:800 1.06rem Chivo,sans-serif;text-align:left;cursor:pointer}
+.in-row button svg{flex:none;width:22px;height:22px;color:var(--rosa)}
+.in-row button::after{content:'';flex:1;border-bottom:1.5px dotted #5A5653;transform:translateY(5px)}
+.in-row button::before{content:'→';order:2;font:500 1rem var(--mono);color:var(--amber-l)}
+.in-row span{display:block;margin:4px 0 0 34px}
+.in-fine{margin:14px 0 0!important}
+.in-fine a{color:var(--board-ink)}
 body.intro-open{overflow:hidden}
 header h1 a{color:inherit;text-decoration:none}
 #cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
@@ -733,7 +744,7 @@ footer .tdc{color:var(--ink);font-weight:700}
    This block only moves things around. The look (stone, charcoal, amber, rosa, Chivo Mono, square corners)
    stays identity 01b, straight from the styles above.
    --navh: height of the bar, --sheeth: how much of the board shows, both kept up to date by the script. */
-.tabs,.ponly,.tb-d,.w-prog,.more-top{display:none}
+.tabs,.ponly,.tb-d,.w-prog,.more-top,.more-langs{display:none}
 .tb-t small{text-transform:uppercase}
 @media(max-width:899px){
 :root{--navh:calc(68px + env(safe-area-inset-bottom,0px));--st:env(safe-area-inset-top,0px);--sheeth:44vh;--bar:52px;--headh:170px;--lift:0 2px 10px rgba(43,41,39,.22)}
@@ -752,7 +763,8 @@ body{position:fixed;inset:0;background:var(--land)}
 header{position:fixed;z-index:31;top:0;left:0;right:0;box-sizing:border-box;height:calc(var(--st) + var(--bar));margin:0;padding:var(--st) 10px 0 16px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);box-shadow:0 1px 0 rgba(43,41,39,.14)}
 header h1{margin:0;font-size:1.72rem;line-height:1}
 header h1 a{display:flex;align-items:center;min-height:44px}
-.hdr-r .langbtn,.hdr-r .crawlbtn{display:none}
+.hdr-r .crawlbtn{display:none}
+.hdr-r .langbtn{display:block;background:var(--bg);min-height:42px}
 .citybtn{min-height:42px;padding:0 12px;background:var(--bg)}
 .citymenu{top:calc(100% + 8px);left:auto;right:0;min-width:200px;max-height:calc(100dvh - var(--navh) - 100px);overflow:auto}
 .top{position:fixed;z-index:30;top:calc(var(--st) + var(--bar) + 10px);left:12px;right:12px;margin:0;padding:0;gap:8px;pointer-events:none}
@@ -816,11 +828,15 @@ header h1 a{display:flex;align-items:center;min-height:44px}
 footer{display:none}
 .tab-more footer{display:block;position:fixed;z-index:35;inset:0 0 var(--navh);margin:0;padding:calc(var(--st) + 24px) 20px 28px;overflow-y:auto;background:var(--board);color:var(--board-muted)}
 .more-top{display:block}
+.more-langs{display:flex}
 .more-top h2{margin:0 0 22px;font:900 2.1rem/1 Chivo,sans-serif;letter-spacing:-.045em;color:var(--board-ink)}
 .more-top h3{margin:0 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--board-ink)}
-.more-lang{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.more-lang button{min-height:46px;border:1.5px solid #5A5653;border-radius:3px;background:none;color:var(--board-ink);font:800 .88rem Chivo,sans-serif;cursor:pointer}
-.more-lang button[aria-pressed="true"]{background:var(--board-ink);border-color:var(--board-ink);color:var(--ink)}
+/* language: a quiet line at the end of the menu, since the app already opens in the phone's language */
+.more-langs{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:14px;border-top:1px solid var(--board-line);font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--board-muted)}
+.more-langs>span{margin-right:auto}
+.more-lang{display:flex;gap:4px}
+.more-lang button{min-width:44px;min-height:44px;padding:0 6px;border:0;border-radius:3px;background:none;color:var(--board-muted);font:500 .8rem var(--mono);letter-spacing:.08em;cursor:pointer}
+.more-lang button[aria-pressed="true"]{color:var(--board-ink);text-decoration:underline;text-decoration-color:var(--rosa);text-decoration-thickness:2px;text-underline-offset:5px}
 footer .getapp,.more-row{display:block;max-width:none;margin:0;padding:14px 0;border:0;border-bottom:1px solid var(--board-line)}
 footer .getapp[hidden]{display:none}
 footer .getapp button,.more-row a,.more-row button{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;padding:0;border:0;background:none;color:var(--board-ink);font:800 1.06rem Chivo,sans-serif;letter-spacing:0;text-align:left;text-decoration:none;cursor:pointer}
@@ -867,6 +883,7 @@ footer a,footer .tdc{color:var(--board-ink)}
 @media(max-width:899px){
 :root{--navh:calc(76px + env(safe-area-inset-bottom,0px))}
 .menubtn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+#menubtn{display:none}
 .menubtn svg{width:20px;height:20px}
 .hdr-r{gap:6px}
 .more-top{position:relative}
@@ -883,7 +900,10 @@ footer a,footer .tdc{color:var(--board-ink)}
 
 /* the bar */
 .tabs{display:block;padding:0;border:0;border-top:1px solid #4A4643;background:var(--board)}
-.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 8px 0}
+.tabs .in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:8px 8px 0}
+/* Get the app: a pink button at the end of the bar, only until the app is installed. Home opens from the logo. */
+.tabs .tabapp{background:var(--rosa);color:var(--ink)}
+.tabs .tabapp[hidden]{display:none}
 .tabs button{height:60px;justify-content:center;gap:4px;border-radius:4px;background:#3A3735;color:#D8D0C4;font:700 .75rem/1.15 Chivo,sans-serif;letter-spacing:-.01em;text-transform:none;white-space:nowrap;transition:background .15s,color .15s}
 .tabs i,.tabs button[aria-current] i{width:auto;height:auto;background:none;color:inherit}
 .tabs svg{width:24px;height:24px}
@@ -1008,7 +1028,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
    <div class="in-c"><p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
    <button type="button" class="in-go" id="in-go">Start exploring</button>
    <button type="button" class="in-city" id="in-city">Choose a city</button></div>
-   <div class="in-foot"><b>Taste, don't chase.</b><p>Enjoy every stop, drink responsibly and never drink and drive.</p><p>Our goal is to pull up a stool at every place on our list ourselves. We're not there yet, but that's the trip wegbier was built for.</p></div>
+   <div class="in-foot"><b>Taste, don't chase.</b><p>Enjoy every stop, drink responsibly and never drink and drive.</p><p>Our goal is to pull up a stool at every place on our list ourselves. We're not there yet, but that's the trip wegbier was built for.</p><p class="in-row" id="in-app-row"><button type="button" id="in-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p class="in-row"><button type="button" id="in-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>Share wegbier</button><span>Send the link to a friend.</span></p><p class="in-fine">Hours and ratings come from Google Maps (Dec 2026), so check before you go. Map © OpenStreetMap and OpenFreeMap.</p><p class="in-fine"><a id="in-cities" href="en/">Cities</a> · <a href="https://github.com/wegbier-app/wegbier">Source code</a></p></div>
   </div>
  </div>
 </section>
@@ -1062,13 +1082,12 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 <button type="button" id="startbar" class="ponly" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Start the crawl</span></button>
 <div id="peek" role="region" aria-label="Selected place"></div>
 <nav class="tabs" id="tabs" aria-label="Main menu"><div class="in">
-  <button type="button" data-tab="home"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg></i><span>Home</span></button>
   <button type="button" data-tab="explore" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span>Explore</span></button>
   <button type="button" data-tab="crawl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg></i><span>Crawl</span><b class="n" id="tcount" hidden></b></button>
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
-  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></i><span>Favorites</span></button>
+  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></i><span>Favorites</span></button><button type="button" id="tabapp" class="tabapp" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span>App</span></button>
 </div></nav>
-<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div><p class="more-row"><button type="button" id="moreabout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>What is wegbier?</button></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · hand-picked craft beer spots, city by city. Our goal is simple: to pull up a stool at every place on our list ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p><p><a id="citiesl" href="en/">Cities</a></p></footer>
+<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2></div><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Send the link to a friend.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>Hours and ratings come from Google Maps (Dec 2026), so check before you go. Map © OpenStreetMap and OpenFreeMap.</p><p><a id="citiesl" href="en/">Cities</a> · <a href="https://github.com/wegbier-app/wegbier">Source code</a></p><div class="more-langs"><span>Language</span><div class="more-lang" id="morelang"></div></div></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
@@ -4239,6 +4258,10 @@ function qrSvg(url){
 }
 function shareOut(btn,title,text,url,ev){
   count(ev);
+  /* phones: straight to the phone's own share list (WhatsApp, Messages...), which also offers a QR code in Chrome.
+     Computers, or if that fails: our window with the QR code and Copy link. */
+  var phone=false;try{phone=window.matchMedia('(pointer: coarse)').matches}catch(e){}
+  if(phone&&navigator.share&&!btn.dataset.qr){navigator.share({title:title,text:text,url:url}).then(function(){count(ev+'-send')},function(err){if(!err||err.name!=='AbortError'){btn.dataset.qr='1';shareOut(btn,title,text,url,ev);delete btn.dataset.qr}});return}
   qShare={title:title,text:text,url:url,ev:ev};
   document.getElementById('qdlg-t').textContent=title.replace(/ · wegbier$/,'');
   document.getElementById('qdlg-sub').textContent=tr(ev==='share-app'?'Explore the city through beer.':'Opens straight on wegbier.');
@@ -4261,6 +4284,7 @@ document.getElementById('qdlg-copy').addEventListener('click',function(){
   try{navigator.clipboard.writeText(qShare.text+'\n'+url).then(done,fallback)}catch(err){fallback()}
 });
 document.getElementById('shareapp').addEventListener('click',function(){shareOut(this,'wegbier.',tr('wegbier · explore the city through beer.'),appUrl(),'share-app')});
+document.getElementById('in-share').addEventListener('click',function(){shareOut(this,'wegbier.',tr('wegbier · explore the city through beer.'),appUrl(),'share-app')});
 
 document.getElementById('crawlfoot').addEventListener('click',function(e){
   if(e.target.id==='wstart'){count('crawl-start');startWalk();return}
@@ -4294,7 +4318,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
 /* language menu: the choice stays on this device and the page reloads in it, on the same place or city */
 (function(){
   var b=document.getElementById('lang'),m=document.createElement('div');
-  document.getElementById('citiesl').href=LANG+'/';
+  document.getElementById('citiesl').href=LANG+'/';document.getElementById('in-cities').href=LANG+'/';
   b.textContent=LANG.toUpperCase();b.setAttribute('aria-label',tr('Language')+': '+{en:'English',pt:'Português',de:'Deutsch'}[LANG]);
   m.className='citymenu langmenu';m.id='langmenu';m.hidden=true;
   m.innerHTML=[['pt','Português'],['de','Deutsch'],['en','English']].map(function(l){return'<a href="?lang='+l[0]+'" lang="'+l[0]+'" data-lang="'+l[0]+'"'+(l[0]===LANG?' aria-current="true"':'')+'>'+l[1]+'</a>'}).join('');
@@ -4498,8 +4522,8 @@ shEl('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-
 shEl('startbar').addEventListener('click',function(){if(walk&&!walk.direct){setTab('nav');return}count('crawl-start');startWalk()});
 shEl('foodchip').addEventListener('click',function(){state.food=!state.food;renderList(true)});
 shEl('tradchip').addEventListener('click',function(){state.trad=!state.trad;renderTrad();renderTop();if(state.trad)fitCity()});
-shEl('moreabout').addEventListener('click',function(){openIntro()});
-shEl('morelang').innerHTML=[['de','Deutsch'],['en','English'],['pt','Português']].map(function(l){return'<button type="button" lang="'+l[0]+'" data-lang="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+l[1]+'</button>'}).join('');
+
+shEl('morelang').innerHTML=[['de','Deutsch'],['en','English'],['pt','Português']].map(function(l){return'<button type="button" lang="'+l[0]+'" data-lang="'+l[0]+'" aria-label="'+l[1]+'" aria-pressed="'+(l[0]===LANG)+'">'+l[0].toUpperCase()+'</button>'}).join('');
 shEl('morelang').addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===LANG)return;var a=document.querySelector('#langmenu [data-lang="'+b.dataset.lang+'"]');if(a)a.click()});
 /* the pull-up list: drag it anywhere while it is half open, from its top edge or the top of the list when it is full */
 (function(){
@@ -4766,7 +4790,9 @@ var IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator
 var INAPP=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|LinkedInApp|Twitter|Pinterest|GSA\//.test(UA)||(/Android/.test(UA)&&/; wv\)/.test(UA));
 function isInstalled(){try{return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
 var appRow=document.getElementById('getapp-row'),adlg=document.getElementById('adlg');
-function appUi(){appRow.hidden=isInstalled()}
+var inAppRow=document.getElementById('in-app-row');
+var tabApp=document.getElementById('tabapp');tabApp.setAttribute('aria-label',tr('Get the app'));
+function appUi(){appRow.hidden=inAppRow.hidden=tabApp.hidden=isInstalled()}
 appUi();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEv=e});
 window.addEventListener('appinstalled',function(){installEv=null;appUi();try{if(adlg.open)adlg.close()}catch(e){}count('app-installed')});
@@ -4814,6 +4840,8 @@ function openApp(from){
   count('app-'+from+(INAPP?'-inapp':installEv?'-prompt':IOS?'-ios':'-other'));
 }
 document.getElementById('getapp').addEventListener('click',function(){openApp('footer')});
+tabApp.addEventListener('click',function(){openApp('tabbar')});
+document.getElementById('in-app').addEventListener('click',function(){openApp('home')});
 adlg.addEventListener('click',function(e){
   if(e.target===adlg){adlg.close();return}
   if(e.target.id==='adinstall'&&installEv){var ev=installEv;installEv=null;adlg.close();ev.prompt();(ev.userChoice||Promise.resolve({})).then(function(r){count('app-prompt-'+(r&&r.outcome||'unknown'))})}
