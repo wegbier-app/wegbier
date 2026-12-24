@@ -1,0 +1,1042 @@
+[
+ {
+  "q": "Q478926",
+  "name": "Casa Rosada",
+  "lat": -34.60806,
+  "lng": -58.37028,
+  "links": 37,
+  "desc": "Executive mansion and office of the President of Argentina"
+ },
+ {
+  "q": "Q827401",
+  "name": "Colón Theater",
+  "lat": -34.60108,
+  "lng": -58.38308,
+  "links": 37,
+  "desc": "opera house in Buenos Aires"
+ },
+ {
+  "q": "Q571763",
+  "name": "Barolo Palace",
+  "lat": -34.60956,
+  "lng": -58.38586,
+  "links": 29,
+  "desc": "tower block in Buenos Aires"
+ },
+ {
+  "q": "Q1126357",
+  "name": "Plaza de Mayo",
+  "lat": -34.60833,
+  "lng": -58.37194,
+  "links": 28,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q831389",
+  "name": "Obelisco de Buenos Aires",
+  "lat": -34.60376,
+  "lng": -58.38162,
+  "links": 26,
+  "desc": "Iconic historical monument in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q646142",
+  "name": "Palace of the Argentine National Congress",
+  "lat": -34.60986,
+  "lng": -58.39269,
+  "links": 24,
+  "desc": "building in Argentina"
+ },
+ {
+  "q": "Q967929",
+  "name": "Buenos Aires Cathedral",
+  "lat": -34.60741,
+  "lng": -58.37328,
+  "links": 24,
+  "desc": "cathedral in Argentina"
+ },
+ {
+  "q": "Q1848918",
+  "name": "National Museum of Fine Arts, Argentina",
+  "lat": -34.58399,
+  "lng": -58.39297,
+  "links": 23,
+  "desc": "national art museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2336867",
+  "name": "Puente de la Mujer",
+  "lat": -34.60794,
+  "lng": -58.36491,
+  "links": 23,
+  "desc": "pedestrian bridge in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q891560",
+  "name": "Buenos Aires Stock Exchange",
+  "lat": -34.60389,
+  "lng": -58.37072,
+  "links": 20,
+  "desc": "Stock exchange located in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q831148",
+  "name": "Buenos Aires Botanical Garden",
+  "lat": -34.58247,
+  "lng": -58.4186,
+  "links": 19,
+  "desc": "botanical garden in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1674179",
+  "name": "King Fahd Islamic Cultural Center",
+  "lat": -34.57333,
+  "lng": -58.42528,
+  "links": 18,
+  "desc": "Islamic cultural center in Argentina"
+ },
+ {
+  "q": "Q1268260",
+  "name": "Templo Libertad",
+  "lat": -34.5994,
+  "lng": -58.3836,
+  "links": 18,
+  "desc": "synagogue in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q375910",
+  "name": "Kavanagh building",
+  "lat": -34.59542,
+  "lng": -58.37467,
+  "links": 17,
+  "desc": "residential skyscraper in Retiro, Buenos Aires"
+ },
+ {
+  "q": "Q570385",
+  "name": "Torre Monumental",
+  "lat": -34.59296,
+  "lng": -58.37319,
+  "links": 17,
+  "desc": "clock tower in Buenos Aires"
+ },
+ {
+  "q": "Q57785",
+  "name": "National Historical Museum",
+  "lat": -34.62694,
+  "lng": -58.37056,
+  "links": 17,
+  "desc": "museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1323870",
+  "name": "El Ateneo Grand Splendid",
+  "lat": -34.59611,
+  "lng": -58.39417,
+  "links": 17,
+  "desc": "former theatre in Buenos Aires, Argentina, now used as a bookshop"
+ },
+ {
+  "q": "Q1024829",
+  "name": "Cabildo of Buenos Aires",
+  "lat": -34.60886,
+  "lng": -58.37376,
+  "links": 17,
+  "desc": "historical building in Buenos Aires, government house during colonial times"
+ },
+ {
+  "q": "Q1136338",
+  "name": "National Museum of Decorative Arts",
+  "lat": -34.582,
+  "lng": -58.4015,
+  "links": 17,
+  "desc": "museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q831484",
+  "name": "Pirámide de Mayo",
+  "lat": -34.60893,
+  "lng": -58.37215,
+  "links": 16,
+  "desc": "monument in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1025674",
+  "name": "Café Tortoni",
+  "lat": -34.60879,
+  "lng": -58.37831,
+  "links": 16,
+  "desc": "historic café in Buenos Aires"
+ },
+ {
+  "q": "Q1808336",
+  "name": "Museum of Latin American Art of Buenos Aires",
+  "lat": -34.57711,
+  "lng": -58.40359,
+  "links": 16,
+  "desc": "art museum in the Autonomous City of Buenos Aires"
+ },
+ {
+  "q": "Q1276582",
+  "name": "Parque Tres de Febrero",
+  "lat": -34.57333,
+  "lng": -58.41472,
+  "links": 15,
+  "desc": "park in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q606675",
+  "name": "Planetario Galileo Galilei",
+  "lat": -34.56972,
+  "lng": -58.41167,
+  "links": 14,
+  "desc": "planetarium in Buenos Aires (Argentina)"
+ },
+ {
+  "q": "Q1633517",
+  "name": "Bernardino Rivadavia Natural Sciences Museum",
+  "lat": -34.6048,
+  "lng": -58.4377,
+  "links": 14,
+  "desc": "museum of natural sciences in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2099124",
+  "name": "Plaza San Martín",
+  "lat": -34.59444,
+  "lng": -58.375,
+  "links": 14,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1134582",
+  "name": "Buenos Aires Museum of Modern Art",
+  "lat": -34.6218,
+  "lng": -58.3705,
+  "links": 13,
+  "desc": "art museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q604930",
+  "name": "Japanese Gardens",
+  "lat": -34.57533,
+  "lng": -58.40939,
+  "links": 12,
+  "desc": "Japanese garden in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2093879",
+  "name": "Congressional Plaza",
+  "lat": -34.60967,
+  "lng": -58.39017,
+  "links": 12,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q4833194",
+  "name": "Buenos Aires City Legislature Palace",
+  "lat": -34.60944,
+  "lng": -58.37444,
+  "links": 12,
+  "desc": "seat of the Buenos Aires City Legislature"
+ },
+ {
+  "q": "Q526622",
+  "name": "El Faro Towers",
+  "lat": -34.61231,
+  "lng": -58.35944,
+  "links": 11,
+  "desc": "tower"
+ },
+ {
+  "q": "Q143615",
+  "name": "ARA Uruguay",
+  "lat": -34.60366,
+  "lng": -58.36706,
+  "links": 11,
+  "desc": "gunboat"
+ },
+ {
+  "q": "Q1570430",
+  "name": "San Martín Palace",
+  "lat": -34.59389,
+  "lng": -58.37833,
+  "links": 11,
+  "desc": "palace in Buenos Aires"
+ },
+ {
+  "q": "Q17746467",
+  "name": "Puerto Madero Street Circuit",
+  "lat": -34.6147,
+  "lng": -58.3575,
+  "links": 11,
+  "desc": "Highway Circuit"
+ },
+ {
+  "q": "Q7231100",
+  "name": "Port of Buenos Aires",
+  "lat": -34.58517,
+  "lng": -58.36242,
+  "links": 11,
+  "desc": "seaport in Argentina"
+ },
+ {
+  "q": "Q448626",
+  "name": "Alvear Palace Hotel",
+  "lat": -34.58769,
+  "lng": -58.38881,
+  "links": 10,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q17622351",
+  "name": "Al Ahmad Mosque",
+  "lat": -34.6278,
+  "lng": -58.4003,
+  "links": 10,
+  "desc": "the secondo mosque opened in Argentina"
+ },
+ {
+  "q": "Q134617498",
+  "name": "Buenos Aires Zoo",
+  "lat": -34.58097,
+  "lng": -58.42,
+  "links": 10,
+  "desc": "zoological garden in Argentina"
+ },
+ {
+  "q": "Q1108956",
+  "name": "AMALITA Collection",
+  "lat": -34.59962,
+  "lng": -58.36496,
+  "links": 10,
+  "desc": "museum in Ciudad Autónoma de Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1064141",
+  "name": "plaza Miserere",
+  "lat": -34.60972,
+  "lng": -58.40744,
+  "links": 10,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1138028",
+  "name": "Nicolás Avellaneda Transporter Bridge",
+  "lat": -34.63847,
+  "lng": -58.35625,
+  "links": 10,
+  "desc": "transporter bridge in Argentina"
+ },
+ {
+  "q": "Q2886930",
+  "name": "Basilica of Our Lady of the Pillar, Buenos Aires",
+  "lat": -34.5868,
+  "lng": -58.392,
+  "links": 10,
+  "desc": "church building in Recoleta, Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2444549",
+  "name": "YPF tower",
+  "lat": -34.60544,
+  "lng": -58.36244,
+  "links": 10,
+  "desc": "office skyscraper in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2532668",
+  "name": "Plaza Italia, Buenos Aires",
+  "lat": -34.58137,
+  "lng": -58.42097,
+  "links": 10,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q3361112",
+  "name": "Palace of Running Waters",
+  "lat": -34.60056,
+  "lng": -58.395,
+  "links": 10,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6079544",
+  "name": "Argentine Air Force Square",
+  "lat": -34.59239,
+  "lng": -58.37407,
+  "links": 10,
+  "desc": "square in Buenos Aires"
+ },
+ {
+  "q": "Q576857",
+  "name": "Sarmiento Historic Museum",
+  "lat": -34.56083,
+  "lng": -58.45455,
+  "links": 9,
+  "desc": "museum in Buenos Aires"
+ },
+ {
+  "q": "Q1370163",
+  "name": "Hotel Castelar",
+  "lat": -34.60896,
+  "lng": -58.38278,
+  "links": 9,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1557482",
+  "name": "Argentine Horse Racing Venue of Palermo",
+  "lat": -34.5661,
+  "lng": -58.4266,
+  "links": 9,
+  "desc": "horse racing course in Argentina"
+ },
+ {
+  "q": "Q1133613",
+  "name": "Lezama Park",
+  "lat": -34.62667,
+  "lng": -58.36944,
+  "links": 9,
+  "desc": "urban park in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q4411449",
+  "name": "Cathedral of the Most Holy Trinity, Buenos Aires",
+  "lat": -34.62507,
+  "lng": -58.37001,
+  "links": 9,
+  "desc": "church in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q937079",
+  "name": "Teatro Opera",
+  "lat": -34.60383,
+  "lng": -58.37886,
+  "links": 8,
+  "desc": "theatre and cinema in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q9060878",
+  "name": "Plaza Francia, Buenos Aires",
+  "lat": -34.58494,
+  "lng": -58.39345,
+  "links": 8,
+  "desc": "square in Buenos Aires"
+ },
+ {
+  "q": "Q5722074",
+  "name": "Our Lady of Mercy Church",
+  "lat": -34.60539,
+  "lng": -58.37206,
+  "links": 8,
+  "desc": "church building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1001850",
+  "name": "Buenos Aires Lawn Tennis Club",
+  "lat": -34.56201,
+  "lng": -58.43132,
+  "links": 8,
+  "desc": "sports club in Argentina"
+ },
+ {
+  "q": "Q1993719",
+  "name": "Estadio GEBA",
+  "lat": -34.56777,
+  "lng": -58.41883,
+  "links": 8,
+  "desc": "stadium in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1134247",
+  "name": "Le Parc tower",
+  "lat": -34.57517,
+  "lng": -58.42144,
+  "links": 8,
+  "desc": "high-rise building in Argentina"
+ },
+ {
+  "q": "Q1134587",
+  "name": "Parque Centenario",
+  "lat": -34.60639,
+  "lng": -58.43556,
+  "links": 8,
+  "desc": "Argentine public park in Caballito, Buenos Aires"
+ },
+ {
+  "q": "Q6940536",
+  "name": "Museum of Spanish Art Enrique Larreta",
+  "lat": -34.5614,
+  "lng": -58.4556,
+  "links": 8,
+  "desc": "museum in Autonomous City of Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q3360763",
+  "name": "Buenos Aires Central Post Office",
+  "lat": -34.60333,
+  "lng": -58.36944,
+  "links": 8,
+  "desc": "old central post office building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q946458",
+  "name": "Alas Building",
+  "lat": -34.59917,
+  "lng": -58.37058,
+  "links": 7,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q544331",
+  "name": "plaza Lavalle",
+  "lat": -34.6021,
+  "lng": -58.3846,
+  "links": 7,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1668230",
+  "name": "Palacio Paz",
+  "lat": -34.59513,
+  "lng": -58.37794,
+  "links": 7,
+  "desc": "building in Argentina"
+ },
+ {
+  "q": "Q10927950",
+  "name": "Saint Ignatius of Loyola Church, Buenos Aires",
+  "lat": -34.6105,
+  "lng": -58.3739,
+  "links": 7,
+  "desc": "17th century Roman Catholic church in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1125324",
+  "name": "Confitería del Molino",
+  "lat": -34.60889,
+  "lng": -58.39222,
+  "links": 7,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6553413",
+  "name": "Ministry of Public Works Building",
+  "lat": -34.61194,
+  "lng": -58.38139,
+  "links": 7,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6553429",
+  "name": "Alsina Bridge",
+  "lat": -34.65811,
+  "lng": -58.41655,
+  "links": 7,
+  "desc": "bridge in Argentina"
+ },
+ {
+  "q": "Q6815684",
+  "name": "Memory Park",
+  "lat": -34.54111,
+  "lng": -58.43694,
+  "links": 7,
+  "desc": "memorial park to the estimated 30,000 victims of the late 1970s Dirty War in Argentina"
+ },
+ {
+  "q": "Q4579815",
+  "name": "Basilique Saint-François",
+  "lat": -34.61069,
+  "lng": -58.3714,
+  "links": 7,
+  "desc": "basilica in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q3392154",
+  "name": "plaza Dorrego",
+  "lat": -34.62056,
+  "lng": -58.37167,
+  "links": 7,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q3516763",
+  "name": "Teatro Maipo",
+  "lat": -34.6028,
+  "lng": -58.37797,
+  "links": 7,
+  "desc": "theatre and former cinema in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q386600",
+  "name": "San Nicolás de Bari Basilica, Buenos Aires",
+  "lat": -34.59584,
+  "lng": -58.38654,
+  "links": 6,
+  "desc": "church building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q806199",
+  "name": "Banco de Londres y América del Sur",
+  "lat": -34.60647,
+  "lng": -58.37203,
+  "links": 6,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q831064",
+  "name": "Libertador Building",
+  "lat": -34.60972,
+  "lng": -58.36778,
+  "links": 6,
+  "desc": "building in Buenos Aires"
+ },
+ {
+  "q": "Q545741",
+  "name": "Teatro Avenida",
+  "lat": -34.60944,
+  "lng": -58.38389,
+  "links": 6,
+  "desc": "theatre in Buenos Aires"
+ },
+ {
+  "q": "Q27925080",
+  "name": "Our Lady of Narek Cathedral, Buenos Aires",
+  "lat": -34.5896,
+  "lng": -58.41489,
+  "links": 6,
+  "desc": "church in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q20969080",
+  "name": "BBVA Tower",
+  "lat": -34.5979,
+  "lng": -58.37013,
+  "links": 6,
+  "desc": "Skyscraper in Buenos Aires"
+ },
+ {
+  "q": "Q8243750",
+  "name": "Basílica Santa Rosa de Lima",
+  "lat": -34.61447,
+  "lng": -58.3977,
+  "links": 6,
+  "desc": "church building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q7826955",
+  "name": "Torre Bouchard",
+  "lat": -34.6017,
+  "lng": -58.3686,
+  "links": 6,
+  "desc": "building in Buenos Aires"
+ },
+ {
+  "q": "Q1571142",
+  "name": "Palais de Glace",
+  "lat": -34.58572,
+  "lng": -58.38936,
+  "links": 6,
+  "desc": "exhibition space in the Autonomous City of Buenos Aires, Argentina."
+ },
+ {
+  "q": "Q1290362",
+  "name": "Museo Mitre",
+  "lat": -34.60408,
+  "lng": -58.37397,
+  "links": 6,
+  "desc": "museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q9046820",
+  "name": "Juan B. Ambrosetti Museum of Ethnography",
+  "lat": -34.6113,
+  "lng": -58.3713,
+  "links": 6,
+  "desc": "museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q9054506",
+  "name": "Palace of Justice of the Argentine Nation",
+  "lat": -34.60217,
+  "lng": -58.38575,
+  "links": 6,
+  "desc": "building and the seat of the Supreme Court"
+ },
+ {
+  "q": "Q10858404",
+  "name": "Basílica de San Carlos Borromeo y María Auxiliadora",
+  "lat": -34.61465,
+  "lng": -58.42293,
+  "links": 6,
+  "desc": "church building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q5718167",
+  "name": "National Bank of Argentina Headquarters Building",
+  "lat": -34.60722,
+  "lng": -58.37139,
+  "links": 6,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q16570011",
+  "name": "Fundación Proa",
+  "lat": -34.64,
+  "lng": -58.36194,
+  "links": 6,
+  "desc": "private art centre in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1954289",
+  "name": "Museum of Hispanic American Art Isaac Fernández Blanco",
+  "lat": -34.59088,
+  "lng": -58.38008,
+  "links": 6,
+  "desc": "museum of Hispanic American art in the Autonomous City of Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6553463",
+  "name": "Café Las Violetas",
+  "lat": -34.61115,
+  "lng": -58.42086,
+  "links": 6,
+  "desc": "building in Argentina"
+ },
+ {
+  "q": "Q6940866",
+  "name": "Museum of Foreign Debt",
+  "lat": -34.60017,
+  "lng": -58.39863,
+  "links": 6,
+  "desc": "museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6034410",
+  "name": "Museo del Cine Pablo Ducrós Hicken",
+  "lat": -34.62963,
+  "lng": -58.35715,
+  "links": 6,
+  "desc": "museum in the Autonomous City of Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6022999",
+  "name": "Monument to Christopher Columbus",
+  "lat": -34.60883,
+  "lng": -58.36966,
+  "links": 6,
+  "desc": "monument in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2921346",
+  "name": "Bouchard Plaza",
+  "lat": -34.60083,
+  "lng": -58.36889,
+  "links": 6,
+  "desc": "Office building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q185504",
+  "name": "Coliseum Theatre of Buenos Aires",
+  "lat": -34.59656,
+  "lng": -58.38328,
+  "links": 5,
+  "desc": "Theatre in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q830985",
+  "name": "Sarmiento Palace",
+  "lat": -34.59778,
+  "lng": -58.39083,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q951450",
+  "name": "Club de Pescadores",
+  "lat": -34.56328,
+  "lng": -58.40347,
+  "links": 5,
+  "desc": "architectural structure"
+ },
+ {
+  "q": "Q544726",
+  "name": "Chateau Tower of Puerto Madero",
+  "lat": -34.61306,
+  "lng": -58.36028,
+  "links": 5,
+  "desc": "skyscraper"
+ },
+ {
+  "q": "Q30905243",
+  "name": "Our Lady of the Rosary of Pompeii Church",
+  "lat": -34.65198,
+  "lng": -58.41734,
+  "links": 5,
+  "desc": "catholic church in Buenos Aires"
+ },
+ {
+  "q": "Q64150945",
+  "name": "St. George Antiochian Orthodox Cathedral",
+  "lat": -34.59336,
+  "lng": -58.42851,
+  "links": 5,
+  "desc": "church in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q8243908",
+  "name": "Basílica del Santísimo Sacramento",
+  "lat": -34.5957,
+  "lng": -58.3741,
+  "links": 5,
+  "desc": "church building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q8343546",
+  "name": "Costanera power station",
+  "lat": -34.625,
+  "lng": -58.33944,
+  "links": 5,
+  "desc": "power plant in Argentina"
+ },
+ {
+  "q": "Q7801123",
+  "name": "Tierra Santa",
+  "lat": -34.5472,
+  "lng": -58.4325,
+  "links": 5,
+  "desc": "biblical amusement park in Argentina"
+ },
+ {
+  "q": "Q1748412",
+  "name": "Harrods Buenos Aires",
+  "lat": -34.59833,
+  "lng": -58.37444,
+  "links": 5,
+  "desc": "defunct department store in Argentina"
+ },
+ {
+  "q": "Q9054334",
+  "name": "Bosch Palace",
+  "lat": -34.57417,
+  "lng": -58.41889,
+  "links": 5,
+  "desc": "the official residence of the U.S. Ambassador to Argentina"
+ },
+ {
+  "q": "Q10946957",
+  "name": "Mihanovich Tower",
+  "lat": -34.59156,
+  "lng": -58.37912,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q10906123",
+  "name": "Argentine Rural Society",
+  "lat": -34.57767,
+  "lng": -58.42208,
+  "links": 5,
+  "desc": "organization in Argentina"
+ },
+ {
+  "q": "Q5394286",
+  "name": "Ernesto de la Cárcova Museum",
+  "lat": -34.61944,
+  "lng": -58.35722,
+  "links": 5,
+  "desc": "art museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q5340780",
+  "name": "Eduardo Sívori Museum of Plastic Arts",
+  "lat": -34.56917,
+  "lng": -58.41806,
+  "links": 5,
+  "desc": "municipal art museum in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q5722096",
+  "name": "Basílica del Espíritu Santo",
+  "lat": -34.58941,
+  "lng": -58.41724,
+  "links": 5,
+  "desc": "church building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q5691559",
+  "name": "Plaza Intendente Alvear",
+  "lat": -34.58583,
+  "lng": -58.39094,
+  "links": 5,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q10972183",
+  "name": "Torre Galicia Central",
+  "lat": -34.60569,
+  "lng": -58.37264,
+  "links": 5,
+  "desc": "Galicia Bank Tower"
+ },
+ {
+  "q": "Q16489557",
+  "name": "basílica de Nuestra Señora del Socorro",
+  "lat": -34.5932,
+  "lng": -58.37991,
+  "links": 5,
+  "desc": "Buenos Aires"
+ },
+ {
+  "q": "Q16489560",
+  "name": "Basilica of St. Joseph",
+  "lat": -34.62917,
+  "lng": -58.46327,
+  "links": 5,
+  "desc": "church building in Flores, Argentina"
+ },
+ {
+  "q": "Q5818170",
+  "name": "La Inmobiliaria",
+  "lat": -34.60961,
+  "lng": -58.38667,
+  "links": 5,
+  "desc": "palace in Buenos Aires"
+ },
+ {
+  "q": "Q5818062",
+  "name": "Comega Building",
+  "lat": -34.60325,
+  "lng": -58.37061,
+  "links": 5,
+  "desc": "building in Buenos Aires"
+ },
+ {
+  "q": "Q137209615",
+  "name": "Pereda Palace",
+  "lat": -34.59175,
+  "lng": -58.38345,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q1046365",
+  "name": "Esteban de Luca's House",
+  "lat": -34.61945,
+  "lng": -58.37142,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2053957",
+  "name": "Plaza Colón",
+  "lat": -34.60806,
+  "lng": -58.36861,
+  "links": 5,
+  "desc": "Historic park in downtown Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2132531",
+  "name": "Municipal Palace of Buenos Aires",
+  "lat": -34.60806,
+  "lng": -58.37389,
+  "links": 5,
+  "desc": "executive seat of Buenos Aires's government"
+ },
+ {
+  "q": "Q2204768",
+  "name": "SAFICO building",
+  "lat": -34.60321,
+  "lng": -58.37322,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q2046771",
+  "name": "Fernández Anchorena Palace",
+  "lat": -34.58944,
+  "lng": -58.38583,
+  "links": 5,
+  "desc": "architecturally Significant Building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6507398",
+  "name": "Le Parc Figueroa Alcorta",
+  "lat": -34.57572,
+  "lng": -58.405,
+  "links": 5,
+  "desc": "residential complex in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6158147",
+  "name": "Usina del Arte",
+  "lat": -34.62877,
+  "lng": -58.3571,
+  "links": 5,
+  "desc": "cultural center in Argentina"
+ },
+ {
+  "q": "Q3532483",
+  "name": "Mulieris Towers",
+  "lat": -34.61278,
+  "lng": -58.36111,
+  "links": 5,
+  "desc": "residential in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q3532484",
+  "name": "Renoir Towers",
+  "lat": -34.61028,
+  "lng": -58.36111,
+  "links": 5,
+  "desc": "residential in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q5062809",
+  "name": "San Martín Cultural Center",
+  "lat": -34.60511,
+  "lng": -58.38833,
+  "links": 5,
+  "desc": "multicultural space in the Autonomous City of Buenos Aires, Argentina."
+ },
+ {
+  "q": "Q5047856",
+  "name": "National House of the Bicentennial",
+  "lat": -34.59758,
+  "lng": -58.39458,
+  "links": 5,
+  "desc": "cultural center in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6091228",
+  "name": "Nicolás Avellaneda Bridge",
+  "lat": -34.638,
+  "lng": -58.35564,
+  "links": 5,
+  "desc": "bridge over the Matanza River"
+ },
+ {
+  "q": "Q6079457",
+  "name": "Plaza Canadá (Buenos Aires)",
+  "lat": -34.59,
+  "lng": -58.37194,
+  "links": 5,
+  "desc": "square in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6057551",
+  "name": "Palacio Alcorta",
+  "lat": -34.57692,
+  "lng": -58.40285,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ },
+ {
+  "q": "Q6057682",
+  "name": "Haedo Palace",
+  "lat": -34.59614,
+  "lng": -58.37676,
+  "links": 5,
+  "desc": "building in Buenos Aires, Argentina"
+ }
+]

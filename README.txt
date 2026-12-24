@@ -65,6 +65,8 @@ Porto Alegre (?city=poa): 26 places, zero point Mercado Público. The five 4Beer
 
 Pins for these three: the exact Google Maps position of each place (Carol, Dec 2026: always use Google Maps for the location). They carry flag 'fix', so the browser does not re-geocode them. Hours: Google's regular hours; where Google only showed Christmas hours for a day, it is filled from the other days or the place's website, and the page says so. Sights: tools/sights.py with 2 km (London, Amsterdam) and 4 km (Porto Alegre) radius plus extras in data/sights-*-extra.json.
 
+Buenos Aires (?city=bue): 59 places, zero point Obelisco (Dec 2026). Brewery-run bars show each other under Related (Strange, Blest, Baum, Glück, Hormiga Negra, Temple, On Tap). Only two Temple bars are in (Soho and Temple Lab); the rest of that chain, burger chains and industrial brands are out, and so are breweries outside the city limits. Errantes has no hours (Google's look wrong), and Perro Negro, Prinston and Krämer say to check. Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 7 km radius (data/sights-bue.json), texts in data/sights-bue-text.json, extras in data/sights-bue-extra.json. In the city menu Argentina has its own "+" group below Brazil (cc 'ar'; see FOLDED in index.html).
+
 Sharing, feedback, install, stats (Dec 2026)
 - Links: ?city=koe&place=7 opens that place page (the address bar follows the open place);
   ?city=koe&crawl=7.3 opens that crawl in that order. The crawl's Share button and the Share button
@@ -82,7 +84,9 @@ Sharing, feedback, install, stats (Dec 2026)
   and falls back to the last copy; images, libraries and the map tiles you have seen are cached.
   Routing, geocoding and Wikidata still need a connection. Bump V in sw.js when a cached file changes name.
 - Stats: set GOATCOUNTER in index.html to the GoatCounter code. It counts one visit per city
-  (/koe, /ber…) and the events crawl-start, share-crawl, share-place, feedback and suggest. No cookies.
+  (/koe, /ber…), "/" when no city is chosen yet, and /about. Events: place-<city>-<id> (place page opened),
+  crawl-add-<city>-<id>, crawl-start, share-crawl, share-place, feedback and suggest. No cookies.
+  A link with ?ref=name (printed QR codes, a post) shows up under that name in the referrers.
 
 Düsseldorf, Dec 21 2026 (Carol asked): added Sutton’s Irish Pub (Altstadt, Hunsrückenstraße 5; not on Untappd as verified), Markthalle Weinhalle Bankstraße 43 and Roßstraße 6 (market halls, beer range not listed online), and Carlsplatz Market. Labels via v.lab: Irish pub, Market hall, Market.
 
@@ -97,5 +101,16 @@ Languages (Dec 2026)
 - In the code, new interface texts go through tr('…') (with {x} for values) or pl(n,'one','many').
 
 Barcelona, Dec 22 2026 (double check, Carol's ok): added Ølgod Brewpub, Kælderkold, La Cervecita Nuestra de Cada Día, Homo Sibaris and Cervecería 2D2Dspuma as ids 39–43 (38 stays unused, it was a removed place). Pins, ratings and hours from Google Maps, flag 'fix'. Mikkeller Bar, BlackLab and Il Birrino in Barcelona have closed.
+
+City pages for search engines and AI assistants (Dec 2026)
+- /pt/, /en/ and /de/ list the cities; /pt/berlim/, /en/berlin/, /de/berlin/ and so on are plain pages with every place as text.
+  They are made by "node tools/pages.js" (also sitemap.xml and robots.txt). Never edit them by hand: run it again after adding a place
+  or changing a text. A new city needs an intro and an address (INTRO, SLUG) in that file.
+- The app only links to them from the small "Cities" link in the footer.
+- Each intro names the breweries with the best Untappd averages among our places, without mentioning Untappd.
+
+Voice (Carol): the brand guide linked in CLAUDE.md is the source of truth
+- wegbier is not "a map": it is a way to get to know cities and find new places through beer, where you travel or where you live.
+- Exploring is not always on foot (also bike and public transport), and a crawl is not always at night.
 
 Berlin and Hamburg, Dec 22 2026 (double check): added Vagabund Brauerei Kesselhaus (Berlin, id 15) and Q21 Gasthaus (Hamburg, id 14). Pins, ratings and hours from Google Maps, flag 'fix'. Left out for now: HOME Bar and The Castle (Berlin) and House of Superfreunde (Norderstedt, outside Hamburg).
