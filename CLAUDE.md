@@ -11,6 +11,11 @@ https://claude.ai/artifact/22HFdWu8j4Tz9hkT2hK34i
 4. If the guide doesn't cover something, ask before inventing it.
 5. Before you show the result, go through the checklist at the end of the tab.
 
+**How we work:**
+
+- Write every official document in English.
+- Never agree just to agree. Give your honest expert opinion: say what works, what doesn't and why, and suggest something better. Then the team decides.
+
 **The rules that get forgotten most:**
 
 - wegbier is not a map. It's a new way to explore the city, through its craft beer spots. We recommend places, not beers.
