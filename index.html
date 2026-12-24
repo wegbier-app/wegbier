@@ -445,7 +445,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .sh-save.on{border-color:var(--closed);color:var(--closed)}
 .sh-go{width:100%;min-height:50px;margin-top:8px;border-radius:3px;border:0;background:var(--ink);color:var(--bg);font:800 16px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .sh-go svg{width:18px;height:18px}
-.sh-addn{margin:8px 0 0;font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--muted)}
 .sh-add{width:100%;min-height:54px;margin-top:14px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 17px Chivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .sh-add svg{width:18px;height:18px}
 .sh-add.on{background:none;border:1.5px solid var(--ink);color:var(--ink)}
@@ -1003,7 +1002,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
    <ul class="in-list">
     <li><div class="r"><b>Hand-picked stops</b><i></i><span>CRAFT ONLY</span></div><p>Taprooms, brewpubs and beer bars we'd send a friend to.</p></li>
     <li><div class="r"><b>Open now</b><i></i><span>LIVE</span></div><p>See who's pouring before you head out.</p></li>
-    <li><div class="r"><b>Your crawl</b><i></i><span>SAVED</span></div><p>Star the places you like and plan the route.</p></li>
+    <li><div class="r"><b>Your crawl</b><i></i><span>SAVED</span></div><p>Pick the places you like and plan the route.</p></li>
     <li><div class="r"><b>Your way</b><i></i><span>FOOT · BIKE · TRAM</span></div><p>Take the long way round. That's the point.</p></li>
    </ul></div>
    <div class="in-c"><p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
@@ -1015,13 +1014,13 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 </section>
 <header>
   <h1><a href="./" id="homelink" aria-label="wegbier home">wegbier<span class="brand-dot">.</span></a></h1>
-  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button><button type="button" class="menubtn" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg><span class="n" id="ccount" hidden></span></button><button type="button" class="menubtn" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 </header>
 
 <div class="top">
   <label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="search" id="q" type="search" placeholder="Bars, breweries, neighbourhoods" aria-label="Search places"></label>
   <div class="chips" role="group" aria-label="Quick filters">
-    <button class="chip crawlchip" id="crawlchip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="crawlchipl">Build a crawl</span></button>
+    <button class="chip crawlchip" id="crawlchip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg><span id="crawlchipl">Build a crawl</span></button>
     <button class="chip" id="loc" type="button" aria-pressed="false"><svg class="fab-i ponly" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span class="lbl">Near me</span></button>
     <button class="chip" id="opennow" type="button" aria-pressed="false">Open now</button>
     <button class="chip ponly" id="tradchip" type="button" aria-pressed="false" hidden></button>
@@ -3015,11 +3014,11 @@ function renderList(fit){
   if(state.nv){hd.innerHTML=tr('Navigate');list.innerHTML=navIdle();if(fit&&a.length)map.fitBounds(L.latLngBounds(a.map(function(v){return[v.lat,v.lng]})),fitPad());renderPicks();renderTrad();renderTop();return}
   if(state.sv){
     hd.innerHTML=tr('Favorites')+' <span class="cnt">'+a.length+'</span>';
-    list.innerHTML=savedHtml()||'<div class="empty">'+tr('Nothing saved yet. Open a place and tap Save for later.')+'</div>';
+    list.innerHTML=savedHtml()||'<div class="empty">'+tr('No favorites yet. Open a place and tap the heart.')+'</div>';
     if(fit&&a.length)map.fitBounds(L.latLngBounds(a.map(function(v){return[v.lat,v.lng]})),fitPad());else if(fit)viewAt(CITY.center,CITY.zoom,false);
     renderPicks();renderTrad();renderTop();return}
   hd.innerHTML=(userPos&&near(a[0]||{lat:0,lng:0})?tr('Craft beer near you'):tr('Craft beer in {c}',{c:CN}))+' <span class="cnt">'+a.length+'</span>';
-  if(!a.length){list.innerHTML='<div class="empty">'+tr(state.crawl?'Nothing saved yet. Open a place and tap Next crawl. Two stops make a route.':'No place matches these filters.')+'</div>'}
+  if(!a.length){list.innerHTML='<div class="empty">'+tr(state.crawl?'No stops yet. Tap + on any place. Two stops make a route.':'No place matches these filters.')+'</div>'}
   else list.innerHTML=a.map(function(v,i){
     var c=CATS[v.cat],on=state.picks[v.n],o=openState(v);
     var meta=(v.lab?esc(tr(v.lab)):c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+(v.taps?' · '+pl(v.taps,'{n} tap','{n} taps'):'');
@@ -3029,7 +3028,7 @@ function renderList(fit){
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
       +'<div class="meta">'+meta+'</div>'
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
-      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+tr(on?'Remove {s} from your next crawl':'Add {s} to your next crawl',{s:esc(v.name)})+'">'+(on?TICK:PLUS)+'</button>'
+      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(v.name)})+'">'+(on?TICK:PLUS)+'</button>'
       +'</div>';
   }).join('');
   list.scrollTop=keep;
@@ -3284,7 +3283,6 @@ function sightMarker(s,off){
 }
 
 /* ---------- the list: stops and the walks between them ---------- */
-var BOOKMARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
 var GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 var OUT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>';
 var lastPlan=null,lastBest=null;
@@ -3318,7 +3316,7 @@ function stopHtml(r,i,n,inBest,end){
     +'<div class="nm"><b>'+esc(v.name)+'</b></div>'
     +'<div class="meta">'+meta+'</div>'
     +'<div class="foot"><span class="'+(st.s==='open'?'open':'closed')+'">'+lab+'</span></div>'+note
-    +'<span class="ctl"><button type="button" class="cdel" data-del="'+v.n+'" aria-label="'+tr('Remove {s} from my crawl',{s:esc(v.name)})+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="later" data-later="'+v.n+'" aria-label="'+tr('Move {s} to Saved for later',{s:esc(v.name)})+'">'+tr('Later')+'</button>'
+    +'<span class="ctl"><button type="button" class="cdel" data-del="'+v.n+'" aria-label="'+tr('Remove {s} from my crawl',{s:esc(v.name)})+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="later" data-aside="'+v.n+'" aria-label="'+tr('Take {s} off my crawl and keep it in favorites',{s:esc(v.name)})+'">'+tr('Later')+'</button>'
     +(n>1?'<button type="button" class="grip" data-grip="'+v.n+'" aria-label="'+tr('Move {s}. Drag, or use the arrow keys',{s:esc(v.name)})+'">'+GRIP+'</button>':'')+'</span>'
     +'</div>';
 }
@@ -3336,7 +3334,7 @@ function legHtml(l){
 }
 /* empty crawl: what it does, in three steps */
 var HOWTO='<div class="howto"><small>'+tr('HOW MY CRAWL WORKS')+'</small><b>'+tr('Your beer walk, planned.')+'</b><ol>'
-  +'<li><span>01</span><p>'+tr('<b>Pick your stops.</b> Open any place and tap <em>Next crawl</em>. Two stops make a route.')+'</p></li>'
+  +'<li><span>01</span><p>'+tr('<b>Pick your stops.</b> Tap <em>+</em> on any place. Two stops make a route.')+'</p></li>'
   +'<li><span>02</span><p>'+tr('<b>We plan the crawl.</b> Tell us when you head out. We put the stops in the best order, time each arrival against its opening hours and draw the walk on the map, past the sights worth seeing.')+'</p></li>'
   +'<li><span>03</span><p>'+tr('<b>Walk it.</b> Tap <em>Start the crawl</em> and we guide you turn by turn, from one pour to the next.')+'</p></li>'
   +'</ol><p class="howto-t">'+tr('Taste, don’t chase. Saved on this device, no sign-up.')+'</p></div>';
@@ -3357,7 +3355,7 @@ function pad2(i){return(i<10?'0':'')+i}
 /* Saved for later, and routes we can build from it: places that walk well together */
 var MAX_HOP=1.6; /* straight-line km between two stops, about 2 km on the street */
 function suggestions(){
-  var pool=state.saved.map(function(n){return BYN[n]}).filter(Boolean),out=[];
+  var pool=state.saved.map(function(n){return BYN[n]}).filter(function(v){return v&&!state.picks[v.n]}),out=[];
   function d(a,b){return km([a.lat,a.lng],[b.lat,b.lng])}
   while(pool.length>1&&out.length<2){
     var best=null;
@@ -3384,11 +3382,11 @@ var lastSugg=[];
 function savedHtml(){
   var sv=state.saved.map(function(n){return BYN[n]}).filter(Boolean);
   if(!sv.length)return'';
-  var h='<div class="saved"><div class="sv-h"><b>'+tr('SAVED FOR LATER')+'</b><span>'+pl(sv.length,'{n} PLACE','{n} PLACES')+'</span></div>'
+  var h='<div class="saved"><div class="sv-h"><b>'+tr('FAVORITES')+'</b><span>'+pl(sv.length,'{n} PLACE','{n} PLACES')+'</span></div>'
     +'<p>'+tr('Places for another round: later today, tomorrow or someday.')+(sv.length>1?' '+tr('We group the ones that walk well together.'):'')+'</p>';
   lastSugg=suggestions();
-  lastSugg.forEach(function(g,i){h+='<div class="sugg"><small>'+tr('SUGGESTED ROUTE')+'</small><b>'+esc(g.title)+'</b><em>'+g.meta+'</em><span>'+g.stops+'</span>'+(g.why?'<span class="why">'+g.why+'</span>':'')+'<button type="button" data-sugg="'+i+'">'+tr('Make it my next crawl')+'</button></div>'});
-  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" '+(state.picks[v.n]?'data-star':'data-tonext')+'="'+v.n+'">'+(state.picks[v.n]?tr('✓ In my crawl'):'+ '+tr('My crawl'))+'</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="'+tr('Remove {s} from Saved',{s:esc(v.name)})+'">'+HEART_FILL+'</button></div>'});
+  lastSugg.forEach(function(g,i){h+='<div class="sugg"><small>'+tr('SUGGESTED ROUTE')+'</small><b>'+esc(g.title)+'</b><em>'+g.meta+'</em><span>'+g.stops+'</span>'+(g.why?'<span class="why">'+g.why+'</span>':'')+'<button type="button" data-sugg="'+i+'">'+tr('Make it my crawl')+'</button></div>'});
+  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" '+(state.picks[v.n]?'data-star':'data-tonext')+'="'+v.n+'">'+(state.picks[v.n]?tr('✓ In my crawl'):'+ '+tr('My crawl'))+'</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="'+tr('Remove {s} from favorites',{s:esc(v.name)})+'">'+HEART_FILL+'</button></div>'});
   return h+'</div>';
 }
 function useSuggestion(i){
@@ -3398,7 +3396,7 @@ function useSuggestion(i){
   state.picks={};g.ns.forEach(function(n){state.picks[n]=1});
   savePicks();writeSaved();setOrder(g.ns.map(function(n){return BYN[n]}));plan.add={};plan.direct={};savePlan();
   state.crawl=true;renderList(true);window.scrollTo(0,0);
-  toast(tr('<b>✓ {s}</b> is your next crawl.',{s:esc(g.title)})+(old.length?' '+tr('The stops you had went to Saved.'):''),false);
+  toast(tr('<b>✓ {s}</b> is your crawl now.',{s:esc(g.title)})+(old.length?' '+tr('The stops you had are in your favorites.'):''),false);
 }
 function renderCrawl(a,list){
   var stops=crawlStops(a);
@@ -3832,20 +3830,22 @@ function closeSheet(anim){
 }
 function toggleSaved(n){
   n=Number(n);var was=isSaved(n);
-  if(was)state.saved.splice(state.saved.indexOf(n),1);else state.saved.push(n)
+  if(was)state.saved.splice(state.saved.indexOf(n),1);else state.saved.push(n);
   writeSaved();renderList(false);
   var k=state.saved.length;
-  toast(was?tr('Taken off your favorites.'):pl(k,'<b>Added to favorites.</b> {n} place so far.','<b>Added to favorites.</b> {n} places so far.'),false);
+  toast(was?tr('Taken off your favorites.'):pl(k,'<b>♥ Added.</b> {n} place in your favorites','<b>♥ Added.</b> {n} places in your favorites'),false);
   if(!was)appNudge();
   refreshSheet(n);
 }
+/* Later: off the crawl, kept in favorites */
+function setAside(n){n=Number(n);delete state.picks[n];if(!isSaved(n))state.saved.push(n);savePicks();writeSaved();renderList(false);toast(tr('Taken off your crawl.'),false);refreshSheet(n)}
 function refreshSheet(n){var sh=document.getElementById('sheet');if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st}}
 function togglePick(n){
   var add=!state.picks[n];
   if(add)state.picks[n]=1;else delete state.picks[n];
   savePicks();renderList(false);
   var k=Object.keys(state.picks).length;
-  toast(add?pl(k,'<b>✓ Added.</b> {n} stop in my crawl','<b>✓ Added.</b> {n} stops in my crawl'):tr('Taken off your next crawl.'),add&&!state.crawl);
+  toast(add?pl(k,'<b>✓ Added.</b> {n} stop in your crawl','<b>✓ Added.</b> {n} stops in your crawl'):tr('Taken off your crawl.'),add&&!state.crawl);
   if(add){count('crawl-add-'+CITY.id+'-'+n,'Added to crawl: '+BYN[n].name+' · '+CITY.name);appNudge()}
   var sh=document.getElementById('sheet');
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
@@ -3973,6 +3973,7 @@ document.getElementById('sort').addEventListener('change',function(e){state.sort
 document.getElementById('list').addEventListener('click',function(e){
   var s=e.target.closest('[data-star]');if(s){e.stopPropagation();togglePick(Number(s.dataset.star));return}
   var dl=e.target.closest('[data-del]');if(dl){e.stopPropagation();dropStop(Number(dl.dataset.del));return}
+  var as=e.target.closest('[data-aside]');if(as){e.stopPropagation();setAside(as.dataset.aside);return}
   var lt=e.target.closest('[data-later]');if(lt){e.stopPropagation();toggleSaved(lt.dataset.later);return}
   var mv=e.target.closest('[data-tonext]');if(mv){e.stopPropagation();togglePick(Number(mv.dataset.tonext));return}
   var sg=e.target.closest('[data-sugg]');if(sg){e.stopPropagation();useSuggestion(sg.dataset.sugg);return}
@@ -4046,6 +4047,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   var rc=e.target.closest('[data-rel]');if(rc){openSheet(Number(rc.dataset.rel),true);return}
   var s=e.target.closest('[data-star]');if(s){togglePick(Number(s.dataset.star));return}
   var sp=e.target.closest('[data-shareplace]');if(sp){var pv=BYN[sp.dataset.shareplace];shareOut(sp,pv.name+' · wegbier',pv.name+', '+pv.hood+', '+CN,appUrl('&place='+pv.n),'share-place');return}
+  var as=e.target.closest('[data-aside]');if(as){e.stopPropagation();setAside(as.dataset.aside);return}
   var lt=e.target.closest('[data-later]');if(lt){toggleSaved(lt.dataset.later);return}
   var go=e.target.closest('[data-go]');if(go){takeMeThere(go.dataset.go);return}
   var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
