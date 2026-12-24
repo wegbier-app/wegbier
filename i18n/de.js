@@ -338,7 +338,7 @@ WB.add({
 "Sort · name":"Sortieren · Name",
 "Sort · taps":"Sortieren · Zapfhähne",
 "Share wegbier":"wegbier teilen",
-"Show a QR code or send the link.":"QR-Code zeigen oder Link schicken.",
+"Send the link to a friend.":"Schick den Link an Freunde.",
 "Works offline, no App Store needed.":"Funktioniert offline, ganz ohne App Store.",
 "SHARE":"TEILEN",
 "SCAN WITH A PHONE CAMERA":"MIT DER HANDYKAMERA SCANNEN",
