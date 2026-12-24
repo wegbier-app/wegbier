@@ -902,11 +902,9 @@ footer a,footer .tdc{color:var(--board-ink)}
 /* the bar */
 .tabs{display:block;padding:0;border:0;border-top:1px solid #4A4643;background:var(--board)}
 .tabs .in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:8px 8px 0}
-/* Get the app: a sixth button in pink, only until the app is installed */
+/* Get the app: a pink button at the end of the bar, only until the app is installed. Home opens from the logo. */
 .tabs .tabapp{background:var(--rosa);color:var(--ink)}
 .tabs .tabapp[hidden]{display:none}
-.tabs .in:has(.tabapp:not([hidden])) button{font-size:.7rem}
-@media(max-width:389px){.tabs .in:has(.tabapp:not([hidden])){gap:4px;padding:8px 6px 0}.tabs .in:has(.tabapp:not([hidden])) button{font-size:.62rem;letter-spacing:-.02em}}
 .tabs button{height:60px;justify-content:center;gap:4px;border-radius:4px;background:#3A3735;color:#D8D0C4;font:700 .75rem/1.15 Chivo,sans-serif;letter-spacing:-.01em;text-transform:none;white-space:nowrap;transition:background .15s,color .15s}
 .tabs i,.tabs button[aria-current] i{width:auto;height:auto;background:none;color:inherit}
 .tabs svg{width:24px;height:24px}
@@ -1085,7 +1083,6 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 <button type="button" id="startbar" class="ponly" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Start the crawl</span></button>
 <div id="peek" role="region" aria-label="Selected place"></div>
 <nav class="tabs" id="tabs" aria-label="Main menu"><div class="in">
-  <button type="button" data-tab="home"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg></i><span>Home</span></button>
   <button type="button" data-tab="explore" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span>Explore</span></button>
   <button type="button" data-tab="crawl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg></i><span>Crawl</span><b class="n" id="tcount" hidden></b></button>
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
