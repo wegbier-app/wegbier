@@ -14,15 +14,15 @@ How to use
 - Tap a pin or a list entry for the place page: summary with its source,
   distance, open now, Google rating, beer, food, Google Maps and Untappd (Untappd links to a verified venue page, or to the brewery page with its beers when the place makes its own; otherwise no button).
 - The page opens on the city nearest to you when location is allowed.
-- "My crawl": tap the heart to save places (cookie on your device). The crawl is drawn as a route
+- "My crawl": tap + to add places (cookie on your device). The crawl is drawn as a route
   on our map (OSM routing by FOSSGIS, walk or bike), each stop timed against its hours from a start
   time you pick, with a Best order button, drag to reorder, and time at each stop. Google Maps opens
   one walk at a time. The walks bend past sights picked automatically from Wikidata
   (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-<city>-text.json).
   Hand-picked extras the script misses (streets, districts) live in data/sights-<city>-extra.json.
-  Next crawl / Saved for later: the place page has two buttons. Next crawl is the route (cookie);
-  Saved is a plain list for another round (localStorage wegbier_saved_<city>). A place is in one only.
-  From Saved, up to two suggested routes group places that walk well together (no hop over ~1.6 km
+  My crawl / Favorites: + adds to My crawl, the route (cookie). The heart adds to Favorites, a plain
+  list (localStorage wegbier_saved_<city>). A place can be in both. In My crawl, Later takes a stop
+  off the route and keeps it in Favorites. From Favorites, up to two suggested routes group places that walk well together (no hop over ~1.6 km
   in a straight line), in the best order, checked against the hours of the chosen day.
   A walk under way resumes only on the same day, and only after Continue.
   Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg, Hamburg, London, Amsterdam, Porto Alegre; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
