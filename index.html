@@ -647,6 +647,9 @@ footer a{color:var(--ink)}
 .in-foot{margin-top:14px;padding:18px 0 26px;border-top:1px solid var(--board-line);font-family:var(--mono);font-size:11px;line-height:1.65;color:var(--board-muted)}
 .in-foot b{display:block;font-family:Chivo,sans-serif;font-size:15px;color:var(--amber-l);margin-bottom:6px}
 .in-foot p{margin:0 0 10px}
+.in-sup{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;max-width:440px;margin:18px 0 4px;padding:0 16px;border:1.5px solid var(--board-ink);border-radius:3px;color:var(--board-ink);font:800 15px Chivo,sans-serif;text-decoration:none}
+.in-sup[hidden]{display:none}.in-sup svg{width:18px;height:18px}
+.in-sup:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
 body.intro-open{overflow:hidden}
 header h1 a{color:inherit;text-decoration:none}
 #cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
@@ -711,6 +714,7 @@ footer .getapp svg{width:14px;height:14px}
   .in-photo{height:clamp(320px,50vh,520px);border-radius:6px;object-position:center 25%}
   .in-board{border-radius:6px 24px 6px 6px;padding:10px 40px 0;margin:-24px 16px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;grid-template-areas:"h h" "a b" "c b" "f f"}
   .in-board .handle{grid-area:h;justify-self:center;visibility:hidden}
+  .in-sup{max-width:calc(50% - 28px)}
   .in-a{grid-area:a}.in-b{grid-area:b;padding-bottom:8px}.in-c{grid-area:c;align-self:end;padding-bottom:8px}.in-foot{grid-area:f}
   .in-def dd{font-size:19px}
   .in-c .in-go{margin-top:18px}
@@ -1009,7 +1013,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
    <div class="in-c"><p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
    <button type="button" class="in-go" id="in-go">Start exploring</button>
    <button type="button" class="in-city" id="in-city">Choose a city</button></div>
-   <div class="in-foot"><b>Taste, don't chase.</b><p>Enjoy every stop, drink responsibly and never drink and drive.</p><p>Our goal is to pull up a stool at every place on our list ourselves. We're not there yet, but that's the trip wegbier was built for.</p></div>
+   <div class="in-foot"><b>Taste, don't chase.</b><p>Enjoy every stop, drink responsibly and never drink and drive.</p><p>Our goal is to pull up a stool at every place on our list ourselves. We're not there yet, but that's the trip wegbier was built for.</p><a class="in-sup" id="in-sup" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>Buy us a beer</a></div>
   </div>
  </div>
 </section>
@@ -2847,6 +2851,9 @@ var markers={};
    The form gets hidden fields city, place and kind, filled in from the link.
    GOATCOUNTER: the code of the GoatCounter site (the part before .goatcounter.com). Empty: no stats. */
 var FEEDBACK_URL='';
+/* SUPPORT_URL: the payment page behind "Buy us a beer" on the start page, for example a PayPal.Me link. Empty: the button stays hidden on wegbier.eu
+   and shows on test addresses only, where a tap says that the link is still missing. The bar owners' button has its own link in about/index.html. */
+var SUPPORT_URL='';
 var GOATCOUNTER='wegbier';
 function feedbackLink(kind,v){return FEEDBACK_URL+(FEEDBACK_URL.indexOf('?')<0?'?':'&')+'kind='+encodeURIComponent(kind)+'&city='+encodeURIComponent(CITY.name)+(v?'&place='+encodeURIComponent(v.name):'')}
 var countQ=[]; /* events from before the counter has loaded, sent when it is ready */
@@ -4560,6 +4567,10 @@ var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers
 function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');markTab();if(isPhone())introEl.removeAttribute('aria-modal');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
 function closeIntro(){try{inVid.pause()}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');markTab();setTimeout(function(){map.invalidateSize()},50)}
 document.getElementById('in-go').addEventListener('click',function(){closeIntro();if(isPhone()&&shell.tab!=='explore')setTab('explore');locate(false)});
+(function(){var a=document.getElementById('in-sup');
+  if(SUPPORT_URL)a.href=SUPPORT_URL;else if(/(^|\.)wegbier\.eu$/.test(location.hostname))a.hidden=true;
+  a.addEventListener('click',function(e){if(SUPPORT_URL)count('support');else{e.preventDefault();toast('Test: Hier öffnet sich später eure Bezahlseite.',false)}});
+})();
 document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();if(isPhone()&&shell.tab!=='explore')setTab('explore');var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
 introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
 document.getElementById('homelink').addEventListener('click',function(e){e.preventDefault();openIntro()});

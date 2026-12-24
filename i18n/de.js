@@ -326,6 +326,7 @@ WB.add({
 "There's a corner of your own city you haven't tried yet.":"In deiner eigenen Stadt gibt es eine Ecke, die du noch nicht kennst.",
 "Start exploring":"Los geht’s",
 "Choose a city":"Stadt auswählen",
+"Buy us a beer":"Gib uns ein Bier aus",
 "Taste, don't chase.":"Genießen statt kippen.",
 "Enjoy every stop, drink responsibly and never drink and drive.":"Genieß jeden Stopp, trink verantwortungsvoll und fahr nie nach dem Trinken.",
 "Our goal is to pull up a stool at every place on our list ourselves. We're not there yet, but that's the trip wegbier was built for.":"Unser Ziel ist es, an jedem Ort auf unserer Liste selbst am Tresen zu sitzen. So weit sind wir noch nicht, aber genau für diese Reise gibt es wegbier.",
