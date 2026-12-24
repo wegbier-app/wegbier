@@ -886,11 +886,6 @@ footer a,footer .tdc{color:var(--board-ink)}
 .menubtn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
 #menubtn{display:none}
 .menubtn svg{width:20px;height:20px}
-/* Get the app, next to the menu: on every screen until the app is installed */
-.appbtn{display:flex;gap:5px;width:auto;padding:0 10px;border:1.5px solid var(--ink);font:800 14px Chivo,sans-serif}
-.appbtn svg{width:17px;height:17px}
-.appbtn[hidden]{display:none}
-@media(max-width:389px){.appbtn{width:42px;padding:0;justify-content:center}.appbtn span{display:none}.hdr-r .langbtn{min-width:34px;padding:0 4px}}
 .hdr-r{gap:6px}
 .more-top{position:relative}
 .more-x{display:grid;place-items:center;position:absolute;right:-6px;top:-8px;width:46px;height:46px;border:0;background:none;color:var(--board-ink);font:500 1.7rem/1 Chivo,sans-serif;cursor:pointer}
@@ -906,7 +901,12 @@ footer a,footer .tdc{color:var(--board-ink)}
 
 /* the bar */
 .tabs{display:block;padding:0;border:0;border-top:1px solid #4A4643;background:var(--board)}
-.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 8px 0}
+.tabs .in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:8px 8px 0}
+/* Get the app: a sixth button in pink, only until the app is installed */
+.tabs .tabapp{background:var(--rosa);color:var(--ink)}
+.tabs .tabapp[hidden]{display:none}
+.tabs .in:has(.tabapp:not([hidden])) button{font-size:.7rem}
+@media(max-width:389px){.tabs .in:has(.tabapp:not([hidden])){gap:4px;padding:8px 6px 0}.tabs .in:has(.tabapp:not([hidden])) button{font-size:.62rem;letter-spacing:-.02em}}
 .tabs button{height:60px;justify-content:center;gap:4px;border-radius:4px;background:#3A3735;color:#D8D0C4;font:700 .75rem/1.15 Chivo,sans-serif;letter-spacing:-.01em;text-transform:none;white-space:nowrap;transition:background .15s,color .15s}
 .tabs i,.tabs button[aria-current] i{width:auto;height:auto;background:none;color:inherit}
 .tabs svg{width:24px;height:24px}
@@ -1037,7 +1037,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 </section>
 <header>
   <h1><a href="./" id="homelink" aria-label="wegbier home">wegbier<span class="brand-dot">.</span></a></h1>
-  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button><button type="button" class="menubtn appbtn" id="appbtn" hidden aria-label="Get the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>App</span></button><button type="button" class="menubtn" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+  <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="ccount" hidden></span></button><button type="button" class="menubtn" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 </header>
 
 <div class="top">
@@ -1089,7 +1089,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   <button type="button" data-tab="explore" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span>Explore</span></button>
   <button type="button" data-tab="crawl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg></i><span>Crawl</span><b class="n" id="tcount" hidden></b></button>
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
-  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Favorites</span></button>
+  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Favorites</span></button><button type="button" id="tabapp" class="tabapp" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span>App</span></button>
 </div></nav>
 <footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2></div><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Send the link to a friend.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>Hours and ratings come from Google Maps (Dec 2026), so check before you go. Map © OpenStreetMap and OpenFreeMap.</p><p><a id="citiesl" href="en/">Cities</a> · <a href="https://github.com/wegbier-app/wegbier">Source code</a></p><div class="more-langs"><span>Language</span><div class="more-lang" id="morelang"></div></div></footer>
 
@@ -4626,9 +4626,9 @@ var IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator
 var INAPP=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|LinkedInApp|Twitter|Pinterest|GSA\//.test(UA)||(/Android/.test(UA)&&/; wv\)/.test(UA));
 function isInstalled(){try{return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
 var appRow=document.getElementById('getapp-row'),adlg=document.getElementById('adlg');
-var appBtn=document.getElementById('appbtn');appBtn.setAttribute('aria-label',tr('Get the app'));
 var inAppRow=document.getElementById('in-app-row');
-function appUi(){appRow.hidden=appBtn.hidden=inAppRow.hidden=isInstalled()}
+var tabApp=document.getElementById('tabapp');tabApp.setAttribute('aria-label',tr('Get the app'));
+function appUi(){appRow.hidden=inAppRow.hidden=tabApp.hidden=isInstalled()}
 appUi();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEv=e});
 window.addEventListener('appinstalled',function(){installEv=null;appUi();try{if(adlg.open)adlg.close()}catch(e){}count('app-installed')});
@@ -4676,7 +4676,7 @@ function openApp(from){
   count('app-'+from+(INAPP?'-inapp':installEv?'-prompt':IOS?'-ios':'-other'));
 }
 document.getElementById('getapp').addEventListener('click',function(){openApp('footer')});
-appBtn.addEventListener('click',function(){openApp('header')});
+tabApp.addEventListener('click',function(){openApp('tabbar')});
 document.getElementById('in-app').addEventListener('click',function(){openApp('home')});
 adlg.addEventListener('click',function(e){
   if(e.target===adlg){adlg.close();return}
