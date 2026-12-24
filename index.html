@@ -734,7 +734,7 @@ footer .tdc{color:var(--ink);font-weight:700}
    This block only moves things around. The look (stone, charcoal, amber, rosa, Chivo Mono, square corners)
    stays identity 01b, straight from the styles above.
    --navh: height of the bar, --sheeth: how much of the board shows, both kept up to date by the script. */
-.tabs,.ponly,.tb-d,.w-prog,.more-top{display:none}
+.tabs,.ponly,.tb-d,.w-prog,.more-top,.more-langs{display:none}
 .tb-t small{text-transform:uppercase}
 @media(max-width:899px){
 :root{--navh:calc(68px + env(safe-area-inset-bottom,0px));--st:env(safe-area-inset-top,0px);--sheeth:44vh;--bar:52px;--headh:170px;--lift:0 2px 10px rgba(43,41,39,.22)}
@@ -817,11 +817,15 @@ header h1 a{display:flex;align-items:center;min-height:44px}
 footer{display:none}
 .tab-more footer{display:block;position:fixed;z-index:35;inset:0 0 var(--navh);margin:0;padding:calc(var(--st) + 24px) 20px 28px;overflow-y:auto;background:var(--board);color:var(--board-muted)}
 .more-top{display:block}
+.more-langs{display:flex}
 .more-top h2{margin:0 0 22px;font:900 2.1rem/1 Chivo,sans-serif;letter-spacing:-.045em;color:var(--board-ink)}
 .more-top h3{margin:0 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--board-ink)}
-.more-lang{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.more-lang button{min-height:46px;border:1.5px solid #5A5653;border-radius:3px;background:none;color:var(--board-ink);font:800 .88rem Chivo,sans-serif;cursor:pointer}
-.more-lang button[aria-pressed="true"]{background:var(--board-ink);border-color:var(--board-ink);color:var(--ink)}
+/* language: a quiet line at the end of the menu, since the app already opens in the phone's language */
+.more-langs{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:14px;border-top:1px solid var(--board-line);font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--board-muted)}
+.more-langs>span{margin-right:auto}
+.more-lang{display:flex;gap:4px}
+.more-lang button{min-width:44px;min-height:44px;padding:0 6px;border:0;border-radius:3px;background:none;color:var(--board-muted);font:500 .8rem var(--mono);letter-spacing:.08em;cursor:pointer}
+.more-lang button[aria-pressed="true"]{color:var(--board-ink);text-decoration:underline;text-decoration-color:var(--rosa);text-decoration-thickness:2px;text-underline-offset:5px}
 footer .getapp,.more-row{display:block;max-width:none;margin:0;padding:14px 0;border:0;border-bottom:1px solid var(--board-line)}
 footer .getapp[hidden]{display:none}
 footer .getapp button,.more-row a,.more-row button{display:flex;align-items:center;gap:12px;width:100%;min-height:32px;padding:0;border:0;background:none;color:var(--board-ink);font:800 1.06rem Chivo,sans-serif;letter-spacing:0;text-align:left;text-decoration:none;cursor:pointer}
@@ -1073,7 +1077,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
   <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Favorites</span></button>
 </div></nav>
-<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div></div><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>Hours and ratings come from Google Maps (Dec 2026), so check before you go. Map © OpenStreetMap and OpenFreeMap.</p><p><a id="citiesl" href="en/">Cities</a> · <a href="https://github.com/wegbier-app/wegbier">Source code</a></p></footer>
+<footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2></div><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>Hours and ratings come from Google Maps (Dec 2026), so check before you go. Map © OpenStreetMap and OpenFreeMap.</p><p><a id="citiesl" href="en/">Cities</a> · <a href="https://github.com/wegbier-app/wegbier">Source code</a></p><div class="more-langs"><span>Language</span><div class="more-lang" id="morelang"></div></div></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div id="shmap"></div><div id="shc"></div><button type="button" id="shpeek" aria-label="Back to the place details"></button></aside>
@@ -4336,7 +4340,7 @@ shEl('startbar').addEventListener('click',function(){if(walk&&!walk.direct){setT
 shEl('foodchip').addEventListener('click',function(){state.food=!state.food;renderList(true)});
 shEl('tradchip').addEventListener('click',function(){state.trad=!state.trad;renderTrad();renderTop();if(state.trad)fitCity()});
 
-shEl('morelang').innerHTML=[['de','Deutsch'],['en','English'],['pt','Português']].map(function(l){return'<button type="button" lang="'+l[0]+'" data-lang="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+l[1]+'</button>'}).join('');
+shEl('morelang').innerHTML=[['de','Deutsch'],['en','English'],['pt','Português']].map(function(l){return'<button type="button" lang="'+l[0]+'" data-lang="'+l[0]+'" aria-label="'+l[1]+'" aria-pressed="'+(l[0]===LANG)+'">'+l[0].toUpperCase()+'</button>'}).join('');
 shEl('morelang').addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===LANG)return;var a=document.querySelector('#langmenu [data-lang="'+b.dataset.lang+'"]');if(a)a.click()});
 /* the pull-up list: drag it anywhere while it is half open, from its top edge or the top of the list when it is full */
 (function(){
