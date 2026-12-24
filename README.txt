@@ -14,15 +14,15 @@ How to use
 - Tap a pin or a list entry for the place page: summary with its source,
   distance, open now, Google rating, beer, food, Google Maps and Untappd (Untappd links to a verified venue page, or to the brewery page with its beers when the place makes its own; otherwise no button).
 - The page opens on the city nearest to you when location is allowed.
-- "My crawl": tap the heart to save places (cookie on your device). The crawl is drawn as a route
+- "My crawl": tap + to add places (cookie on your device). The crawl is drawn as a route
   on our map (OSM routing by FOSSGIS, walk or bike), each stop timed against its hours from a start
   time you pick, with a Best order button, drag to reorder, and time at each stop. Google Maps opens
   one walk at a time. The walks bend past sights picked automatically from Wikidata
   (tools/sights.py, ranked by how many Wikipedias cover them; text in data/sights-<city>-text.json).
   Hand-picked extras the script misses (streets, districts) live in data/sights-<city>-extra.json.
-  Next crawl / Saved for later: the place page has two buttons. Next crawl is the route (cookie);
-  Saved is a plain list for another round (localStorage wegbier_saved_<city>). A place is in one only.
-  From Saved, up to two suggested routes group places that walk well together (no hop over ~1.6 km
+  My crawl / Favorites: + adds to My crawl, the route (cookie). The heart adds to Favorites, a plain
+  list (localStorage wegbier_saved_<city>). A place can be in both. In My crawl, Later takes a stop
+  off the route and keeps it in Favorites. From Favorites, up to two suggested routes group places that walk well together (no hop over ~1.6 km
   in a straight line), in the best order, checked against the hours of the chosen day.
   A walk under way resumes only on the same day, and only after Continue.
   Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Duisburg, Hamburg, London, Amsterdam, Porto Alegre; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
@@ -67,6 +67,8 @@ Pins for these three: the exact Google Maps position of each place (Carol, Dec 2
 
 Buenos Aires (?city=bue): 59 places, zero point Obelisco (Dec 2026). Brewery-run bars show each other under Related (Strange, Blest, Baum, Glück, Hormiga Negra, Temple, On Tap). Only two Temple bars are in (Soho and Temple Lab); the rest of that chain, burger chains and industrial brands are out, and so are breweries outside the city limits. Errantes has no hours (Google's look wrong), and Perro Negro, Prinston and Krämer say to check. Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 7 km radius (data/sights-bue.json), texts in data/sights-bue-text.json, extras in data/sights-bue-extra.json. In the city menu Argentina has its own "+" group below Brazil (cc 'ar'; see FOLDED in index.html).
 
+Dublin (?city=dub): 34 places, zero point The Spire (Dec 2026). The four Galway Bay pubs show each other under Related. Guinness Open Gate Brewery is in, and its page says it belongs to Diageo. Left out: places that closed (Against the Grain, Underdog, The Lighthouse, 57 The Headline), BrewDog, breweries without a taproom (Whiplash, Hope, Hopkins & Hopkins) and breweries outside the city (Rye River, Wicklow Wolf, Trouble). The Christchurch hours come from its own site, since Google disagrees. Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 5 km radius (data/sights-dub.json), texts in data/sights-dub-text.json, extras in data/sights-dub-extra.json.
+
 Sharing, feedback, install, stats (Dec 2026)
 - Links: ?city=koe&place=7 opens that place page (the address bar follows the open place);
   ?city=koe&crawl=7.3 opens that crawl in that order. The crawl's Share button and the Share button
@@ -107,6 +109,7 @@ City pages for search engines and AI assistants (Dec 2026)
   They are made by "node tools/pages.js" (also sitemap.xml and robots.txt). Never edit them by hand: run it again after adding a place
   or changing a text. A new city needs an intro and an address (INTRO, SLUG) in that file.
 - The app only links to them from the small "Cities" link in the footer.
+- google2cfab1dec33f9f52.html proves to Google Search Console that the site is ours. Never delete or rename it.
 - Each intro names the breweries with the best Untappd averages among our places, without mentioning Untappd.
 
 Voice (Carol): the brand guide linked in CLAUDE.md is the source of truth

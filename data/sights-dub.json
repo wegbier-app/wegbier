@@ -1,0 +1,770 @@
+[
+ {
+  "q": "Q742767",
+  "name": "Dublin Castle",
+  "lat": 53.34311,
+  "lng": -6.26739,
+  "links": 39,
+  "desc": "castle"
+ },
+ {
+  "q": "Q846365",
+  "name": "St Patrick's Cathedral",
+  "lat": 53.33944,
+  "lng": -6.27139,
+  "links": 34,
+  "desc": "cathedral in Dublin, Ireland"
+ },
+ {
+  "q": "Q1672830",
+  "name": "National Library of Ireland",
+  "lat": 53.34111,
+  "lng": -6.25444,
+  "links": 33,
+  "desc": "heritage institution"
+ },
+ {
+  "q": "Q1134365",
+  "name": "Spire of Dublin",
+  "lat": 53.34972,
+  "lng": -6.26028,
+  "links": 32,
+  "desc": "monument in Dublin, Ireland"
+ },
+ {
+  "q": "Q247595",
+  "name": "Leinster House",
+  "lat": 53.34055,
+  "lng": -6.25402,
+  "links": 31,
+  "desc": "building housing the parliament of Ireland"
+ },
+ {
+  "q": "Q2018379",
+  "name": "National Gallery of Ireland",
+  "lat": 53.34091,
+  "lng": -6.25255,
+  "links": 29,
+  "desc": "art museum in Dublin"
+ },
+ {
+  "q": "Q377937",
+  "name": "Phoenix Park",
+  "lat": 53.35579,
+  "lng": -6.32979,
+  "links": 29,
+  "desc": "park in Dublin, Ireland"
+ },
+ {
+  "q": "Q1067803",
+  "name": "Christ Church Cathedral, Dublin",
+  "lat": 53.34306,
+  "lng": -6.27139,
+  "links": 29,
+  "desc": "Diocesan cathedral of Dublin and Glendalough, Church of Ireland"
+ },
+ {
+  "q": "Q1432605",
+  "name": "Saint Stephen's Green",
+  "lat": 53.33806,
+  "lng": -6.25917,
+  "links": 28,
+  "desc": "public park in central Dublin, Ireland"
+ },
+ {
+  "q": "Q2482",
+  "name": "Jameson",
+  "lat": 53.33333,
+  "lng": -6.27722,
+  "links": 27,
+  "desc": "single distillery Irish whiskey"
+ },
+ {
+  "q": "Q1049842",
+  "name": "Kilmainham Gaol",
+  "lat": 53.34167,
+  "lng": -6.30944,
+  "links": 26,
+  "desc": "former prison in Ireland"
+ },
+ {
+  "q": "Q391976",
+  "name": "Chester Beatty Library",
+  "lat": 53.342,
+  "lng": -6.267,
+  "links": 26,
+  "desc": "library and museum in Dublin, Ireland"
+ },
+ {
+  "q": "Q1193916",
+  "name": "Samuel Beckett Bridge",
+  "lat": 53.34694,
+  "lng": -6.24111,
+  "links": 25,
+  "desc": "cable-stayed bridge in Dublin, Ireland"
+ },
+ {
+  "q": "Q1339254",
+  "name": "General Post Office",
+  "lat": 53.34933,
+  "lng": -6.26107,
+  "links": 23,
+  "desc": "building in Dublin"
+ },
+ {
+  "q": "Q1538285",
+  "name": "Irish Museum of Modern Art",
+  "lat": 53.3429,
+  "lng": -6.3,
+  "links": 23,
+  "desc": "art museum in Dublin"
+ },
+ {
+  "q": "Q1439960",
+  "name": "Four Courts",
+  "lat": 53.34594,
+  "lng": -6.27354,
+  "links": 22,
+  "desc": "Major court complex in Dublin, Ireland"
+ },
+ {
+  "q": "Q2107474",
+  "name": "Áras an Uachtaráin",
+  "lat": 53.35968,
+  "lng": -6.31745,
+  "links": 22,
+  "desc": "the official residence of the President of Ireland"
+ },
+ {
+  "q": "Q220027",
+  "name": "Dublin Zoo",
+  "lat": 53.35389,
+  "lng": -6.30389,
+  "links": 20,
+  "desc": "zoo"
+ },
+ {
+  "q": "Q1034624",
+  "name": "Ha'penny Bridge",
+  "lat": 53.3461,
+  "lng": -6.263,
+  "links": 20,
+  "desc": "footbridge over the River Liffey, Dublin, Ireland"
+ },
+ {
+  "q": "Q2182478",
+  "name": "Dublin Port",
+  "lat": 53.34609,
+  "lng": -6.20831,
+  "links": 20,
+  "desc": "port of the city of Dublin, Ireland"
+ },
+ {
+  "q": "Q1542268",
+  "name": "Q1542268",
+  "lat": 53.35,
+  "lng": -6.23333,
+  "links": 18,
+  "desc": "canal in Ireland"
+ },
+ {
+  "q": "Q2300561",
+  "name": "The Custom House",
+  "lat": 53.34854,
+  "lng": -6.25315,
+  "links": 18,
+  "desc": "government building in Dublin, Ireland"
+ },
+ {
+  "q": "Q945154",
+  "name": "James Joyce Bridge",
+  "lat": 53.34663,
+  "lng": -6.28261,
+  "links": 17,
+  "desc": "bridge in Dublin, Ireland"
+ },
+ {
+  "q": "Q1899515",
+  "name": "3Arena",
+  "lat": 53.3475,
+  "lng": -6.22861,
+  "links": 17,
+  "desc": "indoor amphitheater in Dublin, Ireland"
+ },
+ {
+  "q": "Q1798235",
+  "name": "St Mary's Cathedral",
+  "lat": 53.35083,
+  "lng": -6.25917,
+  "links": 17,
+  "desc": "church in Dublin, Ireland"
+ },
+ {
+  "q": "Q726404",
+  "name": "Ashtown Castle",
+  "lat": 53.36577,
+  "lng": -6.33057,
+  "links": 16,
+  "desc": "tower house in Phoenix Park in Dublin, Ireland"
+ },
+ {
+  "q": "Q630780",
+  "name": "Merrion Square",
+  "lat": 53.33972,
+  "lng": -6.24917,
+  "links": 15,
+  "desc": "Georgian garden square on the southside of Dublin city centre"
+ },
+ {
+  "q": "Q924750",
+  "name": "Dublin Mosque",
+  "lat": 53.33139,
+  "lng": -6.2825,
+  "links": 15,
+  "desc": "mosque in Dublin, Ireland"
+ },
+ {
+  "q": "Q1766409",
+  "name": "O'Connell Bridge",
+  "lat": 53.34727,
+  "lng": -6.2591,
+  "links": 15,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q261012",
+  "name": "Guinness Storehouse",
+  "lat": 53.34187,
+  "lng": -6.28671,
+  "links": 13,
+  "desc": "Museum and visitor attraction in Dublin, Ireland"
+ },
+ {
+  "q": "Q585698",
+  "name": "Gaiety Theatre",
+  "lat": 53.34031,
+  "lng": -6.2616,
+  "links": 13,
+  "desc": "theater building in Dublin, Republic of Ireland"
+ },
+ {
+  "q": "Q2662776",
+  "name": "Irish Houses of Parliament",
+  "lat": 53.34472,
+  "lng": -6.26,
+  "links": 13,
+  "desc": "former building housing the Parliament of Ireland"
+ },
+ {
+  "q": "Q728893",
+  "name": "Gate Theatre",
+  "lat": 53.35306,
+  "lng": -6.26222,
+  "links": 12,
+  "desc": "theatre in Dublin, Ireland"
+ },
+ {
+  "q": "Q917842",
+  "name": "Mountjoy Prison",
+  "lat": 53.36167,
+  "lng": -6.2675,
+  "links": 12,
+  "desc": "prison in Ireland"
+ },
+ {
+  "q": "Q383752",
+  "name": "Mansion House",
+  "lat": 53.34028,
+  "lng": -6.25778,
+  "links": 12,
+  "desc": "building in Dublin, Ireland"
+ },
+ {
+  "q": "Q3916709",
+  "name": "Convention Centre Dublin",
+  "lat": 53.3479,
+  "lng": -6.2396,
+  "links": 12,
+  "desc": "national convention centre located in the Docklands of Dublin, Ireland"
+ },
+ {
+  "q": "Q496040",
+  "name": "Hugh Lane Gallery",
+  "lat": 53.35417,
+  "lng": -6.26472,
+  "links": 11,
+  "desc": "art gallery in Parnell Square North, Dublin"
+ },
+ {
+  "q": "Q1823025",
+  "name": "Liberty Hall",
+  "lat": 53.34833,
+  "lng": -6.25528,
+  "links": 11,
+  "desc": "headquarters of the Services, Industrial, Professional, and Technical Union (SIPTU) in Dublin, Ireland"
+ },
+ {
+  "q": "Q2021452",
+  "name": "Olympia Theatre",
+  "lat": 53.34431,
+  "lng": -6.26608,
+  "links": 11,
+  "desc": "concert hall and theatre in Dublin, Ireland"
+ },
+ {
+  "q": "Q369401",
+  "name": "Seán O'Casey Bridge",
+  "lat": 53.3473,
+  "lng": -6.248,
+  "links": 10,
+  "desc": "bridge over the River Liffey in Ireland"
+ },
+ {
+  "q": "Q987447",
+  "name": "East-Link",
+  "lat": 53.3457,
+  "lng": -6.2274,
+  "links": 10,
+  "desc": "toll bridge in Dublin, Ireland"
+ },
+ {
+  "q": "Q2057981",
+  "name": "Broom Bridge",
+  "lat": 53.373,
+  "lng": -6.3,
+  "links": 10,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q375501",
+  "name": "Garden of Remembrance",
+  "lat": 53.35375,
+  "lng": -6.26403,
+  "links": 10,
+  "desc": "National Garden of Remembrance, Dublin city, Ireland"
+ },
+ {
+  "q": "Q1101808",
+  "name": "City Hall",
+  "lat": 53.34401,
+  "lng": -6.26725,
+  "links": 10,
+  "desc": "civic building in Dublin, Ireland"
+ },
+ {
+  "q": "Q304582",
+  "name": "Talbot Memorial Bridge",
+  "lat": 53.3478,
+  "lng": -6.2517,
+  "links": 9,
+  "desc": "road bridge spanning the River Liffey in Dublin, Ireland"
+ },
+ {
+  "q": "Q5291784",
+  "name": "Royal Hibernian Academy",
+  "lat": 53.3371,
+  "lng": -6.25456,
+  "links": 9,
+  "desc": "art school, museum, and society in Dublin, Ireland"
+ },
+ {
+  "q": "Q471201",
+  "name": "Windmill Lane Studios",
+  "lat": 53.3417,
+  "lng": -6.2347,
+  "links": 9,
+  "desc": "recording studio currently located in a three-storey building at 20 Ringsend Road in Dublin, Ireland"
+ },
+ {
+  "q": "Q617466",
+  "name": "John's Lane Church",
+  "lat": 53.34306,
+  "lng": -6.2775,
+  "links": 9,
+  "desc": "church in Dublin, Ireland"
+ },
+ {
+  "q": "Q2005419",
+  "name": "O'Donoghue's Pub",
+  "lat": 53.33806,
+  "lng": -6.25389,
+  "links": 9,
+  "desc": "historic building in Dublin, Ireland"
+ },
+ {
+  "q": "Q29831711",
+  "name": "EPIC The Irish Emigration Museum",
+  "lat": 53.348,
+  "lng": -6.248,
+  "links": 9,
+  "desc": "museum in Dublin, Ireland"
+ },
+ {
+  "q": "Q5147347",
+  "name": "Collins Barracks",
+  "lat": 53.34837,
+  "lng": -6.28581,
+  "links": 9,
+  "desc": "former military barracks in Dublin, Ireland"
+ },
+ {
+  "q": "Q841037",
+  "name": "National Botanic Gardens",
+  "lat": 53.37264,
+  "lng": -6.27142,
+  "links": 8,
+  "desc": "botanical garden in Glasnevin, Ireland"
+ },
+ {
+  "q": "Q3308144",
+  "name": "Wellington Monument",
+  "lat": 53.349,
+  "lng": -6.3031,
+  "links": 8,
+  "desc": "obelisk in Dublin"
+ },
+ {
+  "q": "Q3467883",
+  "name": "Mountjoy Square",
+  "lat": 53.35661,
+  "lng": -6.2575,
+  "links": 8,
+  "desc": "Georgian square in Dublin, Ireland"
+ },
+ {
+  "q": "Q6971749",
+  "name": "National Concert Hall",
+  "lat": 53.33464,
+  "lng": -6.25909,
+  "links": 7,
+  "desc": "concert hall in Dublin"
+ },
+ {
+  "q": "Q6858800",
+  "name": "Millennium Bridge",
+  "lat": 53.346,
+  "lng": -6.265,
+  "links": 7,
+  "desc": "pedestrian bridge spanning the River Liffey in Dublin, Ireland"
+ },
+ {
+  "q": "Q5437633",
+  "name": "Father Mathew Bridge",
+  "lat": 53.3455,
+  "lng": -6.2757,
+  "links": 7,
+  "desc": "road bridge spanning the River Liffey in Dublin, Ireland"
+ },
+ {
+  "q": "Q1003535",
+  "name": "Frank Sherwin Bridge",
+  "lat": 53.34714,
+  "lng": -6.29098,
+  "links": 7,
+  "desc": "bridge"
+ },
+ {
+  "q": "Q60773680",
+  "name": "Capital Dock",
+  "lat": 53.345,
+  "lng": -6.231,
+  "links": 7,
+  "desc": "office in the Dublin Docklands, Ireland"
+ },
+ {
+  "q": "Q85787148",
+  "name": "Museum of Literature Ireland",
+  "lat": 53.33675,
+  "lng": -6.26022,
+  "links": 7,
+  "desc": "Literary museum in Dublin"
+ },
+ {
+  "q": "Q3298156",
+  "name": "Deerfield Residence",
+  "lat": 53.35822,
+  "lng": -6.33308,
+  "links": 7,
+  "desc": "the residence in Dublin of the Ambassador of the United States to Ireland"
+ },
+ {
+  "q": "Q2811931",
+  "name": "National Leprechaun Museum",
+  "lat": 53.34762,
+  "lng": -6.26663,
+  "links": 7,
+  "desc": "folk museum in Dublin"
+ },
+ {
+  "q": "Q3703372",
+  "name": "Saint Francis Xavier Church",
+  "lat": 53.35789,
+  "lng": -6.25995,
+  "links": 7,
+  "desc": "church in County Dublin, Ireland"
+ },
+ {
+  "q": "Q3720781",
+  "name": "Fitzwilliam Square",
+  "lat": 53.3354,
+  "lng": -6.252,
+  "links": 7,
+  "desc": "garden square in the south of central Dublin, Ireland"
+ },
+ {
+  "q": "Q4767232",
+  "name": "Anna Livia",
+  "lat": 53.3477,
+  "lng": -6.2903,
+  "links": 7,
+  "desc": "Bronze monument in Dublin, Ireland"
+ },
+ {
+  "q": "Q4944429",
+  "name": "Bord Gáis Energy Theatre",
+  "lat": 53.34425,
+  "lng": -6.24004,
+  "links": 7,
+  "desc": "theatre in Dublin, Ireland, Ireland's largest all-seated theatre"
+ },
+ {
+  "q": "Q6771685",
+  "name": "Rosie Hackett Bridge",
+  "lat": 53.348,
+  "lng": -6.257,
+  "links": 6,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q6137026",
+  "name": "James Joyce Centre",
+  "lat": 53.354,
+  "lng": -6.2603,
+  "links": 6,
+  "desc": "museum to James Joyce"
+ },
+ {
+  "q": "Q6813204",
+  "name": "Mellows Bridge",
+  "lat": 53.3464,
+  "lng": -6.2805,
+  "links": 6,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q7071779",
+  "name": "O'Donovan Rossa Bridge",
+  "lat": 53.3453,
+  "lng": -6.2722,
+  "links": 6,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q5510051",
+  "name": "Fusiliers' Arch",
+  "lat": 53.33965,
+  "lng": -6.26052,
+  "links": 6,
+  "desc": "monument at the entrance to St Stephen's Green park, in Dublin, Ireland"
+ },
+ {
+  "q": "Q6033599",
+  "name": "National Museum of Ireland, Merrion Street",
+  "lat": 53.33976,
+  "lng": -6.253,
+  "links": 6,
+  "desc": "natural history museum in Ireland"
+ },
+ {
+  "q": "Q5597713",
+  "name": "Grattan Bridge",
+  "lat": 53.3457,
+  "lng": -6.2678,
+  "links": 6,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q5804730",
+  "name": "National Print Museum",
+  "lat": 53.3355,
+  "lng": -6.2346,
+  "links": 6,
+  "desc": "Heritage institution in Dublin, Ireland"
+ },
+ {
+  "q": "Q7863588",
+  "name": "U2 Tower",
+  "lat": 53.3449,
+  "lng": -6.2324,
+  "links": 6,
+  "desc": "proposed landmark skyscraper to be constructed in Dublin"
+ },
+ {
+  "q": "Q13157278",
+  "name": "Magazine Fort",
+  "lat": 53.3486,
+  "lng": -6.3163,
+  "links": 6,
+  "desc": "bastion fort and magazine in Dublin, Ireland"
+ },
+ {
+  "q": "Q16900633",
+  "name": "The Stag's Head",
+  "lat": 53.3438,
+  "lng": -6.26366,
+  "links": 6,
+  "desc": "pub in Dublin, Ireland"
+ },
+ {
+  "q": "Q17006015",
+  "name": "The Brazen Head",
+  "lat": 53.34495,
+  "lng": -6.2761,
+  "links": 6,
+  "desc": "18th century coaching inn in Dublin, Ireland"
+ },
+ {
+  "q": "Q3407345",
+  "name": "St Bartholomew's Church",
+  "lat": 53.32992,
+  "lng": -6.23603,
+  "links": 6,
+  "desc": "parish church in Ballsbridge on the Southside of Dublin"
+ },
+ {
+  "q": "Q3467626",
+  "name": "Parnell Square",
+  "lat": 53.35316,
+  "lng": -6.26329,
+  "links": 6,
+  "desc": "open public space in the city of Dublin"
+ },
+ {
+  "q": "Q3722778",
+  "name": "Whitefriar Street Carmelite Church",
+  "lat": 53.33974,
+  "lng": -6.26649,
+  "links": 6,
+  "desc": "church building in Dublin, Ireland"
+ },
+ {
+  "q": "Q3836726",
+  "name": "Loopline Bridge",
+  "lat": 53.34951,
+  "lng": -6.25416,
+  "links": 6,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q97743291",
+  "name": "Alto Vetro",
+  "lat": 53.34224,
+  "lng": -6.23868,
+  "links": 6,
+  "desc": "apartment block on the western side of Grand Canal Dock"
+ },
+ {
+  "q": "Q5135074",
+  "name": "Clontarf Cricket Club Ground",
+  "lat": 53.36805,
+  "lng": -6.20715,
+  "links": 6,
+  "desc": "clontarf Cricket Club Ground, Dublin, Ireland"
+ },
+ {
+  "q": "Q5146488",
+  "name": "College Park",
+  "lat": 53.34295,
+  "lng": -6.25428,
+  "links": 6,
+  "desc": "cricket ground on the grounds of Trinity College, Dublin, Ireland"
+ },
+ {
+  "q": "Q105906179",
+  "name": "Blackpitts Mosque",
+  "lat": 53.33532,
+  "lng": -6.27554,
+  "links": 5,
+  "desc": "mosque in Dublin, Ireland"
+ },
+ {
+  "q": "Q6978667",
+  "name": "National Stadium",
+  "lat": 53.33071,
+  "lng": -6.28032,
+  "links": 5,
+  "desc": "one of Ireland's best known boxing venues"
+ },
+ {
+  "q": "Q6071033",
+  "name": "Irish National War Memorial Gardens",
+  "lat": 53.344,
+  "lng": -6.317,
+  "links": 5,
+  "desc": "World War One memorial in Dublin, Ireland"
+ },
+ {
+  "q": "Q7459531",
+  "name": "Seán Heuston Bridge",
+  "lat": 53.3474,
+  "lng": -6.2919,
+  "links": 5,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q7587136",
+  "name": "St Audoen's Church, Dublin",
+  "lat": 53.34371,
+  "lng": -6.27404,
+  "links": 5,
+  "desc": "Anglican church in Dublin, Republic of Ireland"
+ },
+ {
+  "q": "Q6098632",
+  "name": "Iveagh House",
+  "lat": 53.33654,
+  "lng": -6.25938,
+  "links": 5,
+  "desc": "Georgian house in Dublin city, Ireland"
+ },
+ {
+  "q": "Q18411659",
+  "name": "Famine",
+  "lat": 53.34803,
+  "lng": -6.25006,
+  "links": 5,
+  "desc": "1997 Rowan Gillespie series of sculptures in Dublin, Ireland"
+ },
+ {
+  "q": "Q2851479",
+  "name": "Annesley Bridge",
+  "lat": 53.36086,
+  "lng": -6.23869,
+  "links": 5,
+  "desc": "bridge in Ireland"
+ },
+ {
+  "q": "Q3908168",
+  "name": "Liffey Railway Bridge",
+  "lat": 53.34748,
+  "lng": -6.304,
+  "links": 5,
+  "desc": "bridge in Dublin, Ireland"
+ },
+ {
+  "q": "Q4938913",
+  "name": "Boland's Mill",
+  "lat": 53.34202,
+  "lng": -6.23714,
+  "links": 5,
+  "desc": "Mixed use development in Dublin City"
+ },
+ {
+  "q": "Q5002758",
+  "name": "Butt Bridge",
+  "lat": 53.34778,
+  "lng": -6.255,
+  "links": 5,
+  "desc": "bridge in Ireland"
+ }
+]
