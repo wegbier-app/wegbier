@@ -108,10 +108,10 @@ nav .links a{text-decoration:none}
 .hint{font-size:14px;color:var(--muted)}
 .sup{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:32px;border-top:1px solid var(--line)}
 .sup[hidden]{display:none}.sup b{display:block;font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
-.sup .say{flex:1 1 320px}.sup .say span{display:block;margin-top:4px;color:var(--muted)}.sup .btn{flex:0 1 auto}
+.sup .say{flex:1 1 320px}.sup .say span{display:block;margin-top:4px;color:var(--muted)}.sup .amt{flex:0 1 340px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sup .btn{padding:0 8px}
 .sup .note{flex:1 0 100%;margin:0;font-size:14px;color:var(--muted)}.sup .note:empty{display:none}
 @media(max-width:860px){.bars .wrap{grid-template-columns:1fr}}
-@media(max-width:560px){.sup .btn{width:100%}}
+@media(max-width:860px){.sup .amt{flex-basis:100%}}
 </style>
 <section class="bars" id="form"><div class="wrap">
 <div class="intro">
@@ -131,7 +131,7 @@ nav .links a{text-decoration:none}
 <iframe data-tally-src="https://tally.so/embed/PREoPd?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="wegbier for bars"></iframe>
 <p class="hint"><span data-i="formAlt">Form not showing?</span> <a href="https://tally.so/r/PREoPd" data-i="formOpen">Open it in a new tab</a></p>
 </div>
-<div class="sup" id="sup"><div class="say"><b data-i="supH">wegbier is free for bars.</b><span data-i="supP">If you like what we do, you can support us. The amount is up to you.</span></div><a class="btn g" id="supBtn" href="#" target="_blank" rel="noopener" data-i="supBtn">Support wegbier</a><p class="note" id="supNote" role="status"></p></div>
+<div class="sup" id="sup"><div class="say"><b data-i="supH">wegbier is free for bars.</b><span data-i="supP">If you like what we do, you can support us.</span></div><div class="amt" id="supAmt" role="group"></div><p class="note" id="supNote" role="status"></p></div>
 <script async src="https://tally.so/widgets/embed.js"></script>
 <!-- visitor stats: GoatCounter, no cookies -->
 <script data-goatcounter="https://wegbier.goatcounter.com/count" data-goatcounter-settings='{"path":"/about"}' async src="https://gc.zgo.at/count.js"></script>
@@ -155,24 +155,27 @@ footer .r{margin-left:auto;font-family:var(--mono);font-size:13px}
 <script>
 {
 const T={
-en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on wegbier.',ownP:'People open wegbier when they are looking for a really good beer nearby. This is what it looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'Guests add your bar to their crawl with one tap.',o4b:'The way to your door',o4s:'The app leads guests right to your door, on foot, by bike or by train.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',supH:'wegbier is free for bars.',supP:'If you like what we do, you can support us. The amount is up to you.',supBtn:'Support wegbier',shotAlt:'The page of the bar Tipsy Monk in the wegbier app',shot2Alt:'The page of the kiosk Brunne vun Kölle in the wegbier app'},
-de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf wegbier.',ownP:'Wer wegbier öffnet, sucht gerade ein richtig gutes Bier in der Nähe. So sieht das in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Gäste nehmen deine Bar mit einem Klick in ihre Tour auf.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste bis vor deine Tür, zu Fuß, mit dem Rad oder mit der Bahn.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',supH:'wegbier ist für Bars kostenlos.',supP:'Wenn du magst, was wir machen, kannst du uns unterstützen. Der Betrag ist deine Sache.',supBtn:'wegbier unterstützen',shotAlt:'Die Seite der Bar Tipsy Monk in der wegbier-App',shot2Alt:'Die Seite des Kiosks Brunne vun Kölle in der wegbier-App'}
+en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Please drink responsibly.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on wegbier.',ownP:'People open wegbier when they are looking for a really good beer nearby. This is what it looks like in the app.',o1b:'Your place, front and centre',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'Guests add your bar to their crawl with one tap.',o4b:'The way to your door',o4s:'The app leads guests right to your door, on foot, by bike or by train.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',supH:'wegbier is free for bars.',supP:'If you like what we do, you can support us.',shotAlt:'The page of the bar Tipsy Monk in the wegbier app',shot2Alt:'The page of the kiosk Brunne vun Kölle in the wegbier app'},
+de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bitte trink verantwortungsvoll.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf wegbier.',ownP:'Wer wegbier öffnet, sucht gerade ein richtig gutes Bier in der Nähe. So sieht das in der App aus.',o1b:'Dein Laden groß im Bild',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Gäste nehmen deine Bar mit einem Klick in ihre Tour auf.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste bis vor deine Tür, zu Fuß, mit dem Rad oder mit der Bahn.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',supH:'wegbier ist für Bars kostenlos.',supP:'Wenn du magst, was wir machen, kannst du uns unterstützen.',shotAlt:'Die Seite der Bar Tipsy Monk in der wegbier-App',shot2Alt:'Die Seite des Kiosks Brunne vun Kölle in der wegbier-App'}
 };
+/* SUPPORT_URL: the payment page behind the fixed amounts for bars. {n} stands for the amount in euros, for example
+   https://www.paypal.com/paypalme/NAME/{n}EUR. Empty: the block stays hidden on wegbier.eu and shows on test addresses only. */
+const SUPPORT_URL='',SUPPORT_EUR=[10,20,50];
 let lang='en';try{lang=localStorage.getItem('wb_lang')||(navigator.language||'').slice(0,2)==='de'&&'de'||'en'}catch(e){}
 const $=i=>document.getElementById(i);
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;el.textContent=v});
   $('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
+  document.querySelectorAll('#supAmt a').forEach(a=>{a.textContent=lang==='de'?a.dataset.n+'\u00a0€':'€'+a.dataset.n});$('supAmt').setAttribute('aria-label',t.supP);
   ['shot','shot2'].forEach(i=>{$(i).src=$(i).src.replace(/-(en|de)\.jpg/,'-'+lang+'.jpg');$(i).alt=t[i+'Alt']});
 }
 function setLang(l){lang=l;try{localStorage.setItem('wb_lang',l)}catch(e){}render()}
 $('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
+if(!SUPPORT_URL&&/(^|\.)wegbier\.eu$/.test(location.hostname))$('sup').hidden=true;
+SUPPORT_EUR.forEach(n=>{const a=document.createElement('a');a.className='btn g';a.dataset.n=n;a.href=SUPPORT_URL.replace('{n}',n)||'#';a.target='_blank';a.rel='noopener';
+  a.addEventListener('click',e=>{if(!SUPPORT_URL){e.preventDefault();$('supNote').textContent='Test: Hier öffnet sich später eure Bezahlseite.'}});$('supAmt').append(a)});
 render();
-/* SUPPORT_URL: the payment page behind "Support wegbier". Empty: the block stays hidden on wegbier.eu and shows on test addresses only. */
-const SUPPORT_URL='';
-if(SUPPORT_URL)$('supBtn').href=SUPPORT_URL;else if(/(^|\.)wegbier\.eu$/.test(location.hostname))$('sup').hidden=true;
-$('supBtn').addEventListener('click',e=>{if(!SUPPORT_URL){e.preventDefault();$('supNote').textContent='Test: Hier öffnet sich später eure Bezahlseite.'}});
 }
 </script>
 </body>

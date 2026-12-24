@@ -57,7 +57,8 @@ Nichts auf GitHub hochladen, ohne vorher zu fragen.
 - Aufbau: Film, `#bars` (zwei echte Seiten aus der App, Tipsy Monk `img/app-bar-*.jpg` und Brunne vun Kölle `img/app-bar2-*.jpg`), `#form` (drei Schritte und Tally). Wort-Erklärung, "So geht's" und die Städteliste sind auf Wunsch raus, ebenso "Stopp für Stopp" und "Genießen statt jagen".
 - Der Abschnitt mit Caros Türschild, Bierdeckeln und Stickern ist auf Wunsch wieder raus (liegt in Commit bb47e67, Bilder dort in `img/bar/`).
 
-## Unterstützen: zwei Knöpfe (24.12.2026)
-- Gäste: "Gib uns ein Bier aus" ganz unten auf der Startseite der App (`#in-sup`), direkt unter "Unser Ziel ist es ...". Bars: "wegbier unterstützen" auf /about/ nach dem Formular (`#sup`). Beide als Umriss-Knopf, damit Amber der Hauptschritt bleibt.
-- Jeder Knopf hat seinen eigenen Link: `SUPPORT_URL` in `index.html` und in `about/index.html`. Solange der Link leer ist, ist der Knopf auf wegbier.eu unsichtbar und nur auf Testadressen zu sehen.
+## Unterstützen: feste Beträge (24.12.2026)
+- Gäste: "Gib uns ein Bier aus." mit 3, 5 und 10 € ganz unten auf der Startseite der App (`#in-sup`). Der Satz "Unser Ziel ist es ..." ist dort auf Wunsch raus, im Menü steht er weiter.
+- Bars: 10, 20 und 50 € auf /about/ nach dem Formular (`#sup`). Auf beiden Seiten derselbe Satz: "Wenn du magst, was wir machen, kannst du uns unterstützen." Umriss-Knöpfe, damit Amber der Hauptschritt bleibt.
+- Link und Beträge: `SUPPORT_URL` (mit `{n}` für den Betrag) und `SUPPORT_EUR`, einmal in `index.html`, einmal in `about/index.html`. Solange der Link leer ist, ist der Block auf wegbier.eu unsichtbar und nur auf Testadressen zu sehen.
 - Bewusst nicht "Spenden" genannt: steuerlich sind es normale Einnahmen, es gibt keine Spendenquittung.
