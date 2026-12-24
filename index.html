@@ -584,7 +584,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .sv-r b{font-size:1rem;font-weight:800;color:var(--board-ink)}
 .sv-r em{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--board-muted);text-transform:uppercase}
 .sv-r button{min-height:40px;padding:0 10px;border-radius:3px;border:1.5px solid var(--board-line);background:none;color:var(--board-ink);font:800 .78rem Chivo,sans-serif;cursor:pointer}
-.sv-r .sv-x{width:40px;padding:0;color:var(--board-muted)}
+.sv-r .sv-x svg{width:20px;height:20px}.sv-r .sv-x{color:var(--rosa)!important;display:grid;place-items:center;border:0!important;width:40px;padding:0;color:var(--board-muted)}
 .ch-o{margin-left:38px;border:1.5px dashed var(--rosa);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
 .ch-o small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--rosa)}
 .ch-o b{font-size:.95rem;font-weight:800}
@@ -1067,7 +1067,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   <button type="button" data-tab="explore" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span>Explore</span></button>
   <button type="button" data-tab="crawl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg></i><span>Crawl</span><b class="n" id="tcount" hidden></b></button>
   <button type="button" data-tab="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span>Navigate</span><b class="n live" id="tlive" hidden>·</b></button>
-  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></i><span>Favorites</span></button>
+  <button type="button" data-tab="saved"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></i><span>Favorites</span></button>
 </div></nav>
 <footer><div class="more-top"><button type="button" class="more-x" id="morex" aria-label="Close">×</button><h2>wegbier<span class="brand-dot">.</span></h2><h3>Language</h3><div class="more-lang" id="morelang"></div><p class="more-row"><button type="button" id="moreabout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.200 16H8.200zM7.500 9h9"/></svg>What is wegbier?</button></p></div><p class="getapp" id="share-row"><button type="button" id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>Share wegbier</button><span>Show a QR code or send the link.</span></p><p class="getapp" id="getapp-row" hidden><button type="button" id="getapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get the app</button><span>Works offline, no App Store needed.</span></p><p><span class="tdc">Taste, don't chase.</span> Enjoy every stop, drink responsibly and never drink and drive.</p><p>wegbier. · hand-picked craft beer spots, city by city. Our goal is simple: to pull up a stool at every place on our list ourselves, glass in hand. We're not there yet, but that's the trip wegbier was built for, and every stop we add is one we'd gladly drink at.</p><p>Hours, ratings and contact details come from Google Maps (checked Dec 2026) and can change, so check before you go. Summaries are in our own words, from each place's website and Google Maps. Your crawl stays in a cookie on this device only. Map data © OpenStreetMap contributors and OpenFreeMap. Source code: <a href="https://github.com/wegbier-app/wegbier">github.com/wegbier-app/wegbier</a></p><p><a id="citiesl" href="en/">Cities</a></p></footer>
 
@@ -2888,7 +2888,7 @@ var BYN={};VENUES.forEach(function(v){BYN[v.n]=v});
 state.picks=readPicks();
 /* Saved for later: places for another round, kept on this device. A place is in one list only. */
 var SAVEDKEY='wegbier_saved_'+CITY.id;
-function readSaved(){try{var a=JSON.parse(localStorage.getItem(SAVEDKEY)||'[]');return Array.isArray(a)?a.filter(function(n){return BYN[n]&&!state.picks[n]}):[]}catch(e){return[]}}
+function readSaved(){try{var a=JSON.parse(localStorage.getItem(SAVEDKEY)||'[]');return Array.isArray(a)?a.filter(function(n){return BYN[n]}):[]}catch(e){return[]}}
 function writeSaved(){try{localStorage.setItem(SAVEDKEY,JSON.stringify(state.saved))}catch(e){}}
 state.saved=readSaved();
 function isSaved(n){return state.saved.indexOf(Number(n))>-1}
@@ -2945,9 +2945,9 @@ function renderTrad(){
           +'<div class="nm"><b>'+esc(t.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
           +'<div class="meta">'+esc(tr(t.lab||TRAD.one))+' · '+esc(t.hood)+'</div>'
           +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
-          +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(t.name)})+'">'+(on?HEART_FILL:HEART)+'</button></div>'}
+          +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(t.name)})+'">'+(on?TICK:PLUS)+'</button></div>'}
       return '<div class="tr-row" role="button" tabindex="0" data-t="'+i+'">'+(TRAD.numbered?'<i class="tr-n'+(o.state==='open'?'':' off')+'">'+BYN[t.vn].num+'</i>':'<i class="tr-dot'+(o.state==='open'?'':' off')+'"></i>')+'<b>'+esc(t.name)+'</b><span>'+esc(t.hood)+'</span>'
-        +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(t.name)})+'">'+(on?HEART_FILL:HEART)+'</button></div>'}).join(''));
+        +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+t.vn+'" aria-pressed="'+on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(t.name)})+'">'+(on?TICK:PLUS)+'</button></div>'}).join(''));
   renderLegend();
 }
 /* the map keeps showing the whole city: craft places plus, when on, the houses */
@@ -3029,7 +3029,7 @@ function renderList(fit){
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
       +'<div class="meta">'+meta+'</div>'
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
-      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+tr(on?'Remove {s} from your next crawl':'Add {s} to your next crawl',{s:esc(v.name)})+'">'+(on?HEART_FILL:HEART)+'</button>'
+      +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+tr(on?'Remove {s} from your next crawl':'Add {s} to your next crawl',{s:esc(v.name)})+'">'+(on?TICK:PLUS)+'</button>'
       +'</div>';
   }).join('');
   list.scrollTop=keep;
@@ -3388,14 +3388,14 @@ function savedHtml(){
     +'<p>'+tr('Places for another round: later today, tomorrow or someday.')+(sv.length>1?' '+tr('We group the ones that walk well together.'):'')+'</p>';
   lastSugg=suggestions();
   lastSugg.forEach(function(g,i){h+='<div class="sugg"><small>'+tr('SUGGESTED ROUTE')+'</small><b>'+esc(g.title)+'</b><em>'+g.meta+'</em><span>'+g.stops+'</span>'+(g.why?'<span class="why">'+g.why+'</span>':'')+'<button type="button" data-sugg="'+i+'">'+tr('Make it my next crawl')+'</button></div>'});
-  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" data-tonext="'+v.n+'">→ '+tr('Next crawl')+'</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="'+tr('Remove {s} from Saved',{s:esc(v.name)})+'">✕</button></div>'});
+  sv.forEach(function(v){var c=CATS[v.cat];h+='<div class="item sv-r" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><em>'+esc(c.label)+' · '+esc(v.hood.replace(/ \(approx\.\)/,''))+'</em></span><button type="button" '+(state.picks[v.n]?'data-star':'data-tonext')+'="'+v.n+'">'+(state.picks[v.n]?tr('✓ In my crawl'):'+ '+tr('My crawl'))+'</button><button type="button" class="sv-x" data-later="'+v.n+'" aria-label="'+tr('Remove {s} from Saved',{s:esc(v.name)})+'">'+HEART_FILL+'</button></div>'});
   return h+'</div>';
 }
 function useSuggestion(i){
   var g=lastSugg[i];if(!g)return;
   var old=Object.keys(state.picks).map(Number);
   old.forEach(function(n){if(state.saved.indexOf(n)<0)state.saved.push(n)});
-  state.picks={};g.ns.forEach(function(n){state.picks[n]=1;var k=state.saved.indexOf(n);if(k>-1)state.saved.splice(k,1)});
+  state.picks={};g.ns.forEach(function(n){state.picks[n]=1});
   savePicks();writeSaved();setOrder(g.ns.map(function(n){return BYN[n]}));plan.add={};plan.direct={};savePlan();
   state.crawl=true;renderList(true);window.scrollTo(0,0);
   toast(tr('<b>✓ {s}</b> is your next crawl.',{s:esc(g.title)})+(old.length?' '+tr('The stops you had went to Saved.'):''),false);
@@ -3703,6 +3703,9 @@ document.getElementById('list').addEventListener('click',function(e){
 /* ---------- place details sheet ---------- */
 var lastFocus=null;
 var HEART='<svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',HEART_FILL=HEART.replace('fill="none"','fill="currentColor"');
+var PLUS='<svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',TICK='<svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+function crawlLbl(on){return on?tr('✓ In my crawl'):PLUS+' '+tr('My crawl')}
+function favLbl(sv){return(sv?HEART_FILL:HEART)+' '+tr(sv?'In favorites':'Add to favorites')}
 function sheetHtml(v){
   var c=CATS[v.cat],on=state.picks[v.n],o=openState(v),h='';
   h+='<div class="sh-bar"><button type="button" data-close aria-label="'+tr('Close')+'">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span></div>';
@@ -3722,10 +3725,9 @@ function sheetHtml(v){
     +'<div>'+(v.r?'<b>★ '+dec(esc(v.r.split(' ')[0]))+'</b>'+tr('on Google'):'<b>–</b>'+tr('no rating'))+'</div>'
     +'</div>';
   var sv=isSaved(v.n);
-  h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+(on?tr('✓ In next crawl'):HEART+' '+tr('Next crawl'))+'</button>'
-    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+' '+tr(sv?'Saved':'Save for later')+'</button></div>'
-    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>'+tr('Take me there')+(userPos&&userInCity?' · '+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))}):'')+'</button>'
-    +'<p class="sh-addn">'+tr('Next crawl: your route, with times. Saved: places for another round. Take me there: straight to this place on our map.')+'</p>';
+  h+='<div class="sh-adds"><button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'">'+crawlLbl(on)+'</button>'
+    +'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+favLbl(sv)+'</button></div>'
+    +'<button type="button" class="sh-go" data-go="'+v.n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>'+tr('Take me there')+(userPos&&userInCity?' · '+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.max(1,Math.round(dist(v)*1.3*1000/mPerMin()))}):'')+'</button>';
   h+='<div class="sec board"><div class="part"><h3>'+tr('Beer')+(v.taps?'<span class="h3r">'+pl(v.taps,'{n} tap','{n} taps')+'</span>':'')+'</h3>'+(BEERTXT[v.n]?'<p>'+esc(tr(BEERTXT[v.n]))+'</p>':'')+(v.house?'<p><b>'+houseLabel(v)+':</b> '+esc(tr(v.house))+'</p>':'')+'</div>';
   if(awardsOf(v).length)h+='<div class="part"><h3>'+tr('Awards')+'</h3><ul class="awards">'+awardsOf(v).map(function(w){return'<li><span class="medal m-'+w.m.toLowerCase()+'">'+esc(tr(w.m))+'</span><span class="aw-t"><span><b>'+esc(w.beer)+'</b>'+(w.style?' · '+esc(tr(w.style)):'')+'</span><small>'+esc(tr(w.comp))+' '+w.y+'</small></span></li>'}).join('')+'</ul></div>';
   if(FOODTXT[v.n])h+='<div class="part"><h3>'+tr('Food')+'</h3><p>'+esc(tr(FOODTXT[v.n]))+(v.pr?' <span class="src">'+esc(v.pr)+' '+tr('per person')+'</span>':'')+'</p></div>';
@@ -3830,20 +3832,20 @@ function closeSheet(anim){
 }
 function toggleSaved(n){
   n=Number(n);var was=isSaved(n);
-  if(was)state.saved.splice(state.saved.indexOf(n),1);else{state.saved.push(n);if(state.picks[n]){delete state.picks[n];savePicks()}}
+  if(was)state.saved.splice(state.saved.indexOf(n),1);else state.saved.push(n)
   writeSaved();renderList(false);
   var k=state.saved.length;
-  toast(was?tr('Taken off Saved.'):pl(k,'<b>Saved for later.</b> {n} place saved.','<b>Saved for later.</b> {n} places saved.'),false);
+  toast(was?tr('Taken off your favorites.'):pl(k,'<b>Added to favorites.</b> {n} place so far.','<b>Added to favorites.</b> {n} places so far.'),false);
   if(!was)appNudge();
   refreshSheet(n);
 }
 function refreshSheet(n){var sh=document.getElementById('sheet');if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st}}
 function togglePick(n){
   var add=!state.picks[n];
-  if(add){state.picks[n]=1;if(isSaved(n)){state.saved.splice(state.saved.indexOf(Number(n)),1);writeSaved()}}else delete state.picks[n];
+  if(add)state.picks[n]=1;else delete state.picks[n];
   savePicks();renderList(false);
   var k=Object.keys(state.picks).length;
-  toast(add?pl(k,'<b>✓ Added.</b> {n} stop in your next crawl','<b>✓ Added.</b> {n} stops in your next crawl'):tr('Taken off your next crawl.'),add&&!state.crawl);
+  toast(add?pl(k,'<b>✓ Added.</b> {n} stop in my crawl','<b>✓ Added.</b> {n} stops in my crawl'):tr('Taken off your next crawl.'),add&&!state.crawl);
   if(add){count('crawl-add-'+CITY.id+'-'+n,'Added to crawl: '+BYN[n].name+' · '+CITY.name);appNudge()}
   var sh=document.getElementById('sheet');
   if(sh.classList.contains('show')&&state.sel===n){var st=sh.scrollTop;document.getElementById('shc').innerHTML=sheetHtml(BYN[n]);sh.scrollTop=st;var s=sh.querySelector('.sh-add');if(s)s.focus()}
@@ -3866,7 +3868,7 @@ var peek={n:null};
 function selPins(n){Object.keys(markers).forEach(function(k){var on=Number(k)===n;markers[k].setIcon(mkIcon(BYN[k],on));markers[k].setZIndexOffset(on?2000:0)})}
 var GO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
 function goBtn(n){return'<button type="button" class="sh-go" data-go="'+n+'">'+GO_SVG+tr('Take me there')+'</button>'}
-function addBtn(n){var on=state.picks[n];return'<button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+n+'" aria-pressed="'+!!on+'">'+(on?tr('✓ In next crawl'):HEART+' '+tr('Next crawl'))+'</button>'}
+function addBtn(n){var on=state.picks[n];return'<button type="button" class="sh-add'+(on?' on':'')+'" data-star="'+n+'" aria-pressed="'+!!on+'">'+crawlLbl(on)+'</button>'}
 function openTxt(v){var o=openState(v);return'<span class="'+(o.state==='open'?'open':'closed')+'">'+nb(o.label)+'</span>'}
 function kindOf(v){return esc(v.lab?tr(v.lab):CATS[v.cat].label)}
 function peekHtml(v){
@@ -3909,7 +3911,7 @@ function heroHtml(v){
     +(ph.length?'<div class="gallery ph-g"><div class="strip">'+ph.map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(tr(p.c))+'" data-ph="'+v.n+'-'+i+'"'+(p.y!=null?' style="object-position:50% '+p.y+'%"':'')+'>'}).join('')+'</div>'+(ph.length>1?'<span class="ph-n">1 / '+ph.length+'</span>':'')+'</div>':'')
     +'<div class="ph-t"><h3 aria-hidden="true">'+esc(v.name)+'</h3><p>'+[kindOf(v),esc(v.hood),v.taps?pl(v.taps,'{n} tap','{n} taps'):'',v.food?tr('Serves food'):''].filter(Boolean).join(' · ')+'</p>'
     +'<div class="ph-f">'+openTxt(v)+(near(v)?'<span>'+fmtKm(dist(v))+'</span>':'')+(v.r?'<span>★ '+dec(esc(v.r.split(' ')[0]))+'</span>':'')+'</div></div>'
-    +'<div class="ph-b">'+addBtn(v.n)+goBtn(v.n)+'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+BOOKMARK+' '+tr(sv?'Saved':'Save for later')+'</button></div></div>';
+    +'<div class="ph-b">'+addBtn(v.n)+goBtn(v.n)+'<button type="button" class="sh-save'+(sv?' on':'')+'" data-later="'+v.n+'" aria-pressed="'+sv+'">'+favLbl(sv)+'</button></div></div>';
 }
 document.getElementById('sheet').addEventListener('scroll',function(e){var s=e.target;if(!s.classList||!s.classList.contains('strip'))return;var n=s.parentNode.querySelector('.ph-n');if(n)n.textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+' / '+s.children.length},true);
 
