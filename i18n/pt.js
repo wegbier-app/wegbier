@@ -567,5 +567,11 @@ WB.add({
 "Delete all {n} stops?":"Apagar as {n} paradas?",
 "Your crawl is empty.":"Sua rota está vazia.",
 "Selected place":"Lugar selecionado",
-"Home":"Início"
+"Home":"Início",
+"ICBI Craft Beer of the Year":"ICBI Craft Beer of the Year",
+"Dublin Beer Cup":"Dublin Beer Cup",
+"Brewing Industry International Awards":"Brewing Industry International Awards",
+"World Beer Awards, Ireland":"World Beer Awards, Irlanda",
+"Dark beer":"Cerveja escura",
+"Czech-style pale lager":"Lager clara tcheca"
 });

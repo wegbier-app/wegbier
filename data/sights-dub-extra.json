@@ -1,0 +1,197 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses (streets, stadiums, the college, small museums, sights near the outer bars).",
+ "extras": [
+  {
+   "q": "Q306434",
+   "name": "Abbey Theatre",
+   "lat": 53.34833,
+   "lng": -6.25722,
+   "links": 47,
+   "line": "Ireland’s national theatre, co-founded by W. B. Yeats and Lady Gregory."
+  },
+  {
+   "q": "Q244402",
+   "name": "Aviva Stadium",
+   "lat": 53.33496,
+   "lng": -6.22825,
+   "links": 46,
+   "line": "The home of Irish rugby and football, all curved glass."
+  },
+  {
+   "q": "Q258464",
+   "name": "Trinity College",
+   "lat": 53.3444,
+   "lng": -6.2577,
+   "links": 45,
+   "line": "Cobbled squares in the middle of town, and the home of the Book of Kells."
+  },
+  {
+   "q": "Q478225",
+   "name": "Croke Park",
+   "lat": 53.36083,
+   "lng": -6.25111,
+   "links": 38,
+   "line": "The giant stadium of Gaelic football and hurling, with a museum."
+  },
+  {
+   "q": "Q1672840",
+   "name": "National Museum, Archaeology",
+   "lat": 53.34028,
+   "lng": -6.25472,
+   "links": 27,
+   "line": "Celtic gold, Viking finds and bog bodies, free to visit."
+  },
+  {
+   "q": "Q920229",
+   "name": "Temple Bar",
+   "lat": 53.34559,
+   "lng": -6.26278,
+   "links": 23,
+   "line": "Cobbled lanes, street music and galleries by the river."
+  },
+  {
+   "q": "Q1263215",
+   "name": "Glasnevin Cemetery",
+   "lat": 53.37222,
+   "lng": -6.27778,
+   "links": 21,
+   "line": "The resting place of Michael Collins and more than a million others."
+  },
+  {
+   "q": "Q135501",
+   "name": "Grafton Street",
+   "lat": 53.34139,
+   "lng": -6.26028,
+   "links": 17,
+   "line": "The shopping street where the buskers play."
+  },
+  {
+   "q": "Q1238147",
+   "name": "Marsh’s Library",
+   "lat": 53.33922,
+   "lng": -6.27057,
+   "links": 10,
+   "line": "An early 18th-century library that has hardly changed."
+  },
+  {
+   "q": "Q5311029",
+   "name": "Dublinia",
+   "lat": 53.34312,
+   "lng": -6.27199,
+   "links": 10,
+   "line": "Viking and medieval life, next to Christ Church."
+  },
+  {
+   "q": "Q4342218",
+   "name": "Herbert Park",
+   "lat": 53.3274,
+   "lng": -6.2355,
+   "links": 7,
+   "line": "A leafy park with a pond in Ballsbridge."
+  },
+  {
+   "q": "Q3175892",
+   "name": "Jeanie Johnston",
+   "lat": 53.34772,
+   "lng": -6.24559,
+   "links": 6,
+   "line": "A replica of a ship that carried emigrants during the Famine."
+  },
+  {
+   "q": "Q60747125",
+   "name": "14 Henrietta Street",
+   "lat": 53.35235,
+   "lng": -6.27015,
+   "links": 6,
+   "line": "A Georgian townhouse that became a crowded tenement, now a museum."
+  },
+  {
+   "q": "Q12327524",
+   "name": "Molly Malone",
+   "lat": 53.34373,
+   "lng": -6.26099,
+   "links": 4,
+   "line": "The bronze fishmonger from the city’s unofficial anthem."
+  },
+  {
+   "q": "Q5535867",
+   "name": "George’s Street Arcade",
+   "lat": 53.34262,
+   "lng": -6.26435,
+   "links": 4,
+   "line": "A red-brick Victorian market with small shops and stalls."
+  },
+  {
+   "q": "Q7747675",
+   "name": "Little Museum of Dublin",
+   "lat": 53.33948,
+   "lng": -6.25817,
+   "links": 4,
+   "line": "The city’s story in a Georgian house, told through donated objects."
+  },
+  {
+   "q": "Q28408323",
+   "name": "Teeling Distillery",
+   "lat": 53.33786,
+   "lng": -6.27683,
+   "links": 4,
+   "line": "A whiskey distillery that brought the craft back to the Liberties."
+  },
+  {
+   "q": "Q5594334",
+   "name": "Grand Canal Dock",
+   "lat": 53.3435,
+   "lng": -6.23762,
+   "links": 4,
+   "line": "Old docks with new architecture and people on paddleboards."
+  },
+  {
+   "q": "Q5048888",
+   "name": "Casino at Marino",
+   "lat": 53.37124,
+   "lng": -6.22703,
+   "links": 4,
+   "line": "A tiny neoclassical gem from the 18th century, and not a casino at all."
+  },
+  {
+   "q": "Q30327821",
+   "name": "Powerscourt Townhouse",
+   "lat": 53.34224,
+   "lng": -6.26182,
+   "links": 3,
+   "line": "A Georgian townhouse with shops and cafés around its courtyard."
+  },
+  {
+   "q": "Q17104224",
+   "name": "Jameson Distillery Bow St",
+   "lat": 53.34817,
+   "lng": -6.27681,
+   "links": 3,
+   "line": "Where Jameson whiskey was made until 1971, now open for tours."
+  },
+  {
+   "q": "Q12060818",
+   "name": "Iveagh Gardens",
+   "lat": 53.335,
+   "lng": -6.26,
+   "links": 3,
+   "line": "A hidden garden with a waterfall and a small maze."
+  },
+  {
+   "q": "Q123963500",
+   "name": "Rathmines Town Hall",
+   "lat": 53.32417,
+   "lng": -6.26528,
+   "links": 2,
+   "line": "A red sandstone clock tower you can see from all over Rathmines."
+  },
+  {
+   "q": "Q112610296",
+   "name": "Airfield Estate",
+   "lat": 53.28865,
+   "lng": -6.23444,
+   "links": 1,
+   "line": "A working farm with gardens, right in Dundrum."
+  }
+ ]
+}

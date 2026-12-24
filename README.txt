@@ -67,6 +67,8 @@ Pins for these three: the exact Google Maps position of each place (Carol, Dec 2
 
 Buenos Aires (?city=bue): 59 places, zero point Obelisco (Dec 2026). Brewery-run bars show each other under Related (Strange, Blest, Baum, Glück, Hormiga Negra, Temple, On Tap). Only two Temple bars are in (Soho and Temple Lab); the rest of that chain, burger chains and industrial brands are out, and so are breweries outside the city limits. Errantes has no hours (Google's look wrong), and Perro Negro, Prinston and Krämer say to check. Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 7 km radius (data/sights-bue.json), texts in data/sights-bue-text.json, extras in data/sights-bue-extra.json. In the city menu Argentina has its own "+" group below Brazil (cc 'ar'; see FOLDED in index.html).
 
+Dublin (?city=dub): 34 places, zero point The Spire (Dec 2026). The four Galway Bay pubs show each other under Related. Guinness Open Gate Brewery is in, and its page says it belongs to Diageo. Left out: places that closed (Against the Grain, Underdog, The Lighthouse, 57 The Headline), BrewDog, breweries without a taproom (Whiplash, Hope, Hopkins & Hopkins) and breweries outside the city (Rye River, Wicklow Wolf, Trouble). The Christchurch hours come from its own site, since Google disagrees. Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 5 km radius (data/sights-dub.json), texts in data/sights-dub-text.json, extras in data/sights-dub-extra.json.
+
 Sharing, feedback, install, stats (Dec 2026)
 - Links: ?city=koe&place=7 opens that place page (the address bar follows the open place);
   ?city=koe&crawl=7.3 opens that crawl in that order. The crawl's Share button and the Share button
