@@ -20,7 +20,7 @@ const LANGS=['pt','en','de'];
 const SLUG={
   bcn:'barcelona',ber:{pt:'berlim',en:'berlin',de:'berlin'},ham:{pt:'hamburgo',en:'hamburg',de:'hamburg'},koe:{pt:'colonia',en:'cologne',de:'koeln'},
   dus:{pt:'dusseldorf',en:'dusseldorf',de:'duesseldorf'},dui:'duisburg',lon:{pt:'londres',en:'london',de:'london'},ams:{pt:'amsterda',en:'amsterdam',de:'amsterdam'},
-  poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires'};
+  poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires',dub:'dublin'};
 const slug=(c,l)=>typeof SLUG[c]==='string'?SLUG[c]:SLUG[c][l];
 const NAME={koe:{en:'Cologne'}}; /* the app says Köln in English; people search for Cologne */
 const INTRO={
@@ -59,7 +59,10 @@ cps:{pt:'Tem as New England IPAs, sours e imperial stouts da Tábuas, a barley w
  de:'Es gibt New England IPAs, Sours und Imperial Stouts bei Tábuas, den fassgereiften Barley Wine Terminus von Daoravida, Experimentelles von der Cervejaria Campinas und zehn Hähne bei Landel, der ältesten aktiven Brauerei der Stadt.'},
 bue:{pt:'Tem as NEIPAs, sours e saisons da Strange Brewing, feitas no próprio prédio, as envelhecidas em barril da DaLí, as premiadas da Charlone numa casa de cem anos e as da Baum, que vem de Mar del Plata.',
  en:'There are NEIPAs, sours and saisons brewed in the building at Strange Brewing, barrel-aged beers at DaLí, award-winners at Charlone in a hundred-year-old house, and Baum, all the way from Mar del Plata.',
- de:'Es gibt NEIPAs, Sours und Saisons, im Haus gebraut bei Strange Brewing, Fassgereiftes bei DaLí, Preisgekröntes bei Charlone in einem hundert Jahre alten Haus und Baum aus Mar del Plata.'}
+ de:'Es gibt NEIPAs, Sours und Saisons, im Haus gebraut bei Strange Brewing, Fassgereiftes bei DaLí, Preisgekröntes bei Charlone in einem hundert Jahre alten Haus und Baum aus Mar del Plata.'},
+dub:{pt:'Tem Whiplash fresca no Fidelity e no The Big Romance, doze torneiras da Rascals ao lado de onde a cerveja é feita, as IPAs e lagers da Third Barrel no The Christchurch e as cervejas que a Urban Brewing faz nas antigas docas.',
+ en:'There’s fresh Whiplash at Fidelity and The Big Romance, twelve taps of Rascals right next to where it’s brewed, Third Barrel’s IPAs and lagers at The Christchurch, and the beers Urban Brewing makes in the old docks.',
+ de:'Es gibt frisches Whiplash bei Fidelity und The Big Romance, zwölf Hähne mit Rascals direkt neben der Brauerei, IPAs und Lager von Third Barrel bei The Christchurch und die Biere, die Urban Brewing in den alten Docks braut.'}
 };
 const L={
 pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja artesanal em {c}: {n} lugares para conhecer | wegbier',

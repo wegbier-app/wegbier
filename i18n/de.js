@@ -567,5 +567,11 @@ WB.add({
 "Delete all {n} stops?":"Alle {n} Stopps löschen?",
 "Your crawl is empty.":"Deine Tour ist leer.",
 "Selected place":"Ausgewählter Ort",
-"Home":"Start"
+"Home":"Start",
+"ICBI Craft Beer of the Year":"ICBI Craft Beer of the Year",
+"Dublin Beer Cup":"Dublin Beer Cup",
+"Brewing Industry International Awards":"Brewing Industry International Awards",
+"World Beer Awards, Ireland":"World Beer Awards, Irland",
+"Dark beer":"Dunkles Bier",
+"Czech-style pale lager":"Helles Lager nach tschechischer Art"
 });
