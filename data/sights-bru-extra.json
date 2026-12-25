@@ -1,0 +1,85 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses (Manneken Pis, the Atomium area just outside the radius, squares and parks).",
+ "extras": [
+  {
+   "q": "Q152072",
+   "name": "Manneken Pis",
+   "lat": 50.84498,
+   "lng": 4.34999,
+   "links": 65,
+   "line": "The little bronze boy with a wardrobe of more than a thousand costumes."
+  },
+  {
+   "q": "Q180901",
+   "name": "Atomium",
+   "lat": 50.895,
+   "lng": 4.34139,
+   "links": 52,
+   "line": "A giant iron crystal from the 1958 World’s Fair that you can go up."
+  },
+  {
+   "q": "Q152360",
+   "name": "Jeanneke Pis",
+   "lat": 50.84861,
+   "lng": 4.35417,
+   "links": 33,
+   "line": "Manneken Pis’s little sister, down an alley off Rue des Bouchers."
+  },
+  {
+   "q": "Q1067006",
+   "name": "Mini-Europe",
+   "lat": 50.89417,
+   "lng": 4.33861,
+   "links": 23,
+   "line": "Big Ben, the Acropolis and others at knee height, by the Atomium."
+  },
+  {
+   "q": "Q1395176",
+   "name": "Military Museum",
+   "lat": 50.84082,
+   "lng": 4.39336,
+   "links": 14,
+   "line": "Planes, tanks and uniforms, with a terrace on top of the arch."
+  },
+  {
+   "q": "Q943581",
+   "name": "Magritte Museum",
+   "lat": 50.84242,
+   "lng": 4.3588,
+   "links": 13,
+   "line": "The largest collection of René Magritte’s work, bowler hats included."
+  },
+  {
+   "q": "Q949445",
+   "name": "Sablon",
+   "lat": 50.84,
+   "lng": 4.35611,
+   "links": 5,
+   "line": "A square of antique shops and chocolate makers."
+  },
+  {
+   "q": "Q2320851",
+   "name": "Tour & Taxis",
+   "lat": 50.86651,
+   "lng": 4.34708,
+   "links": 5,
+   "line": "Old customs warehouses, now full of shops and food, with a park behind."
+  },
+  {
+   "q": "Q2795360",
+   "name": "Duden Park",
+   "lat": 50.817,
+   "lng": 4.331,
+   "links": 3,
+   "line": "A wooded hill in Forest with a view back over the city."
+  },
+  {
+   "q": "Q3126123",
+   "name": "Halles Saint-Géry",
+   "lat": 50.84798,
+   "lng": 4.34731,
+   "links": 3,
+   "line": "A 19th-century covered market, now a place for exhibitions and a drink."
+  }
+ ]
+}

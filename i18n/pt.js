@@ -572,5 +572,12 @@ WB.add({
 "Brewing Industry International Awards":"Brewing Industry International Awards",
 "World Beer Awards, Ireland":"World Beer Awards, Irlanda",
 "Dark beer":"Cerveja escura",
-"Czech-style pale lager":"Lager clara tcheca"
+"Czech-style pale lager":"Lager clara tcheca",
+"Brussels":"Bruxelas",
+"Table beer":"Table beer (leve)",
+"Dry stout":"Dry stout",
+"Flemish red ale":"Red ale flamenga",
+"German-style pilsner":"Pilsner alemã",
+"Belgian-style IPA":"IPA belga",
+"American red ale":"Red ale americana"
 });

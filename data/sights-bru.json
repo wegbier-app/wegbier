@@ -1,0 +1,1210 @@
+[
+ {
+  "q": "Q215429",
+  "name": "Grand-Place",
+  "lat": 50.84671,
+  "lng": 4.35254,
+  "links": 56,
+  "desc": "main square in Brussels, Belgium"
+ },
+ {
+  "q": "Q239028",
+  "name": "Stoclet Palace",
+  "lat": 50.83514,
+  "lng": 4.41625,
+  "links": 45,
+  "desc": "historic mansion in Woluwe-Saint-Pierre, Brussels, Belgium"
+ },
+ {
+  "q": "Q269654",
+  "name": "Cathedral of St. Michael and St. Gudula",
+  "lat": 50.84778,
+  "lng": 4.36028,
+  "links": 36,
+  "desc": "cathedral in Brussels, Belgium"
+ },
+ {
+  "q": "Q377500",
+  "name": "Royal Museums of Fine Arts of Belgium",
+  "lat": 50.84168,
+  "lng": 4.35824,
+  "links": 32,
+  "desc": "group of art museums in Brussels, Belgium"
+ },
+ {
+  "q": "Q846006",
+  "name": "National Basilica of the Sacred Heart",
+  "lat": 50.86667,
+  "lng": 4.31722,
+  "links": 32,
+  "desc": "basilica in Brussels, Belgium"
+ },
+ {
+  "q": "Q635307",
+  "name": "Royal Palace of Brussels",
+  "lat": 50.84167,
+  "lng": 4.36222,
+  "links": 31,
+  "desc": "palace in Brussels, Belgium"
+ },
+ {
+  "q": "Q821009",
+  "name": "Berlaymont building",
+  "lat": 50.84361,
+  "lng": 4.38278,
+  "links": 30,
+  "desc": "seat of the European Commission in Brussels, Belgium"
+ },
+ {
+  "q": "Q1542585",
+  "name": "Royal Castle of Laeken",
+  "lat": 50.88639,
+  "lng": 4.35972,
+  "links": 29,
+  "desc": "château and official residence of the monarch of the Belgians"
+ },
+ {
+  "q": "Q1255327",
+  "name": "Brussels Town Hall",
+  "lat": 50.84639,
+  "lng": 4.35167,
+  "links": 28,
+  "desc": "city hall in Brussels, Belgium"
+ },
+ {
+  "q": "Q850537",
+  "name": "Palace of Justice of Brussels",
+  "lat": 50.83667,
+  "lng": 4.35167,
+  "links": 25,
+  "desc": "courthouse in Brussels, Belgium"
+ },
+ {
+  "q": "Q1101790",
+  "name": "Cinquantenaire Park",
+  "lat": 50.84056,
+  "lng": 4.39278,
+  "links": 23,
+  "desc": "park in Brussels"
+ },
+ {
+  "q": "Q1881679",
+  "name": "Hôtel Tassel",
+  "lat": 50.82778,
+  "lng": 4.36203,
+  "links": 23,
+  "desc": "Art Nouveau town house by Victor Horta in Brussels, Belgium"
+ },
+ {
+  "q": "Q551479",
+  "name": "Royal Theatre of La Monnaie",
+  "lat": 50.84959,
+  "lng": 4.35425,
+  "links": 22,
+  "desc": "opera house in Brussels, Belgium"
+ },
+ {
+  "q": "Q1995367",
+  "name": "Horta Museum",
+  "lat": 50.82417,
+  "lng": 4.35556,
+  "links": 22,
+  "desc": "architectural museum in Saint-Gilles, Brussels, Belgium"
+ },
+ {
+  "q": "Q46012",
+  "name": "House of European History",
+  "lat": 50.83994,
+  "lng": 4.37876,
+  "links": 22,
+  "desc": "museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q763565",
+  "name": "Chapel of the Resurrection, Brussels",
+  "lat": 50.84139,
+  "lng": 4.37861,
+  "links": 20,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q1548310",
+  "name": "Great Mosque of Brussels",
+  "lat": 50.84333,
+  "lng": 4.38778,
+  "links": 20,
+  "desc": "mosque in Brussels, Belgium"
+ },
+ {
+  "q": "Q815542",
+  "name": "Belgian Comic Strip Center",
+  "lat": 50.85125,
+  "lng": 4.36016,
+  "links": 19,
+  "desc": "comics museum in the Pentagon, Brussels, Belgium"
+ },
+ {
+  "q": "Q2671145",
+  "name": "Hôtel Solvay",
+  "lat": 50.82632,
+  "lng": 4.36528,
+  "links": 19,
+  "desc": "Art Nouveau town house by Victor Horta in Brussels, Belgium"
+ },
+ {
+  "q": "Q2447775",
+  "name": "Great Synagogue of Europe",
+  "lat": 50.83889,
+  "lng": 4.355,
+  "links": 18,
+  "desc": "synagogue in Brussels, Belgium"
+ },
+ {
+  "q": "Q1547264",
+  "name": "Church of Our Lady of Laeken",
+  "lat": 50.87861,
+  "lng": 4.35583,
+  "links": 18,
+  "desc": "church in Laeken, Belgium"
+ },
+ {
+  "q": "Q421992",
+  "name": "Espace Léopold",
+  "lat": 50.83861,
+  "lng": 4.37528,
+  "links": 17,
+  "desc": "seat of the European Parliament in Brussels"
+ },
+ {
+  "q": "Q833646",
+  "name": "Bois de la Cambre - Ter Kamerenbos",
+  "lat": 50.80694,
+  "lng": 4.37778,
+  "links": 16,
+  "desc": "park in Brussels, Belgium"
+ },
+ {
+  "q": "Q2002492",
+  "name": "Church of Our Lady of Victories at the Sablon",
+  "lat": 50.84034,
+  "lng": 4.35621,
+  "links": 16,
+  "desc": "church building in Brussels, Belgium"
+ },
+ {
+  "q": "Q1131318",
+  "name": "Musical Instruments Museum",
+  "lat": 50.84278,
+  "lng": 4.35889,
+  "links": 16,
+  "desc": "musical instrument museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q1714471",
+  "name": "Justus Lipsius building",
+  "lat": 50.84139,
+  "lng": 4.38139,
+  "links": 16,
+  "desc": "auxiliary building for the European Council and Council of the EU"
+ },
+ {
+  "q": "Q1818182",
+  "name": "Hôtel van Eetvelde",
+  "lat": 50.84717,
+  "lng": 4.38039,
+  "links": 16,
+  "desc": "Art Nouveau town house by Victor Horta in Brussels, Belgium"
+ },
+ {
+  "q": "Q1491935",
+  "name": "Royal Saint-Hubert Galleries",
+  "lat": 50.84778,
+  "lng": 4.355,
+  "links": 15,
+  "desc": "covered passageways in Brussels, Belgium"
+ },
+ {
+  "q": "Q1816400",
+  "name": "South Tower",
+  "lat": 50.83806,
+  "lng": 4.33778,
+  "links": 15,
+  "desc": "skyscraper in Brussels, Belgium"
+ },
+ {
+  "q": "Q222297",
+  "name": "Museum of Natural Sciences of Belgium",
+  "lat": 50.83655,
+  "lng": 4.37656,
+  "links": 14,
+  "desc": "natural history museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q1865794",
+  "name": "Mont des Arts - Kunstberg",
+  "lat": 50.84421,
+  "lng": 4.35761,
+  "links": 14,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q726984",
+  "name": "Church of Our Lady of the Chapel",
+  "lat": 50.84153,
+  "lng": 4.35111,
+  "links": 13,
+  "desc": "church in Brussels, Belgium with grave of Pieter Bruegel (I)"
+ },
+ {
+  "q": "Q600633",
+  "name": "Congress Column",
+  "lat": 50.85011,
+  "lng": 4.36347,
+  "links": 13,
+  "desc": "monumental column in Brussels, Belgium"
+ },
+ {
+  "q": "Q2285837",
+  "name": "Centre for Fine Arts",
+  "lat": 50.84371,
+  "lng": 4.35977,
+  "links": 13,
+  "desc": "arts centre in Brussels, Belgium"
+ },
+ {
+  "q": "Q1515214",
+  "name": "Royal Military Academy",
+  "lat": 50.84472,
+  "lng": 4.3925,
+  "links": 13,
+  "desc": "Military university of Belgium"
+ },
+ {
+  "q": "Q109937087",
+  "name": "Halle Gate",
+  "lat": 50.83302,
+  "lng": 4.3449,
+  "links": 12,
+  "desc": "city gate in Brussels, Belgium"
+ },
+ {
+  "q": "Q1165167",
+  "name": "Jewish Museum of Belgium",
+  "lat": 50.8408,
+  "lng": 4.3532,
+  "links": 12,
+  "desc": "museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q2636175",
+  "name": "Madou Plaza Tower",
+  "lat": 50.84944,
+  "lng": 4.37,
+  "links": 12,
+  "desc": "building in Brussels, Belgium"
+ },
+ {
+  "q": "Q1391752",
+  "name": "UCLouvain Saint-Louis – Bruxelles",
+  "lat": 50.85361,
+  "lng": 4.36111,
+  "links": 12,
+  "desc": "Research university in Brussels, Belgium"
+ },
+ {
+  "q": "Q1704088",
+  "name": "Josaphat Park",
+  "lat": 50.8625,
+  "lng": 4.385,
+  "links": 12,
+  "desc": "park in Schaerbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q1049313",
+  "name": "Place Royale - Koningsplein",
+  "lat": 50.84229,
+  "lng": 4.35949,
+  "links": 11,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q3533638",
+  "name": "Finance Tower",
+  "lat": 50.85278,
+  "lng": 4.36444,
+  "links": 11,
+  "desc": "building in Brussels, Belgium"
+ },
+ {
+  "q": "Q2086424",
+  "name": "La Cambre Abbey",
+  "lat": 50.81889,
+  "lng": 4.37417,
+  "links": 11,
+  "desc": "former abbey in Ixelles and Brussels, Belgium"
+ },
+ {
+  "q": "Q28485845",
+  "name": "Bourse Palace",
+  "lat": 50.84811,
+  "lng": 4.35031,
+  "links": 11,
+  "desc": "former exchange building in Brussels, Belgium"
+ },
+ {
+  "q": "Q3109592",
+  "name": "Church of St. James on Coudenberg",
+  "lat": 50.84194,
+  "lng": 4.36028,
+  "links": 11,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q1216084",
+  "name": "Erasmus House",
+  "lat": 50.83647,
+  "lng": 4.30821,
+  "links": 11,
+  "desc": "historic house museum in Anderlecht, Brussels, Belgium"
+ },
+ {
+  "q": "Q3586107",
+  "name": "St. Mary's Royal Church",
+  "lat": 50.85917,
+  "lng": 4.36889,
+  "links": 11,
+  "desc": "church in Schaerbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q1644661",
+  "name": "Royal Greenhouses of Laeken",
+  "lat": 50.88833,
+  "lng": 4.36028,
+  "links": 11,
+  "desc": "heated greenhouses in the park of the Royal Castle of Laeken i"
+ },
+ {
+  "q": "Q1822210",
+  "name": "Lex building",
+  "lat": 50.84306,
+  "lng": 4.37889,
+  "links": 11,
+  "desc": "offices in Brussels, Belgium"
+ },
+ {
+  "q": "Q3467613",
+  "name": "Délirium Café",
+  "lat": 50.84841,
+  "lng": 4.35393,
+  "links": 11,
+  "desc": "beer hall in Brussels Belgium"
+ },
+ {
+  "q": "Q910603",
+  "name": "Palace of the Nation",
+  "lat": 50.84667,
+  "lng": 4.36472,
+  "links": 10,
+  "desc": "federal parliament building in Brussels, Belgium"
+ },
+ {
+  "q": "Q2423861",
+  "name": "Leopold Park",
+  "lat": 50.83833,
+  "lng": 4.37944,
+  "links": 10,
+  "desc": "park in Brussels, Belgium"
+ },
+ {
+  "q": "Q2429651",
+  "name": "Egmont Palace",
+  "lat": 50.83861,
+  "lng": 4.35778,
+  "links": 10,
+  "desc": "palace in Brussels, Belgium"
+ },
+ {
+  "q": "Q2478731",
+  "name": "Place du Luxembourg - Luxemburgplein",
+  "lat": 50.83919,
+  "lng": 4.37266,
+  "links": 10,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q3570014",
+  "name": "World Trade Center",
+  "lat": 50.86111,
+  "lng": 4.35694,
+  "links": 10,
+  "desc": "Brussels"
+ },
+ {
+  "q": "Q1965818",
+  "name": "Astro Tower",
+  "lat": 50.85111,
+  "lng": 4.36972,
+  "links": 10,
+  "desc": "skyscraper in Brussels, Belgium"
+ },
+ {
+  "q": "Q2277238",
+  "name": "Autoworld",
+  "lat": 50.83927,
+  "lng": 4.39332,
+  "links": 10,
+  "desc": "automobile museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q1892311",
+  "name": "Brussels Park",
+  "lat": 50.8446,
+  "lng": 4.3637,
+  "links": 10,
+  "desc": "park in Brussels, Belgium"
+ },
+ {
+  "q": "Q1821749",
+  "name": "Place de Brouckère - De Brouckèreplein",
+  "lat": 50.85147,
+  "lng": 4.35279,
+  "links": 10,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q1567864",
+  "name": "Port of Brussels",
+  "lat": 50.86866,
+  "lng": 4.35492,
+  "links": 10,
+  "desc": "port in Belgium"
+ },
+ {
+  "q": "Q739334",
+  "name": "Botanical Garden of Brussels",
+  "lat": 50.85472,
+  "lng": 4.36528,
+  "links": 9,
+  "desc": "park in Saint-Josse-ten-Noode, Belgium"
+ },
+ {
+  "q": "Q974940",
+  "name": "Charlemagne building",
+  "lat": 50.84361,
+  "lng": 4.38028,
+  "links": 9,
+  "desc": "EU administrative building in Brussels"
+ },
+ {
+  "q": "Q2377122",
+  "name": "Rogier Tower",
+  "lat": 50.85639,
+  "lng": 4.35917,
+  "links": 9,
+  "desc": "building in Brussels, Belgium"
+ },
+ {
+  "q": "Q3527925",
+  "name": "Royal Park Theatre",
+  "lat": 50.8458,
+  "lng": 4.36548,
+  "links": 9,
+  "desc": "theatre building in Brussels, Belgium"
+ },
+ {
+  "q": "Q2363386",
+  "name": "Proximus Towers",
+  "lat": 50.85972,
+  "lng": 4.35833,
+  "links": 9,
+  "desc": "building in Brussels, Belgium"
+ },
+ {
+  "q": "Q1070882",
+  "name": "Place Eugène Flagey",
+  "lat": 50.82779,
+  "lng": 4.37241,
+  "links": 9,
+  "desc": "square in Ixelles, Brussels, Belgium"
+ },
+ {
+  "q": "Q1073360",
+  "name": "Ixelles Ponds",
+  "lat": 50.82361,
+  "lng": 4.37333,
+  "links": 9,
+  "desc": "ponds in Ixelles, Brussels, Belgium"
+ },
+ {
+  "q": "Q5121082",
+  "name": "Art & History Museum",
+  "lat": 50.83903,
+  "lng": 4.39187,
+  "links": 9,
+  "desc": "museum in Brussels"
+ },
+ {
+  "q": "Q2762071",
+  "name": "Church of St. Nicholas",
+  "lat": 50.84778,
+  "lng": 4.35167,
+  "links": 9,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q728437",
+  "name": "BELvue",
+  "lat": 50.84261,
+  "lng": 4.36069,
+  "links": 8,
+  "desc": "history museum in Place des Palais in Brussels, Belgium"
+ },
+ {
+  "q": "Q535244",
+  "name": "Church of St. John the Baptist at the Béguinage",
+  "lat": 50.8527,
+  "lng": 4.35047,
+  "links": 8,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q928431",
+  "name": "Church of St. John Berchmans",
+  "lat": 50.83472,
+  "lng": 4.40722,
+  "links": 8,
+  "desc": "church in Etterbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q2217006",
+  "name": "Plaza del Juego de Pelota",
+  "lat": 50.83702,
+  "lng": 4.34581,
+  "links": 8,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q14931504",
+  "name": "Train World",
+  "lat": 50.8781,
+  "lng": 4.37944,
+  "links": 8,
+  "desc": "national railway museum in Schaerbeek, Belgium"
+ },
+ {
+  "q": "Q2788570",
+  "name": "North Galaxy Towers",
+  "lat": 50.86139,
+  "lng": 4.35917,
+  "links": 8,
+  "desc": "building in Brussels, Belgium"
+ },
+ {
+  "q": "Q2936056",
+  "name": "Brusilia",
+  "lat": 50.86472,
+  "lng": 4.37972,
+  "links": 8,
+  "desc": "curved high-rise building in Brussels, Belgium"
+ },
+ {
+  "q": "Q663913",
+  "name": "Belvédère Château",
+  "lat": 50.89153,
+  "lng": 4.35472,
+  "links": 7,
+  "desc": "château in Laeken, Brussels, Belgium"
+ },
+ {
+  "q": "Q1049291",
+  "name": "Place des Martyrs - Martelaarsplein",
+  "lat": 50.85172,
+  "lng": 4.35633,
+  "links": 7,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q2480190",
+  "name": "Saint-Cyr House",
+  "lat": 50.84781,
+  "lng": 4.38398,
+  "links": 7,
+  "desc": "Art Nouveau town house in Brussels, Belgium"
+ },
+ {
+  "q": "Q2616099",
+  "name": "Academy Palace",
+  "lat": 50.8425,
+  "lng": 4.36556,
+  "links": 7,
+  "desc": "former palace and current public establishment in Brussels, Belgium"
+ },
+ {
+  "q": "Q256200",
+  "name": "Charlier Museum",
+  "lat": 50.84756,
+  "lng": 4.36993,
+  "links": 7,
+  "desc": "museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q2239532",
+  "name": "Royal Crypt",
+  "lat": 50.87922,
+  "lng": 4.35538,
+  "links": 7,
+  "desc": "burial place of the Belgian royal family"
+ },
+ {
+  "q": "Q1973948",
+  "name": "Q1973948",
+  "lat": 50.84722,
+  "lng": 4.34889,
+  "links": 7,
+  "desc": "concert hall for contemporary music in Brussels, Belgium"
+ },
+ {
+  "q": "Q1992121",
+  "name": "Château of Stuyvenberg",
+  "lat": 50.88889,
+  "lng": 4.34861,
+  "links": 7,
+  "desc": "château in Laeken, Brussels, Belgium"
+ },
+ {
+  "q": "Q1903443",
+  "name": "Church of St. Catherine",
+  "lat": 50.85084,
+  "lng": 4.34862,
+  "links": 7,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q8062880",
+  "name": "Parlamentarium",
+  "lat": 50.8385,
+  "lng": 4.37616,
+  "links": 7,
+  "desc": "visitor's center in Brussels, Belgium"
+ },
+ {
+  "q": "Q11775274",
+  "name": "Choco-Story Brussels",
+  "lat": 50.84533,
+  "lng": 4.35016,
+  "links": 7,
+  "desc": "museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q3361169",
+  "name": "South Palace",
+  "lat": 50.84126,
+  "lng": 4.34299,
+  "links": 7,
+  "desc": "market hall in Brussels, Belgium"
+ },
+ {
+  "q": "Q1324786",
+  "name": "Villa Empain",
+  "lat": 50.8075,
+  "lng": 4.38431,
+  "links": 7,
+  "desc": "Villa in Brussels, Belgium"
+ },
+ {
+  "q": "Q5254352",
+  "name": "Delors building",
+  "lat": 50.84039,
+  "lng": 4.37748,
+  "links": 7,
+  "desc": "EU building home to several institutions"
+ },
+ {
+  "q": "Q2638938",
+  "name": "Collegiate Church of St. Peter and St. Guy",
+  "lat": 50.83667,
+  "lng": 4.30611,
+  "links": 7,
+  "desc": "church in Anderlecht, Brussels, Belgium"
+ },
+ {
+  "q": "Q2869992",
+  "name": "Cauchie House",
+  "lat": 50.83837,
+  "lng": 4.39533,
+  "links": 7,
+  "desc": "Art Nouveau town house in Etterbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q488688",
+  "name": "Wiertz Museum",
+  "lat": 50.83718,
+  "lng": 4.37569,
+  "links": 6,
+  "desc": "house museum of Antoine Wiertz in Ixelles, Brussels, part of the Royal Museums of Fine Arts of Belgium"
+ },
+ {
+  "q": "Q941560",
+  "name": "Hôtel Hannon",
+  "lat": 50.82083,
+  "lng": 4.35222,
+  "links": 6,
+  "desc": "Art Nouveau town house in Saint-Gilles, Brussels, Belgium"
+ },
+ {
+  "q": "Q2565210",
+  "name": "Bortier Gallery",
+  "lat": 50.84476,
+  "lng": 4.3549,
+  "links": 6,
+  "desc": "covered passageway in Brussels, Belgium"
+ },
+ {
+  "q": "Q283421",
+  "name": "Triangle building",
+  "lat": 50.8425,
+  "lng": 4.38556,
+  "links": 6,
+  "desc": "building"
+ },
+ {
+  "q": "Q126810860",
+  "name": "Van Buuren Museum & Gardens",
+  "lat": 50.81005,
+  "lng": 4.35381,
+  "links": 6,
+  "desc": "historic house museum and gardens in Uccle, Brussels, Belgium"
+ },
+ {
+  "q": "Q3527923",
+  "name": "Théâtre Royal des Galeries",
+  "lat": 50.8484,
+  "lng": 4.35519,
+  "links": 6,
+  "desc": "theatre in Brussels, Belgium"
+ },
+ {
+  "q": "Q2232062",
+  "name": "Hôtel Albert Ciamberlani",
+  "lat": 50.82778,
+  "lng": 4.35944,
+  "links": 6,
+  "desc": "Art Nouveau town house in Ixelles, Brussels, Belgium"
+ },
+ {
+  "q": "Q6029097",
+  "name": "Monument to the Belgian Infantry",
+  "lat": 50.83798,
+  "lng": 4.35229,
+  "links": 6,
+  "desc": "war memorial in Brussels"
+ },
+ {
+  "q": "Q15204688",
+  "name": "Breydel building",
+  "lat": 50.84,
+  "lng": 4.385,
+  "links": 6,
+  "desc": "office building in Brussels, Belgium"
+ },
+ {
+  "q": "Q19974092",
+  "name": "Museum van de Nationale Bank van België",
+  "lat": 50.84893,
+  "lng": 4.3598,
+  "links": 6,
+  "desc": "history museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q3278912",
+  "name": "Villa Beau-Site",
+  "lat": 50.822,
+  "lng": 4.34091,
+  "links": 6,
+  "desc": "row house in Forest, Belgium"
+ },
+ {
+  "q": "Q4492555",
+  "name": "Toy Museum",
+  "lat": 50.85154,
+  "lng": 4.36592,
+  "links": 6,
+  "desc": "museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q4505050",
+  "name": "Russian Orthodox church of Saint Job",
+  "lat": 50.8033,
+  "lng": 4.34457,
+  "links": 6,
+  "desc": "church in Uccle, Belgium"
+ },
+ {
+  "q": "Q52676370",
+  "name": "Kanal-Centre Pompidou",
+  "lat": 50.85853,
+  "lng": 4.34833,
+  "links": 6,
+  "desc": "museum of modern and contemporary art in Brussels, Belgium"
+ },
+ {
+  "q": "Q3145619",
+  "name": "Hôtel Otlet",
+  "lat": 50.8296,
+  "lng": 4.35968,
+  "links": 6,
+  "desc": "Art nouveau building in Brussels, Belgium"
+ },
+ {
+  "q": "Q27476493",
+  "name": "Anspach Fountain",
+  "lat": 50.8536,
+  "lng": 4.34686,
+  "links": 6,
+  "desc": "fountain and obelisk in Brussels"
+ },
+ {
+  "q": "Q2628206",
+  "name": "Palace of Charles of Lorraine",
+  "lat": 50.84293,
+  "lng": 4.357,
+  "links": 6,
+  "desc": "palace in Brussels, Belgium"
+ },
+ {
+  "q": "Q2782420",
+  "name": "Rivieren Castle",
+  "lat": 50.87676,
+  "lng": 4.31111,
+  "links": 6,
+  "desc": "castle in Ganshoren, Brussels, Belgium"
+ },
+ {
+  "q": "Q2820595",
+  "name": "Forest Abbey",
+  "lat": 50.81045,
+  "lng": 4.3166,
+  "links": 6,
+  "desc": "former abbey in Forest, Brussels, Belgium"
+ },
+ {
+  "q": "Q2868867",
+  "name": "Former House and Workplace of Clas Grüner Sterner",
+  "lat": 50.82435,
+  "lng": 4.37075,
+  "links": 6,
+  "desc": "art noveau house, Ixelles, Belgium"
+ },
+ {
+  "q": "Q3390380",
+  "name": "Place de la Monnaie - Muntplein",
+  "lat": 50.84987,
+  "lng": 4.35351,
+  "links": 6,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q3390534",
+  "name": "Place des Palais - Paleizenplein",
+  "lat": 50.84261,
+  "lng": 4.36264,
+  "links": 6,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q3330801",
+  "name": "Schaerbeek Beer Museum",
+  "lat": 50.86335,
+  "lng": 4.38036,
+  "links": 6,
+  "desc": "museum in Brussels, dedicated to Belgian beers"
+ },
+ {
+  "q": "Q2385288",
+  "name": "Place Charles Rogier - Karel Rogierplein",
+  "lat": 50.85556,
+  "lng": 4.35861,
+  "links": 5,
+  "desc": "square in Saint-Josse-ten-Noode, Belgium"
+ },
+ {
+  "q": "Q2387259",
+  "name": "Place Anneessens - Anneessensplein",
+  "lat": 50.84385,
+  "lng": 4.34419,
+  "links": 5,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q2580013",
+  "name": "La Fleur en Papier Doré - Het Goudblommeke in Papier",
+  "lat": 50.84285,
+  "lng": 4.35069,
+  "links": 5,
+  "desc": "café in Brussels, Belgium"
+ },
+ {
+  "q": "Q2442171",
+  "name": "Solvay Library",
+  "lat": 50.83861,
+  "lng": 4.37833,
+  "links": 5,
+  "desc": "library building in Brussels, Belgium"
+ },
+ {
+  "q": "Q72851",
+  "name": "St Andrew's Church",
+  "lat": 50.82211,
+  "lng": 4.36642,
+  "links": 5,
+  "desc": "church in Ixelles, Belgium"
+ },
+ {
+  "q": "Q17150694",
+  "name": "Brussels Shot Tower",
+  "lat": 50.8483,
+  "lng": 4.3396,
+  "links": 5,
+  "desc": "historic building & National Heritage Site in Brussels, Belgium"
+ },
+ {
+  "q": "Q16665229",
+  "name": "Monument to the Belgian Pioneers in Congo",
+  "lat": 50.84236,
+  "lng": 4.38783,
+  "links": 5,
+  "desc": "monument by Thomas Vinçotte"
+ },
+ {
+  "q": "Q18169535",
+  "name": "Synagogue of Anderlecht",
+  "lat": 50.8402,
+  "lng": 4.33105,
+  "links": 5,
+  "desc": "synagogue in Anderlecht, Brussels, Belgium"
+ },
+ {
+  "q": "Q2193737",
+  "name": "Fashion & Lace Museum",
+  "lat": 50.84578,
+  "lng": 4.35199,
+  "links": 5,
+  "desc": "museum in Brussels, Belgium"
+ },
+ {
+  "q": "Q23819517",
+  "name": "Reyers Tower",
+  "lat": 50.853,
+  "lng": 4.40167,
+  "links": 5,
+  "desc": "communication tower in Brussels"
+ },
+ {
+  "q": "Q2007959",
+  "name": "Museum of Ixelles",
+  "lat": 50.83161,
+  "lng": 4.3723,
+  "links": 5,
+  "desc": "art museum in Ixelles, Brussels, Belgium"
+ },
+ {
+  "q": "Q2262401",
+  "name": "Saint-Gilles Prison",
+  "lat": 50.82139,
+  "lng": 4.3475,
+  "links": 5,
+  "desc": "prison in Saint-Gilles, Brussels, Belgium"
+ },
+ {
+  "q": "Q6974517",
+  "name": "National Museum of the Resistance",
+  "lat": 50.83933,
+  "lng": 4.32791,
+  "links": 5,
+  "desc": "military museum in Cureghem, Anderlecht, Brussels, Belgium"
+ },
+ {
+  "q": "Q7246578",
+  "name": "Pro-Cathedral of the Holy Trinity",
+  "lat": 50.83527,
+  "lng": 4.35772,
+  "links": 5,
+  "desc": "church in Ixelles, Belgium"
+ },
+ {
+  "q": "Q6171431",
+  "name": "Jean Rey Square",
+  "lat": 50.84048,
+  "lng": 4.37996,
+  "links": 5,
+  "desc": "square in Brussels, Belgium"
+ },
+ {
+  "q": "Q21619431",
+  "name": "Church of St. Henry",
+  "lat": 50.84202,
+  "lng": 4.40995,
+  "links": 5,
+  "desc": "church in Woluwe-Saint-Lambert, Brussels, Belgium"
+ },
+ {
+  "q": "Q3363922",
+  "name": "Tenbosch Park",
+  "lat": 50.82,
+  "lng": 4.3645,
+  "links": 5,
+  "desc": "park in Ixelles, Brussels, Belgium"
+ },
+ {
+  "q": "Q3364761",
+  "name": "Scheutbos Park",
+  "lat": 50.85,
+  "lng": 4.29167,
+  "links": 5,
+  "desc": "park in Molenbeek-Saint-Jean, Brussels, Belgium"
+ },
+ {
+  "q": "Q3222873",
+  "name": "Flagey Building",
+  "lat": 50.82687,
+  "lng": 4.37313,
+  "links": 5,
+  "desc": "broadcasting building in Brussels, Belgium"
+ },
+ {
+  "q": "Q3278774",
+  "name": "Hankar House",
+  "lat": 50.82723,
+  "lng": 4.35784,
+  "links": 5,
+  "desc": "Art Nouveau town house in Saint-Gilles, Brussels, Belgium"
+ },
+ {
+  "q": "Q3230295",
+  "name": "Astrid Park",
+  "lat": 50.83278,
+  "lng": 4.29806,
+  "links": 5,
+  "desc": "park in Anderlecht, Brussels, Belgium"
+ },
+ {
+  "q": "Q109045788",
+  "name": "The One",
+  "lat": 50.84328,
+  "lng": 4.37776,
+  "links": 5,
+  "desc": "building in Brussels, Belgium"
+ },
+ {
+  "q": "Q5018510",
+  "name": "Place Louise - Louizaplein",
+  "lat": 50.83578,
+  "lng": 4.3551,
+  "links": 5,
+  "desc": "square in Brussels, Ixelles and Saint-Gilles, Belgium"
+ },
+ {
+  "q": "Q4763594",
+  "name": "Monument to the British Soldiers",
+  "lat": 50.83761,
+  "lng": 4.3535,
+  "links": 5,
+  "desc": "monument in Brussels to Belgian civilians who assisted WWI British prisoners of war"
+ },
+ {
+  "q": "Q55123016",
+  "name": "The Whirling Ear",
+  "lat": 50.84313,
+  "lng": 4.35811,
+  "links": 5,
+  "desc": "sculpture by Alexander Calder in Brussels, Belgium"
+ },
+ {
+  "q": "Q3145700",
+  "name": "Schaerbeek Municipal Hall",
+  "lat": 50.86742,
+  "lng": 4.37356,
+  "links": 5,
+  "desc": "municipal hall in Schaerbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q2617482",
+  "name": "Church of St. John and St. Stephen of the Minimes",
+  "lat": 50.83917,
+  "lng": 4.35278,
+  "links": 5,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q2675725",
+  "name": "Autrique House",
+  "lat": 50.86306,
+  "lng": 4.37306,
+  "links": 5,
+  "desc": "Art Nouveau town house by Victor Horta in Schaerbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q3330338",
+  "name": "Clockarium",
+  "lat": 50.8484,
+  "lng": 4.4022,
+  "links": 5,
+  "desc": "horological museum in Schaerbeek, Brussels"
+ },
+ {
+  "q": "Q2834825",
+  "name": "Forest Municipal Hall",
+  "lat": 50.81136,
+  "lng": 4.319,
+  "links": 5,
+  "desc": "municipal hall in Forest, Brussels, Belgium"
+ },
+ {
+  "q": "Q2870444",
+  "name": "Royal Circus",
+  "lat": 50.84889,
+  "lng": 4.36583,
+  "links": 5,
+  "desc": "winter circus in Brussels, Belgium"
+ },
+ {
+  "q": "Q3585460",
+  "name": "Apostolic Armenian Church of Saint Mary Magdalene",
+  "lat": 50.8229,
+  "lng": 4.36575,
+  "links": 5,
+  "desc": "Armenian church in Ixelles, Brussels"
+ },
+ {
+  "q": "Q3582135",
+  "name": "Church of St. Joseph",
+  "lat": 50.8428,
+  "lng": 4.37083,
+  "links": 5,
+  "desc": "church in Brussels, Belgium"
+ },
+ {
+  "q": "Q3585285",
+  "name": "Church of St. Teresa of Ávila",
+  "lat": 50.8559,
+  "lng": 4.39533,
+  "links": 5,
+  "desc": "church in Schaerbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q3584899",
+  "name": "Church of St. Alice",
+  "lat": 50.855,
+  "lng": 4.38512,
+  "links": 5,
+  "desc": "church in Schaerbeek, Brussels, Belgium"
+ },
+ {
+  "q": "Q2957320",
+  "name": "Mary Magdalene Chapel",
+  "lat": 50.8455,
+  "lng": 4.3552,
+  "links": 5,
+  "desc": "chapel in Brussels, Belgium"
+ }
+]
