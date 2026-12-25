@@ -583,5 +583,21 @@ WB.add({
 "Classics":"Clássicos",
 "Classic":"Clássico",
 "More classics":"Mais clássicos",
-"Strong blonde":"Blonde forte"
+"Strong blonde":"Blonde forte",
+"Prague":"Praga",
+"Wheat beer":"Cerveja de trigo",
+"Weizenbock":"Weizenbock",
+"NEIPA":"NEIPA",
+"Stout":"Stout",
+"Spring Prize of Czech Brewers":"Prêmio de Primavera dos Cervejeiros Tchecos",
+"Zwickelbier":"Zwickelbier",
+"Bohemian-style session lager":"Session lager tcheca",
+"Munich":"Munique",
+"Belgian-style saison":"Saison belga",
+"German-style schwarzbier":"Schwarzbier alemã",
+"German-style dark kellerbier":"Kellerbier escura alemã",
+"New-style non-alcoholic ale":"Ale moderna sem álcool",
+"Vienna-style lager":"Vienna lager",
+"Red ale":"Red ale",
+"German-style kellerpils":"Kellerpils alemã"
 });

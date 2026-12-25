@@ -20,7 +20,7 @@ const LANGS=['pt','en','de'];
 const SLUG={
   bcn:'barcelona',ber:{pt:'berlim',en:'berlin',de:'berlin'},ham:{pt:'hamburgo',en:'hamburg',de:'hamburg'},koe:{pt:'colonia',en:'cologne',de:'koeln'},
   dus:{pt:'dusseldorf',en:'dusseldorf',de:'duesseldorf'},dui:'duisburg',lon:{pt:'londres',en:'london',de:'london'},ams:{pt:'amsterda',en:'amsterdam',de:'amsterdam'},
-  poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires',dub:'dublin',bru:{pt:'bruxelas',en:'brussels',de:'bruessel'}};
+  poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires',dub:'dublin',bru:{pt:'bruxelas',en:'brussels',de:'bruessel'},prg:{pt:'praga',en:'prague',de:'prag'},muc:{pt:'munique',en:'munich',de:'muenchen'}};
 const slug=(c,l)=>typeof SLUG[c]==='string'?SLUG[c]:SLUG[c][l];
 const NAME={koe:{en:'Cologne'}}; /* the app says Köln in English; people search for Cologne */
 const INTRO={
@@ -65,7 +65,13 @@ dub:{pt:'Tem Whiplash fresca no Fidelity e no The Big Romance, doze torneiras da
  de:'Es gibt frisches Whiplash bei Fidelity und The Big Romance, zwölf Hähne mit Rascals direkt neben der Brauerei, IPAs und Lager von Third Barrel bei The Christchurch und die Biere, die Urban Brewing in den alten Docks braut.'},
 bru:{pt:'Tem lambic e gueuze na Cantillon, que faz cerveja em Anderlecht desde 1900, a Taras Boulba e a Zinnebir da Brasserie de la Senne no Zennebar, as IPAs e sours da La Source direto do tanque e as IPAs da Brasserie Surréaliste num antigo armazém de bananas.',
  en:'There’s lambic and gueuze at Cantillon, brewing in Anderlecht since 1900, Taras Boulba and Zinnebir from Brasserie de la Senne at Zennebar, La Source’s IPAs and sours straight from the tank, and Brasserie Surréaliste’s IPAs in an old banana warehouse.',
- de:'Es gibt Lambic und Geuze bei Cantillon, das seit 1900 in Anderlecht braut, Taras Boulba und Zinnebir der Brasserie de la Senne im Zennebar, IPAs und Sours von La Source direkt aus dem Tank und die IPAs der Brasserie Surréaliste in einem alten Bananenlager.'}
+ de:'Es gibt Lambic und Geuze bei Cantillon, das seit 1900 in Anderlecht braut, Taras Boulba und Zinnebir der Brasserie de la Senne im Zennebar, IPAs und Sours von La Source direkt aus dem Tank und die IPAs der Brasserie Surréaliste in einem alten Bananenlager.'},
+prg:{pt:'Tem as lagers da Břevnov, feitas num mosteiro fundado em 993, a cerveja de trigo premiada da Bašta, a Raptor IPA da Matuška no Automat e as lagers da Dva kohouti, servidas ao lado dos tanques em Karlín.',
+ en:'There are Břevnov’s lagers, brewed at a monastery founded in 993, Bašta’s award-winning wheat beer, Matuška’s Raptor IPA at Automat, and the lagers at Dva kohouti, poured next to the tanks in Karlín.',
+ de:'Es gibt die Lagerbiere von Břevnov, gebraut in einem Kloster aus dem Jahr 993, das prämierte Weizen von Bašta, das Raptor IPA von Matuška im Automat und die Lagerbiere von Dva kohouti, gezapft neben den Tanks in Karlín.'},
+muc:{pt:'Tem as cervejas da Giesinger, que começou numa garagem, a Top Notch da BrewsLi, feita ali mesmo no bairro de Au, as hazy IPAs da Higgins e umas 40 torneiras na Tap House.',
+ en:'There are the beers from Giesinger, which started in a garage, BrewsLi’s Top Notch, brewed on the spot in the Au, hazy IPAs at Higgins and around 40 taps at Tap House.',
+ de:'Es gibt die Biere von Giesinger, das in einer Garage anfing, das Top Notch von BrewsLi, direkt in der Au gebraut, Hazy IPAs bei Higgins und rund 40 Hähne im Tap House.'}
 };
 const L={
 pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja artesanal em {c}: {n} lugares para conhecer | wegbier',
@@ -74,7 +80,7 @@ pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja 
   count:'Em {c} são {n} bares, cervejarias e lojas.',two:'Em {c} são {n} endereços.',open:'Começar a explorar',see:'Explorar {c}',
   endH:'Monte a sua rota',end:'Veja o que está aberto agora, escolha as paradas e siga do seu jeito: a pé, de bicicleta ou de transporte público, passando pelo que vale a pena ver. É grátis e não precisa de cadastro.',plan:'Montar minha rota',
   checked:'Informações conferidas em dezembro de 2026. Beba com moderação e nunca dirija depois de beber.',all:'Todas as cidades',
-  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 14 cidades. A curadoria é nossa.',places:'lugares',
+  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 16 cidades. A curadoria é nossa.',places:'lugares',
   cat:{bar:'Bar',brewpub:'Cervejaria com bar',taproom:'Taproom',fabrica:'Cervejaria',shop:'Loja de cervejas'}},
 en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n} places to try | wegbier',
   desc:'Explore {c} through beer: {n} hand-picked places, neighbourhood by neighbourhood, for visitors and for locals.',
@@ -82,7 +88,7 @@ en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n
   count:'In {c} that’s {n} bars, breweries and shops.',two:'In {c} that’s {n} addresses.',open:'Start exploring',see:'Explore {c}',
   endH:'Plan your crawl',end:'See what’s open now, pick your stops and go your way: on foot, by bike or by public transport, past the sights worth seeing. It’s free and there’s no sign-up.',plan:'Plan my crawl',
   checked:'Checked in December 2026. Taste, don’t chase, and never drink and drive.',all:'All cities',
-  hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 14 cities.',places:'places',
+  hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 16 cities.',places:'places',
   cat:{bar:'Bar',brewpub:'Brewpub',taproom:'Taproom',fabrica:'Brewery',shop:'Bottle shop'}},
 de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n} Orte zum Entdecken | wegbier',
   desc:'Entdecke {c} durch Bier: {n} handverlesene Orte, Viertel für Viertel, für Gäste und für alle, die hier wohnen.',
@@ -90,7 +96,7 @@ de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n
   count:'In {c} sind es {n} Bars, Brauereien und Läden.',two:'In {c} sind es {n} Adressen.',open:'Stadt entdecken',see:'{c} entdecken',
   endH:'Plane deine Tour',end:'Schau, was gerade offen hat, wähl deine Stopps und zieh los, wie du magst: zu Fuß, mit dem Rad oder mit Bus und Bahn, vorbei an allem, was sehenswert ist. Kostenlos und ohne Anmeldung.',plan:'Meine Tour planen',
   checked:'Geprüft im Dezember 2026. Genießen statt kippen, und nie nach dem Trinken fahren.',all:'Alle Städte',
-  hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 14 Städten.',places:'Orte',
+  hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 16 Städten.',places:'Orte',
   cat:{bar:'Bar',brewpub:'Brauerei mit Bar',taproom:'Taproom',fabrica:'Brauerei',shop:'Bierladen'}}};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]);
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');

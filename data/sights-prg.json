@@ -1,0 +1,450 @@
+[
+ {
+  "q": "Q5949",
+  "name": "St Vitus Cathedral",
+  "lat": 50.09083,
+  "lng": 14.40056,
+  "links": 60
+ },
+ {
+  "q": "Q244816",
+  "name": "Dancing House",
+  "lat": 50.07556,
+  "lng": 14.41417,
+  "links": 50
+ },
+ {
+  "q": "Q188112",
+  "name": "National Museum",
+  "lat": 50.07899,
+  "lng": 14.43078,
+  "links": 41
+ },
+ {
+  "q": "Q847613",
+  "name": "Wenceslas Square",
+  "lat": 50.08231,
+  "lng": 14.42614,
+  "links": 41
+ },
+ {
+  "q": "Q421678",
+  "name": "Old Town Square",
+  "lat": 50.0875,
+  "lng": 14.42139,
+  "links": 40
+ },
+ {
+  "q": "Q1453427",
+  "name": "Týn Church",
+  "lat": 50.08771,
+  "lng": 14.4227,
+  "links": 38
+ },
+ {
+  "q": "Q443107",
+  "name": "Old New Synagogue",
+  "lat": 50.09,
+  "lng": 14.41861,
+  "links": 33
+ },
+ {
+  "q": "Q438026",
+  "name": "Old Jewish Cemetery",
+  "lat": 50.08972,
+  "lng": 14.41722,
+  "links": 29
+ },
+ {
+  "q": "Q1413217",
+  "name": "Žižkov TV Tower",
+  "lat": 50.08083,
+  "lng": 14.45139,
+  "links": 29
+ },
+ {
+  "q": "Q1100429",
+  "name": "Klementinum",
+  "lat": 50.08667,
+  "lng": 14.41639,
+  "links": 29
+ },
+ {
+  "q": "Q220086",
+  "name": "Prague Zoo",
+  "lat": 50.11694,
+  "lng": 14.40611,
+  "links": 28
+ },
+ {
+  "q": "Q1488700",
+  "name": "Powder Tower",
+  "lat": 50.08722,
+  "lng": 14.42778,
+  "links": 28
+ },
+ {
+  "q": "Q990003",
+  "name": "Spanish Synagogue",
+  "lat": 50.09036,
+  "lng": 14.42083,
+  "links": 27
+ },
+ {
+  "q": "Q2420392",
+  "name": "St Nicholas, Malá Strana",
+  "lat": 50.08778,
+  "lng": 14.40361,
+  "links": 26
+ },
+ {
+  "q": "Q956163",
+  "name": "Sts Cyril and Methodius Cathedral",
+  "lat": 50.0759,
+  "lng": 14.417,
+  "links": 26
+ },
+ {
+  "q": "Q1130137",
+  "name": "Rudolfinum",
+  "lat": 50.09,
+  "lng": 14.4156,
+  "links": 26
+ },
+ {
+  "q": "Q569877",
+  "name": "Wallenstein Palace",
+  "lat": 50.09,
+  "lng": 14.40667,
+  "links": 25
+ },
+ {
+  "q": "Q1630131",
+  "name": "Lennon Wall",
+  "lat": 50.08624,
+  "lng": 14.40695,
+  "links": 25
+ },
+ {
+  "q": "Q521155",
+  "name": "Estates Theatre",
+  "lat": 50.08611,
+  "lng": 14.42389,
+  "links": 24
+ },
+ {
+  "q": "Q603573",
+  "name": "Infant Jesus of Prague",
+  "lat": 50.08556,
+  "lng": 14.40333,
+  "links": 24
+ },
+ {
+  "q": "Q2916171",
+  "name": "Basilica of Sts Peter and Paul",
+  "lat": 50.06438,
+  "lng": 14.41784,
+  "links": 24
+ },
+ {
+  "q": "Q2332231",
+  "name": "Old Town Hall",
+  "lat": 50.08711,
+  "lng": 14.42061,
+  "links": 23
+ },
+ {
+  "q": "Q27017",
+  "name": "Kinský Palace",
+  "lat": 50.08806,
+  "lng": 14.42167,
+  "links": 23
+ },
+ {
+  "q": "Q2595999",
+  "name": "St Nicholas, Old Town",
+  "lat": 50.08778,
+  "lng": 14.41986,
+  "links": 23
+ },
+ {
+  "q": "Q12256",
+  "name": "Petřín Tower",
+  "lat": 50.08354,
+  "lng": 14.39505,
+  "links": 22
+ },
+ {
+  "q": "Q1886083",
+  "name": "State Opera",
+  "lat": 50.08028,
+  "lng": 14.43278,
+  "links": 20
+ },
+ {
+  "q": "Q1706629",
+  "name": "Prague Metronome",
+  "lat": 50.09472,
+  "lng": 14.41599,
+  "links": 20
+ },
+ {
+  "q": "Q2424070",
+  "name": "Queen Anne’s Summer Palace",
+  "lat": 50.09361,
+  "lng": 14.40542,
+  "links": 20
+ },
+ {
+  "q": "Q632057",
+  "name": "Basilica of St Ludmila",
+  "lat": 50.07528,
+  "lng": 14.43722,
+  "links": 20
+ },
+ {
+  "q": "Q80843",
+  "name": "Troja Palace",
+  "lat": 50.11642,
+  "lng": 14.41288,
+  "links": 19
+ },
+ {
+  "q": "Q942102",
+  "name": "Jubilee Synagogue",
+  "lat": 50.08472,
+  "lng": 14.43167,
+  "links": 19
+ },
+ {
+  "q": "Q1000684",
+  "name": "Emmaus Monastery",
+  "lat": 50.07222,
+  "lng": 14.4175,
+  "links": 19
+ },
+ {
+  "q": "Q1116389",
+  "name": "Memorial to the Victims of Communism",
+  "lat": 50.08117,
+  "lng": 14.40427,
+  "links": 19
+ },
+ {
+  "q": "Q1502676",
+  "name": "Petřín Funicular",
+  "lat": 50.08243,
+  "lng": 14.40032,
+  "links": 18
+ },
+ {
+  "q": "Q2034292",
+  "name": "Černín Palace",
+  "lat": 50.08883,
+  "lng": 14.39017,
+  "links": 18
+ },
+ {
+  "q": "Q1742720",
+  "name": "Church of Our Lady of the Snows",
+  "lat": 50.08306,
+  "lng": 14.42361,
+  "links": 18
+ },
+ {
+  "q": "Q2717859",
+  "name": "House of the Black Madonna",
+  "lat": 50.087,
+  "lng": 14.42545,
+  "links": 18
+ },
+ {
+  "q": "Q1164329",
+  "name": "Church of the Most Sacred Heart",
+  "lat": 50.07803,
+  "lng": 14.45075,
+  "links": 18
+ },
+ {
+  "q": "Q1514053",
+  "name": "Charles Square",
+  "lat": 50.07583,
+  "lng": 14.42083,
+  "links": 17
+ },
+ {
+  "q": "Q4306202",
+  "name": "Franz Kafka Museum",
+  "lat": 50.08806,
+  "lng": 14.41056,
+  "links": 16
+ },
+ {
+  "q": "Q96482839",
+  "name": "National Technical Museum",
+  "lat": 50.0975,
+  "lng": 14.42483,
+  "links": 15
+ },
+ {
+  "q": "Q339660",
+  "name": "Čertovka",
+  "lat": 50.085,
+  "lng": 14.4075,
+  "links": 14
+ },
+ {
+  "q": "Q2503978",
+  "name": "Royal Garden",
+  "lat": 50.0931,
+  "lng": 14.402,
+  "links": 14
+ },
+ {
+  "q": "Q394832",
+  "name": "Convent of St Agnes",
+  "lat": 50.09249,
+  "lng": 14.42486,
+  "links": 13
+ },
+ {
+  "q": "Q813969",
+  "name": "Smetana Museum",
+  "lat": 50.08542,
+  "lng": 14.41297,
+  "links": 13
+ },
+ {
+  "q": "Q1468582",
+  "name": "Villa Müller",
+  "lat": 50.09256,
+  "lng": 14.37839,
+  "links": 13
+ },
+ {
+  "q": "Q932942",
+  "name": "New Jewish Cemetery",
+  "lat": 50.07931,
+  "lng": 14.4733,
+  "links": 13
+ },
+ {
+  "q": "Q521045",
+  "name": "Café Slavia",
+  "lat": 50.08182,
+  "lng": 14.41326,
+  "links": 12
+ },
+ {
+  "q": "Q898695",
+  "name": "Schwarzenberg Palace",
+  "lat": 50.08889,
+  "lng": 14.39694,
+  "links": 12
+ },
+ {
+  "q": "Q1389717",
+  "name": "Výstaviště",
+  "lat": 50.10472,
+  "lng": 14.43083,
+  "links": 12
+ },
+ {
+  "q": "Q2571867",
+  "name": "Museum of Communism",
+  "lat": 50.08785,
+  "lng": 14.43001,
+  "links": 12
+ },
+ {
+  "q": "Q445762",
+  "name": "Old Town Bridge Tower",
+  "lat": 50.08629,
+  "lng": 14.41366,
+  "links": 11
+ },
+ {
+  "q": "Q2047086",
+  "name": "Lobkowicz Palace",
+  "lat": 50.09161,
+  "lng": 14.40485,
+  "links": 11
+ },
+ {
+  "q": "Q3500624",
+  "name": "Letná Park",
+  "lat": 50.09374,
+  "lng": 14.41253,
+  "links": 11
+ },
+ {
+  "q": "Q3500538",
+  "name": "Stromovka",
+  "lat": 50.1064,
+  "lng": 14.4194,
+  "links": 11
+ },
+ {
+  "q": "Q2139553",
+  "name": "Museum Kampa",
+  "lat": 50.084,
+  "lng": 14.40849,
+  "links": 10
+ },
+ {
+  "q": "Q959038",
+  "name": "Mucha Museum",
+  "lat": 50.08436,
+  "lng": 14.42758,
+  "links": 10
+ },
+ {
+  "q": "Q496259",
+  "name": "Trade Fair Palace",
+  "lat": 50.10111,
+  "lng": 14.4325,
+  "links": 9
+ },
+ {
+  "q": "Q3503833",
+  "name": "Sts Cyril and Methodius, Karlín",
+  "lat": 50.09145,
+  "lng": 14.44801,
+  "links": 9
+ },
+ {
+  "q": "Q195786",
+  "name": "Prague Botanical Garden",
+  "lat": 50.1187,
+  "lng": 14.4154,
+  "links": 8
+ },
+ {
+  "q": "Q61978155",
+  "name": "Kunsthalle Praha",
+  "lat": 50.09232,
+  "lng": 14.40963,
+  "links": 7
+ },
+ {
+  "q": "Q6807748",
+  "name": "MeetFactory",
+  "lat": 50.05321,
+  "lng": 14.4083,
+  "links": 6
+ },
+ {
+  "q": "Q11903374",
+  "name": "Vinohrady Water Tower",
+  "lat": 50.0752,
+  "lng": 14.4492,
+  "links": 6
+ },
+ {
+  "q": "Q3562646",
+  "name": "Slavín",
+  "lat": 50.06461,
+  "lng": 14.41878,
+  "links": 6
+ }
+]
