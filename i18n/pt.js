@@ -579,5 +579,9 @@ WB.add({
 "Flemish red ale":"Red ale flamenga",
 "German-style pilsner":"Pilsner alemã",
 "Belgian-style IPA":"IPA belga",
-"American red ale":"Red ale americana"
+"American red ale":"Red ale americana",
+"Classics":"Clássicos",
+"Classic":"Clássico",
+"More classics":"Mais clássicos",
+"Strong blonde":"Blonde forte"
 });
