@@ -57,7 +57,7 @@ function uiTexts(){
   x.TAGRULES.forEach(t=>out.add(t[0]));
   Object.values(x.CITIES).forEach(c=>out.add(c.name));
   Object.values(x.AWARDS).flat().forEach(w=>{out.add(w.m);if(w.style)out.add(w.style);out.add(w.comp)});
-  ['Local breweries','Local brewery'].forEach(t=>out.add(t));
+  ['Local breweries','Local brewery','Classics','Classic'].forEach(t=>out.add(t));
   const L=['slightly left','left','sharp left','slightly right','right','sharp right'];
   L.forEach(d=>{out.add('Turn '+d);out.add('Turn '+d+' onto {s}');out.add('Carry on '+d);out.add('Carry on '+d+' along {s}')});
   ['left','right','straight','sharp left','sharp right'].forEach(d=>{out.add('Keep '+d);out.add('Keep '+d+' onto {s}')});
