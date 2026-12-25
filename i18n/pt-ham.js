@@ -145,5 +145,8 @@ WB.add({
 "Sprinkenhof":"Sprinkenhof",
 "Kontorhaus with a gold-studded brick façade, next to the Chilehaus.":"Kontorhaus com fachada de tijolo cravejada de dourado, ao lado da Chilehaus.",
 "Gnadenkirche":"Gnadenkirche",
-"Russian Orthodox church in a brick building by the Heiligengeistfeld.":"Igreja ortodoxa russa num prédio de tijolo junto ao Heiligengeistfeld."
+"Russian Orthodox church in a brick building by the Heiligengeistfeld.":"Igreja ortodoxa russa num prédio de tijolo junto ao Heiligengeistfeld.",
+"A brewpub with its own beers in Quartier 21, a former hospital site in Barmbek-Nord, with German food. Far from the centre, but open every day from late morning until midnight or later.":"Um brewpub com cervejas próprias no Quartier 21, um antigo complexo hospitalar em Barmbek-Nord, com comida alemã. Fica longe do centro, mas abre todos os dias do fim da manhã até a meia-noite ou mais tarde.",
+"Their own beers, brewed in the house.":"As cervejas da casa, feitas ali mesmo.",
+"German food.":"Comida alemã."
 });
