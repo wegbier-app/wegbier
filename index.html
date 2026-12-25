@@ -3871,7 +3871,7 @@ function renderWalk(){
     var hrs=st.s==='open'?tr('Open')+' · '+untilTxt(until)+' · '+tr('stay {d}',{d:stayTxt(stay).toLowerCase()}):st.s==='closed'?tr('Closed right now')+(st.wait!=null&&st.wait<=480?' · '+tr('doors open at {t}',{t:hm(tin+st.wait)}):''):tr('Check the hours at the door');
     var h=walkProg(i,n,true)+'<div class="w-h"><span class="w-k">'+(walk.direct?tr('YOU’RE HERE'):tr('STOP {i} OF {n} · YOU’RE HERE',{i:NN(i),n:n}))+'</span><span class="w-t">'+hm(tin)+'</span></div>'
       +'<h2>'+esc(v.name)+'</h2><p class="w-hrs'+(st.s==='open'?'':' off')+'">'+hrs+'</p>'
-      +'<p class="w-tdc"><b>'+tr('Taste, don’t chase.')+'</b> '+(v.trad&&!TRAD.classics?tr(TRAD.kind==='Kölsch'?'One Stange, then on.':'One Alt, then on.')+' '+tr('Put your beer mat on the glass when you’re done, or the Köbes keeps pouring.'):tr(i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.'))+'</p>';
+      +'<p class="w-tdc"><b>'+tr('Taste, don’t chase.')+'</b> '+(v.trad&&!TRAD.classics&&!v.lab?tr(TRAD.kind==='Kölsch'?'One Stange, then on.':'One Alt, then on.')+' '+tr('Put your beer mat on the glass when you’re done, or the Köbes keeps pouring.'):tr(i<n-1?'One good pour, a glass of water, then on.':'Last stop. Make it a good one, then home safe.'))+'</p>';
     if(i<n-1){
       var nx=p.rows[i+1].v,lg=p.legs[i],leave=tin+stay;
       h+='<div class="w-next"><small>'+tr('NEXT · STOP {i} · LEAVE BY {t}',{i:NN(i+1),t:hm(leave)})+'</small><b>'+esc(nx.name)+'</b><span>'+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.round(lg.min)})+(lg.sights.length?tr(', past {s}.',{s:esc(andList(lg.sights.map(function(s){return s.name})))}):'.')+'</span></div>'
@@ -4077,7 +4077,7 @@ function sheetHtml(v){
   if(FOODTXT[v.n])h+='<div class="part"><h3>'+tr('Food')+'</h3><p>'+esc(tr(FOODTXT[v.n]))+(v.pr?' <span class="src">'+esc(v.pr)+' '+tr('per person')+'</span>':'')+'</p></div>';
   if(!v.food&&ALSOTXT[v.n])h+='<div class="part"><h3>'+tr('Also')+'</h3><p>'+esc(tr(ALSOTXT[v.n]))+'</p></div>';
   h+='</div>';
-  if(v.trad&&!TRAD.classics)h+='<div class="good"><h3>'+tr('Taste, don’t chase')+'</h3><p>'+tr(TRAD.kind==='Kölsch'?'One Stange, then on. The Köbes, the waiter in the blue apron, keeps refilling until you put your beer mat on top of the glass.':'One Alt, then on. The Köbes, the waiter in the blue apron, keeps bringing fresh glasses until you put your beer mat on top.')+'</p></div>';
+  if(v.trad&&!TRAD.classics&&!v.lab)h+='<div class="good"><h3>'+tr('Taste, don’t chase')+'</h3><p>'+tr(TRAD.kind==='Kölsch'?'One Stange, then on. The Köbes, the waiter in the blue apron, keeps refilling until you put your beer mat on top of the glass.':'One Alt, then on. The Köbes, the waiter in the blue apron, keeps bringing fresh glasses until you put your beer mat on top.')+'</p></div>';
   else if(GOODTXT[v.n])h+='<div class="good"><h3>'+tr('Good to know')+'</h3><p>'+esc(tr(GOODTXT[v.n]))+'</p></div>';
   h+='<div class="acts"><a class="btn primary" href="'+gmapsLink(v)+'" target="_blank" rel="noopener">Google Maps</a>'+(v.unt?'<a class="btn" href="'+esc(v.unt)+'" target="_blank" rel="noopener">Untappd</a>':'')+'<button type="button" class="btn" data-shareplace="'+v.n+'">'+tr('Share')+'</button></div>';
   h+='<div class="contact"><span>'+esc(v.addr)+'</span>'+(v.tel?'<a href="tel:'+esc(v.tel.replace(/\s/g,''))+'">'+esc(v.tel)+'</a>':'')+(v.web?'<a href="'+esc(v.web)+'" target="_blank" rel="noopener">'+tr('Website')+'</a>':'')+'</div>';
