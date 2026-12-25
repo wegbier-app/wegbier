@@ -3874,6 +3874,8 @@ function renderWalk(){
   var stay=plan.stays[v.n]||plan.stay,t0=startAt(),today=nowBcn().d;
   if(walk.at){
     /* E: checked in */
+    /* at the last stop the crawl is finished: counted once per crawl, never for "Take me there" */
+    if(i===n-1&&!walk.direct&&!walk.done){walk.done=true;saveWalk();count('crawl-done')}
     tb.hidden=true;pill.hidden=false;pill.textContent=walk.direct?tr('YOU’RE HERE'):tr('STOP {i} OF {n} · CHECKED IN',{i:i+1,n:n});
     var tin=walk.t!=null?walk.t:nowMin(),st=stateAt(v,today,tin),until=st.s==='open'?tin+st.left:null;
     var hrs=st.s==='open'?tr('Open')+' · '+untilTxt(until)+' · '+tr('stay {d}',{d:stayTxt(stay).toLowerCase()}):st.s==='closed'?tr('Closed right now')+(st.wait!=null&&st.wait<=480?' · '+tr('doors open at {t}',{t:hm(tin+st.wait)}):''):tr('Check the hours at the door');
@@ -3943,6 +3945,7 @@ function walkArrive(){walk.at=true;walk.t=nowMin();saveWalk();walkFollow=true;re
 function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&walkOn())keepAwake()});
 function startWalk(){
+  count('crawl-start');
   /* the order is fixed from here on, so the next stop never changes under your feet */
   if(lastPlan&&lastPlan.rows.length)setOrder(lastPlan.rows.map(function(r){return r.v}));
   beginWalk(null);
@@ -4459,7 +4462,7 @@ document.getElementById('shareapp').addEventListener('click',function(){shareOut
 document.getElementById('in-share').addEventListener('click',function(){shareOut(this,'wegbier.',tr('wegbier · explore the city through beer.'),appUrl(),'share-app')});
 
 document.getElementById('crawlfoot').addEventListener('click',function(e){
-  if(e.target.id==='wstart'){count('crawl-start');startWalk();return}
+  if(e.target.id==='wstart'){startWalk();return}
   if(e.target.id!=='share')return;
   var rows=lastPlan?lastPlan.rows:[];
   var txt=tr('My crawl')+' · wegbier.\n'+rows.map(function(r,i){return(i+1)+'. '+hm(r.arr)+' '+r.v.name+' – '+r.v.addr+', '+CN}).join('\n');
@@ -4691,7 +4694,7 @@ function setTab(t){
   if(t==='explore'&&userPos&&userInCity&&!state.q)aroundMe();
 }
 shEl('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
-shEl('startbar').addEventListener('click',function(){if(walk&&!walk.direct){setTab('nav');return}count('crawl-start');startWalk()});
+shEl('startbar').addEventListener('click',function(){if(walk&&!walk.direct){setTab('nav');return}startWalk()});
 shEl('foodchip').addEventListener('click',function(){state.food=!state.food;renderList(true)});
 shEl('tradchip').addEventListener('click',function(){state.trad=!state.trad;renderTrad();renderTop();if(state.trad)fitCity()});
 
@@ -4944,7 +4947,7 @@ if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.in
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-count]');if(a)count(a.dataset.count)});
 
 /* visitor stats: GoatCounter, no cookies. One visit per city, or "/" when nobody has chosen a city yet (Barcelona is only the stand-in then).
-   Events for places opened, places added to a crawl, crawls started, shares and feedback. */
+   Events for places opened, places added to a crawl, crawls started and finished, shares and feedback. */
 if(GOATCOUNTER&&location.protocol==='https:'){
   window.goatcounter={no_onload:true};
   var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';
