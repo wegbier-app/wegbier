@@ -140,5 +140,8 @@ WB.add({
 "Berlinische Galerie":"Berlinische Galerie",
 "Berlin’s own art, photography and architecture, in Kreuzberg.":"A arte, a fotografia e a arquitetura da própria Berlim, em Kreuzberg.",
 "Bauhaus-Archiv":"Bauhaus-Archiv",
-"The Bauhaus in Gropius’s own building with the saw-tooth roof.":"A Bauhaus no prédio do próprio Gropius, com telhado em dente de serra."
+"The Bauhaus in Gropius’s own building with the saw-tooth roof.":"A Bauhaus no prédio do próprio Gropius, com telhado em dente de serra.",
+"The brewery and taproom of Vagabund, a Berlin craft brewery started by three American friends, in an old boiler house in Wedding. Their own beers on tap, fresh from the brewery next door.":"A cervejaria com taproom da Vagabund, cervejaria artesanal de Berlim fundada por três amigos americanos, numa antiga casa de caldeiras em Wedding. As cervejas da casa na torneira, frescas da cervejaria ao lado.",
+"Vagabund’s own beers, fresh from the brewery.":"As cervejas da própria Vagabund, frescas da cervejaria.",
+"Thursday to Saturday hours are our best guess, Google only shows holiday hours for those days right now.":"O horário de quinta a sábado é a nossa melhor estimativa: agora o Google só mostra o horário de feriado para esses dias."
 });

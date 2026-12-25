@@ -117,3 +117,5 @@ City pages for search engines and AI assistants (Dec 2026)
 Voice (Carol): the brand guide linked in CLAUDE.md is the source of truth
 - wegbier is not "a map": it is a way to get to know cities and find new places through beer, where you travel or where you live.
 - Exploring is not always on foot (also bike and public transport), and a crawl is not always at night.
+
+Berlin and Hamburg, Dec 22 2026 (double check): added Vagabund Brauerei Kesselhaus (Berlin, id 15) and Q21 Gasthaus (Hamburg, id 14). Pins, ratings and hours from Google Maps, flag 'fix'. Left out for now: HOME Bar and The Castle (Berlin) and House of Superfreunde (Norderstedt, outside Hamburg).
