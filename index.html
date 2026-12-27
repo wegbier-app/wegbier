@@ -891,7 +891,7 @@ footer a,footer .tdc{color:var(--board-ink)}
 /* ===== Navigation mode and bottom bar =====
    Four tabs: Explore, Crawl, Navigate, Favorites. The menu (language, share, about) opens from the button next to the city.
    body.walking.nav3d: the turning, tilted map (#navmap) lies over the flat one. */
-#navmap,.compass,.nav-attr,.menubtn,.more-x{display:none}
+#navmap,.nav-attr,.menubtn,.more-x{display:none}
 @media(max-width:899px){
 :root{--navh:calc(76px + env(safe-area-inset-bottom,0px))}
 .menubtn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
@@ -931,9 +931,6 @@ footer a,footer .tdc{color:var(--board-ink)}
 .walking .turn,.walking .wfollow{z-index:1100}
 .walking .wfollow{bottom:calc(var(--sheeth) + 12px)}
 .nav3d.walking .wfollow{bottom:calc(var(--navh) + var(--sheeth) + 12px);background:var(--bg);color:var(--ink)}
-.walking .compass{display:block;position:absolute;z-index:1100;right:12px;top:calc(var(--st) + 122px);width:72px;height:72px;padding:0;border:0;border-radius:50%;background:var(--board);color:var(--board-ink);box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
-.compass svg{display:block;width:72px;height:72px}
-.compass .deg{position:absolute;left:50%;top:78px;transform:translateX(-50%);padding:2px 7px;border-radius:3px;background:var(--board);font:700 .68rem/1.4 var(--mono);white-space:nowrap}
 .nav3d.walking .nav-attr{display:block;position:absolute;z-index:1100;left:10px;bottom:calc(var(--navh) + var(--sheeth) + 2px);font:500 9px var(--mono);color:#CFC7BB}
 .nav-attr a{color:inherit}
 .walking .panel{max-height:min(46%,400px)}
@@ -944,7 +941,6 @@ footer a,footer .tdc{color:var(--board-ink)}
 .navpin.sq{border-radius:12px}
 .navsight{width:14px;height:14px;border:3px solid #FBF8F2;border-radius:3px;background:#2B2927}
 .navpuck svg{display:block;width:120px;height:120px}
-@media(max-height:480px){.walking .compass{top:calc(var(--st) + 10px);right:auto;left:12px}}
 }
 
 /* ===== Delete stops, names on the map, card on the map, photo page ===== */
@@ -1065,7 +1061,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 
 <main class="wrap">
   <div class="mapbox">
-    <div id="navmap" aria-label="Navigation map"></div><button type="button" class="compass" id="compass" aria-label="Compass: switch between your direction and north"><svg viewBox="0 0 72 72" aria-hidden="true"><g id="cdial"><path d="M36 5v3" transform="rotate(30 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(60 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(120 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(150 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(210 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(240 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(300 36 36)" stroke="#8A8178" stroke-width="1.500"/><path d="M36 5v3" transform="rotate(330 36 36)" stroke="#8A8178" stroke-width="1.500"/><text x="36" y="17" text-anchor="middle" transform="rotate(0 36 36)" fill="#F0B25E" font-family="Chivo,sans-serif" font-weight="800" font-size="13">N</text><text x="36" y="17" text-anchor="middle" transform="rotate(90 36 36)" fill="#CFC7BB" font-family="Chivo,sans-serif" font-weight="800" font-size="10">E</text><text x="36" y="17" text-anchor="middle" transform="rotate(180 36 36)" fill="#CFC7BB" font-family="Chivo,sans-serif" font-weight="800" font-size="10">S</text><text x="36" y="17" text-anchor="middle" transform="rotate(270 36 36)" fill="#CFC7BB" font-family="Chivo,sans-serif" font-weight="800" font-size="10">W</text><path d="M36 21l5 15H31z" fill="#E3A7A1"/><path d="M36 51l5-15H31z" fill="#6A625A"/></g><path d="M36 0l4.500 6h-9z" fill="#FBF8F2"/></svg><span class="deg" id="cdeg"></span></button><div class="nav-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div>
+    <div id="navmap" aria-label="Navigation map"></div><div class="nav-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div>
 <div id="map" aria-label="Map of craft beer places in Barcelona"></div>
     <div class="legend" id="legend"></div>
     <div class="turn" id="turn" role="status" aria-live="polite" hidden></div><span class="wpill" id="wpill" hidden></span><button type="button" class="wfollow" id="wfollow" hidden aria-label="Follow me again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Follow me</button>
@@ -5333,14 +5329,14 @@ function beginWalk(direct){
   var tt=document.getElementById('toast');tt.hidden=true;clearTimeout(toastT);
   pendingWalk=null;var rs=document.getElementById('resume');rs.hidden=true;rs.innerHTML='';
   if(peek.n!=null)closePeek();
-  state.nav=true;state.nv=false;askCompass();nav.follow=true;nav.north=false;nav.key='';
+  state.nav=true;state.nv=false;askCompass();nav.follow=true;nav.key='';
   walk={i:0,at:false,started:Date.now()};if(direct)walk.direct=direct;walkIdx=0;walkFollow=true;saveWalk();
   keepAwake();if(!userPos)locate(true);
   window.scrollTo(0,0);renderList(false);
 }
 function endWalk(){if(walk&&walk.direct)state.crawl=false;state.nav=false;walk=null;saveWalk();try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null;document.body.classList.remove('walking');renderList(true)}
 map.on('dragstart',function(){if(walkOn()){walkFollow=false;document.getElementById('wfollow').hidden=!userPos}});
-document.getElementById('wfollow').addEventListener('click',function(){walkFollow=true;nav.follow=true;nav.north=false;askCompass();this.hidden=true;if(!userPos)locate(true);renderWalk()});
+document.getElementById('wfollow').addEventListener('click',function(){walkFollow=true;nav.follow=true;askCompass();this.hidden=true;if(!userPos)locate(true);renderWalk()});
 document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
@@ -6178,7 +6174,7 @@ function onTilt(e){
   }
   if(h==null||isNaN(h))return;
   h+=(screen.orientation&&screen.orientation.angle)||window.orientation||0;h=(h+720)%360;
-  /* calm the needle: small shakes barely move it, a real turn comes through at once */
+  /* calm the map: small shakes barely move it, a real turn comes through at once */
   if(nav.head==null||Date.now()-nav.headT>3000)nav.head=h;else{var d=angD(nav.head,h);nav.head=(nav.head+d*(Math.abs(d)>25?.5:.18)+360)%360}
   nav.headT=Date.now();navTick();
 }
@@ -6231,25 +6227,21 @@ function navDraw(){
     nav.puck=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([userPos[1],userPos[0]]).addTo(g)}
   g.resize();navTick();
 }
-/* glide camera, arrow and compass towards where you are and where you look */
+/* glide camera and arrow towards where you are and where you look */
 function navTick(){if(!nav.raf&&walkOn()&&isPhone())nav.raf=requestAnimationFrame(navFrame)}
 function navFrame(){
   nav.raf=0;if(!walkOn()||!nav.data)return;
-  var h=navHeading(),d=nav.data,to=nav.north?0:h,more=false;
+  var h=navHeading(),d=nav.data,to=h,more=false;
   if(nav.b==null)nav.b=to;var db=angD(nav.b,to);if(Math.abs(db)>.4){nav.b=(nav.b+db*.16+360)%360;more=true}else nav.b=to;
   var t=d.at?[d.v.lat,d.v.lng]:userPos&&(d.on||!d.geo)?userPos:(d.geo&&d.geo[0])||[d.v.lat,d.v.lng];
   if(!nav.c||km(nav.c,t)>.4)nav.c=t.slice();else if(km(nav.c,t)>.0003){nav.c=[nav.c[0]+(t[0]-nav.c[0])*.12,nav.c[1]+(t[1]-nav.c[1])*.12];more=true}
   if(nav.ready){
-    if(nav.follow)nav.gl.jumpTo({center:[nav.c[1],nav.c[0]],bearing:nav.b,pitch:nav.north?0:d.at?45:58,zoom:nav.north?16.6:17.3,padding:navPad()});
+    if(nav.follow)nav.gl.jumpTo({center:[nav.c[1],nav.c[0]],bearing:nav.b,pitch:d.at?45:58,zoom:17.3,padding:navPad()});
     if(nav.puck&&userPos){nav.puck.setLngLat(d.at?[userPos[1],userPos[0]]:d.on?[nav.c[1],nav.c[0]]:[userPos[1],userPos[0]]);nav.puck.setRotation(h)}
   }
-  var dial=shEl('cdial'),shown=nav.ready?(nav.follow?nav.b:nav.gl.getBearing()):h;
-  dial.setAttribute('transform','rotate('+(-shown).toFixed(1)+' 36 36)');
-  shEl('cdeg').textContent=tr('N,NE,E,SE,S,SW,W,NW').split(',')[Math.round(h/45)%8]+' '+(Math.round(h)%360)+'°';
   if(more)navTick();
 }
 setInterval(navTick,1000);
-shEl('compass').addEventListener('click',function(){askCompass();nav.north=nav.follow?!nav.north:false;nav.follow=true;shEl('wfollow').hidden=true;navTick()});
 
 /* the Navigate tab before a walk: start the crawl, or go straight to a place nearby */
 function navIdle(){

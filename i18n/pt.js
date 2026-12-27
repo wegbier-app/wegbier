@@ -562,8 +562,6 @@ WB.add({
 "Or straight to one place":"Ou direto para um lugar",
 "Back to the navigation":"Voltar à navegação",
 "Navigation map":"Mapa de navegação",
-"Compass: switch between your direction and north":"Bússola: alternar entre a sua direção e o norte",
-"N,NE,E,SE,S,SW,W,NW":"N,NE,L,SE,S,SO,O,NO",
 "OpenStreetMap":"OpenStreetMap",
 "OpenFreeMap":"OpenFreeMap",
 "Clear all":"Apagar tudo",
