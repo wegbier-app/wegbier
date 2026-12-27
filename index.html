@@ -661,6 +661,7 @@ body.intro-open{overflow:hidden}
 header h1 a{color:inherit;text-decoration:none}
 #cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
 #cdlg::backdrop{background:rgba(43,41,39,.55)}
+#cdlg.pick::backdrop{background:#EDE6DA}
 .cd-in{padding:18px 20px 16px}
 .cd-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--board-muted)}
 .cd-head b{font-weight:400;letter-spacing:.12em;color:#EDE6DA}
@@ -1107,11 +1108,11 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
  <form method="dialog"><button class="cd-stay" id="adlg-close">Not now</button></form>
 </div></dialog>
 <dialog id="cdlg" aria-labelledby="cdlg-t"><div class="cd-in">
- <div class="cd-head"><b>NOT POURING HERE YET</b><span>PICK A CITY</span></div>
- <h2 id="cdlg-t">We're not in your area yet.</h2>
- <p>Pick a city to explore, closest first. More cities are on the way.</p>
+ <div class="cd-head"><b id="cdlg-h"></b><span id="cdlg-n"></span></div>
+ <h2 id="cdlg-t"></h2>
+ <p id="cdlg-p" aria-live="polite"></p>
  <nav id="cdlg-list" aria-label="Cities"></nav>
- <form method="dialog"><button class="cd-stay" id="cdlg-stay">Stay here</button></form>
+ <form method="dialog"><button class="cd-stay" id="cdlg-stay"></button></form>
 </div></dialog>
 <dialog id="fdlg" aria-labelledby="f-title">
   <form method="dialog" class="dlg" id="fform">
@@ -1175,12 +1176,17 @@ var CITIES={
   bue:{id:'bue',name:'Buenos Aires',tz:'America/Argentina/Buenos_Aires',center:[-34.592,-58.42],zoom:13,zero:[-34.60376,-58.38162],zeroName:'Obelisco',cc:'ar',vb:'-58.54,-34.52,-58.33,-34.71'}
 };
 var CITY_IN_URL=/[?&]city=\w+/.test(location.search),CITY_GUESSED=false;
+/* An address with a city we don't have (or no longer have): start again without it, so nobody lands in the wrong city. */
+(function(){var q=(location.search.match(/[?&]city=(\w+)/)||[])[1];if(q&&!CITIES[q])location.replace(location.pathname)})();
 var CITY=(function(){
   var q=(location.search.match(/[?&]city=(\w+)/)||[])[1];
   if(q&&CITIES[q]){try{localStorage.setItem('wegbier_city',q)}catch(e){}return CITIES[q]}
   try{var s=localStorage.getItem('wegbier_city');if(s&&CITIES[s])return CITIES[s]}catch(e){}
   CITY_GUESSED=true;return CITIES.bcn;
 })();
+/* Nobody has chosen a city yet. The page needs one to start, so Barcelona stands in, but the person never sees it:
+   we open the city closest to them, or the list of cities. Old links to a place without a city are from Barcelona. */
+var NO_CITY=CITY_GUESSED&&!/[?&](place|crawl)=\d/.test(location.search);
 /* CITY.name goes to Google, the geocoder and the stats; CN is the name we show */
 var CN=tr(CITY.name);
 /* Düsseldorf: craft beer places checked Dec 2026 on Google Maps, the places' own sites and Untappd. Altbier houses (plus the Fortuna-Büdchen kiosk) are listed apart as Local breweries, numbered after the craft places. */
@@ -5764,7 +5770,7 @@ document.getElementById('picks').addEventListener('click',function(e){if(e.targe
 /* ---------- links that open a place or a whole crawl ----------
    ?city=koe&place=7 opens that place page; ?city=koe&crawl=7.3.12 opens that crawl, in that order.
    The address bar follows the open place, so copying it from the browser works too. */
-function appUrl(extra){return location.origin+location.pathname+'?city='+CITY.id+(extra||'')}
+function appUrl(extra){return location.origin+location.pathname+(NO_CITY?'':'?city='+CITY.id+(extra||''))}
 function setUrl(extra){try{history.replaceState(history.state,'','?city='+CITY.id+(extra||''))}catch(e){}}
 /* Share opens a QR code of the link first: at the bar you turn the phone round and a friend scans it.
    From there "Send the link" uses the phone's own share sheet (WhatsApp, Messages...), "Copy link" the clipboard. */
@@ -5829,7 +5835,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
   b.addEventListener('click',function(e){e.stopPropagation();show(m.hidden)});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
-  document.title=tr('wegbier · craft beer in {c}',{c:CN});
+  if(!NO_CITY)document.title=tr('wegbier · craft beer in {c}',{c:CN});
   if(CITY.id!=='bcn'){
     document.getElementById('map').setAttribute('aria-label',tr('Map of craft beer places in {c}',{c:CN}));
     /* footer text is the same for every city */
@@ -5849,6 +5855,7 @@ document.getElementById('crawlfoot').addEventListener('click',function(e){
     if(l===LANG){show(false);return}
     try{localStorage.setItem('wegbier_lang',l);kept=localStorage.getItem('wegbier_lang')===l}catch(x){}
     count('lang-'+l);
+    if(NO_CITY){location.search='?lang='+l;return}
     var q=location.search.replace(/[?&](go|lang|city)=[^&]*/g,'').replace(/^\?/,'&');location.search='?city='+CITY.id+(q&&q[0]!=='&'?'&':'')+q+(kept?'':'&lang='+l)+'&go=1'});
   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){show(false);b.focus()}});
@@ -5861,8 +5868,9 @@ var userInCity=false,watchId=null,accCircle=null,lastUp=0,lastFix=0;
 function setUser(p,center){
   userPos=[p.coords.latitude,p.coords.longitude];
   var bb=CITY.vb.split(',').map(Number);userInCity=userPos[1]>=bb[0]&&userPos[1]<=bb[2]&&userPos[0]<=bb[1]&&userPos[0]>=bb[3];
-  if(center&&!CITY_IN_URL&&!userInCity){var here=cityAt(userPos);
+  if(center&&!CITY_IN_URL&&(NO_CITY||!userInCity)){var here=NO_CITY?cityNear(userPos):cityAt(userPos);
     if(here){try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.replace('?city='+here.id+(document.body.classList.contains('intro-open')?'':'&go=1'));return}
+    if(NO_CITY){cityWait=false;showCityList();return}
     if(center==='auto'){var seen=false;try{seen=sessionStorage.getItem('wegbier_citylist')}catch(e){}if(!seen){try{sessionStorage.setItem('wegbier_citylist','1')}catch(e){}showCityList()}}}
   var acc=p.coords.accuracy||50;
   if(p.coords.heading!=null&&!isNaN(p.coords.heading)&&p.coords.speed>.6){nav.gps=p.coords.heading;nav.gpsT=Date.now()}
@@ -5887,17 +5895,28 @@ function aroundMe(){
 }
 /* The city the person is in (inside its map box), or null. */
 function cityAt(pos){var hit=null;Object.keys(CITIES).forEach(function(k){var bb=CITIES[k].vb.split(',').map(Number);if(!hit&&pos[1]>=bb[0]&&pos[1]<=bb[2]&&pos[0]<=bb[1]&&pos[0]>=bb[3])hit=CITIES[k]});return hit}
-/* Outside all our cities: show the list, closest first, instead of jumping. */
+/* The city the person is in, or the closest one within 50 km (Bonn opens Köln), or null. */
+function cityNear(pos){var c=cityAt(pos),bd=50;if(!c)Object.keys(CITIES).forEach(function(k){var d=km(pos,CITIES[k].center);if(d<=bd){bd=d;c=CITIES[k]}});return c}
+/* The list of cities: closest first when we know where the person is, by name when we don't.
+   With no city chosen it covers the page, and closing it goes back to the start. */
+var cityWait=false;
 function showCityList(){
   var d=document.getElementById('cdlg');if(!d)return;
-  var ks=Object.keys(CITIES).sort(function(a,b){return km(userPos,CITIES[a].center)-km(userPos,CITIES[b].center)});
-  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var c=CITIES[k],dd=km(userPos,c.center);return'<a href="?city='+k+'&go=1"><b>'+esc(tr(c.name))+'</b><i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span></a>'}).join('');
-  document.getElementById('cdlg-stay').textContent=tr('Stay in {c}',{c:CN});
-  try{d.showModal()}catch(e){d.setAttribute('open','')}
+  var name=function(k){return tr(CITIES[k].name)},el=function(id,t){document.getElementById(id).textContent=t};
+  var ks=Object.keys(CITIES).sort(userPos?function(a,b){return km(userPos,CITIES[a].center)-km(userPos,CITIES[b].center)}:function(a,b){return name(a).localeCompare(name(b),LANG)});
+  el('cdlg-h',userPos?tr('NOT POURING HERE YET'):tr('PICK A CITY'));
+  el('cdlg-n',userPos?tr('PICK A CITY'):ks.length);
+  el('cdlg-t',userPos?tr('We’re not in your area yet.'):tr('Which city are you exploring?'));
+  el('cdlg-p',userPos?tr('Pick a city to explore, closest first. More cities are on the way.'):cityWait?tr('We’re looking for the city closest to you. You can also pick one yourself.'):tr('Pick one, and we’ll show you its craft beer spots. More cities are on the way.'));
+  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var dd=userPos?km(userPos,CITIES[k].center):0;return'<a href="?city='+k+'&go=1"><b>'+esc(name(k))+'</b>'+(userPos?'<i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span>':'')+'</a>'}).join('');
+  el('cdlg-stay',NO_CITY?tr('Back to the start'):tr('Stay in {c}',{c:CN}));
+  d.classList.toggle('pick',NO_CITY);
+  if(!d.open)try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
+document.getElementById('cdlg').addEventListener('close',function(){if(NO_CITY)openIntro()});
 function nearestCity(){var best=CITY,bd=Infinity;Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});return best}
 function zoomToMe(){
-  if(!userInCity){var here=cityAt(userPos);
+  if(!userInCity){var here=cityNear(userPos);
     if(here&&here.id!==CITY.id){setStatus(tr('Taking you to {c}.',{c:tr(here.name)}));try{localStorage.setItem('wegbier_city',here.id)}catch(e){}location.href='?city='+here.id+'&near=1';return}
     if(!here){showCityList();map.setView(CITY.center,CITY.zoom);return}}
   {
@@ -5925,6 +5944,8 @@ function locHelp(err){
   return LANG==='en'&&err&&err.message?'Could not get your location ('+err.message+'). Tap again in a moment.':tr('Could not get your location. Tap again in a moment.');
 }
 function locate(quiet){
+  var noFix=function(){cityWait=false;if(NO_CITY)showCityList()};
+  if(NO_CITY&&!userPos){cityWait=!!navigator.geolocation;showCityList()}
   if(!navigator.geolocation){if(!quiet)setStatus(tr('Location is not available in this browser.'));return}
   if(userPos&&userMarker){if(watchId==null)startWatch();if(!quiet)zoomToMe();return}
   if(!quiet)setStatus(tr('Locating you…'));
@@ -5933,11 +5954,11 @@ function locate(quiet){
       setUser(p,quiet?'auto':'click');
       startWatch();
     },function(err){
-      if(err&&err.code===1){setStatus(quiet?'':locHelp(err));return}
+      if(err&&err.code===1){noFix();setStatus(quiet?'':locHelp(err));return}
       /* GPS too slow (indoors, airplane mode): take a rough Wi-Fi fix first, the watch sharpens it */
-      navigator.geolocation.getCurrentPosition(function(p){setUser(p,quiet?'auto':'click');startWatch()},function(e2){startWatch();setStatus(quiet?'':locHelp(e2||err))},{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+      navigator.geolocation.getCurrentPosition(function(p){setUser(p,quiet?'auto':'click');startWatch()},function(e2){noFix();if(!NO_CITY)startWatch();setStatus(quiet?'':locHelp(e2||err))},{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
     },{enableHighAccuracy:true,timeout:12000,maximumAge:10000});
-  }catch(e){if(!quiet)setStatus(tr('Could not get your location.'))}
+  }catch(e){noFix();if(!quiet)setStatus(tr('Could not get your location.'))}
 }
 document.getElementById('loc').addEventListener('click',function(){locate(false)});
 
@@ -6247,6 +6268,7 @@ if(LINK_CRAWL){
 /* it never takes over the page by itself: a note offers to continue or end it */
 var pendingWalk=null;
 if(walk&&(walk.direct?BYN[walk.direct]:Object.keys(state.picks).length>0)){pendingWalk=walk;walk=null;showResume()}else if(walk){walk=null;saveWalk()}
+if(pendingWalk)NO_CITY=false;
 function showResume(){
   var el=document.getElementById('resume'),n=Object.keys(state.picks).length,i=Math.min(pendingWalk.i+1,n);
   el.innerHTML='<span>'+(pendingWalk.direct?tr('<b>Your walk to {s} is under way.</b>',{s:esc(BYN[pendingWalk.direct].name)}):tr('<b>Your crawl is under way.</b> Stop {i} of {n}.',{i:i,n:n}))+'</span><button type="button" data-r="go">'+tr('Continue')+'</button><button type="button" data-r="end">'+tr('End it')+'</button>';
@@ -6259,7 +6281,7 @@ document.getElementById('resume').addEventListener('click',function(e){
   else{pendingWalk=null;walk=null;saveWalk()}
 });
 renderList(true);
-/* Home opens with "Near me" on: ask for the location straight away. Without it the map stays on Barcelona. */
+/* Home opens with "Near me" on: ask for the location straight away. Without it we show the list of cities. */
 var NEAR_ON_LOAD=/[?&]near=1/.test(location.search);if(NEAR_ON_LOAD){try{history.replaceState(null,'','?city='+CITY.id)}catch(e){}}
 /* Opening the app always starts on the landing page (tab "Home", and behind the logo).
    Not when a link names a place or a crawl, after switching city or language inside the app, or while a crawl is under way.
@@ -6270,14 +6292,15 @@ var FROM_SITE=CITY_IN_URL&&/\/about\//.test(document.referrer);
 var SHOW_INTRO=!IN_APP&&!FROM_SITE&&!NEAR_ON_LOAD&&!LINK_PLACE&&!LINK_CRAWL&&!pendingWalk;
 var inVid=document.getElementById('in-video');try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){inVid.removeAttribute('autoplay');inVid.pause()}}catch(e){}
 function openIntro(){introEl.hidden=false;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)inVid.play()}catch(e){}introEl.scrollTop=0;document.body.classList.add('intro-open');markTab();if(isPhone())introEl.removeAttribute('aria-modal');setTimeout(function(){document.getElementById('in-go').focus({preventScroll:true})},100)}
-function closeIntro(){try{inVid.pause()}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');markTab();setTimeout(function(){map.invalidateSize()},50)}
+function closeIntro(){try{inVid.pause()}catch(e){}introEl.hidden=true;document.body.classList.remove('intro-open');markTab();setTimeout(function(){map.invalidateSize()},50);if(NO_CITY)showCityList()}
 document.getElementById('in-go').addEventListener('click',function(){closeIntro();if(isPhone()&&shell.tab!=='explore')setTab('explore');locate(false)});
-document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();if(isPhone()&&shell.tab!=='explore')setTab('explore');var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
+document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();if(NO_CITY)return;if(isPhone()&&shell.tab!=='explore')setTab('explore');var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
 introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
 document.getElementById('homelink').addEventListener('click',function(e){e.preventDefault();openIntro()});
 if(SHOW_INTRO){
   openIntro();
 }else{
+  if(NO_CITY)showCityList();
   setTimeout(function(){locate(!NEAR_ON_LOAD)},400);
 }
 if(LINK_PLACE)setTimeout(function(){openSheet(Number(LINK_PLACE),true)},450);
@@ -6365,7 +6388,7 @@ document.getElementById('in-app').addEventListener('click',function(){openApp('h
 adlg.addEventListener('click',function(e){
   if(e.target===adlg){adlg.close();return}
   if(e.target.id==='adinstall'&&installEv){var ev=installEv;installEv=null;adlg.close();ev.prompt();(ev.userChoice||Promise.resolve({})).then(function(r){count('app-prompt-'+(r&&r.outcome||'unknown'))})}
-  else if(e.target.id==='adcopy'){var b=e.target,u=location.origin+location.pathname+'?city='+CITY.id;
+  else if(e.target.id==='adcopy'){var b=e.target,u=appUrl();
     var done=function(){b.textContent=tr('Link copied. Paste it in your browser.')};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){b.textContent=u});else b.textContent=u}
 });

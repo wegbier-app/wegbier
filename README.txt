@@ -13,7 +13,7 @@ How to use
 - "Filters": type of place, serves food, Google rating 4.5+.
 - Tap a pin or a list entry for the place page: summary with its source,
   distance, open now, Google rating, beer, food, Google Maps and Untappd (Untappd links to a verified venue page, or to the brewery page with its beers when the place makes its own; otherwise no button).
-- The page opens on the city nearest to you when location is allowed.
+- The page opens on the city nearest to you when location is allowed. That is the city you are in, or the closest one within 50 km. Further away, or without your location, it shows the list of our cities. It never picks Barcelona for you.
 - "My crawl": tap + to add places (cookie on your device). The crawl is drawn as a route
   on our map (OSM routing by FOSSGIS, walk or bike), each stop timed against its hours from a start
   time you pick, with a Best order button, drag to reorder, and time at each stop. Google Maps opens

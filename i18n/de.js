@@ -343,9 +343,8 @@ WB.add({
 "NO APP STORE NEEDED":"OHNE APP STORE",
 "NOT POURING HERE YET":"HIER ZAPFEN WIR NOCH NICHT",
 "PICK A CITY":"WÄHL EINE STADT",
-"We're not in your area yet.":"In deiner Gegend sind wir noch nicht.",
+"We’re not in your area yet.":"In deiner Gegend sind wir noch nicht.",
 "Pick a city to explore, closest first. More cities are on the way.":"Wähl eine Stadt zum Entdecken, die nächste zuerst. Weitere Städte sind unterwegs.",
-"Stay here":"Hier bleiben",
 "Clear":"Zurücksetzen",
 "Type of place":"Art des Ortes",
 "More":"Mehr",
@@ -625,5 +624,9 @@ WB.add({
 "Belgian-style pale ale":"Pale Ale nach belgischer Art",
 "Honey beer":"Honigbier",
 "Birra dell’Anno":"Birra dell’Anno",
-"Rome":"Rom"
+"Rome":"Rom",
+"Which city are you exploring?":"Welche Stadt willst du entdecken?",
+"We’re looking for the city closest to you. You can also pick one yourself.":"Wir suchen gerade die Stadt in deiner Nähe. Du kannst auch selbst eine auswählen.",
+"Pick one, and we’ll show you its craft beer spots. More cities are on the way.":"Wähl eine, und wir zeigen dir ihre Craft-Beer-Adressen. Weitere Städte sind unterwegs.",
+"Back to the start":"Zurück zum Start"
 });
