@@ -221,7 +221,7 @@ legend{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(
 .opt small{margin-left:auto;color:var(--muted)}
 .dlg .show{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 
-#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px}#lb.show{display:flex}#lb img{max-width:100%;max-height:85vh;border-radius:10px}#lb span{color:#fff;font-size:.9rem}
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px}#lb.show{display:flex}#lb img{max-width:100%;max-height:85vh;border-radius:10px}
 
 /* ===== Identity 01b · Rosa i pedra (Chivo, stone, charcoal, amber; pink only as a detail) ===== */
 :root,:root{--bg:#EDE6DA;--card:#F6F1E8;--ink:#2B2927;--muted:#6E6A66;--line:#D6CEC1;--accent:#2B2927;--accent-ink:#EDE6DA;--land:#E4DCCD;--ok:#8A5410;--closed:#6E6A66;--warn:#9A4A10;--amber:#D98A2B;--amber-l:#F0B25E;--rosa:#E3A7A1;--board:#2B2927;--board-ink:#EDE6DA;--board-muted:#B5AEA6;--board-line:#3A3735;--mono:'Chivo Mono',ui-monospace,monospace;--shadow:0 1px 0 rgba(43,41,39,.06)}
@@ -1146,7 +1146,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   </div>
 </dialog>
 
-<div id="lb" role="dialog" aria-label="Photo"><img alt=""><span></span></div>
+<div id="lb" role="dialog" aria-label="Photo"><img alt=""></div>
 
 <script>WB.page(document.body)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -5775,7 +5775,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   var as=e.target.closest('[data-aside]');if(as){e.stopPropagation();setAside(as.dataset.aside);return}
   var lt=e.target.closest('[data-later]');if(lt){toggleSaved(lt.dataset.later);return}
   var go=e.target.closest('[data-go]');if(go){takeMeThere(go.dataset.go);return}
-  var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
+  var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.classList.add('show')}
 });
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
