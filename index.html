@@ -491,6 +491,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 #walk .w-next b{font-size:17px;font-weight:800}
 #walk .w-next span{font-size:13px;line-height:1.45;color:var(--board-muted)}
 #walk .w-btns{display:flex;gap:10px;margin-top:16px}
+#walk .w-first{margin:16px 0 0;font-size:14px;line-height:1.45}
+#walk .w-first b{display:block;font-weight:800}
+#walk .w-first div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#walk .w-first button{min-height:44px;padding:6px 10px;border-radius:3px;border:1.5px solid #5A5653;background:none;color:var(--board-ink);font:800 14px Chivo,sans-serif;cursor:pointer}
 #walk .w-go{flex:1;min-height:52px;border-radius:3px;border:0;background:var(--amber);color:var(--ink);font:800 16px Chivo,sans-serif;cursor:pointer}
 #walk .w-end{min-height:52px;padding:0 18px;border-radius:3px;border:1.5px solid var(--board-ink);background:none;color:var(--board-ink);font:800 16px Chivo,sans-serif;cursor:pointer}
 #walk .w-loc{margin-top:12px;width:100%;min-height:44px;border-radius:3px;border:1.5px dashed var(--board-muted);background:none;color:var(--board-ink);font:700 14px Chivo,sans-serif;cursor:pointer}
@@ -5229,6 +5233,11 @@ function nearestIdx(r,pos,free){
   return{i:bi,off:bd};
 }
 function nowMin(){return nowBcn().m}
+/* "Is this your first crawl?" at the last stop: one tap, asked once per crawl. The two events show how many people come back */
+function firstAsk(){
+  if(walk.first)return'<p class="w-first" role="status">'+tr('Thanks for telling us.')+'</p>';
+  return'<div class="w-first"><b id="w-fq">'+tr('Is this your first crawl with wegbier?')+'</b><div role="group" aria-labelledby="w-fq"><button type="button" data-w="first-yes">'+tr('Yes, my first')+'</button><button type="button" data-w="first-no">'+tr('No, I’m back')+'</button></div></div>';
+}
 function walkEl(){return document.getElementById('walk')}
 function renderWalk(){
   var p=lastPlan;
@@ -5254,7 +5263,7 @@ function renderWalk(){
       var nx=p.rows[i+1].v,lg=p.legs[i],leave=tin+stay;
       h+='<div class="w-next"><small>'+tr('NEXT · STOP {i} · LEAVE BY {t}',{i:NN(i+1),t:hm(leave)})+'</small><b>'+esc(nx.name)+'</b><span>'+tr(plan.mode==='bike'?'{n} min ride':'{n} min walk',{n:Math.round(lg.min)})+(lg.sights.length?tr(', past {s}.',{s:esc(andList(lg.sights.map(function(s){return s.name})))}):'.')+'</span></div>'
         +'<div class="w-btns"><button type="button" class="w-go" data-w="next">'+tr('Next stop')+'</button><button type="button" class="w-end" data-w="end">'+tr('End')+'</button></div>';
-    }else h+='<div class="w-btns"><button type="button" class="w-go" data-w="end">'+tr(walk.direct?'Done':'End the crawl')+'</button></div>';
+    }else h+=(walk.direct?'':firstAsk())+'<div class="w-btns"><button type="button" class="w-go" data-w="end">'+tr(walk.direct?'Done':'End the crawl')+'</button></div>';
     el.innerHTML=h;
     navShow({at:true,v:v,i:i,geo:null,ui:0,sights:[],on:false});
     markers[v.n]&&viewAt([v.lat,v.lng],Math.max(map.getZoom(),16),false);
@@ -5336,6 +5345,7 @@ document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
   else if(w==='here'){walk.via=null;walkArrive()}
+  else if(w==='first-yes'||w==='first-no'){if(!walk.first){walk.first=w.slice(6);saveWalk();count(w==='first-yes'?'crawl-first':'crawl-again')}renderWalk()}
   else if(w==='next'){walk.i++;walk.at=false;walk.t=null;walk.via=null;walkIdx=0;walkFollow=true;saveWalk();renderWalk()}
   else if(w==='loc'){b.textContent=tr('Locating you…');locate(false)}
 });
@@ -6340,7 +6350,7 @@ if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.in
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-count]');if(a)count(a.dataset.count)});
 
 /* visitor stats: GoatCounter, no cookies. One visit per city, or "/" when nobody has chosen a city yet (Barcelona is only the stand-in then).
-   Events for places opened, places added to a crawl, crawls started and finished, shares and feedback. */
+   Events for places opened, places added to a crawl, crawls started and finished, first or later crawl (one tap at the last stop), shares and feedback. */
 if(GOATCOUNTER&&location.protocol==='https:'){
   window.goatcounter={no_onload:true};
   var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';
