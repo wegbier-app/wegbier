@@ -97,7 +97,18 @@ nav .links a{text-decoration:none}
 .bars{padding:80px 0}
 .bars .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .bars .intro p{color:var(--muted);margin:16px 0}
-.st3{list-style:none;counter-reset:s;margin:24px 0 28px;padding:0}.st3 li{counter-increment:s;display:flex;align-items:center;gap:14px;padding:9px 0;font-size:19px;font-weight:700;line-height:1.3}.st3 li::before{content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#2B2927;font:700 15px var(--mono);border:2px solid #F6F1E8;box-shadow:0 1px 4px rgba(43,41,39,.3)}
+.st3{margin:24px 0 28px;padding:20px;background:var(--board);color:var(--bink);border-radius:6px}
+.bars .intro .st3 .t{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:8px;border-bottom:1.5px solid var(--rosa);color:var(--bink);font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.st3 .t span+span{color:var(--bmut);white-space:nowrap}
+.st3 ol{list-style:none;margin:0;padding:0}
+.bars .intro .st3 li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 0;border-bottom:1px solid #3A3735}
+.bars .intro .st3 li:last-child{border-bottom:0;padding-bottom:0}
+.st3 .n{font:500 12px/24px var(--mono);color:var(--rosa)}
+.st3 .l{display:flex;align-items:baseline;gap:8px}
+.st3 b{font-size:19px;font-weight:900;line-height:24px;letter-spacing:-.02em}
+.st3 i{flex:1;min-width:12px;border-bottom:1.5px dotted #5A5653}
+.st3 .v{font:500 12px var(--mono);letter-spacing:.06em;white-space:nowrap}
+.st3 .d{grid-column:2;color:var(--bmut);font-size:16px;line-height:1.4}
 .bars .intro ul{margin:0;padding:0;list-style:none}
 .bars .intro li{padding:10px 0;border-bottom:1px solid var(--line)}
 .bars .mail{font:500 14px var(--mono);margin-top:20px}
@@ -110,7 +121,11 @@ nav .links a{text-decoration:none}
 <section class="bars" id="form"><div class="wrap">
 <div class="intro">
 <h2 data-i="barsH">Three steps to the map.</h2>
-<ol class="st3"><li data-i="t1">Fill in the form and add your photos.</li><li data-i="t2">We check every place by hand.</li><li data-i="t3">If it fits, your bar goes on the map.</li></ol>
+<div class="st3"><p class="t"><span data-i="stH">How it works</span><span data-i="stN">3 steps</span></p><ol>
+<li><span class="n" aria-hidden="true">01</span><div class="l"><b data-i="t1">Fill in the form</b><i></i><span class="v" data-i="t1v">YOU</span></div><span class="d" data-i="t1s">Add your photos too.</span></li>
+<li><span class="n" aria-hidden="true">02</span><div class="l"><b data-i="t2">We check it</b><i></i><span class="v" data-i="t2v">US</span></div><span class="d" data-i="t2s">Every place, by hand.</span></li>
+<li><span class="n" aria-hidden="true">03</span><div class="l"><b data-i="t3">You’re on wegbier</b><i></i><span class="v" data-i="t3v">GO</span></div><span class="d" data-i="t3s">If it fits, your bar goes on the map.</span></li>
+</ol></div>
 <p data-i="barsP">Already on wegbier? Help us keep your page right and send us:</p>
 <ul>
 <li data-i="b1">New opening hours or a holiday break</li>
@@ -148,8 +163,8 @@ footer .r{margin-left:auto;font-family:var(--mono);font-size:13px}
 <script>
 {
 const T={
-en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Taste, don’t chase.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on wegbier.',ownP:'People open wegbier when they are looking for a really good beer nearby. This is what it looks like in the app.',o1b:'Your place at a glance',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'Guests add your bar to their crawl with one tap.',o4b:'The way to your door',o4s:'The app leads guests right to your door, on foot, by bike or by train.',ownBtn:'Get your bar on the map',t1:'Fill in the form and add your photos.',t2:'We check every place by hand.',t3:'If it fits, your bar goes on the map.',shotAlt:'The bar Tipsy Monk in the wegbier app, with its spot on the map',shot2Alt:'The page of the kiosk Brunne vun Kölle in the wegbier app'},
-de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bewusst genießen.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf wegbier.',ownP:'Wer wegbier öffnet, sucht gerade ein richtig gutes Bier in der Nähe. So sieht das in der App aus.',o1b:'Dein Laden auf einen Blick',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Gäste nehmen deine Bar mit einem Klick in ihre Tour auf.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste bis vor deine Tür, zu Fuß, mit dem Rad oder mit der Bahn.',ownBtn:'Bring deine Bar auf die Karte',t1:'Formular ausfüllen und Fotos anhängen.',t2:'Wir prüfen jeden Ort von Hand.',t3:'Passt alles, kommt deine Bar auf die Karte.',shotAlt:'Die Bar Tipsy Monk in der wegbier-App, mit ihrem Platz auf der Karte',shot2Alt:'Die Seite des Kiosks Brunne vun Kölle in der wegbier-App'}
+en:{navBars:'For bars',heroP:'A new way to explore the city.',heroOpen:'Open the map',heroBars:'For bar owners',barsH:'Three steps to the map.',barsP:'Already on wegbier? Help us keep your page right and send us:',b1:'New opening hours or a holiday break',b2:'Your tap list, house beers or food',b3:'Events, tap takeovers and tastings',b4:'Photos of your place and your beer',orMail:'Or write to',foot:'Taste, don’t chase.',formAlt:'Form not showing?',formOpen:'Open it in a new tab',ownH:'Your bar on wegbier.',ownP:'People open wegbier when they are looking for a really good beer nearby. This is what it looks like in the app.',o1b:'Your place at a glance',o1s:'Photos, name, number of taps and a short description.',o3b:'Part of the crawl',o3s:'Guests add your bar to their crawl with one tap.',o4b:'The way to your door',o4s:'The app leads guests right to your door, on foot, by bike or by train.',ownBtn:'Get your bar on the map',stH:'How it works',stN:'3 steps',t1:'Fill in the form',t1s:'Add your photos too.',t1v:'YOU',t2:'We check it',t2s:'Every place, by hand.',t2v:'US',t3:'You’re on wegbier',t3s:'If it fits, your bar goes on the map.',t3v:'GO',shotAlt:'The bar Tipsy Monk in the wegbier app, with its spot on the map',shot2Alt:'The page of the kiosk Brunne vun Kölle in the wegbier app'},
+de:{navBars:'Für Bars',heroP:'Eine neue Art, die Stadt zu entdecken.',heroOpen:'Zur Karte',heroBars:'Für Barbesitzer',barsH:'In drei Schritten auf die Karte.',barsP:'Schon auf wegbier? Hilf uns, deine Seite aktuell zu halten, und schick uns:',b1:'Neue Öffnungszeiten oder Betriebsferien',b2:'Deine Bierkarte, Hausbiere oder Essen',b3:'Events, Tap Takeovers und Tastings',b4:'Fotos von deinem Laden und deinem Bier',orMail:'Oder schreib an',foot:'Bewusst genießen.',formAlt:'Formular wird nicht angezeigt?',formOpen:'In neuem Tab öffnen',ownH:'Deine Bar auf wegbier.',ownP:'Wer wegbier öffnet, sucht gerade ein richtig gutes Bier in der Nähe. So sieht das in der App aus.',o1b:'Dein Laden auf einen Blick',o1s:'Fotos, Name, Zahl der Zapfhähne und eine kurze Beschreibung.',o3b:'Teil der Tour',o3s:'Gäste nehmen deine Bar mit einem Klick in ihre Tour auf.',o4b:'Der Weg zu deiner Tür',o4s:'Die App führt Gäste bis vor deine Tür, zu Fuß, mit dem Rad oder mit der Bahn.',ownBtn:'Bring deine Bar auf die Karte',stH:'So geht’s',stN:'3 Schritte',t1:'Formular ausfüllen',t1s:'Häng auch deine Fotos an.',t1v:'DU',t2:'Wir prüfen',t2s:'Jeden Ort von Hand.',t2v:'WIR',t3:'Du bist dabei',t3s:'Passt alles, kommt deine Bar auf die Karte.',t3v:'LOS',shotAlt:'Die Bar Tipsy Monk in der wegbier-App, mit ihrem Platz auf der Karte',shot2Alt:'Die Seite des Kiosks Brunne vun Kölle in der wegbier-App'}
 };
 let lang='en';try{lang=localStorage.getItem('wb_lang')||(navigator.language||'').slice(0,2)==='de'&&'de'||'en'}catch(e){}
 const $=i=>document.getElementById(i);
