@@ -5248,7 +5248,7 @@ function renderWalk(){
   if(walk.at){
     /* E: checked in */
     /* at the last stop the crawl is finished: counted once per crawl, never for "Take me there" */
-    if(i===n-1&&!walk.direct&&!walk.done){walk.done=true;saveWalk();count('crawl-done')}
+    if(i===n-1&&!walk.direct&&!walk.done){walk.done=true;saveWalk();count('crawl-done-'+CITY.id)}
     tb.hidden=true;pill.hidden=false;pill.textContent=walk.direct?tr('YOU’RE HERE'):tr('STOP {i} OF {n} · CHECKED IN',{i:i+1,n:n});
     var tin=walk.t!=null?walk.t:nowMin(),st=stateAt(v,today,tin),until=st.s==='open'?tin+st.left:null;
     var hrs=st.s==='open'?tr('Open')+' · '+untilTxt(until)+' · '+tr('stay {d}',{d:stayTxt(stay).toLowerCase()}):st.s==='closed'?tr('Closed right now')+(st.wait!=null&&st.wait<=480?' · '+tr('doors open at {t}',{t:hm(tin+st.wait)}):''):tr('Check the hours at the door');
@@ -5318,7 +5318,7 @@ function walkArrive(){walk.at=true;walk.t=nowMin();saveWalk();walkFollow=true;re
 function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&walkOn())keepAwake()});
 function startWalk(){
-  count('crawl-start');
+  count('crawl-start-'+CITY.id);
   /* the order is fixed from here on, so the next stop never changes under your feet */
   if(lastPlan&&lastPlan.rows.length)setOrder(lastPlan.rows.map(function(r){return r.v}));
   beginWalk(null);
@@ -5341,7 +5341,7 @@ document.getElementById('walk').addEventListener('click',function(e){
   var b=e.target.closest('[data-w]');if(!b)return;var w=b.getAttribute('data-w');
   if(w==='end')endWalk();
   else if(w==='here'){walk.via=null;walkArrive()}
-  else if(w==='first-yes'||w==='first-no'){if(!walk.first){walk.first=w.slice(6);saveWalk();count(w==='first-yes'?'crawl-first':'crawl-again')}renderWalk()}
+  else if(w==='first-yes'||w==='first-no'){if(!walk.first){walk.first=w.slice(6);saveWalk();count((w==='first-yes'?'crawl-first-':'crawl-again-')+CITY.id)}renderWalk()}
   else if(w==='next'){walk.i++;walk.at=false;walk.t=null;walk.via=null;walkIdx=0;walkFollow=true;saveWalk();renderWalk()}
   else if(w==='loc'){b.textContent=tr('Locating you…');locate(false)}
 });
@@ -6342,7 +6342,7 @@ if(FEEDBACK_URL){var fp=document.createElement('p');fp.className='fb-foot';fp.in
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-count]');if(a)count(a.dataset.count)});
 
 /* visitor stats: GoatCounter, no cookies. One visit per city, or "/" when nobody has chosen a city yet (Barcelona is only the stand-in then).
-   Events for places opened, places added to a crawl, crawls started and finished, first or later crawl (one tap at the last stop), shares and feedback. */
+   Events for places opened, places added to a crawl, crawls started and finished, first or later crawl (one tap at the last stop), all of these per city, shares and feedback. */
 if(GOATCOUNTER&&location.protocol==='https:'){
   window.goatcounter={no_onload:true};
   var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';
