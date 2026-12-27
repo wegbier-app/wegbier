@@ -1,0 +1,37 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q193369",
+   "name": "Prague Castle",
+   "lat": 50.09,
+   "lng": 14.4,
+   "links": 66,
+   "line": "The largest ancient castle complex in the world, with palaces, churches and gardens."
+  },
+  {
+   "q": "Q204871",
+   "name": "Charles Bridge",
+   "lat": 50.08639,
+   "lng": 14.41194,
+   "links": 62,
+   "line": "The stone bridge from 1357, lined with 30 statues."
+  },
+  {
+   "q": "Q729370",
+   "name": "Astronomical Clock",
+   "lat": 50.08699,
+   "lng": 14.4207,
+   "links": 47,
+   "line": "The clock from 1410, with a little show every hour."
+  },
+  {
+   "q": "Q1535529",
+   "name": "Golden Lane",
+   "lat": 50.09204,
+   "lng": 14.40418,
+   "links": 28,
+   "line": "Tiny colourful houses in the castle wall. Kafka wrote at number 22."
+  }
+ ]
+}

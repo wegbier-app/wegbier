@@ -1,0 +1,289 @@
+[
+ {
+  "q": "Q131330",
+  "name": "Schönbrunn Palace",
+  "lat": 48.18479,
+  "lng": 16.31227,
+  "links": 66
+ },
+ {
+  "q": "Q211818",
+  "name": "Belvedere",
+  "lat": 48.1934,
+  "lng": 16.38052,
+  "links": 62
+ },
+ {
+  "q": "Q5943",
+  "name": "St. Stephen’s Cathedral",
+  "lat": 48.20843,
+  "lng": 16.37326,
+  "links": 60
+ },
+ {
+  "q": "Q209937",
+  "name": "Vienna State Opera",
+  "lat": 48.20333,
+  "lng": 16.36917,
+  "links": 55
+ },
+ {
+  "q": "Q46242",
+  "name": "Hofburg",
+  "lat": 48.20639,
+  "lng": 16.36528,
+  "links": 55
+ },
+ {
+  "q": "Q95569",
+  "name": "Kunsthistorisches Museum",
+  "lat": 48.20388,
+  "lng": 16.3616,
+  "links": 52
+ },
+ {
+  "q": "Q371908",
+  "name": "Albertina",
+  "lat": 48.20472,
+  "lng": 16.36833,
+  "links": 47
+ },
+ {
+  "q": "Q304037",
+  "name": "Austrian National Library",
+  "lat": 48.20538,
+  "lng": 16.36528,
+  "links": 44
+ },
+ {
+  "q": "Q308720",
+  "name": "Burgtheater",
+  "lat": 48.21028,
+  "lng": 16.36139,
+  "links": 43
+ },
+ {
+  "q": "Q688704",
+  "name": "Natural History Museum",
+  "lat": 48.20513,
+  "lng": 16.35993,
+  "links": 43
+ },
+ {
+  "q": "Q408847",
+  "name": "Karlskirche",
+  "lat": 48.19828,
+  "lng": 16.37188,
+  "links": 41
+ },
+ {
+  "q": "Q686468",
+  "name": "Vienna City Hall",
+  "lat": 48.2108,
+  "lng": 16.3574,
+  "links": 37
+ },
+ {
+  "q": "Q752283",
+  "name": "Schönbrunn Zoo",
+  "lat": 48.18222,
+  "lng": 16.3025,
+  "links": 37
+ },
+ {
+  "q": "Q264752",
+  "name": "Prater",
+  "lat": 48.21611,
+  "lng": 16.39556,
+  "links": 36
+ },
+ {
+  "q": "Q686720",
+  "name": "Musikverein",
+  "lat": 48.20049,
+  "lng": 16.37274,
+  "links": 34
+ },
+ {
+  "q": "Q254476",
+  "name": "Votive Church",
+  "lat": 48.21545,
+  "lng": 16.3591,
+  "links": 33
+ },
+ {
+  "q": "Q23249",
+  "name": "Donauinsel",
+  "lat": 48.229,
+  "lng": 16.40884,
+  "links": 33
+ },
+ {
+  "q": "Q662652",
+  "name": "Imperial Crypt",
+  "lat": 48.20556,
+  "lng": 16.36972,
+  "links": 33
+ },
+ {
+  "q": "Q374336",
+  "name": "Theater an der Wien",
+  "lat": 48.19968,
+  "lng": 16.36393,
+  "links": 32
+ },
+ {
+  "q": "Q269273",
+  "name": "Spanish Riding School",
+  "lat": 48.2075,
+  "lng": 16.36611,
+  "links": 30
+ },
+ {
+  "q": "Q700751",
+  "name": "Museum of Military History",
+  "lat": 48.18536,
+  "lng": 16.38739,
+  "links": 29
+ },
+ {
+  "q": "Q686544",
+  "name": "Donauturm",
+  "lat": 48.24023,
+  "lng": 16.41003,
+  "links": 28
+ },
+ {
+  "q": "Q265129",
+  "name": "Secession Building",
+  "lat": 48.2004,
+  "lng": 16.36593,
+  "links": 28
+ },
+ {
+  "q": "Q478455",
+  "name": "MAK – Museum of Applied Arts",
+  "lat": 48.20767,
+  "lng": 16.38137,
+  "links": 27
+ },
+ {
+  "q": "Q699943",
+  "name": "MuseumsQuartier",
+  "lat": 48.20333,
+  "lng": 16.35889,
+  "links": 27
+ },
+ {
+  "q": "Q694757",
+  "name": "Café Central",
+  "lat": 48.21028,
+  "lng": 16.36528,
+  "links": 25
+ },
+ {
+  "q": "Q702121",
+  "name": "Austrian Parliament",
+  "lat": 48.20805,
+  "lng": 16.3587,
+  "links": 23
+ },
+ {
+  "q": "Q688614",
+  "name": "Plague Column",
+  "lat": 48.20872,
+  "lng": 16.36981,
+  "links": 22
+ },
+ {
+  "q": "Q697578",
+  "name": "Wiener Riesenrad",
+  "lat": 48.21683,
+  "lng": 16.39592,
+  "links": 22
+ },
+ {
+  "q": "Q372676",
+  "name": "Vienna Technical Museum",
+  "lat": 48.19093,
+  "lng": 16.31803,
+  "links": 21
+ },
+ {
+  "q": "Q693884",
+  "name": "St. Peter’s Church",
+  "lat": 48.20944,
+  "lng": 16.37,
+  "links": 20
+ },
+ {
+  "q": "Q441668",
+  "name": "Kirche am Steinhof",
+  "lat": 48.21063,
+  "lng": 16.27879,
+  "links": 18
+ },
+ {
+  "q": "Q387667",
+  "name": "Mozarthaus",
+  "lat": 48.20816,
+  "lng": 16.37491,
+  "links": 18
+ },
+ {
+  "q": "Q694810",
+  "name": "Sigmund Freud Museum",
+  "lat": 48.2186,
+  "lng": 16.3631,
+  "links": 18
+ },
+ {
+  "q": "Q417645",
+  "name": "Naschmarkt",
+  "lat": 48.1989,
+  "lng": 16.3636,
+  "links": 17
+ },
+ {
+  "q": "Q877570",
+  "name": "Austrian Postal Savings Bank",
+  "lat": 48.21,
+  "lng": 16.3803,
+  "links": 16
+ },
+ {
+  "q": "Q143265",
+  "name": "Augarten",
+  "lat": 48.22611,
+  "lng": 16.37639,
+  "links": 15
+ },
+ {
+  "q": "Q688588",
+  "name": "Stadtpark",
+  "lat": 48.20472,
+  "lng": 16.38056,
+  "links": 14
+ },
+ {
+  "q": "Q875751",
+  "name": "Volksgarten",
+  "lat": 48.2081,
+  "lng": 16.36176,
+  "links": 14
+ },
+ {
+  "q": "Q460607",
+  "name": "Haus des Meeres",
+  "lat": 48.1977,
+  "lng": 16.3529,
+  "links": 10
+ },
+ {
+  "q": "Q557226",
+  "name": "Anker Clock",
+  "lat": 48.2108,
+  "lng": 16.3737,
+  "links": 9
+ }
+]

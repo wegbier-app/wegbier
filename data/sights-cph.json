@@ -1,0 +1,240 @@
+[
+ {
+  "q": "Q211053",
+  "name": "Amalienborg",
+  "lat": 55.68403,
+  "lng": 12.59333,
+  "links": 45
+ },
+ {
+  "q": "Q110289",
+  "name": "Tivoli Gardens",
+  "lat": 55.67361,
+  "lng": 12.56833,
+  "links": 40
+ },
+ {
+  "q": "Q940733",
+  "name": "Christiansborg Palace",
+  "lat": 55.67583,
+  "lng": 12.57889,
+  "links": 40
+ },
+ {
+  "q": "Q206101",
+  "name": "Rosenborg Castle",
+  "lat": 55.68566,
+  "lng": 12.57748,
+  "links": 38
+ },
+ {
+  "q": "Q648166",
+  "name": "National Museum of Denmark",
+  "lat": 55.67472,
+  "lng": 12.57472,
+  "links": 34
+ },
+ {
+  "q": "Q671384",
+  "name": "National Gallery of Denmark",
+  "lat": 55.68889,
+  "lng": 12.57861,
+  "links": 33
+ },
+ {
+  "q": "Q1140507",
+  "name": "Ny Carlsberg Glyptotek",
+  "lat": 55.6725,
+  "lng": 12.57194,
+  "links": 31
+ },
+ {
+  "q": "Q650849",
+  "name": "Grundtvig’s Church",
+  "lat": 55.71658,
+  "lng": 12.53361,
+  "links": 30
+ },
+ {
+  "q": "Q1140534",
+  "name": "Rundetaarn",
+  "lat": 55.68137,
+  "lng": 12.57579,
+  "links": 29
+ },
+ {
+  "q": "Q1321231",
+  "name": "Frederik’s Church",
+  "lat": 55.685,
+  "lng": 12.58944,
+  "links": 26
+ },
+ {
+  "q": "Q1992413",
+  "name": "Thorvaldsens Museum",
+  "lat": 55.67669,
+  "lng": 12.57827,
+  "links": 24
+ },
+ {
+  "q": "Q1451811",
+  "name": "Church of Our Lady",
+  "lat": 55.67933,
+  "lng": 12.5725,
+  "links": 23
+ },
+ {
+  "q": "Q29157",
+  "name": "Church of Our Saviour",
+  "lat": 55.67278,
+  "lng": 12.59389,
+  "links": 23
+ },
+ {
+  "q": "Q607681",
+  "name": "Royal Danish Theatre",
+  "lat": 55.67944,
+  "lng": 12.58611,
+  "links": 22
+ },
+ {
+  "q": "Q220057",
+  "name": "Copenhagen Zoo",
+  "lat": 55.67278,
+  "lng": 12.52139,
+  "links": 22
+ },
+ {
+  "q": "Q2010247",
+  "name": "Copenhagen City Hall",
+  "lat": 55.67528,
+  "lng": 12.57028,
+  "links": 22
+ },
+ {
+  "q": "Q221812",
+  "name": "Kastellet",
+  "lat": 55.69161,
+  "lng": 12.59357,
+  "links": 21
+ },
+ {
+  "q": "Q665954",
+  "name": "Frederiksberg Palace",
+  "lat": 55.67167,
+  "lng": 12.525,
+  "links": 20
+ },
+ {
+  "q": "Q892711",
+  "name": "Botanical Garden",
+  "lat": 55.68694,
+  "lng": 12.57389,
+  "links": 19
+ },
+ {
+  "q": "Q16002749",
+  "name": "Amager Bakke",
+  "lat": 55.68474,
+  "lng": 12.62055,
+  "links": 18
+ },
+ {
+  "q": "Q952817",
+  "name": "Gefion Fountain",
+  "lat": 55.68931,
+  "lng": 12.59763,
+  "links": 18
+ },
+ {
+  "q": "Q3466525",
+  "name": "Superkilen",
+  "lat": 55.70083,
+  "lng": 12.5427,
+  "links": 16
+ },
+ {
+  "q": "Q452470",
+  "name": "Amager Strandpark",
+  "lat": 55.65764,
+  "lng": 12.63921,
+  "links": 16
+ },
+ {
+  "q": "Q2982867",
+  "name": "Hirschsprung Collection",
+  "lat": 55.6899,
+  "lng": 12.57747,
+  "links": 15
+ },
+ {
+  "q": "Q16957737",
+  "name": "Grand Mosque of Copenhagen",
+  "lat": 55.70833,
+  "lng": 12.54879,
+  "links": 14
+ },
+ {
+  "q": "Q11963844",
+  "name": "Circle Bridge",
+  "lat": 55.67243,
+  "lng": 12.5838,
+  "links": 14
+ },
+ {
+  "q": "Q1898947",
+  "name": "Rosenborg Castle Gardens",
+  "lat": 55.685,
+  "lng": 12.579,
+  "links": 14
+ },
+ {
+  "q": "Q834603",
+  "name": "Designmuseum Danmark",
+  "lat": 55.68637,
+  "lng": 12.59335,
+  "links": 13
+ },
+ {
+  "q": "Q2277684",
+  "name": "The Lakes",
+  "lat": 55.68889,
+  "lng": 12.56694,
+  "links": 13
+ },
+ {
+  "q": "Q2398527",
+  "name": "Museum of Copenhagen",
+  "lat": 55.67433,
+  "lng": 12.57261,
+  "links": 12
+ },
+ {
+  "q": "Q536499",
+  "name": "David Collection",
+  "lat": 55.68429,
+  "lng": 12.58225,
+  "links": 11
+ },
+ {
+  "q": "Q2562401",
+  "name": "Fælledparken",
+  "lat": 55.6997,
+  "lng": 12.57,
+  "links": 11
+ },
+ {
+  "q": "Q2686981",
+  "name": "Ørstedsparken",
+  "lat": 55.68083,
+  "lng": 12.56639,
+  "links": 10
+ },
+ {
+  "q": "Q513382",
+  "name": "Frederiksberg Gardens",
+  "lat": 55.6743,
+  "lng": 12.5253,
+  "links": 9
+ }
+]

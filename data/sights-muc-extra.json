@@ -1,0 +1,77 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q127429",
+   "name": "Allianz Arena",
+   "lat": 48.21878,
+   "lng": 11.62475,
+   "links": 80,
+   "line": "The home of FC Bayern, with a facade that lights up in colour."
+  },
+  {
+   "q": "Q131631",
+   "name": "Nymphenburg Palace",
+   "lat": 48.15806,
+   "lng": 11.50361,
+   "links": 52,
+   "line": "The summer palace of the Bavarian rulers, with canals and a huge park."
+  },
+  {
+   "q": "Q154568",
+   "name": "Alte Pinakothek",
+   "lat": 48.14829,
+   "lng": 11.56999,
+   "links": 47,
+   "line": "Old masters such as Dürer, Rubens and Rembrandt."
+  },
+  {
+   "q": "Q252648",
+   "name": "Marienplatz",
+   "lat": 48.13722,
+   "lng": 11.57528,
+   "links": 40,
+   "line": "The heart of the city since it was founded in 1158."
+  },
+  {
+   "q": "Q250195",
+   "name": "Pinakothek der Moderne",
+   "lat": 48.14716,
+   "lng": 11.5723,
+   "links": 22,
+   "line": "Modern art, design, architecture and works on paper in one building."
+  },
+  {
+   "q": "Q686629",
+   "name": "Viktualienmarkt",
+   "lat": 48.1353,
+   "lng": 11.5761,
+   "links": 20,
+   "line": "The food market in the old town, with more than a hundred stalls."
+  },
+  {
+   "q": "Q258597",
+   "name": "Museum Brandhorst",
+   "lat": 48.1481,
+   "lng": 11.5742,
+   "links": 19,
+   "line": "Warhol and Twombly behind a facade of 36,000 coloured rods."
+  },
+  {
+   "q": "Q561084",
+   "name": "Königsplatz",
+   "lat": 48.14556,
+   "lng": 11.56528,
+   "links": 16,
+   "line": "A wide square with temples in the Greek style and a lawn to sit on."
+  },
+  {
+   "q": "Q527132",
+   "name": "Eisbach wave",
+   "lat": 48.1434,
+   "lng": 11.5878,
+   "links": 12,
+   "line": "Surfers ride a standing river wave at the edge of the Englischer Garten."
+  }
+ ]
+}

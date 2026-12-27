@@ -1,0 +1,61 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q214619",
+   "name": "The Little Mermaid",
+   "lat": 55.69286,
+   "lng": 12.59926,
+   "links": 84,
+   "line": "The bronze mermaid from Hans Christian Andersen’s tale, sitting by the water since 1913."
+  },
+  {
+   "q": "Q202206",
+   "name": "Christiania",
+   "lat": 55.67359,
+   "lng": 12.59971,
+   "links": 50,
+   "line": "A self-governed neighbourhood in old barracks, founded in 1971."
+  },
+  {
+   "q": "Q943946",
+   "name": "Nyhavn",
+   "lat": 55.67987,
+   "lng": 12.59041,
+   "links": 30,
+   "line": "The old harbour canal with its row of colourful houses and wooden ships."
+  },
+  {
+   "q": "Q838297",
+   "name": "Copenhagen Opera House",
+   "lat": 55.68194,
+   "lng": 12.60056,
+   "links": 30,
+   "line": "The modern opera house on the harbour, under a huge floating roof."
+  },
+  {
+   "q": "Q742670",
+   "name": "Assistens Cemetery",
+   "lat": 55.69111,
+   "lng": 12.54889,
+   "links": 21,
+   "line": "A green cemetery where Andersen and Kierkegaard rest and locals come to relax."
+  },
+  {
+   "q": "Q1347634",
+   "name": "Strøget",
+   "lat": 55.67873,
+   "lng": 12.57808,
+   "links": 20,
+   "line": "One of the longest pedestrian streets in Europe."
+  },
+  {
+   "q": "Q1142174",
+   "name": "Black Diamond",
+   "lat": 55.67337,
+   "lng": 12.58269,
+   "links": 9,
+   "line": "The Royal Library’s shiny black building on the harbour."
+  }
+ ]
+}

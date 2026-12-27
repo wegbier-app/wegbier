@@ -1,0 +1,296 @@
+[
+ {
+  "q": "Q272781",
+  "name": "Jerónimos Monastery",
+  "lat": 38.69785,
+  "lng": -9.2056,
+  "links": 53
+ },
+ {
+  "q": "Q721152",
+  "name": "25 de Abril Bridge",
+  "lat": 38.69418,
+  "lng": -9.17815,
+  "links": 35
+ },
+ {
+  "q": "Q432290",
+  "name": "Lisbon Cathedral",
+  "lat": 38.70985,
+  "lng": -9.13298,
+  "links": 33
+ },
+ {
+  "q": "Q999002",
+  "name": "Praça do Comércio",
+  "lat": 38.7075,
+  "lng": -9.13639,
+  "links": 32
+ },
+ {
+  "q": "Q1133712",
+  "name": "Padrão dos Descobrimentos",
+  "lat": 38.69368,
+  "lng": -9.20569,
+  "links": 32
+ },
+ {
+  "q": "Q636780",
+  "name": "São Jorge Castle",
+  "lat": 38.71389,
+  "lng": -9.13333,
+  "links": 31
+ },
+ {
+  "q": "Q212459",
+  "name": "National Museum of Ancient Art",
+  "lat": 38.7053,
+  "lng": -9.16072,
+  "links": 26
+ },
+ {
+  "q": "Q211262",
+  "name": "Calouste Gulbenkian Museum",
+  "lat": 38.73667,
+  "lng": -9.15417,
+  "links": 26
+ },
+ {
+  "q": "Q168001",
+  "name": "Santa Justa Lift",
+  "lat": 38.71194,
+  "lng": -9.13917,
+  "links": 26
+ },
+ {
+  "q": "Q1144592",
+  "name": "Belém Palace",
+  "lat": 38.69799,
+  "lng": -9.2006,
+  "links": 23
+ },
+ {
+  "q": "Q1601019",
+  "name": "National Pantheon",
+  "lat": 38.715,
+  "lng": -9.125,
+  "links": 23
+ },
+ {
+  "q": "Q1464499",
+  "name": "São Bento Palace",
+  "lat": 38.7125,
+  "lng": -9.15361,
+  "links": 21
+ },
+ {
+  "q": "Q1776168",
+  "name": "Monastery of São Vicente de Fora",
+  "lat": 38.71472,
+  "lng": -9.12778,
+  "links": 19
+ },
+ {
+  "q": "Q805446",
+  "name": "Cristo Rei",
+  "lat": 38.67861,
+  "lng": -9.17139,
+  "links": 19
+ },
+ {
+  "q": "Q623228",
+  "name": "Águas Livres Aqueduct",
+  "lat": 38.72667,
+  "lng": -9.16667,
+  "links": 19
+ },
+ {
+  "q": "Q1146936",
+  "name": "Teatro São Carlos",
+  "lat": 38.70944,
+  "lng": -9.14167,
+  "links": 19
+ },
+ {
+  "q": "Q1478288",
+  "name": "Ajuda Palace",
+  "lat": 38.7075,
+  "lng": -9.19778,
+  "links": 19
+ },
+ {
+  "q": "Q2657972",
+  "name": "Estrela Basilica",
+  "lat": 38.71333,
+  "lng": -9.16056,
+  "links": 18
+ },
+ {
+  "q": "Q637590",
+  "name": "Rua Augusta Arch",
+  "lat": 38.7084,
+  "lng": -9.1368,
+  "links": 18
+ },
+ {
+  "q": "Q1549270",
+  "name": "Rossio",
+  "lat": 38.71389,
+  "lng": -9.13944,
+  "links": 18
+ },
+ {
+  "q": "Q2313815",
+  "name": "National Tile Museum",
+  "lat": 38.7244,
+  "lng": -9.11389,
+  "links": 17
+ },
+ {
+  "q": "Q652806",
+  "name": "Lisbon Oceanarium",
+  "lat": 38.76353,
+  "lng": -9.09375,
+  "links": 17
+ },
+ {
+  "q": "Q1078864",
+  "name": "São Roque Church",
+  "lat": 38.71363,
+  "lng": -9.14349,
+  "links": 17
+ },
+ {
+  "q": "Q2034183",
+  "name": "Eduardo VII Park",
+  "lat": 38.72825,
+  "lng": -9.15283,
+  "links": 15
+ },
+ {
+  "q": "Q1540177",
+  "name": "Navy Museum",
+  "lat": 38.6971,
+  "lng": -9.20814,
+  "links": 15
+ },
+ {
+  "q": "Q99630",
+  "name": "Ascensor da Bica",
+  "lat": 38.7087,
+  "lng": -9.14678,
+  "links": 14
+ },
+ {
+  "q": "Q116125",
+  "name": "D. Maria II National Theatre",
+  "lat": 38.71481,
+  "lng": -9.13979,
+  "links": 14
+ },
+ {
+  "q": "Q1054277",
+  "name": "Belém Cultural Center",
+  "lat": 38.69556,
+  "lng": -9.20778,
+  "links": 13
+ },
+ {
+  "q": "Q2976487",
+  "name": "Church of Santo António",
+  "lat": 38.71,
+  "lng": -9.13389,
+  "links": 12
+ },
+ {
+  "q": "Q27522479",
+  "name": "MAAT",
+  "lat": 38.69591,
+  "lng": -9.1935,
+  "links": 12
+ },
+ {
+  "q": "Q1659559",
+  "name": "National Coach Museum",
+  "lat": 38.69669,
+  "lng": -9.19817,
+  "links": 12
+ },
+ {
+  "q": "Q1161724",
+  "name": "Palace of the Marquises of Fronteira",
+  "lat": 38.74006,
+  "lng": -9.18024,
+  "links": 12
+ },
+ {
+  "q": "Q8843624",
+  "name": "Estufa Fria",
+  "lat": 38.7293,
+  "lng": -9.1555,
+  "links": 10
+ },
+ {
+  "q": "Q2547006",
+  "name": "Café A Brasileira",
+  "lat": 38.71069,
+  "lng": -9.14205,
+  "links": 9
+ },
+ {
+  "q": "Q2745620",
+  "name": "Chiado Museum",
+  "lat": 38.70889,
+  "lng": -9.14111,
+  "links": 9
+ },
+ {
+  "q": "Q5994160",
+  "name": "Santa Luzia Church",
+  "lat": 38.7118,
+  "lng": -9.13044,
+  "links": 9
+ },
+ {
+  "q": "Q1954395",
+  "name": "Fado Museum",
+  "lat": 38.71109,
+  "lng": -9.12762,
+  "links": 9
+ },
+ {
+  "q": "Q943407",
+  "name": "Lisbon Botanical Garden",
+  "lat": 38.7181,
+  "lng": -9.14895,
+  "links": 9
+ },
+ {
+  "q": "Q1107447",
+  "name": "Jardim do Príncipe Real",
+  "lat": 38.71627,
+  "lng": -9.14881,
+  "links": 8
+ },
+ {
+  "q": "Q5116936",
+  "name": "Conceição Velha Church",
+  "lat": 38.70885,
+  "lng": -9.13421,
+  "links": 7
+ },
+ {
+  "q": "Q6672039",
+  "name": "São Pedro de Alcântara viewpoint",
+  "lat": 38.71528,
+  "lng": -9.14444,
+  "links": 7
+ },
+ {
+  "q": "Q10306236",
+  "name": "Jardim da Estrela",
+  "lat": 38.7146,
+  "lng": -9.15927,
+  "links": 7
+ }
+]

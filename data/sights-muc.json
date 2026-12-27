@@ -1,0 +1,380 @@
+[
+ {
+  "q": "Q131617",
+  "name": "Deutsches Museum",
+  "lat": 48.13,
+  "lng": 11.58333,
+  "links": 55
+ },
+ {
+  "q": "Q167193",
+  "name": "Frauenkirche",
+  "lat": 48.13858,
+  "lng": 11.57362,
+  "links": 44
+ },
+ {
+  "q": "Q260223",
+  "name": "Englischer Garten",
+  "lat": 48.15278,
+  "lng": 11.59194,
+  "links": 44
+ },
+ {
+  "q": "Q162077",
+  "name": "Glyptothek",
+  "lat": 48.14657,
+  "lng": 11.56582,
+  "links": 40
+ },
+ {
+  "q": "Q152979",
+  "name": "New Town Hall",
+  "lat": 48.13778,
+  "lng": 11.57583,
+  "links": 32
+ },
+ {
+  "q": "Q686548",
+  "name": "Munich Residence",
+  "lat": 48.14105,
+  "lng": 11.57871,
+  "links": 30
+ },
+ {
+  "q": "Q703212",
+  "name": "BMW Museum",
+  "lat": 48.17667,
+  "lng": 11.55917,
+  "links": 28
+ },
+ {
+  "q": "Q699614",
+  "name": "BMW Welt",
+  "lat": 48.17694,
+  "lng": 11.55667,
+  "links": 27
+ },
+ {
+  "q": "Q259799",
+  "name": "Theatine Church",
+  "lat": 48.14194,
+  "lng": 11.57639,
+  "links": 26
+ },
+ {
+  "q": "Q700887",
+  "name": "Theresienwiese",
+  "lat": 48.1333,
+  "lng": 11.55,
+  "links": 25
+ },
+ {
+  "q": "Q707669",
+  "name": "Bavaria statue",
+  "lat": 48.13069,
+  "lng": 11.54579,
+  "links": 24
+ },
+ {
+  "q": "Q265745",
+  "name": "St. Michael’s Church",
+  "lat": 48.13884,
+  "lng": 11.57038,
+  "links": 23
+ },
+ {
+  "q": "Q152973",
+  "name": "Asam Church",
+  "lat": 48.13521,
+  "lng": 11.56951,
+  "links": 23
+ },
+ {
+  "q": "Q697782",
+  "name": "Haus der Kunst",
+  "lat": 48.14411,
+  "lng": 11.58594,
+  "links": 22
+ },
+ {
+  "q": "Q707645",
+  "name": "St. Peter’s Church",
+  "lat": 48.13647,
+  "lng": 11.57601,
+  "links": 22
+ },
+ {
+  "q": "Q631056",
+  "name": "Bavarian National Museum",
+  "lat": 48.1432,
+  "lng": 11.591,
+  "links": 22
+ },
+ {
+  "q": "Q254294",
+  "name": "Siegestor",
+  "lat": 48.15235,
+  "lng": 11.58214,
+  "links": 21
+ },
+ {
+  "q": "Q383296",
+  "name": "Olympiapark",
+  "lat": 48.17,
+  "lng": 11.55167,
+  "links": 21
+ },
+ {
+  "q": "Q260660",
+  "name": "Isartor",
+  "lat": 48.1351,
+  "lng": 11.5817,
+  "links": 20
+ },
+ {
+  "q": "Q264691",
+  "name": "Hellabrunn Zoo",
+  "lat": 48.09722,
+  "lng": 11.55417,
+  "links": 20
+ },
+ {
+  "q": "Q707673",
+  "name": "Hofgarten",
+  "lat": 48.14278,
+  "lng": 11.58,
+  "links": 19
+ },
+ {
+  "q": "Q707679",
+  "name": "National Theatre",
+  "lat": 48.13972,
+  "lng": 11.57889,
+  "links": 19
+ },
+ {
+  "q": "Q262234",
+  "name": "Lenbachhaus",
+  "lat": 48.14694,
+  "lng": 11.56361,
+  "links": 19
+ },
+ {
+  "q": "Q599148",
+  "name": "Olympic Tower",
+  "lat": 48.17446,
+  "lng": 11.55424,
+  "links": 19
+ },
+ {
+  "q": "Q439458",
+  "name": "Old Town Hall",
+  "lat": 48.1368,
+  "lng": 11.577,
+  "links": 19
+ },
+ {
+  "q": "Q707981",
+  "name": "State Collections of Antiquities",
+  "lat": 48.14519,
+  "lng": 11.56493,
+  "links": 18
+ },
+ {
+  "q": "Q266759",
+  "name": "Maximilianeum",
+  "lat": 48.1364,
+  "lng": 11.5942,
+  "links": 18
+ },
+ {
+  "q": "Q254394",
+  "name": "Sendlinger Tor",
+  "lat": 48.134,
+  "lng": 11.5676,
+  "links": 16
+ },
+ {
+  "q": "Q321485",
+  "name": "St. Luke’s Church",
+  "lat": 48.1352,
+  "lng": 11.5874,
+  "links": 16
+ },
+ {
+  "q": "Q504642",
+  "name": "Angel of Peace",
+  "lat": 48.1414,
+  "lng": 11.5969,
+  "links": 15
+ },
+ {
+  "q": "Q264573",
+  "name": "Villa Stuck",
+  "lat": 48.14056,
+  "lng": 11.59934,
+  "links": 14
+ },
+ {
+  "q": "Q567400",
+  "name": "Karlstor",
+  "lat": 48.139,
+  "lng": 11.5668,
+  "links": 14
+ },
+ {
+  "q": "Q247638",
+  "name": "St. Paul’s Church",
+  "lat": 48.1364,
+  "lng": 11.5522,
+  "links": 13
+ },
+ {
+  "q": "Q250951",
+  "name": "Ludwigskirche",
+  "lat": 48.14884,
+  "lng": 11.58133,
+  "links": 13
+ },
+ {
+  "q": "Q251087",
+  "name": "Heilig-Geist-Kirche",
+  "lat": 48.13627,
+  "lng": 11.57734,
+  "links": 13
+ },
+ {
+  "q": "Q822301",
+  "name": "Propylaea",
+  "lat": 48.14611,
+  "lng": 11.56417,
+  "links": 13
+ },
+ {
+  "q": "Q1961427",
+  "name": "Nazi Documentation Centre",
+  "lat": 48.14528,
+  "lng": 11.5675,
+  "links": 13
+ },
+ {
+  "q": "Q438199",
+  "name": "Old South Cemetery",
+  "lat": 48.12727,
+  "lng": 11.56488,
+  "links": 13
+ },
+ {
+  "q": "Q824403",
+  "name": "Mariensäule",
+  "lat": 48.1372,
+  "lng": 11.5755,
+  "links": 12
+ },
+ {
+  "q": "Q130609",
+  "name": "Palace of Justice",
+  "lat": 48.1406,
+  "lng": 11.5647,
+  "links": 12
+ },
+ {
+  "q": "Q456586",
+  "name": "Prinzregententheater",
+  "lat": 48.139,
+  "lng": 11.6056,
+  "links": 12
+ },
+ {
+  "q": "Q464872",
+  "name": "State Museum of Egyptian Art",
+  "lat": 48.1473,
+  "lng": 11.5685,
+  "links": 12
+ },
+ {
+  "q": "Q161751",
+  "name": "Ohel Jakob Synagogue",
+  "lat": 48.13453,
+  "lng": 11.57267,
+  "links": 11
+ },
+ {
+  "q": "Q315084",
+  "name": "Alter Hof",
+  "lat": 48.13812,
+  "lng": 11.57789,
+  "links": 11
+ },
+ {
+  "q": "Q153829",
+  "name": "Old Botanical Garden",
+  "lat": 48.14184,
+  "lng": 11.5643,
+  "links": 10
+ },
+ {
+  "q": "Q994667",
+  "name": "Westpark",
+  "lat": 48.1225,
+  "lng": 11.5225,
+  "links": 9
+ },
+ {
+  "q": "Q1958790",
+  "name": "Müllersches Volksbad",
+  "lat": 48.13228,
+  "lng": 11.58835,
+  "links": 8
+ },
+ {
+  "q": "Q318058",
+  "name": "Staatstheater am Gärtnerplatz",
+  "lat": 48.13111,
+  "lng": 11.57556,
+  "links": 7
+ },
+ {
+  "q": "Q881386",
+  "name": "Hackerbrücke",
+  "lat": 48.14177,
+  "lng": 11.54849,
+  "links": 7
+ },
+ {
+  "q": "Q1677091",
+  "name": "Luitpoldpark",
+  "lat": 48.17149,
+  "lng": 11.56967,
+  "links": 7
+ },
+ {
+  "q": "Q454217",
+  "name": "Museum Five Continents",
+  "lat": 48.13754,
+  "lng": 11.58553,
+  "links": 7
+ },
+ {
+  "q": "Q1594945",
+  "name": "Heilig-Kreuz-Kirche",
+  "lat": 48.11631,
+  "lng": 11.57782,
+  "links": 5
+ },
+ {
+  "q": "Q1951759",
+  "name": "Muffatwerk",
+  "lat": 48.13307,
+  "lng": 11.58957,
+  "links": 5
+ },
+ {
+  "q": "Q2542466",
+  "name": "Walking Man",
+  "lat": 48.1564,
+  "lng": 11.5844,
+  "links": 5
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q493126",
+   "name": "Hundertwasserhaus",
+   "lat": 48.2075,
+   "lng": 16.3939,
+   "links": 36,
+   "line": "A colourful house with crooked lines and trees growing out of it."
+  },
+  {
+   "q": "Q240744",
+   "name": "Vienna Central Cemetery",
+   "lat": 48.15072,
+   "lng": 16.43808,
+   "links": 35,
+   "line": "A huge park cemetery with the graves of Beethoven, Schubert and Falco."
+  },
+  {
+   "q": "Q59435",
+   "name": "Leopold Museum",
+   "lat": 48.20265,
+   "lng": 16.35914,
+   "links": 25,
+   "line": "The largest collection of Egon Schiele in the world."
+  },
+  {
+   "q": "Q873139",
+   "name": "Gloriette",
+   "lat": 48.17828,
+   "lng": 16.30869,
+   "links": 12,
+   "line": "The arcade on the hill behind Schönbrunn, with the best view of the palace."
+  },
+  {
+   "q": "Q22340932",
+   "name": "Spittelau",
+   "lat": 48.2356,
+   "lng": 16.3584,
+   "links": 11,
+   "line": "A waste-to-energy plant turned into art by Hundertwasser."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q215003",
+   "name": "Belém Tower",
+   "lat": 38.69139,
+   "lng": -9.21583,
+   "links": 57,
+   "line": "The fortress on the Tagus where the ships set sail."
+  },
+  {
+   "q": "Q1470414",
+   "name": "Carmo Convent",
+   "lat": 38.71222,
+   "lng": -9.14,
+   "links": 18,
+   "line": "A Gothic church open to the sky since the earthquake."
+  },
+  {
+   "q": "Q2700618",
+   "name": "Casa dos Bicos",
+   "lat": 38.7091,
+   "lng": -9.1327,
+   "links": 9,
+   "line": "A house of pointed stones, today the José Saramago Foundation."
+  },
+  {
+   "q": "Q6813351",
+   "name": "Miradouro da Senhora do Monte",
+   "lat": 38.71889,
+   "lng": -9.13278,
+   "links": 5,
+   "line": "The highest viewpoint in the old city."
+  }
+ ]
+}
