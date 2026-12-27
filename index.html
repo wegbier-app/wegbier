@@ -221,7 +221,7 @@ legend{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(
 .opt small{margin-left:auto;color:var(--muted)}
 .dlg .show{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 
-#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px}#lb.show{display:flex}#lb img{max-width:100%;max-height:85vh;border-radius:10px}#lb span{color:#fff;font-size:.9rem}
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px}#lb.show{display:flex}#lb img{max-width:100%;max-height:85vh;border-radius:10px}
 
 /* ===== Identity 01b · Rosa i pedra (Chivo, stone, charcoal, amber; pink only as a detail) ===== */
 :root,:root{--bg:#EDE6DA;--card:#F6F1E8;--ink:#2B2927;--muted:#6E6A66;--line:#D6CEC1;--accent:#2B2927;--accent-ink:#EDE6DA;--land:#E4DCCD;--ok:#8A5410;--closed:#6E6A66;--warn:#9A4A10;--amber:#D98A2B;--amber-l:#F0B25E;--rosa:#E3A7A1;--board:#2B2927;--board-ink:#EDE6DA;--board-muted:#B5AEA6;--board-line:#3A3735;--mono:'Chivo Mono',ui-monospace,monospace;--shadow:0 1px 0 rgba(43,41,39,.06)}
@@ -1146,7 +1146,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   </div>
 </dialog>
 
-<div id="lb" role="dialog" aria-label="Photo"><img alt=""><span></span></div>
+<div id="lb" role="dialog" aria-label="Photo"><img alt=""></div>
 
 <script>WB.page(document.body)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -1231,6 +1231,7 @@ info:{
 10:{r:'4.6 (946)',web:'https://www.carlsplatz-markt.de/der-markt',h:'Mon–Fri 08:00–18:00 · Sat 08:00–16:00',st:'More than 60 stalls of fresh and deli food, with classic Altbier from a Düsseldorf house brewery.',fx:'Market stalls, food to eat on the spot.',src:'carlsplatz-markt.de, Google Maps'}
 },
 unt:{1:'holy-craft-beer-bar/6170211',2:'brauart-dusseldorf/1488198',3:'hitchcoq/8452629',4:'bier-zu-liebe/13474553'},
+photos:{1:[{u:'img/photos/dus-holy-craft-1.jpg',c:'A fresh beer on the wooden table',y:32}]},
 untOther:{6:'https://untappd.com/w/strandhase-gmbh/435409'},
 temp:{},
 house:{6:'Strandhase'},
@@ -3586,6 +3587,7 @@ info:{
 24:{r:'4.7 (725)',tel:'+34 910 06 05 24',h:'Mon–Wed 13:00–23:00 · Thu–Sat 13:00–00:00',src:'Google Maps, devourtours.com, minube.com'}
 },
 unt:{},
+photos:{2:[{u:'img/photos/mad-la-osita-1.jpg',c:'Two house beers at the bar, by the blue tiles',y:38}]},
 untOther:{},
 temp:{},
 house:{1:'Fábrica Excepcional',2:'Oso Brew',3:'La Quince',9:'La Caníbal',10:'La Caníbal',19:'La Cibeles',22:'Patanel',23:'CCVK'},
@@ -5432,7 +5434,7 @@ function sheetHtml(v){
   h+='<div class="sh-bar"><button type="button" data-close aria-label="'+tr('Close')+'">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span></div>';
   if(isPhone())h+=heroHtml(v);
   else if(PHOTOS[v.n]&&PHOTOS[v.n].length){
-    h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(tr(p.c))+'" data-ph="'+v.n+'-'+i+'"'+(p.y!=null?' style="object-position:50% '+p.y+'%"':'')+'>'}).join('')+'</div><span class="cap">'+tr('{n} photos · swipe · Photo: Wegbier',{n:PHOTOS[v.n].length})+'</span></div>';
+    h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(tr(p.c))+'" data-ph="'+v.n+'-'+i+'"'+(p.y!=null?' style="object-position:50% '+p.y+'%"':'')+'>'}).join('')+'</div><span class="cap">'+(PHOTOS[v.n].length>1?tr('{n} photos · swipe · Photo: Wegbier',{n:PHOTOS[v.n].length}):tr('Photo: wegbier'))+'</span></div>';
   }else h+='<div class="hero tbd"><span>'+tr('Image TBD')+'</span></div>';
   h+='<div class="sh-body"><div class="tags t1"><span class="tag cat">'+(v.lab?esc(tr(v.lab)):c.label)+'</span>'+(v.food?'<span class="tag">'+tr('Serves food')+'</span>':'')+(v.taps?'<span class="tag">'+pl(v.taps,'{n} tap','{n} taps')+'</span>':'')+'</div>';
   h+='<h2 id="sh-title">'+esc(v.name)+'</h2><div class="hood2">'+esc(v.hood)+'</div>';
@@ -5773,7 +5775,7 @@ document.getElementById('sheet').addEventListener('click',function(e){
   var as=e.target.closest('[data-aside]');if(as){e.stopPropagation();setAside(as.dataset.aside);return}
   var lt=e.target.closest('[data-later]');if(lt){toggleSaved(lt.dataset.later);return}
   var go=e.target.closest('[data-go]');if(go){takeMeThere(go.dataset.go);return}
-  var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('span').textContent=im.alt;lb.classList.add('show')}
+  var im=e.target.closest('img[data-ph]');if(im){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.classList.add('show')}
 });
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
