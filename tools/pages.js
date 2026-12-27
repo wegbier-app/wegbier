@@ -107,10 +107,10 @@ en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n
   cat:{bar:'Bar',brewpub:'Brewpub',taproom:'Taproom',fabrica:'Brewery',shop:'Bottle shop'}},
 de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n} Orte zum Entdecken | wegbier',
   desc:'Entdecke {c} durch Bier: {n} handverlesene Orte, Viertel für Viertel, für Gäste und für alle, die hier wohnen.',
-  we:'<b>Von den Sehenswürdigkeiten hast du schon gehört. Von den guten Bieradressen erzählen wir dir.</b></p>\n<p class="we">Wir packen alles in eine Route, und du entdeckst Straßen, in die du ohne uns nie eingebogen wärst.</p>\n<p class="we">Das ist <b>wegbier</b>: eine neue Art, die Stadt über ihre Craft-Beer-Adressen kennenzulernen. Alle handverlesen.',cities:'Städte',resp:'Genießen statt kippen.',
+  we:'<b>Von den Sehenswürdigkeiten hast du schon gehört. Von den guten Bieradressen erzählen wir dir.</b></p>\n<p class="we">Wir packen alles in eine Route, und du entdeckst Straßen, in die du ohne uns nie eingebogen wärst.</p>\n<p class="we">Das ist <b>wegbier</b>: eine neue Art, die Stadt über ihre Craft-Beer-Adressen kennenzulernen. Alle handverlesen.',cities:'Städte',resp:'Bewusst genießen.',
   count:'In {c} sind es {n} Bars, Brauereien und Läden.',two:'In {c} sind es {n} Adressen.',open:'Stadt entdecken',see:'{c} entdecken',
   endH:'Plane deine Tour',end:'Schau, was gerade offen hat, wähl deine Stopps und zieh los, wie du magst: zu Fuß, mit dem Rad oder mit Bus und Bahn, vorbei an allem, was sehenswert ist. Kostenlos und ohne Anmeldung.',plan:'Meine Tour planen',
-  checked:'Geprüft im Dezember 2026. Genießen statt kippen, und nie nach dem Trinken fahren.',all:'Alle Städte',
+  checked:'Geprüft im Dezember 2026. Bewusst genießen, und nie nach dem Trinken fahren.',all:'Alle Städte',
   hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 21 Städten.',places:'Orte',
   cat:{bar:'Bar',brewpub:'Brauerei mit Bar',taproom:'Taproom',fabrica:'Brauerei',shop:'Bierladen'}}};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]);
