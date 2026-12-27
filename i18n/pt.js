@@ -628,5 +628,6 @@ WB.add({
 "Which city are you exploring?":"Qual cidade você vai explorar?",
 "We’re looking for the city closest to you. You can also pick one yourself.":"A gente está procurando a cidade mais perto de você. Se preferir, escolha uma aqui.",
 "Pick one, and we’ll show you its craft beer spots. More cities are on the way.":"Escolha uma, e a gente mostra os lugares de cerveja craft de lá. Vem mais cidade por aí.",
-"Back to the start":"Voltar para o início"
+"Back to the start":"Voltar para o início",
+"Latin America":"América Latina"
 });

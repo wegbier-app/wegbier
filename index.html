@@ -668,6 +668,13 @@ header h1 a{color:inherit;text-decoration:none}
 #cdlg h2{margin:16px 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em}
 #cdlg p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--board-muted)}
 #cdlg-list a{display:flex;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid var(--board-line);color:#EDE6DA;text-decoration:none;min-height:44px}
+#cdlg-list .cd-cont{display:flex;align-items:baseline;gap:8px;width:100%;min-height:52px;padding:14px 0;border:0;border-bottom:1px solid var(--board-line);background:none;color:#EDE6DA;font:inherit;text-align:left;cursor:pointer}
+#cdlg-list .cd-cont b{font-size:18px;font-weight:900}
+#cdlg-list .cd-cont i{flex:1;border-bottom:1.5px dotted #5A5653}
+#cdlg-list .cd-cont span{font-family:var(--mono);font-size:12px;color:var(--board-muted)}
+#cdlg-list .cd-cont .cd-pm{width:14px;font-size:16px;color:var(--rosa)}
+#cdlg-list .cd-cont:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+#cdlg-list .cd-group a{padding-left:22px}
 #cdlg-list a b{font-size:18px;font-weight:800}
 #cdlg-list a i{flex:1;border-bottom:1.5px dotted #5A5653}
 #cdlg-list a span{font-family:var(--mono);font-size:12px;color:var(--amber-l)}
@@ -5900,6 +5907,9 @@ function cityNear(pos){var c=cityAt(pos),bd=50;if(!c)Object.keys(CITIES).forEach
 /* The list of cities: closest first when we know where the person is, by name when we don't.
    With no city chosen it covers the page, and closing it goes back to the start. */
 var cityWait=false;
+/* Without a location the list is folded by continent. The device's time zone opens the one the person is most likely in; no permission needed. */
+var LATAM=['br','ar'],contOpen={eu:true,la:false};
+try{if(/^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''))contOpen={eu:false,la:true}}catch(e){}
 function showCityList(){
   var d=document.getElementById('cdlg');if(!d)return;
   var name=function(k){return tr(CITIES[k].name)},el=function(id,t){document.getElementById(id).textContent=t};
@@ -5908,11 +5918,16 @@ function showCityList(){
   el('cdlg-n',userPos?tr('PICK A CITY'):ks.length);
   el('cdlg-t',userPos?tr('We’re not in your area yet.'):tr('Which city are you exploring?'));
   el('cdlg-p',userPos?tr('Pick a city to explore, closest first. More cities are on the way.'):cityWait?tr('We’re looking for the city closest to you. You can also pick one yourself.'):tr('Pick one, and we’ll show you its craft beer spots. More cities are on the way.'));
-  document.getElementById('cdlg-list').innerHTML=ks.map(function(k){var dd=userPos?km(userPos,CITIES[k].center):0;return'<a href="?city='+k+'&go=1"><b>'+esc(name(k))+'</b>'+(userPos?'<i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span>':'')+'</a>'}).join('');
+  var row=function(k){var dd=userPos?km(userPos,CITIES[k].center):0;return'<a href="?city='+k+'&go=1"><b>'+esc(name(k))+'</b>'+(userPos?'<i></i><span>'+(dd<100?dd.toFixed(0):Math.round(dd/10)*10)+'\u00a0km</span>':'')+'</a>'};
+  document.getElementById('cdlg-list').innerHTML=userPos?ks.map(row).join(''):[['eu',tr('Europe')],['la',tr('Latin America')]].sort(function(a,b){return contOpen[b[0]]-contOpen[a[0]]}).map(function(g){
+    var l=ks.filter(function(k){return(LATAM.indexOf(CITIES[k].cc)>=0)===(g[0]==='la')}),on=contOpen[g[0]];
+    return'<button type="button" class="cd-cont" data-cont="'+g[0]+'" aria-expanded="'+on+'" aria-controls="cd-'+g[0]+'"><span class="cd-pm" aria-hidden="true">'+(on?'\u2212':'+')+'</span><b>'+g[1]+'</b><i></i><span>'+l.length+'</span></button><div class="cd-group" id="cd-'+g[0]+'"'+(on?'':' hidden')+'>'+l.map(row).join('')+'</div>'}).join('');
   el('cdlg-stay',NO_CITY?tr('Back to the start'):tr('Stay in {c}',{c:CN}));
   d.classList.toggle('pick',NO_CITY);
   if(!d.open)try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
+document.getElementById('cdlg-list').addEventListener('click',function(e){var b=e.target.closest('[data-cont]');if(!b)return;
+  var on=contOpen[b.dataset.cont]=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(on));b.firstChild.textContent=on?'\u2212':'+';b.nextElementSibling.hidden=!on});
 document.getElementById('cdlg').addEventListener('close',function(){if(NO_CITY)openIntro()});
 function nearestCity(){var best=CITY,bd=Infinity;Object.keys(CITIES).forEach(function(k){var d=km(userPos,CITIES[k].center);if(d<bd){bd=d;best=CITIES[k]}});return best}
 function zoomToMe(){
