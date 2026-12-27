@@ -188,6 +188,7 @@ WB.add({
 "Moved to stop {n}":"Movido para a parada {n}",
 "Close":"Fechar",
 "{n} photos · swipe · Photo: Wegbier":"{n} fotos · deslize · Foto: Wegbier",
+"Photo: wegbier":"Foto: wegbier",
 "Image TBD":"Foto em breve",
 "Serves food":"Tem comida",
 "Summary":"Resumo",

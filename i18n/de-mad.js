@@ -1,5 +1,6 @@
 /* German, place and sight texts for city "mad". Left: the English text in index.html, word for word. Check with: node tools/i18n.js */
 WB.add({
+"Two house beers at the bar, by the blue tiles":"Zwei Hausbiere an der Theke, vor blauen Fliesen",
 "Fried cod and cañas since 1860.":"Frittierter Kabeljau und Cañas seit 1860.",
 "The red tavern of Malasaña, since 1892.":"Die rote Taverne in Malasaña, seit 1892.",
 "Open since 1904, and Hemingway had his table here.":"Seit 1904 geöffnet, und Hemingway hatte hier seinen Tisch.",

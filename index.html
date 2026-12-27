@@ -1231,6 +1231,7 @@ info:{
 10:{r:'4.6 (946)',web:'https://www.carlsplatz-markt.de/der-markt',h:'Mon–Fri 08:00–18:00 · Sat 08:00–16:00',st:'More than 60 stalls of fresh and deli food, with classic Altbier from a Düsseldorf house brewery.',fx:'Market stalls, food to eat on the spot.',src:'carlsplatz-markt.de, Google Maps'}
 },
 unt:{1:'holy-craft-beer-bar/6170211',2:'brauart-dusseldorf/1488198',3:'hitchcoq/8452629',4:'bier-zu-liebe/13474553'},
+photos:{1:[{u:'img/photos/dus-holy-craft-1.jpg',c:'A fresh beer on the wooden table',y:32}]},
 untOther:{6:'https://untappd.com/w/strandhase-gmbh/435409'},
 temp:{},
 house:{6:'Strandhase'},
@@ -3586,6 +3587,7 @@ info:{
 24:{r:'4.7 (725)',tel:'+34 910 06 05 24',h:'Mon–Wed 13:00–23:00 · Thu–Sat 13:00–00:00',src:'Google Maps, devourtours.com, minube.com'}
 },
 unt:{},
+photos:{2:[{u:'img/photos/mad-la-osita-1.jpg',c:'Two house beers at the bar, by the blue tiles',y:38}]},
 untOther:{},
 temp:{},
 house:{1:'Fábrica Excepcional',2:'Oso Brew',3:'La Quince',9:'La Caníbal',10:'La Caníbal',19:'La Cibeles',22:'Patanel',23:'CCVK'},
@@ -5432,7 +5434,7 @@ function sheetHtml(v){
   h+='<div class="sh-bar"><button type="button" data-close aria-label="'+tr('Close')+'">←</button><span class="sh-title" aria-hidden="true">'+esc(v.name)+'</span></div>';
   if(isPhone())h+=heroHtml(v);
   else if(PHOTOS[v.n]&&PHOTOS[v.n].length){
-    h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(tr(p.c))+'" data-ph="'+v.n+'-'+i+'"'+(p.y!=null?' style="object-position:50% '+p.y+'%"':'')+'>'}).join('')+'</div><span class="cap">'+tr('{n} photos · swipe · Photo: Wegbier',{n:PHOTOS[v.n].length})+'</span></div>';
+    h+='<div class="gallery"><div class="strip">'+PHOTOS[v.n].map(function(p,i){return'<img src="'+p.u+'" alt="'+esc(tr(p.c))+'" data-ph="'+v.n+'-'+i+'"'+(p.y!=null?' style="object-position:50% '+p.y+'%"':'')+'>'}).join('')+'</div><span class="cap">'+(PHOTOS[v.n].length>1?tr('{n} photos · swipe · Photo: Wegbier',{n:PHOTOS[v.n].length}):tr('Photo: wegbier'))+'</span></div>';
   }else h+='<div class="hero tbd"><span>'+tr('Image TBD')+'</span></div>';
   h+='<div class="sh-body"><div class="tags t1"><span class="tag cat">'+(v.lab?esc(tr(v.lab)):c.label)+'</span>'+(v.food?'<span class="tag">'+tr('Serves food')+'</span>':'')+(v.taps?'<span class="tag">'+pl(v.taps,'{n} tap','{n} taps')+'</span>':'')+'</div>';
   h+='<h2 id="sh-title">'+esc(v.name)+'</h2><div class="hood2">'+esc(v.hood)+'</div>';

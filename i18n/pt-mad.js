@@ -1,5 +1,6 @@
 /* Portuguese, place and sight texts for city "mad". Left: the English text in index.html, word for word. Check with: node tools/i18n.js */
 WB.add({
+"Two house beers at the bar, by the blue tiles":"Duas cervejas da casa no balcão, junto aos azulejos azuis",
 "Fried cod and cañas since 1860.":"Bacalhau frito e cañas desde 1860.",
 "The red tavern of Malasaña, since 1892.":"A taberna vermelha de Malasaña, desde 1892.",
 "Open since 1904, and Hemingway had his table here.":"Aberta desde 1904, e o Hemingway tinha a mesa dele aqui.",
