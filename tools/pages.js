@@ -20,7 +20,7 @@ const LANGS=['pt','en','de'];
 const SLUG={
   bcn:'barcelona',ber:{pt:'berlim',en:'berlin',de:'berlin'},ham:{pt:'hamburgo',en:'hamburg',de:'hamburg'},koe:{pt:'colonia',en:'cologne',de:'koeln'},
   dus:{pt:'dusseldorf',en:'dusseldorf',de:'duesseldorf'},dui:'duisburg',lon:{pt:'londres',en:'london',de:'london'},ams:{pt:'amsterda',en:'amsterdam',de:'amsterdam'},
-  poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires',dub:'dublin',bru:{pt:'bruxelas',en:'brussels',de:'bruessel'},prg:{pt:'praga',en:'prague',de:'prag'},muc:{pt:'munique',en:'munich',de:'muenchen'}};
+  poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires',dub:'dublin',bru:{pt:'bruxelas',en:'brussels',de:'bruessel'},prg:{pt:'praga',en:'prague',de:'prag'},muc:{pt:'munique',en:'munich',de:'muenchen'},cph:{pt:'copenhague',en:'copenhagen',de:'kopenhagen'},vie:{pt:'viena',en:'vienna',de:'wien'},par:{pt:'paris',en:'paris',de:'paris'},mad:{pt:'madri',en:'madrid',de:'madrid'},lis:{pt:'lisboa',en:'lisbon',de:'lissabon'},rom:{pt:'roma',en:'rome',de:'rom'}};
 const slug=(c,l)=>typeof SLUG[c]==='string'?SLUG[c]:SLUG[c][l];
 const NAME={koe:{en:'Cologne'}}; /* the app says Köln in English; people search for Cologne */
 const INTRO={
@@ -71,7 +71,25 @@ prg:{pt:'Tem as lagers da Břevnov, feitas num mosteiro fundado em 993, a cervej
  de:'Es gibt die Lagerbiere von Břevnov, gebraut in einem Kloster aus dem Jahr 993, das prämierte Weizen von Bašta, das Raptor IPA von Matuška im Automat und die Lagerbiere von Dva kohouti, gezapft neben den Tanks in Karlín.'},
 muc:{pt:'Tem as cervejas da Giesinger, que começou numa garagem, a Top Notch da BrewsLi, feita ali mesmo no bairro de Au, as hazy IPAs da Higgins e umas 40 torneiras na Tap House.',
  en:'There are the beers from Giesinger, which started in a garage, BrewsLi’s Top Notch, brewed on the spot in the Au, hazy IPAs at Higgins and around 40 taps at Tap House.',
- de:'Es gibt die Biere von Giesinger, das in einer Garage anfing, das Top Notch von BrewsLi, direkt in der Au gebraut, Hazy IPAs bei Higgins und rund 40 Hähne im Tap House.'}
+ de:'Es gibt die Biere von Giesinger, das in einer Garage anfing, das Top Notch von BrewsLi, direkt in der Au gebraut, Hazy IPAs bei Higgins und rund 40 Hähne im Tap House.'},
+cph:{pt:'Tem o primeiro bar da Mikkeller, as 61 torneiras da Taphouse, as cervejas da To Øl na BRUS, numa antiga fundição, e as lagers e IPAs da ÅBEN no bairro dos frigoríficos.',
+ en:'There’s the very first Mikkeller bar, 61 taps at Taphouse, To Øl’s beers at BRUS, in an old iron foundry, and lagers and IPAs from ÅBEN in the Meatpacking District.',
+ de:'Es gibt die allererste Mikkeller-Bar, 61 Hähne im Taphouse, die Biere von To Øl im BRUS, in einer alten Eisengießerei, und Lager und IPAs von ÅBEN im Fleischerviertel.'},
+vie:{pt:'Tem as 12 torneiras da AmmutsØn, que vão mudando, as cervejas da Beaver, feitas ali mesmo no 9º distrito, a 1516, um dos primeiros brewpubs a ir além dos estilos clássicos, e umas 1.500 cervejas na BeerLovers.',
+ en:'There are 12 rotating taps at AmmutsØn, Beaver’s beers, brewed on the spot in the 9th district, 1516, one of the first brewpubs to go beyond the classic styles, and around 1,500 beers at BeerLovers.',
+ de:'Es gibt 12 wechselnde Hähne im AmmutsØn, die Biere von Beaver, direkt im 9. Bezirk gebraut, das 1516, einen der ersten Brewpubs jenseits der klassischen Stile, und rund 1.500 Biere bei BeerLovers.'},
+par:{pt:'Tem as 16 torneiras da Fauve, ligadas direto nos tanques, a Paname, com terraço na beira do canal, o Hoppy Corner, pertinho da rue Montorgueil, e o O’Neil, que faz a própria cerveja em Saint-Germain desde 1991.',
+ en:'There are 16 taps at Fauve, straight from the tanks, Paname with its terrace on the canal, Hoppy Corner, just off rue Montorgueil, and O’Neil, which has brewed its own beer in Saint-Germain since 1991.',
+ de:'Es gibt 16 Hähne bei Fauve, direkt aus den Tanks, Paname mit seiner Terrasse am Kanal, das Hoppy Corner gleich bei der Rue Montorgueil und das O’Neil, das in Saint-Germain seit 1991 selbst braut.'},
+mad:{pt:'Tem a Fábrica Excepcional, que faz cerveja no meio de Malasaña desde 2012, a Oso Brew na Cava Baja, a rua das tapas, as pizzas da Brew Wild com as cervejas da La Quince e as 200 garrafas do Oldenburg, em Chamberí.',
+ en:'There’s Fábrica Excepcional, brewing in the middle of Malasaña since 2012, Oso Brew on Cava Baja, the tapas street, pizza at Brew Wild with beers from La Quince, and about 200 bottles at Oldenburg in Chamberí.',
+ de:'Es gibt die Fábrica Excepcional, die seit 2012 mitten in Malasaña braut, Oso Brew in der Tapas-Straße Cava Baja, Pizza bei Brew Wild mit Bieren von La Quince und rund 200 Flaschen im Oldenburg in Chamberí.'},
+lis:{pt:'Marvila é o bairro das cervejarias: Dois Corvos, Musa e Fermentage ficam pertinho uma da outra. Tem também a Quimera, dentro de um túnel de 1740, e as mais de 300 garrafas e latas do Outro Lado, em Alfama.',
+ en:'Marvila is the brewery district, with Dois Corvos, Musa and Fermentage close to each other. There’s also Quimera, inside a tunnel from 1740, and more than 300 bottles and cans at Outro Lado in Alfama.',
+ de:'Marvila ist das Brauereiviertel: Dois Corvos, Musa und Fermentage liegen nah beieinander. Dazu kommen Quimera in einem Tunnel von 1740 und mehr als 300 Flaschen und Dosen im Outro Lado in der Alfama.'},
+rom:{pt:'Tem o Ma Che Siete Venuti a Fà, com 16 torneiras em Trastevere desde 2001, o Open Baladin, com 40 pertinho do Campo de’ Fiori, a Jungle Juice, ao lado do aqueduto do Mandrione, e a L’Oasi della Birra, em Testaccio.',
+ en:'There’s Ma Che Siete Venuti a Fà, with 16 taps in Trastevere since 2001, Open Baladin, with 40 near Campo de’ Fiori, Jungle Juice, next to the Mandrione aqueduct, and L’Oasi della Birra in Testaccio.',
+ de:'Es gibt das Ma Che Siete Venuti a Fà mit 16 Hähnen in Trastevere seit 2001, das Open Baladin mit 40 nahe dem Campo de’ Fiori, Jungle Juice neben dem Aquädukt am Mandrione und L’Oasi della Birra in Testaccio.'}
 };
 const L={
 pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja artesanal em {c}: {n} lugares para conhecer | wegbier',
@@ -80,7 +98,7 @@ pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja 
   count:'Em {c} são {n} bares, cervejarias e lojas.',two:'Em {c} são {n} endereços.',open:'Começar a explorar',see:'Explorar {c}',
   endH:'Monte a sua rota',end:'Veja o que está aberto agora, escolha as paradas e siga do seu jeito: a pé, de bicicleta ou de transporte público, passando pelo que vale a pena ver. É grátis e não precisa de cadastro.',plan:'Montar minha rota',
   checked:'Informações conferidas em dezembro de 2026. Beba com moderação e nunca dirija depois de beber.',all:'Todas as cidades',
-  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 16 cidades. A curadoria é nossa.',places:'lugares',
+  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 22 cidades. A curadoria é nossa.',places:'lugares',
   cat:{bar:'Bar',brewpub:'Cervejaria com bar',taproom:'Taproom',fabrica:'Cervejaria',shop:'Loja de cervejas'}},
 en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n} places to try | wegbier',
   desc:'Explore {c} through beer: {n} hand-picked places, neighbourhood by neighbourhood, for visitors and for locals.',
@@ -88,7 +106,7 @@ en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n
   count:'In {c} that’s {n} bars, breweries and shops.',two:'In {c} that’s {n} addresses.',open:'Start exploring',see:'Explore {c}',
   endH:'Plan your crawl',end:'See what’s open now, pick your stops and go your way: on foot, by bike or by public transport, past the sights worth seeing. It’s free and there’s no sign-up.',plan:'Plan my crawl',
   checked:'Checked in December 2026. Taste, don’t chase, and never drink and drive.',all:'All cities',
-  hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 16 cities.',places:'places',
+  hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 22 cities.',places:'places',
   cat:{bar:'Bar',brewpub:'Brewpub',taproom:'Taproom',fabrica:'Brewery',shop:'Bottle shop'}},
 de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n} Orte zum Entdecken | wegbier',
   desc:'Entdecke {c} durch Bier: {n} handverlesene Orte, Viertel für Viertel, für Gäste und für alle, die hier wohnen.',
@@ -96,7 +114,7 @@ de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n
   count:'In {c} sind es {n} Bars, Brauereien und Läden.',two:'In {c} sind es {n} Adressen.',open:'Stadt entdecken',see:'{c} entdecken',
   endH:'Plane deine Tour',end:'Schau, was gerade offen hat, wähl deine Stopps und zieh los, wie du magst: zu Fuß, mit dem Rad oder mit Bus und Bahn, vorbei an allem, was sehenswert ist. Kostenlos und ohne Anmeldung.',plan:'Meine Tour planen',
   checked:'Geprüft im Dezember 2026. Genießen statt kippen, und nie nach dem Trinken fahren.',all:'Alle Städte',
-  hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 16 Städten.',places:'Orte',
+  hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 22 Städten.',places:'Orte',
   cat:{bar:'Bar',brewpub:'Brauerei mit Bar',taproom:'Taproom',fabrica:'Brauerei',shop:'Bierladen'}}};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]);
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');

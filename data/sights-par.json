@@ -1,0 +1,303 @@
+[
+ {
+  "q": "Q243",
+  "name": "Eiffel Tower",
+  "lat": 48.8583,
+  "lng": 2.29448,
+  "links": 193
+ },
+ {
+  "q": "Q19675",
+  "name": "Louvre",
+  "lat": 48.86111,
+  "lng": 2.33583,
+  "links": 171
+ },
+ {
+  "q": "Q2981",
+  "name": "Notre-Dame",
+  "lat": 48.853,
+  "lng": 2.3498,
+  "links": 125
+ },
+ {
+  "q": "Q23402",
+  "name": "Musée d’Orsay",
+  "lat": 48.85997,
+  "lng": 2.32653,
+  "links": 122
+ },
+ {
+  "q": "Q64436",
+  "name": "Arc de Triomphe",
+  "lat": 48.87378,
+  "lng": 2.29504,
+  "links": 86
+ },
+ {
+  "q": "Q187840",
+  "name": "Palais Garnier",
+  "lat": 48.87194,
+  "lng": 2.33167,
+  "links": 63
+ },
+ {
+  "q": "Q189503",
+  "name": "Place de la Concorde",
+  "lat": 48.86563,
+  "lng": 2.32124,
+  "links": 62
+ },
+ {
+  "q": "Q188856",
+  "name": "Panthéon",
+  "lat": 48.8462,
+  "lng": 2.34611,
+  "links": 61
+ },
+ {
+  "q": "Q28785",
+  "name": "Sacré-Cœur",
+  "lat": 48.88665,
+  "lng": 2.34295,
+  "links": 61
+ },
+ {
+  "q": "Q193193",
+  "name": "Sainte-Chapelle",
+  "lat": 48.85537,
+  "lng": 2.34503,
+  "links": 58
+ },
+ {
+  "q": "Q188977",
+  "name": "Les Invalides",
+  "lat": 48.855,
+  "lng": 2.3125,
+  "links": 57
+ },
+ {
+  "q": "Q151030",
+  "name": "Moulin Rouge",
+  "lat": 48.88417,
+  "lng": 2.33222,
+  "links": 54
+ },
+ {
+  "q": "Q1538826",
+  "name": "Musée des Arts et Métiers",
+  "lat": 48.86611,
+  "lng": 2.35528,
+  "links": 53
+ },
+ {
+  "q": "Q329948",
+  "name": "Palais-Royal",
+  "lat": 48.86333,
+  "lng": 2.33694,
+  "links": 51
+ },
+ {
+  "q": "Q309458",
+  "name": "Jardin du Luxembourg",
+  "lat": 48.84694,
+  "lng": 2.33722,
+  "links": 51
+ },
+ {
+  "q": "Q457318",
+  "name": "Grand Palais",
+  "lat": 48.86611,
+  "lng": 2.3125,
+  "links": 51
+ },
+ {
+  "q": "Q820892",
+  "name": "Petit Palais",
+  "lat": 48.86603,
+  "lng": 2.31456,
+  "links": 48
+ },
+ {
+  "q": "Q818517",
+  "name": "Tuileries Garden",
+  "lat": 48.86389,
+  "lng": 2.32611,
+  "links": 48
+ },
+ {
+  "q": "Q330564",
+  "name": "La Madeleine",
+  "lat": 48.87,
+  "lng": 2.32444,
+  "links": 47
+ },
+ {
+  "q": "Q392564",
+  "name": "Grand Mosque of Paris",
+  "lat": 48.84194,
+  "lng": 2.355,
+  "links": 47
+ },
+ {
+  "q": "Q390418",
+  "name": "Pont Alexandre III",
+  "lat": 48.86361,
+  "lng": 2.31361,
+  "links": 45
+ },
+ {
+  "q": "Q335277",
+  "name": "Pont Neuf",
+  "lat": 48.8575,
+  "lng": 2.34167,
+  "links": 45
+ },
+ {
+  "q": "Q643520",
+  "name": "Place Vendôme",
+  "lat": 48.8675,
+  "lng": 2.32944,
+  "links": 42
+ },
+ {
+  "q": "Q778784",
+  "name": "Place de la Bastille",
+  "lat": 48.85314,
+  "lng": 2.36911,
+  "links": 42
+ },
+ {
+  "q": "Q898629",
+  "name": "Place des Vosges",
+  "lat": 48.85556,
+  "lng": 2.36556,
+  "links": 40
+ },
+ {
+  "q": "Q640968",
+  "name": "Hôtel de Ville",
+  "lat": 48.85639,
+  "lng": 2.35222,
+  "links": 38
+ },
+ {
+  "q": "Q1094338",
+  "name": "Cité des Sciences",
+  "lat": 48.89556,
+  "lng": 2.38806,
+  "links": 38
+ },
+ {
+  "q": "Q650519",
+  "name": "Musée Rodin",
+  "lat": 48.85536,
+  "lng": 2.31582,
+  "links": 38
+ },
+ {
+  "q": "Q860172",
+  "name": "Canal Saint-Martin",
+  "lat": 48.84722,
+  "lng": 2.36667,
+  "links": 38
+ },
+ {
+  "q": "Q743206",
+  "name": "Musée Picasso",
+  "lat": 48.85973,
+  "lng": 2.36244,
+  "links": 38
+ },
+ {
+  "q": "Q295844",
+  "name": "Saint-Sulpice",
+  "lat": 48.851,
+  "lng": 2.33492,
+  "links": 37
+ },
+ {
+  "q": "Q167863",
+  "name": "Musée du quai Branly",
+  "lat": 48.86083,
+  "lng": 2.2975,
+  "links": 36
+ },
+ {
+  "q": "Q246448",
+  "name": "Parc de la Villette",
+  "lat": 48.89306,
+  "lng": 2.39056,
+  "links": 35
+ },
+ {
+  "q": "Q726781",
+  "name": "Musée de l’Orangerie",
+  "lat": 48.86385,
+  "lng": 2.32254,
+  "links": 35
+ },
+ {
+  "q": "Q730948",
+  "name": "Jardin des Plantes",
+  "lat": 48.84389,
+  "lng": 2.35972,
+  "links": 35
+ },
+ {
+  "q": "Q1338207",
+  "name": "Saint-Eustache",
+  "lat": 48.86333,
+  "lng": 2.345,
+  "links": 34
+ },
+ {
+  "q": "Q175055",
+  "name": "Place de la République",
+  "lat": 48.86728,
+  "lng": 2.36406,
+  "links": 32
+ },
+ {
+  "q": "Q640447",
+  "name": "Musée Carnavalet",
+  "lat": 48.85737,
+  "lng": 2.36274,
+  "links": 32
+ },
+ {
+  "q": "Q860166",
+  "name": "Arab World Institute",
+  "lat": 48.8489,
+  "lng": 2.35704,
+  "links": 30
+ },
+ {
+  "q": "Q526595",
+  "name": "Place du Tertre",
+  "lat": 48.88667,
+  "lng": 2.34083,
+  "links": 30
+ },
+ {
+  "q": "Q641548",
+  "name": "Arènes de Lutèce",
+  "lat": 48.845,
+  "lng": 2.35306,
+  "links": 28
+ },
+ {
+  "q": "Q1503157",
+  "name": "Shakespeare and Company",
+  "lat": 48.8525,
+  "lng": 2.34694,
+  "links": 27
+ },
+ {
+  "q": "Q3378907",
+  "name": "Philharmonie de Paris",
+  "lat": 48.89157,
+  "lng": 2.39407,
+  "links": 18
+ }
+]

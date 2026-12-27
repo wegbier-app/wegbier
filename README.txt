@@ -70,7 +70,13 @@ Buenos Aires (?city=bue): 59 places, zero point Obelisco (Dec 2026). Brewery-run
 Dublin (?city=dub): 34 places, zero point The Spire (Dec 2026). The four Galway Bay pubs show each other under Related. Guinness Open Gate Brewery is in, and its page says it belongs to Diageo. Left out: places that closed (Against the Grain, Underdog, The Lighthouse, 57 The Headline), BrewDog, breweries without a taproom (Whiplash, Hope, Hopkins & Hopkins) and breweries outside the city (Rye River, Wicklow Wolf, Trouble). The Christchurch hours come from its own site, since Google disagrees. Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 5 km radius (data/sights-dub.json), texts in data/sights-dub-text.json, extras in data/sights-dub-extra.json.
 
 Brussels (?city=bru): 32 places, zero point Grand-Place (Dec 2026). L’Ermitage (Saint-Gilles bar, shop) and the Et l’Amère Fût bars (two L’Amère à Boire, L’Impasse) show each other under Related. Left out: Brasserie de la Mule, the Ermitage brewery and Beer Planet (temporarily closed on Google over Christmas 2026; ids 7, 8 and 35 are free for them, texts in PR #28), BBP Dansaert (taproom closed for good on Dec 12 2026), BBP Port Sud and Les Fleurs du Malt (temporarily closed), Beerstorming, Bier Circus and En Stoemelings (closed), breweries without regular bar hours (Taymans, Vandekelder, La Jungle, L’Annexe), and the Little Delirium Café. Classics: Delirium Café, À la Mort Subite, À la Bécasse, Poechenellekelder and the museum Belgian Beer World (lab:'Beer museum', food:false takes off the Serves food tag; its rooftop bar is in the text) sit in their own section, like the Kölsch houses (trad in BRU, with classics:true). Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 5 km radius (data/sights-bru.json), texts in data/sights-bru-text.json, extras in data/sights-bru-extra.json.
-Munich (?city=muc): 18 places, zero point Marienplatz (Dec 2026). The Giesinger bars share one house.
+Rome (?city=rom): 34 places, zero point Piazza Venezia (Dec 2026).
+Lisbon (?city=lis): 21 places, zero point Rossio (Dec 2026).
+Madrid (?city=mad): 24 places, zero point Puerta del Sol (Dec 2026).
+Paris (?city=par): 23 places, zero point Notre-Dame (Dec 2026).
+Vienna (?city=vie): 20 places, zero point Stephansplatz (Dec 2026).
+Copenhagen (?city=cph): 51 places, zero point Rådhuspladsen (Dec 2026). The Bootleggers bars are separate entries.
+Munich (?city=muc): 21 places, zero point Marienplatz (Dec 2026). The Giesinger bars share one house.
 Prague (?city=prg): 79 places, zero point Old Town Square (Dec 2026). The three Bad Flash bars, the two Automat Matuška, the two Hostivar breweries and the two FREŠ BEER shops show each other under Related. Eight classics (trad with classics:true). Hours for Christmas week marked in good to know are deduced from the other days.
 
 Sharing, feedback, install, stats (Dec 2026)

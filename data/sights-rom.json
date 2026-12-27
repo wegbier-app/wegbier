@@ -1,0 +1,317 @@
+[
+ {
+  "q": "Q12512",
+  "name": "St. Peter’s Basilica",
+  "lat": 41.90222,
+  "lng": 12.45342,
+  "links": 133
+ },
+ {
+  "q": "Q99309",
+  "name": "Pantheon",
+  "lat": 41.89861,
+  "lng": 12.47694,
+  "links": 81
+ },
+ {
+  "q": "Q180212",
+  "name": "Roman Forum",
+  "lat": 41.8922,
+  "lng": 12.4852,
+  "links": 72
+ },
+ {
+  "q": "Q185382",
+  "name": "Trevi Fountain",
+  "lat": 41.90093,
+  "lng": 12.48331,
+  "links": 68
+ },
+ {
+  "q": "Q182955",
+  "name": "Vatican Museums",
+  "lat": 41.90639,
+  "lng": 12.45444,
+  "links": 65
+ },
+ {
+  "q": "Q200642",
+  "name": "Palatine Hill",
+  "lat": 41.88833,
+  "lng": 12.48694,
+  "links": 63
+ },
+ {
+  "q": "Q186282",
+  "name": "Santa Maria Maggiore",
+  "lat": 41.8975,
+  "lng": 12.49861,
+  "links": 58
+ },
+ {
+  "q": "Q486382",
+  "name": "Castel Sant’Angelo",
+  "lat": 41.90304,
+  "lng": 12.46631,
+  "links": 58
+ },
+ {
+  "q": "Q192784",
+  "name": "Trajan’s Column",
+  "lat": 41.89583,
+  "lng": 12.48417,
+  "links": 56
+ },
+ {
+  "q": "Q223079",
+  "name": "Quirinal Palace",
+  "lat": 41.9,
+  "lng": 12.4875,
+  "links": 53
+ },
+ {
+  "q": "Q207808",
+  "name": "Circus Maximus",
+  "lat": 41.8859,
+  "lng": 12.4857,
+  "links": 52
+ },
+ {
+  "q": "Q5786",
+  "name": "Arch of Constantine",
+  "lat": 41.88983,
+  "lng": 12.49061,
+  "links": 50
+ },
+ {
+  "q": "Q841506",
+  "name": "Galleria Borghese",
+  "lat": 41.91421,
+  "lng": 12.49214,
+  "links": 47
+ },
+ {
+  "q": "Q463400",
+  "name": "Piazza Navona",
+  "lat": 41.89871,
+  "lng": 12.47316,
+  "links": 47
+ },
+ {
+  "q": "Q333906",
+  "name": "Capitoline Museums",
+  "lat": 41.89306,
+  "lng": 12.48278,
+  "links": 46
+ },
+ {
+  "q": "Q506234",
+  "name": "Altare della Patria",
+  "lat": 41.89472,
+  "lng": 12.48306,
+  "links": 43
+ },
+ {
+  "q": "Q502098",
+  "name": "Baths of Caracalla",
+  "lat": 41.88026,
+  "lng": 12.49276,
+  "links": 43
+ },
+ {
+  "q": "Q542070",
+  "name": "San Pietro in Vincoli",
+  "lat": 41.89387,
+  "lng": 12.49307,
+  "links": 42
+ },
+ {
+  "q": "Q623612",
+  "name": "Ara Pacis",
+  "lat": 41.90639,
+  "lng": 12.47556,
+  "links": 41
+ },
+ {
+  "q": "Q824997",
+  "name": "Piazza del Popolo",
+  "lat": 41.91071,
+  "lng": 12.47632,
+  "links": 39
+ },
+ {
+  "q": "Q870476",
+  "name": "Ponte Sant’Angelo",
+  "lat": 41.9018,
+  "lng": 12.46645,
+  "links": 37
+ },
+ {
+  "q": "Q1127325",
+  "name": "Ponte Milvio",
+  "lat": 41.93556,
+  "lng": 12.46694,
+  "links": 37
+ },
+ {
+  "q": "Q738214",
+  "name": "San Lorenzo fuori le Mura",
+  "lat": 41.90253,
+  "lng": 12.52055,
+  "links": 37
+ },
+ {
+  "q": "Q823685",
+  "name": "Santa Maria sopra Minerva",
+  "lat": 41.89806,
+  "lng": 12.47833,
+  "links": 37
+ },
+ {
+  "q": "Q659138",
+  "name": "Theatre of Marcellus",
+  "lat": 41.89191,
+  "lng": 12.47948,
+  "links": 36
+ },
+ {
+  "q": "Q678313",
+  "name": "Villa Borghese",
+  "lat": 41.91365,
+  "lng": 12.4851,
+  "links": 36
+ },
+ {
+  "q": "Q28303",
+  "name": "Campo de’ Fiori",
+  "lat": 41.89566,
+  "lng": 12.47205,
+  "links": 36
+ },
+ {
+  "q": "Q638283",
+  "name": "San Luigi dei Francesi",
+  "lat": 41.89958,
+  "lng": 12.47467,
+  "links": 35
+ },
+ {
+  "q": "Q592244",
+  "name": "Santa Sabina",
+  "lat": 41.88444,
+  "lng": 12.47972,
+  "links": 35
+ },
+ {
+  "q": "Q869513",
+  "name": "Santa Maria del Popolo",
+  "lat": 41.91145,
+  "lng": 12.47648,
+  "links": 35
+ },
+ {
+  "q": "Q1126723",
+  "name": "Villa Farnesina",
+  "lat": 41.89361,
+  "lng": 12.4675,
+  "links": 35
+ },
+ {
+  "q": "Q725404",
+  "name": "Pyramid of Cestius",
+  "lat": 41.87649,
+  "lng": 12.4809,
+  "links": 35
+ },
+ {
+  "q": "Q1136614",
+  "name": "Palazzo Barberini",
+  "lat": 41.90332,
+  "lng": 12.48986,
+  "links": 34
+ },
+ {
+  "q": "Q1137391",
+  "name": "Santa Maria in Trastevere",
+  "lat": 41.88944,
+  "lng": 12.46972,
+  "links": 33
+ },
+ {
+  "q": "Q836108",
+  "name": "Baths of Diocletian",
+  "lat": 41.90278,
+  "lng": 12.49833,
+  "links": 32
+ },
+ {
+  "q": "Q1465674",
+  "name": "Sant’Ignazio",
+  "lat": 41.89904,
+  "lng": 12.47973,
+  "links": 30
+ },
+ {
+  "q": "Q1479873",
+  "name": "Santa Cecilia in Trastevere",
+  "lat": 41.88756,
+  "lng": 12.47589,
+  "links": 29
+ },
+ {
+  "q": "Q267971",
+  "name": "Triton Fountain",
+  "lat": 41.90361,
+  "lng": 12.48833,
+  "links": 29
+ },
+ {
+  "q": "Q385910",
+  "name": "San Clemente",
+  "lat": 41.8893,
+  "lng": 12.49756,
+  "links": 28
+ },
+ {
+  "q": "Q1492387",
+  "name": "National Gallery of Modern Art",
+  "lat": 41.91705,
+  "lng": 12.47998,
+  "links": 28
+ },
+ {
+  "q": "Q1241207",
+  "name": "Portico of Octavia",
+  "lat": 41.89244,
+  "lng": 12.47853,
+  "links": 27
+ },
+ {
+  "q": "Q751318",
+  "name": "Porta Maggiore",
+  "lat": 41.89146,
+  "lng": 12.51524,
+  "links": 27
+ },
+ {
+  "q": "Q733890",
+  "name": "Santa Prassede",
+  "lat": 41.89611,
+  "lng": 12.49861,
+  "links": 27
+ },
+ {
+  "q": "Q1203458",
+  "name": "Galleria Doria Pamphilj",
+  "lat": 41.89798,
+  "lng": 12.48156,
+  "links": 26
+ },
+ {
+  "q": "Q1054090",
+  "name": "Centrale Montemartini",
+  "lat": 41.86703,
+  "lng": 12.47899,
+  "links": 7
+ }
+]

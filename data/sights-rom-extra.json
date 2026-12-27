@@ -1,0 +1,53 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q10285",
+   "name": "Colosseum",
+   "lat": 41.89028,
+   "lng": 12.49222,
+   "links": 148,
+   "line": "The largest amphitheatre ever built, almost 2,000 years old."
+  },
+  {
+   "q": "Q189417",
+   "name": "Appian Way",
+   "lat": 41.84139,
+   "lng": 12.5325,
+   "links": 63,
+   "line": "The ancient road out of the city, lovely by bike."
+  },
+  {
+   "q": "Q848072",
+   "name": "Spanish Steps",
+   "lat": 41.90611,
+   "lng": 12.48278,
+   "links": 40,
+   "line": "The famous staircase that leads up to Trinità dei Monti."
+  },
+  {
+   "q": "Q729490",
+   "name": "Bocca della Verità",
+   "lat": 41.88806,
+   "lng": 12.48167,
+   "links": 34,
+   "line": "The stone mouth that bites liars, says the legend."
+  },
+  {
+   "q": "Q303001",
+   "name": "Janiculum",
+   "lat": 41.89167,
+   "lng": 12.46111,
+   "links": 32,
+   "line": "The hill above Trastevere, with the whole city in view."
+  },
+  {
+   "q": "Q3927173",
+   "name": "Quartiere Coppedè",
+   "lat": 41.91877,
+   "lng": 12.50096,
+   "links": 7,
+   "line": "A tiny quarter of fairy-tale houses, near Piazza Buenos Aires."
+  }
+ ]
+}

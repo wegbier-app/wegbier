@@ -1,0 +1,21 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q311",
+   "name": "Père Lachaise Cemetery",
+   "lat": 48.86111,
+   "lng": 2.39417,
+   "links": 71,
+   "line": "A cemetery like a park, with Oscar Wilde, Chopin and Jim Morrison."
+  },
+  {
+   "q": "Q2060889",
+   "name": "Coulée verte René-Dumont",
+   "lat": 48.84957,
+   "lng": 2.3711,
+   "links": 22,
+   "line": "A garden path on an old railway viaduct."
+  }
+ ]
+}

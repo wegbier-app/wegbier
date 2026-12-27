@@ -1,0 +1,261 @@
+[
+ {
+  "q": "Q160112",
+  "name": "Prado Museum",
+  "lat": 40.41389,
+  "lng": -3.69222,
+  "links": 81
+ },
+ {
+  "q": "Q460889",
+  "name": "Reina Sofía Museum",
+  "lat": 40.40857,
+  "lng": -3.694,
+  "links": 46
+ },
+ {
+  "q": "Q171517",
+  "name": "Royal Palace of Madrid",
+  "lat": 40.41795,
+  "lng": -3.71431,
+  "links": 45
+ },
+ {
+  "q": "Q849711",
+  "name": "Almudena Cathedral",
+  "lat": 40.41556,
+  "lng": -3.71444,
+  "links": 44
+ },
+ {
+  "q": "Q176251",
+  "name": "Thyssen-Bornemisza Museum",
+  "lat": 40.41604,
+  "lng": -3.69493,
+  "links": 37
+ },
+ {
+  "q": "Q1123493",
+  "name": "Plaza Mayor",
+  "lat": 40.41546,
+  "lng": -3.70738,
+  "links": 37
+ },
+ {
+  "q": "Q427163",
+  "name": "Puerta del Sol",
+  "lat": 40.41694,
+  "lng": -3.70361,
+  "links": 35
+ },
+ {
+  "q": "Q1131807",
+  "name": "Retiro Park",
+  "lat": 40.415,
+  "lng": -3.68389,
+  "links": 34
+ },
+ {
+  "q": "Q1352282",
+  "name": "National Archaeological Museum",
+  "lat": 40.42365,
+  "lng": -3.68942,
+  "links": 32
+ },
+ {
+  "q": "Q211250",
+  "name": "Teatro Real",
+  "lat": 40.41824,
+  "lng": -3.71037,
+  "links": 30
+ },
+ {
+  "q": "Q1140249",
+  "name": "Temple of Debod",
+  "lat": 40.42405,
+  "lng": -3.71778,
+  "links": 30
+ },
+ {
+  "q": "Q1326261",
+  "name": "Plaza de España",
+  "lat": 40.42339,
+  "lng": -3.71223,
+  "links": 28
+ },
+ {
+  "q": "Q1322403",
+  "name": "Royal Academy of San Fernando",
+  "lat": 40.4178,
+  "lng": -3.7007,
+  "links": 28
+ },
+ {
+  "q": "Q1141262",
+  "name": "Gate of Europe",
+  "lat": 40.46639,
+  "lng": -3.68778,
+  "links": 26
+ },
+ {
+  "q": "Q1537446",
+  "name": "Plaza de Cibeles",
+  "lat": 40.41917,
+  "lng": -3.69306,
+  "links": 25
+ },
+ {
+  "q": "Q1140634",
+  "name": "Puerta de Alcalá",
+  "lat": 40.42002,
+  "lng": -3.68873,
+  "links": 25
+ },
+ {
+  "q": "Q1794858",
+  "name": "Royal Botanic Garden",
+  "lat": 40.41087,
+  "lng": -3.6914,
+  "links": 24
+ },
+ {
+  "q": "Q1046524",
+  "name": "Casa de Campo",
+  "lat": 40.42291,
+  "lng": -3.75595,
+  "links": 21
+ },
+ {
+  "q": "Q2568412",
+  "name": "Museum of the Americas",
+  "lat": 40.43813,
+  "lng": -3.72207,
+  "links": 19
+ },
+ {
+  "q": "Q2263744",
+  "name": "Sobrino de Botín",
+  "lat": 40.41421,
+  "lng": -3.70809,
+  "links": 18
+ },
+ {
+  "q": "Q2657591",
+  "name": "Gate of Toledo",
+  "lat": 40.40671,
+  "lng": -3.71162,
+  "links": 17
+ },
+ {
+  "q": "Q2268271",
+  "name": "Convent of Las Descalzas Reales",
+  "lat": 40.41827,
+  "lng": -3.70619,
+  "links": 17
+ },
+ {
+  "q": "Q9054619",
+  "name": "Palacio de las Cortes",
+  "lat": 40.4164,
+  "lng": -3.69654,
+  "links": 17
+ },
+ {
+  "q": "Q876383",
+  "name": "Madrid History Museum",
+  "lat": 40.42583,
+  "lng": -3.70083,
+  "links": 16
+ },
+ {
+  "q": "Q1849031",
+  "name": "Cybele Palace",
+  "lat": 40.41861,
+  "lng": -3.69167,
+  "links": 16
+ },
+ {
+  "q": "Q2473884",
+  "name": "Royal Basilica of San Francisco el Grande",
+  "lat": 40.41048,
+  "lng": -3.71439,
+  "links": 16
+ },
+ {
+  "q": "Q386570",
+  "name": "Lázaro Galdiano Museum",
+  "lat": 40.43691,
+  "lng": -3.68585,
+  "links": 15
+ },
+ {
+  "q": "Q3288223",
+  "name": "Liria Palace",
+  "lat": 40.4277,
+  "lng": -3.7124,
+  "links": 15
+ },
+ {
+  "q": "Q1966699",
+  "name": "National Museum of Natural Sciences",
+  "lat": 40.44103,
+  "lng": -3.69028,
+  "links": 15
+ },
+ {
+  "q": "Q976019",
+  "name": "Cerralbo Museum",
+  "lat": 40.42368,
+  "lng": -3.71458,
+  "links": 14
+ },
+ {
+  "q": "Q1815235",
+  "name": "Naval Museum",
+  "lat": 40.41752,
+  "lng": -3.6928,
+  "links": 14
+ },
+ {
+  "q": "Q2711992",
+  "name": "Plaza de la Villa",
+  "lat": 40.41528,
+  "lng": -3.71056,
+  "links": 14
+ },
+ {
+  "q": "Q2369398",
+  "name": "Parque del Oeste",
+  "lat": 40.42833,
+  "lng": -3.72417,
+  "links": 14
+ },
+ {
+  "q": "Q2838423",
+  "name": "Bridge of Segovia",
+  "lat": 40.41417,
+  "lng": -3.72289,
+  "links": 13
+ },
+ {
+  "q": "Q3109752",
+  "name": "Chapel of San Antonio de la Florida",
+  "lat": 40.42536,
+  "lng": -3.7256,
+  "links": 12
+ },
+ {
+  "q": "Q1026041",
+  "name": "CaixaForum Madrid",
+  "lat": 40.4109,
+  "lng": -3.6929,
+  "links": 10
+ },
+ {
+  "q": "Q4043800",
+  "name": "Matadero Madrid",
+  "lat": 40.39188,
+  "lng": -3.6985,
+  "links": 6
+ }
+]

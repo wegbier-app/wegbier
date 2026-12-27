@@ -1,0 +1,29 @@
+{
+ "_note": "Hand-picked extras the Wikidata script misses.",
+ "extras": [
+  {
+   "q": "Q1324163",
+   "name": "Gran Vía",
+   "lat": 40.42,
+   "lng": -3.70361,
+   "links": 28,
+   "line": "The city’s big avenue of theatres, cinemas and rooftops."
+  },
+  {
+   "q": "Q2916187",
+   "name": "El Rastro",
+   "lat": 40.40889,
+   "lng": -3.7075,
+   "links": 11,
+   "line": "The Sunday flea market in the streets of La Latina."
+  },
+  {
+   "q": "Q1092919",
+   "name": "Círculo de Bellas Artes",
+   "lat": 40.41831,
+   "lng": -3.69658,
+   "links": 10,
+   "line": "An arts centre with one of the best rooftops in the city."
+  }
+ ]
+}
