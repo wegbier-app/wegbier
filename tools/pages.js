@@ -19,7 +19,7 @@ const {dict}=require('./i18n.js');
 const LANGS=['pt','en','de'];
 const SLUG={
   bcn:'barcelona',ber:{pt:'berlim',en:'berlin',de:'berlin'},ham:{pt:'hamburgo',en:'hamburg',de:'hamburg'},koe:{pt:'colonia',en:'cologne',de:'koeln'},
-  dus:{pt:'dusseldorf',en:'dusseldorf',de:'duesseldorf'},dui:'duisburg',lon:{pt:'londres',en:'london',de:'london'},ams:{pt:'amsterda',en:'amsterdam',de:'amsterdam'},
+  dus:{pt:'dusseldorf',en:'dusseldorf',de:'duesseldorf'},lon:{pt:'londres',en:'london',de:'london'},ams:{pt:'amsterda',en:'amsterdam',de:'amsterdam'},
   poa:'porto-alegre',sao:'sao-paulo',cps:'campinas',bue:'buenos-aires',dub:'dublin',bru:{pt:'bruxelas',en:'brussels',de:'bruessel'},prg:{pt:'praga',en:'prague',de:'prag'},muc:{pt:'munique',en:'munich',de:'muenchen'},cph:{pt:'copenhague',en:'copenhagen',de:'kopenhagen'},vie:{pt:'viena',en:'vienna',de:'wien'},par:{pt:'paris',en:'paris',de:'paris'},mad:{pt:'madri',en:'madrid',de:'madrid'},lis:{pt:'lisboa',en:'lisbon',de:'lissabon'},rom:{pt:'roma',en:'rome',de:'rom'}};
 const slug=(c,l)=>typeof SLUG[c]==='string'?SLUG[c]:SLUG[c][l];
 const NAME={koe:{en:'Cologne'}}; /* the app says Köln in English; people search for Cologne */
@@ -39,9 +39,6 @@ koe:{pt:'Tem as hazy pale ales e a New England IPA da Lieber Waldi, a Kölsch n�
 dus:{pt:'Tem as cervejas orgânicas da Strandhase, a ALTfred e a Czech Mate que só saem das torneiras do Hitchcoq, 12 torneiras rotativas no Holy Craft Beer Bar e mais de 400 rótulos na BrauArt.',
  en:'There’s organic beer from Strandhase, ALTfred and Czech Mate, poured only at Hitchcoq, 12 rotating taps at Holy Craft Beer Bar, and more than 400 labels at BrauArt.',
  de:'Es gibt Biobiere von Strandhase, ALTfred und Czech Mate, die nur im Hitchcoq aus dem Hahn kommen, 12 wechselnde Hähne in der Holy Craft Beer Bar und über 400 Sorten bei BrauArt.'},
-dui:{pt:'Tem 209 cervejas de 34 estilos na Bierbude Duisburg, loja e bar ao mesmo tempo, e 38 chopes no Finkenkrug, o bar de estudantes que existe desde 1975.',
- en:'There are 209 beers in 34 styles at Bierbude Duisburg, a shop and bar in one, and 38 beers on draught at Finkenkrug, the student pub that has been pouring since 1975.',
- de:'Es gibt 209 Biere aus 34 Stilen in der Bierbude Duisburg, Laden und Bar in einem, und 38 Fassbiere im Finkenkrug, der Studentenkneipe seit 1975.'},
 lon:{pt:'Tem as sazonais da Cloudwater em 20 torneiras, as pale ales e stouts da The Kernel frescas da fábrica, as cervejas da Pressure Drop servidas ao lado de onde são feitas e as da Howling Hops direto dos tanques.',
  en:'There are Cloudwater’s seasonals on 20 taps, The Kernel’s pale ales and stouts fresh from the brewery, Pressure Drop poured right where it’s made, and Howling Hops straight from the tanks.',
  de:'Es gibt Saisonbiere von Cloudwater an 20 Hähnen, Pale Ales und Stouts von The Kernel frisch aus der Brauerei, Pressure Drop direkt dort, wo es gebraut wird, und Howling Hops direkt aus den Tanks.'},
@@ -98,7 +95,7 @@ pt:{html:'pt-BR',name:'Português',h1:'Cerveja artesanal em {c}',title:'Cerveja 
   count:'Em {c} são {n} bares, cervejarias e lojas.',two:'Em {c} são {n} endereços.',open:'Começar a explorar',see:'Explorar {c}',
   endH:'Monte a sua rota',end:'Veja o que está aberto agora, escolha as paradas e siga do seu jeito: a pé, de bicicleta ou de transporte público, passando pelo que vale a pena ver. É grátis e não precisa de cadastro.',plan:'Montar minha rota',
   checked:'Informações conferidas em dezembro de 2026. Beba com moderação e nunca dirija depois de beber.',all:'Todas as cidades',
-  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 22 cidades. A curadoria é nossa.',places:'lugares',
+  hubT:'Cerveja artesanal cidade por cidade | wegbier',hubH:'Cerveja artesanal, cidade por cidade',hubD:'Bares, taprooms, cervejarias e lojas de cerveja artesanal em 21 cidades. A curadoria é nossa.',places:'lugares',
   cat:{bar:'Bar',brewpub:'Cervejaria com bar',taproom:'Taproom',fabrica:'Cervejaria',shop:'Loja de cervejas'}},
 en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n} places to try | wegbier',
   desc:'Explore {c} through beer: {n} hand-picked places, neighbourhood by neighbourhood, for visitors and for locals.',
@@ -106,7 +103,7 @@ en:{html:'en',name:'English',h1:'Craft beer in {c}',title:'Craft beer in {c}: {n
   count:'In {c} that’s {n} bars, breweries and shops.',two:'In {c} that’s {n} addresses.',open:'Start exploring',see:'Explore {c}',
   endH:'Plan your crawl',end:'See what’s open now, pick your stops and go your way: on foot, by bike or by public transport, past the sights worth seeing. It’s free and there’s no sign-up.',plan:'Plan my crawl',
   checked:'Checked in December 2026. Taste, don’t chase, and never drink and drive.',all:'All cities',
-  hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 22 cities.',places:'places',
+  hubT:'Craft beer, city by city | wegbier',hubH:'Craft beer, city by city',hubD:'Hand-picked craft beer bars, taprooms, breweries and bottle shops in 21 cities.',places:'places',
   cat:{bar:'Bar',brewpub:'Brewpub',taproom:'Taproom',fabrica:'Brewery',shop:'Bottle shop'}},
 de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n} Orte zum Entdecken | wegbier',
   desc:'Entdecke {c} durch Bier: {n} handverlesene Orte, Viertel für Viertel, für Gäste und für alle, die hier wohnen.',
@@ -114,7 +111,7 @@ de:{html:'de',name:'Deutsch',h1:'Craft Beer in {c}',title:'Craft Beer in {c}: {n
   count:'In {c} sind es {n} Bars, Brauereien und Läden.',two:'In {c} sind es {n} Adressen.',open:'Stadt entdecken',see:'{c} entdecken',
   endH:'Plane deine Tour',end:'Schau, was gerade offen hat, wähl deine Stopps und zieh los, wie du magst: zu Fuß, mit dem Rad oder mit Bus und Bahn, vorbei an allem, was sehenswert ist. Kostenlos und ohne Anmeldung.',plan:'Meine Tour planen',
   checked:'Geprüft im Dezember 2026. Genießen statt kippen, und nie nach dem Trinken fahren.',all:'Alle Städte',
-  hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 22 Städten.',places:'Orte',
+  hubT:'Craft Beer, Stadt für Stadt | wegbier',hubH:'Craft Beer, Stadt für Stadt',hubD:'Handverlesene Craft-Beer-Bars, Taprooms, Brauereien und Bierläden in 21 Städten.',places:'Orte',
   cat:{bar:'Bar',brewpub:'Brauerei mit Bar',taproom:'Taproom',fabrica:'Brauerei',shop:'Bierladen'}}};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]);
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
