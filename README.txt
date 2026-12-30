@@ -125,3 +125,5 @@ Voice (Carol): the brand guide linked in CLAUDE.md is the source of truth
 - Exploring is not always on foot (also bike and public transport), and a crawl is not always at night.
 
 Berlin and Hamburg, Dec 22 2026 (double check): added Vagabund Brauerei Kesselhaus (Berlin, id 15) and Q21 Gasthaus (Hamburg, id 14). Pins, ratings and hours from Google Maps, flag 'fix'. Left out for now: HOME Bar and The Castle (Berlin) and House of Superfreunde (Norderstedt, outside Hamburg).
+
+Berlin, Dec 30 2026 (Carol asked): added BRLO Charlottenburg (id 16). The three BRLO houses show each other under Related. Pin, rating and phone from Google Maps, flag 'fix'; the full week’s hours from brlo.de, the review count from a restaurant site that copies Google’s.
