@@ -155,5 +155,11 @@ WB.add({
 "Jardim da Estrela":"Jardim da Estrela",
 "A leafy park with a bandstand and ducks.":"Um parque cheio de árvores, com coreto e patos.",
 "Miradouro da Senhora do Monte":"Miradouro da Senhora do Monte",
-"The highest viewpoint in the old city.":"O mirante mais alto da cidade antiga."
+"The highest viewpoint in the old city.":"O mirante mais alto da cidade antiga.",
+"Oitava Colina’s first taproom, up in Graça, with a view over Lisbon. Ten taps with the house beers and a few guests, and guest cooks in the kitchen now and then.":"O primeiro taproom da Oitava Colina, no alto da Graça, com vista para Lisboa. São dez torneiras com as cervejas da casa e algumas convidadas, e de vez em quando um cozinheiro de fora assume a cozinha.",
+"A small bar with around twenty seats, run by Pravda, a craft brewery from Lviv in Ukraine. The beer travels all the way from there, and the names and labels don’t hide what the brewers think.":"Um bar pequeno, com uns vinte lugares, da Pravda, cervejaria craft de Lviv, na Ucrânia. A cerveja vem de lá, e os nomes e rótulos não escondem o que os cervejeiros pensam.",
+"Pravda’s bar in Parque das Nações, in the same part of town as the Oceanário. The brewery is from Lviv in Ukraine and has two golds and two silvers from the European Beer Star.":"O bar da Pravda no Parque das Nações, na mesma região do Oceanário. A cervejaria é de Lviv, na Ucrânia, e tem dois ouros e duas pratas no European Beer Star.",
+"10 taps with Oitava Colina beers and guests, plus bottles.":"10 torneiras com cervejas da Oitava Colina e convidadas, e garrafas.",
+"Pravda beers from Ukraine, such as the Porter Leopolis.":"Cervejas da Pravda, da Ucrânia, como a Porter Leopolis.",
+"Quick snacks, and small plates when guest cooks are in.":"Petiscos rápidos, e pratinhos quando tem cozinheiro convidado."
 });

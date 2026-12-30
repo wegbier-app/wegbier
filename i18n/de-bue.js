@@ -256,5 +256,8 @@ WB.add({
 "Barrancas de Belgrano":"Barrancas de Belgrano",
 "A green slope with a bandstand, next to Chinatown.":"Ein grüner Hang mit Musikpavillon, neben Chinatown.",
 "Ciudad Cultural Konex":"Ciudad Cultural Konex",
-"An old oil factory turned arts centre, with percussion nights on Mondays.":"Eine alte Ölfabrik, heute Kulturzentrum, montags mit Percussion-Abenden."
+"An old oil factory turned arts centre, with percussion nights on Mondays.":"Eine alte Ölfabrik, heute Kulturzentrum, montags mit Percussion-Abenden.",
+"A corner bar in Balvanera with ten taps from Argentine craft breweries such as Buko, Darwin and Metamorfosis. The list says who made each beer, so it’s an easy way to get to know the local scene.":"Eine Eckbar in Balvanera mit zehn Hähnen von argentinischen Craft-Brauereien wie Buko, Darwin und Metamorfosis. Auf der Karte steht, wer welches Bier gebraut hat, so lernst du die lokale Szene leicht kennen.",
+"10 rotating taps of Argentine craft beer, plus cans.":"10 wechselnde Hähne mit argentinischem Craft-Bier, dazu Dosen.",
+"Pastrami sandwich, and cheese and cold cut boards.":"Pastrami-Sandwich sowie Käse- und Wurstplatten."
 });

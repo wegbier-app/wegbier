@@ -191,5 +191,7 @@ WB.add({
 "Frederiksberg Gardens":"Frederiksberg-Garten",
 "A romantic park with canals and little bridges.":"Ein romantischer Park mit Kanälen und kleinen Brücken.",
 "Black Diamond":"Schwarzer Diamant",
-"The Royal Library’s shiny black building on the harbour.":"Der glänzend schwarze Bau der Königlichen Bibliothek am Hafen."
+"The Royal Library’s shiny black building on the harbour.":"Der glänzend schwarze Bau der Königlichen Bibliothek am Hafen.",
+"The Nørrebro bar of the Kølster brewery, open since 2014. The name means “twelve taps”, and the glasses are small on purpose, so you can try a few of the organic beers and ciders.":"Die Bar der Brauerei Kølster in Nørrebro, seit 2014. Der Name heißt „zwölf Hähne“, und die Gläser sind mit Absicht klein, damit du ein paar der Bio-Biere und Ciders probieren kannst.",
+"Organic beers and ciders, poured in small glasses.":"Bio-Biere und Ciders in kleinen Gläsern."
 });

@@ -125,5 +125,18 @@ WB.add({
 "Parcão":"Parcão",
 "The park of Moinhos de Vento, with its windmill.":"O parque do Moinhos de Vento, com seu moinho.",
 "Mercado Público":"Mercado Público",
-"The 1869 market hall in the heart of downtown.":"O mercado de 1869 no coração do Centro."
+"The 1869 market hall in the heart of downtown.":"O mercado de 1869 no coração do Centro.",
+"4Beer in Tristeza, for a day out in the south of the city. House beers on tap, burgers and meat from the parrilla.":"A 4Beer da Tristeza, boa para um dia na zona sul. Cervejas da casa na torneira, hambúrguer e carne na parrilla.",
+"One of the newest 4Beer houses, open since January 2025 in Chácara das Pedras. House beers on tap from late morning, with burgers and parrilla to go with them.":"Uma das casas mais novas da 4Beer, aberta desde janeiro de 2025 na Chácara das Pedras. Cervejas da casa na torneira já no fim da manhã, com hambúrguer e parrilla para acompanhar.",
+"Alcapone’s kiosk on the Guaíba waterfront, with tables outside facing the water. Bike or stroll along the Orla and get there in the late afternoon, for the sunset.":"O quiosque da Alcapone na Orla do Guaíba, com mesas na rua de frente para a água. Vá de bike ou caminhando pela Orla e chegue no fim da tarde, para o pôr do sol.",
+"Tupiniquim’s beer garden in Parque Harmonia, open since August 2025. Fifteen taps, tables inside and out, and a window to grab a beer without going in.":"O biergarten da Tupiniquim no Parque Harmonia, aberto desde agosto de 2025. São quinze torneiras, mesas dentro e fora e uma janela para pegar a cerveja sem precisar entrar.",
+"4Beer house beers on tap.":"Cervejas da 4Beer na torneira.",
+"Alcapone craft beer on tap. The choice changes.":"Chope craft da Alcapone. As opções mudam.",
+"15 taps of Tupiniquim beers.":"15 torneiras com cervejas da Tupiniquim.",
+"Burgers, parrilla and pub snacks.":"Hambúrgueres, parrilla e petiscos de pub.",
+"Quick snacks.":"Lanches rápidos.",
+"Bar food made to go with the beers.":"Comida de boteco pensada para combinar com as cervejas.",
+"Closed on Mondays.":"Fecha às segundas.",
+"Closed on Mondays. Hours are from 4Beer’s own site.":"Fecha às segundas. O horário é do site da própria 4Beer.",
+"Friday hours are our best guess, Google only shows holiday hours for that day right now.":"O horário de sexta é a nossa melhor estimativa: agora o Google só mostra o horário de feriado para esse dia."
 });

@@ -120,5 +120,8 @@ WB.add({
 "St. Mariä Empfängnis":"St. Mariä Empfängnis",
 "Two red-brick towers on Oststraße, Gothic Revival from 1896.":"Duas torres de tijolo vermelho na Oststraße, neogóticas, de 1896.",
 "Oberkasseler Brücke":"Oberkasseler Brücke",
-"The bridge to Oberkassel, with the best view back at the old town.":"A ponte para Oberkassel, com a melhor vista da cidade antiga."
+"The bridge to Oberkassel, with the best view back at the old town.":"A ponte para Oberkassel, com a melhor vista da cidade antiga.",
+"Kürzer’s brewery and taproom in Flingern. Next to the Alt there’s a Helles, a Pale Ale, an IPA and a Belgian Blond that Kürzer pours only here, with plenty of room to sit inside and out.":"A fábrica com taproom da Kürzer, em Flingern. Além da Alt, tem Helles, Pale Ale, IPA e uma Belgian Blond que a Kürzer só serve aqui, com bastante lugar para sentar dentro e fora.",
+"Six beers straight from the tap. Helles, Pale Ale, IPA and Belgian Blond only pour here.":"Seis cervejas direto da torneira. Helles, Pale Ale, IPA e Belgian Blond só saem aqui.",
+"Open Wednesday to Saturday. Thursday and Friday are our best guess, and the brewery’s site lists earlier opening times.":"Abre de quarta a sábado. Quinta e sexta são a nossa melhor estimativa, e o site da cervejaria mostra que abre mais cedo."
 });
