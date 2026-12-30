@@ -148,5 +148,14 @@ WB.add({
 "Coulée verte René-Dumont":"Coulée verte René-Dumont",
 "A garden path on an old railway viaduct.":"Ein Gartenweg auf einem alten Bahnviadukt.",
 "Philharmonie de Paris":"Philharmonie de Paris",
-"A concert hall by Jean Nouvel. You can walk on the roof.":"Ein Konzerthaus von Jean Nouvel. Du kannst aufs Dach spazieren."
+"A concert hall by Jean Nouvel. You can walk on the roof.":"Ein Konzerthaus von Jean Nouvel. Du kannst aufs Dach spazieren.",
+"The name means “the barley rush”. Craft beer from all over the world between stone walls, with comfy chairs upstairs, a vaulted cellar below and a team that helps you choose.":"Der Name heißt „Gerstenrausch“. Craft-Bier aus aller Welt zwischen Steinmauern, mit bequemen Sesseln oben, einem Gewölbekeller unten und einem Team, das dir beim Aussuchen hilft.",
+"A Montmartre microbrewery that brews right behind the bar. Twelve house beers on tap, with fermenters in the cellar and names that will make you smile, like Dunkel Kong.":"Eine Mikrobrauerei in Montmartre, die direkt hinter der Theke braut. Zwölf Hausbiere vom Fass, Gärtanks im Keller und Namen zum Schmunzeln, etwa Dunkel Kong.",
+"A beer shop on the quieter side of Montmartre, from a team that has sold craft beer in Paris since 2013. Take something home, or open it right there.":"Ein Bierladen auf der ruhigeren Seite von Montmartre, von einem Team, das seit 2013 Craft-Bier in Paris verkauft. Nimm etwas mit oder mach es gleich vor Ort auf.",
+"Craft beer from France and around the world.":"Craft-Bier aus Frankreich und aller Welt.",
+"12 house beers, such as Montmartroise (English pale ale) and Ipatoche (IPA).":"12 Hausbiere, etwa Montmartroise (English Pale Ale) und Ipatoche (IPA).",
+"Bottles and cans to take home or open there.":"Flaschen und Dosen zum Mitnehmen oder zum Trinken vor Ort.",
+"Snacks.":"Snacks.",
+"Tasting workshops behind the tanks for 3 to 10 people. Book ahead.":"Verkostungen hinter den Tanks für 3 bis 10 Leute. Am besten vorher buchen.",
+"Closed on Sundays and Mondays.":"Sonntags und montags geschlossen."
 });

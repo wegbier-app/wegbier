@@ -218,5 +218,8 @@ WB.add({
 "Tapas.":"Tapas.",
 "A neighbourhood bar in Sant Andreu, far from the centre, with a rotating craft beer line-up and home-style food, open from breakfast to late evening on weekdays.":"Um bar de bairro em Sant Andreu, longe do centro, com artesanais rotativas e comida caseira, aberto do café da manhã até a noite nos dias de semana.",
 "A rotating craft beer line-up.":"Artesanais rotativas.",
-"Home-style food.":"Comida caseira."
+"Home-style food.":"Comida caseira.",
+"A small corner bar with an industrial look, a short walk from the Sagrada Família. Craft beer only: a handful of taps with Spanish and imported beers, and fridges with more than 200 bottles and cans.":"Um barzinho de esquina com jeito industrial, perto da Sagrada Família. Só tem cerveja craft: algumas torneiras com espanholas e importadas, e geladeiras com mais de 200 garrafas e latas.",
+"Spanish and imported craft beer on tap, plus more than 200 bottles and cans.":"Cerveja craft espanhola e importada na torneira, e mais de 200 garrafas e latas.",
+"Cheese, cold cuts, olives and hummus.":"Queijos, frios, azeitonas e homus."
 });

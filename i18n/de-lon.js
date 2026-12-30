@@ -278,5 +278,21 @@ WB.add({
 "Rotating draught and canned craft beers.":"Wechselnde Craft-Biere vom Fass und aus der Dose.",
 "A bottle shop in East Dulwich that sells three things: craft beer (hops), hot sauce (burns) and vinyl records (black), with a big fridge of British and international cans and bottles.":"Ein Flaschenladen in East Dulwich, der drei Dinge verkauft: Craft-Bier (hops), scharfe Soßen (burns) und Schallplatten (black), mit einem großen Kühlschrank voller britischer und internationaler Dosen und Flaschen.",
 "A big fridge of British and international craft cans and bottles.":"Ein großer Kühlschrank voller britischer und internationaler Craft-Dosen und -Flaschen.",
-"A Brockley pub, once the London Beer Dispensary, with craft beers on keg and cask.":"Ein Pub in Brockley, früher der London Beer Dispensary, mit Craft-Bieren vom Keg und Cask."
+"A Brockley pub, once the London Beer Dispensary, with craft beers on keg and cask.":"Ein Pub in Brockley, früher der London Beer Dispensary, mit Craft-Bieren vom Keg und Cask.",
+"Camden Market’s first brewery, independent and open since 2022, in a railway arch with a view of the canal. Come after a morning at the market and try the lager, a gold medal winner.":"Die erste Brauerei am Camden Market, unabhängig und seit 2022 offen, in einem Bahnbogen mit Blick auf den Kanal. Komm nach einem Vormittag auf dem Markt und probier das Lager, das Gold geholt hat.",
+"Orbit has brewed in the railway arches of Walworth since 2014, and its taproom is just across the road. Nine taps, a terrace, a yard and barbecue from the smoker, with roasts on Sundays.":"Orbit braut seit 2014 in den Bahnbögen von Walworth, und der Taproom liegt gleich gegenüber. Neun Hähne, eine Terrasse, ein Hof und Barbecue aus dem Smoker, sonntags gibt es Braten.",
+"The Craft Beer Co. in west London, close to the Hammersmith Apollo. Twenty keg lines that keep changing, six hand pumps with cask ale from small UK breweries, and pizza brought to your table.":"The Craft Beer Co. im Westen Londons, nahe dem Hammersmith Apollo. Zwanzig wechselnde Hähne, sechs Handpumpen mit Cask Ale von kleinen britischen Brauereien und Pizza direkt an den Tisch.",
+"Two floors next to Brixton Market, part of the neighbourhood since 2012. Twenty keg lines, ten cask pumps and more than 200 bottles and cans, with live music on Thursdays and DJs on Fridays.":"Zwei Etagen am Brixton Market, seit 2012 Teil des Viertels. Zwanzig Hähne, zehn Cask-Pumpen und über 200 Flaschen und Dosen, donnerstags Livemusik und freitags DJs.",
+"A brewery and taproom in the arches next to Battersea Power Station. The beer goes straight from the tanks to the tap, a good stop before or after a look around the old power plant.":"Brauerei und Taproom in den Bögen neben der Battersea Power Station. Das Bier kommt direkt aus den Tanks in den Hahn, ein guter Stopp vor oder nach dem Rundgang durch das alte Kraftwerk.",
+"House beers, from 3 Locks Lager to New England, West Coast and Hazy IPAs. The New Zealand Pale Ale is gluten-free.":"Hausbiere, vom 3 Locks Lager bis zu New England, West Coast und Hazy IPA. Das New Zealand Pale Ale ist glutenfrei.",
+"Nine taps of Orbit beers, such as Nico (Köln Lager), Ivo (Pale Ale) and Dead Wax (London Porter).":"Neun Hähne mit Bieren von Orbit, etwa Nico (Köln Lager), Ivo (Pale Ale) und Dead Wax (London Porter).",
+"20 keg lines, 6 cask pumps and more than 50 bottles and cans.":"20 Hähne, 6 Cask-Pumpen und über 50 Flaschen und Dosen.",
+"20 keg lines, 10 cask pumps and more than 200 bottles and cans.":"20 Hähne, 10 Cask-Pumpen und über 200 Flaschen und Dosen.",
+"Battersea Brewery beers, straight from the tanks.":"Biere der Battersea Brewery, direkt aus den Tanks.",
+"Smokehouse barbecue, burgers and tacos, and Sunday roasts from 13:00.":"Barbecue aus dem Smoker, Burger und Tacos, sonntags ab 13:00 Braten.",
+"Toasties, hot wings and sausage rolls.":"Toasties, Hot Wings und Sausage Rolls.",
+"The brewery’s site shows later closing times than Google. We list the Google ones.":"Die Website der Brauerei nennt spätere Schließzeiten als Google. Hier stehen die von Google.",
+"Closed on Mondays and Tuesdays. Dogs are welcome.":"Montags und dienstags geschlossen. Hunde sind willkommen.",
+"Hours can change when there’s a show at the Apollo.":"An Konzerttagen im Apollo können die Zeiten abweichen.",
+"Closed on Sundays and Mondays, and from 3 to 5 January.":"Sonntags und montags geschlossen, ebenso vom 3. bis 5. Januar."
 });

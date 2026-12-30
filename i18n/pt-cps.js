@@ -73,5 +73,9 @@ WB.add({
 "Palácio da Mogiana":"Palácio da Mogiana",
 "The old headquarters of the Mogiana railway company.":"A antiga sede da companhia ferroviária Mogiana.",
 "Lagoa do Taquaral":"Lagoa do Taquaral",
-"A big park around a lake, ringed by the city's beer bars.":"Um grande parque em volta de um lago, cercado pelos bares de cerveja da cidade."
+"A big park around a lake, ringed by the city's beer bars.":"Um grande parque em volta de um lago, cercado pelos bares de cerveja da cidade.",
+"Three friends who love beer opened Blacaman in Barão Geraldo in 2021. The tap list is long and easy to like, with food, live music and nights for dancing.":"Três amigos que amam cerveja abriram a Blacaman em Barão Geraldo em 2021. A lista de torneiras é longa e fácil de gostar, com comida, música ao vivo e noites para dançar.",
+"Blacaman’s own craft beers, with a wide choice on tap.":"Cervejas craft da própria Blacaman, com bastante opção na torneira.",
+"A full food menu.":"Cardápio completo de comidas.",
+"Closed on Mondays. Reservations by WhatsApp.":"Fecha às segundas. Reservas pelo WhatsApp."
 });

@@ -155,5 +155,11 @@ WB.add({
 "Jardim da Estrela":"Jardim da Estrela",
 "A leafy park with a bandstand and ducks.":"Ein schattiger Park mit Musikpavillon und Enten.",
 "Miradouro da Senhora do Monte":"Miradouro da Senhora do Monte",
-"The highest viewpoint in the old city.":"Der höchste Aussichtspunkt der Altstadt."
+"The highest viewpoint in the old city.":"Der höchste Aussichtspunkt der Altstadt.",
+"Oitava Colina’s first taproom, up in Graça, with a view over Lisbon. Ten taps with the house beers and a few guests, and guest cooks in the kitchen now and then.":"Der erste Taproom von Oitava Colina, oben in Graça, mit Blick über Lissabon. Zehn Hähne mit Hausbieren und ein paar Gästen, und ab und zu kochen Gastköche.",
+"A small bar with around twenty seats, run by Pravda, a craft brewery from Lviv in Ukraine. The beer travels all the way from there, and the names and labels don’t hide what the brewers think.":"Eine kleine Bar mit rund zwanzig Plätzen von Pravda, einer Craft-Brauerei aus Lwiw in der Ukraine. Das Bier kommt von dort, und Namen und Etiketten zeigen, was die Brauer denken.",
+"Pravda’s bar in Parque das Nações, in the same part of town as the Oceanário. The brewery is from Lviv in Ukraine and has two golds and two silvers from the European Beer Star.":"Die Bar von Pravda im Parque das Nações, im selben Viertel wie das Oceanário. Die Brauerei kommt aus Lwiw in der Ukraine und hat zweimal Gold und zweimal Silber beim European Beer Star geholt.",
+"10 taps with Oitava Colina beers and guests, plus bottles.":"10 Hähne mit Bieren von Oitava Colina und Gästen, dazu Flaschen.",
+"Pravda beers from Ukraine, such as the Porter Leopolis.":"Biere von Pravda aus der Ukraine, etwa das Porter Leopolis.",
+"Quick snacks, and small plates when guest cooks are in.":"Kleine Snacks, und kleine Teller, wenn Gastköche da sind."
 });

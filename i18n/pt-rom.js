@@ -174,5 +174,8 @@ WB.add({
 "Centrale Montemartini":"Centrale Montemartini",
 "Ancient statues among the engines of an old power station.":"Estátuas antigas entre as máquinas de uma velha usina.",
 "Quartiere Coppedè":"Quartiere Coppedè",
-"A tiny quarter of fairy-tale houses, near Piazza Buenos Aires.":"Um quarteirão de casas de conto de fadas, perto da Piazza Buenos Aires."
+"A tiny quarter of fairy-tale houses, near Piazza Buenos Aires.":"Um quarteirão de casas de conto de fadas, perto da Piazza Buenos Aires.",
+"A tiny beer shop a few steps from Campo de’ Fiori, with Italian craft beer next to bottles from all over Europe. Natural wine too, and you can open your beer right there.":"Uma lojinha de cervejas a poucos passos do Campo de’ Fiori, com craft italiana ao lado de garrafas da Europa toda. Tem vinho natural também, e dá para abrir a cerveja ali mesmo.",
+"Bottles and cans to take home or open there.":"Garrafas e latas para levar ou abrir ali.",
+"Natural wine, whisky and gin.":"Vinho natural, uísque e gim."
 });

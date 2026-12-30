@@ -153,5 +153,9 @@ WB.add({
 "Haus des Meeres":"Haus des Meeres",
 "An aquarium in an old flak tower, with a terrace on top.":"Um aquário numa antiga torre antiaérea, com terraço no alto.",
 "Anker Clock":"Relógio Anker",
-"An art nouveau clock where figures parade at noon.":"Um relógio art nouveau em que as figuras desfilam ao meio-dia."
+"An art nouveau clock where figures parade at noon.":"Um relógio art nouveau em que as figuras desfilam ao meio-dia.",
+"A brewery in a cellar in the middle of the old town, open since 2022. The Huth family brews right in the room where you sit, and the kitchen sends out mussels and fish and chips.":"Uma cervejaria num porão bem no centro antigo, aberta desde 2022. A família Huth faz a cerveja no mesmo salão em que você senta, e da cozinha saem mexilhões e fish and chips.",
+"House beers brewed in the room, such as a Viennese Helles, a red Lager and a Witbier, plus guests.":"Cervejas da casa feitas ali, como Helles vienense, Lager vermelha e Witbier, e convidadas.",
+"Mussels, and fish and chips.":"Mexilhões e fish and chips.",
+"Brewery tours, tastings and brewing courses on request.":"Tours, degustações e cursos de cerveja sob consulta."
 });

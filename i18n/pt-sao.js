@@ -187,5 +187,19 @@ WB.add({
 "Casa Museu Ema Klabin":"Casa Museu Ema Klabin",
 "A collector's house in Jardim Europa, full of art.":"A casa de uma colecionadora no Jardim Europa, cheia de arte.",
 "Igreja Achiropita":"Igreja Achiropita",
-"The church of Bixiga, the Italian quarter, with a famous August festa.":"A igreja do Bixiga, o bairro italiano, com a famosa festa de agosto."
+"The church of Bixiga, the Italian quarter, with a famous August festa.":"A igreja do Bixiga, o bairro italiano, com a famosa festa de agosto.",
+"A small Beer4U with 15 taps of craft beer and a few barrel tables outside. There’s a burger place next door sharing the space, and you can fill a growler to take home.":"Uma Beer4U pequena, com 15 torneiras de cerveja craft e algumas mesas de barril na calçada. Uma hamburgueria vizinha divide o espaço, e dá para encher um growler e levar para casa.",
+"The Beer4U between Higienópolis and Santa Cecília, with craft beer on tap and something to eat. An easy place to sit, talk and try something new, any day of the week.":"A Beer4U entre Higienópolis e Santa Cecília, com cerveja craft na torneira e algo para comer. Um lugar tranquilo para sentar, conversar e provar algo novo, em qualquer dia da semana.",
+"A neighbourhood brewery that makes its beer on site, so you can see part of the work from your table. Around ten house beers that change every week, with burgers and empanadas.":"Uma cervejaria de bairro que faz a cerveja ali mesmo, e dá para ver parte da produção. São cerca de dez cervejas da casa que mudam toda semana, com hambúrguer e empanadas.",
+"A self-pour bar on Praça Roosevelt. Load a card, choose a tap and pour as little or as much as you like, starting with a small taste. Most of the 16 taps are craft beer.":"Um bar de autosserviço na Praça Roosevelt. Você coloca crédito no cartão, escolhe a torneira e serve a quantidade que quiser, começando com um golinho. A maioria das 16 torneiras é de cerveja craft.",
+"15 taps of craft beer, and growlers to go.":"15 torneiras de cerveja craft, e growler para levar.",
+"A varied choice of craft beer on tap.":"Boa variedade de cerveja craft na torneira.",
+"Around 10 house beers, such as an IPA, a Red Ale and an ESB.":"Cerca de 10 cervejas da casa, como IPA, Red Ale e ESB.",
+"16 self-pour taps, most of them craft beer, plus wine and gin and tonic.":"16 torneiras de autosserviço, a maioria de cerveja craft, e também vinho e gim-tônica.",
+"Snacks.":"Petiscos.",
+"Burgers, fries and empanadas, with vegetarian options.":"Hambúrgueres, batata frita e empanadas, com opções vegetarianas.",
+"Burgers, hot dogs and bar snacks.":"Hambúrgueres, hot dog e petiscos.",
+"Closed on Mondays.":"Fecha às segundas.",
+"Thursday and Friday hours are our best guess, Google only shows holiday hours for those days right now.":"O horário de quinta e sexta é a nossa melhor estimativa: agora o Google só mostra o horário de feriado para esses dias.",
+"Closed on Mondays. There’s a tap with free drinking water.":"Fecha às segundas. Tem uma torneira de água potável grátis."
 });
