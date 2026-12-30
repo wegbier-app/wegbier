@@ -70,7 +70,7 @@ Dublin (?city=dub): 34 places, zero point The Spire (Dec 2026). The four Galway 
 Brussels (?city=bru): 32 places, zero point Grand-Place (Dec 2026). L’Ermitage (Saint-Gilles bar, shop) and the Et l’Amère Fût bars (two L’Amère à Boire, L’Impasse) show each other under Related. Left out: Brasserie de la Mule, the Ermitage brewery and Beer Planet (temporarily closed on Google over Christmas 2026; ids 7, 8 and 35 are free for them, texts in PR #28), BBP Dansaert (taproom closed for good on Dec 12 2026), BBP Port Sud and Les Fleurs du Malt (temporarily closed), Beerstorming, Bier Circus and En Stoemelings (closed), breweries without regular bar hours (Taymans, Vandekelder, La Jungle, L’Annexe), and the Little Delirium Café. Classics: Delirium Café, À la Mort Subite, À la Bécasse, Poechenellekelder and the museum Belgian Beer World (lab:'Beer museum', food:false takes off the Serves food tag; its rooftop bar is in the text) sit in their own section, like the Kölsch houses (trad in BRU, with classics:true). Pins, hours and Christmas gaps as for the cities above. Sights: tools/sights.py with a 5 km radius (data/sights-bru.json), texts in data/sights-bru-text.json, extras in data/sights-bru-extra.json.
 Rome (?city=rom): 34 places, zero point Piazza Venezia (Dec 2026).
 Lisbon (?city=lis): 24 places, zero point Rossio (Dec 2026).
-Madrid (?city=mad): 25 places, zero point Puerta del Sol (Dec 2026).
+Madrid (?city=mad): 24 places, zero point Puerta del Sol (Dec 2026).
 Paris (?city=par): 26 places, zero point Notre-Dame (Dec 2026).
 Vienna (?city=vie): 21 places, zero point Stephansplatz (Dec 2026).
 Copenhagen (?city=cph): 52 places, zero point Rådhuspladsen (Dec 2026). The Bootleggers bars are separate entries.
@@ -128,8 +128,8 @@ Berlin and Hamburg, Dec 22 2026 (double check): added Vagabund Brauerei Kesselha
 
 Berlin, Dec 30 2026 (Carol asked): added BRLO Charlottenburg (id 16). The three BRLO houses show each other under Related. Pin, rating and phone from Google Maps, flag 'fix'; the full week’s hours from brlo.de, the review count from a restaurant site that copies Google’s.
 
-Fifteen cities, Dec 30 2026 (Carol's pick from the list of missing places): added 42 places. Pins, ratings, phones and most hours from Google Maps, flag 'fix'.
-Berlin 17-24 (Das Lemke, Biermeisterei by Lemke, Schoppe Bräu Taproom, Straßenbräu Ausschank 2, Dolden Mädel, HERMAN, Mauerwerk, BRLO Chicken & Beer in KaDeWe), Düsseldorf 11, Amsterdam 18-23, Barcelona 44, Buenos Aires 60, Campinas 21, Copenhagen 52, Lisbon 22-24, London 68-72, Madrid 25-26, Paris 24-26, Porto Alegre 27-30, Rome 35, São Paulo 35-38, Vienna 21.
+Fifteen cities, Dec 30 2026 (Carol's pick from the list of missing places): added 41 places. Pins, ratings, phones and most hours from Google Maps, flag 'fix'.
+Berlin 17-24 (Das Lemke, Biermeisterei by Lemke, Schoppe Bräu Taproom, Straßenbräu Ausschank 2, Dolden Mädel, HERMAN, Mauerwerk, BRLO Chicken & Beer in KaDeWe), Düsseldorf 11, Amsterdam 18-23, Barcelona 44, Buenos Aires 60, Campinas 21, Copenhagen 52, Lisbon 22-24, London 68-72, Madrid 25, Paris 24-26, Porto Alegre 27-30, Rome 35, São Paulo 35-38, Vienna 21.
 - Related: brand:{id:'Name'} in a city block groups bars and shops of one name that don't brew (Gollem, The Craft Beer Co., Bee Beer, Beer4U, À la bière comme à la bière, Johnny's Off License). house stays for breweries, because it shows the Brewery label.
 - Medals added for Lemke, Pravda (European Beer Star), Orbit and 3 Locks (SIBA South East).
-- Left out: HiB HierBier (Köln), mostly big brands. Biergarten and seasonal hours need a new look in spring.
+- Left out: HiB HierBier (Köln), mostly big brands; Taproom Madrid Ópera (Carol, look again in January 2027: two reviews say nobody was at the bar). Biergarten and seasonal hours need a new look in spring.

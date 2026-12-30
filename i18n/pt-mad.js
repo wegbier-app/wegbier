@@ -152,10 +152,7 @@ WB.add({
 "Matadero Madrid":"Matadero Madri",
 "Art, cinema and theatre in a former slaughterhouse by the river.":"Arte, cinema e teatro num antigo matadouro à beira do rio.",
 "Bee Beer’s second bar, near the Temple of Debod. Ten taps, most of them the house’s own recipes, from a mustard-seed IPA to a pistachio stout, with pizza to go with them.":"O segundo bar da Bee Beer, perto do Templo de Debod. São dez torneiras, quase todas com receitas da casa, de uma IPA com semente de mostarda a uma stout de pistache, e pizza para acompanhar.",
-"A basement beer bar next to the Teatro Real, under the Tierra Burrito. The range runs from lagers and wheat beers to stouts and sours, from Spain and abroad. If the bar looks empty, ask upstairs.":"Um bar de cerveja no subsolo, ao lado do Teatro Real, embaixo do Tierra Burrito. Vai de lagers e trigo a stouts e sours, da Espanha e de fora. Se o balcão estiver vazio, chame no andar de cima.",
 "10 taps, most of them Bee Beer’s own.":"10 torneiras, quase todas da própria Bee Beer.",
-"Spanish and imported beers on tap, with fixed and rotating choices.":"Cervejas espanholas e importadas na torneira, umas fixas e outras que mudam.",
 "Tapas, pizza, torreznos and patatas bravas.":"Tapas, pizza, torreznos e patatas bravas.",
-"Friday hours are our best guess, as Google only shows the New Year hours for that day right now.":"O horário de sexta é a nossa melhor estimativa: agora o Google só mostra o horário de Ano-Novo para esse dia.",
-"Happy hour in the early evening. The bar is one floor down.":"Tem happy hour no fim da tarde. O bar fica um andar abaixo da rua."
+"Friday hours are our best guess, as Google only shows the New Year hours for that day right now.":"O horário de sexta é a nossa melhor estimativa: agora o Google só mostra o horário de Ano-Novo para esse dia."
 });
