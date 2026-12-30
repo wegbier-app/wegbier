@@ -40,6 +40,7 @@ WB.add({
 "No place matches these filters.":"Nenhum lugar com esses filtros.",
 "{n} tap":"{n} torneira",
 "{n} taps":"{n} torneiras",
+"Up to {n} taps":"Até {n} torneiras",
 "Back to all places":"Voltar para todos os lugares",
 "Saved on this device":"Salvo neste aparelho",
 "One stop. Add another and we’ll plan the walk between them.":"Uma parada. Adicione outra e a gente planeja a caminhada entre elas.",
