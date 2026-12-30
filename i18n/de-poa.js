@@ -125,5 +125,18 @@ WB.add({
 "Parcão":"Parcão",
 "The park of Moinhos de Vento, with its windmill.":"Der Park von Moinhos de Vento, mit seiner Windmühle.",
 "Mercado Público":"Mercado Público",
-"The 1869 market hall in the heart of downtown.":"Die Markthalle von 1869 im Herzen der Innenstadt."
+"The 1869 market hall in the heart of downtown.":"Die Markthalle von 1869 im Herzen der Innenstadt.",
+"4Beer in Tristeza, for a day out in the south of the city. House beers on tap, burgers and meat from the parrilla.":"4Beer in Tristeza, gut für einen Tag im Süden der Stadt. Hausbiere vom Fass, Burger und Fleisch von der Parrilla.",
+"One of the newest 4Beer houses, open since January 2025 in Chácara das Pedras. House beers on tap from late morning, with burgers and parrilla to go with them.":"Eines der neuesten Häuser von 4Beer, seit Januar 2025 in Chácara das Pedras. Hausbiere vom Fass schon am späten Vormittag, dazu Burger und Parrilla.",
+"Alcapone’s kiosk on the Guaíba waterfront, with tables outside facing the water. Bike or stroll along the Orla and get there in the late afternoon, for the sunset.":"Der Kiosk von Alcapone am Ufer des Guaíba, mit Tischen draußen direkt am Wasser. Komm mit dem Rad oder zu Fuß die Orla entlang, am besten am späten Nachmittag zum Sonnenuntergang.",
+"Tupiniquim’s beer garden in Parque Harmonia, open since August 2025. Fifteen taps, tables inside and out, and a window to grab a beer without going in.":"Der Biergarten von Tupiniquim im Parque Harmonia, seit August 2025. Fünfzehn Hähne, Tische drinnen und draußen und ein Fenster, an dem du dein Bier bekommst, ohne reinzugehen.",
+"4Beer house beers on tap.":"Hausbiere von 4Beer vom Fass.",
+"Alcapone craft beer on tap. The choice changes.":"Craft-Bier von Alcapone vom Fass. Die Auswahl wechselt.",
+"15 taps of Tupiniquim beers.":"15 Hähne mit Bieren von Tupiniquim.",
+"Burgers, parrilla and pub snacks.":"Burger, Parrilla und Kneipensnacks.",
+"Quick snacks.":"Kleine Snacks.",
+"Bar food made to go with the beers.":"Kneipenküche, passend zu den Bieren.",
+"Closed on Mondays.":"Montags geschlossen.",
+"Closed on Mondays. Hours are from 4Beer’s own site.":"Montags geschlossen. Die Zeiten stammen von der Website von 4Beer.",
+"Friday hours are our best guess, Google only shows holiday hours for that day right now.":"Die Zeiten für Freitag sind unsere beste Schätzung, Google zeigt dafür gerade nur Feiertagszeiten."
 });

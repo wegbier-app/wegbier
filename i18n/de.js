@@ -633,5 +633,13 @@ WB.add({
 "We’re looking for the city closest to you. You can also pick one yourself.":"Wir suchen gerade die Stadt in deiner Nähe. Du kannst auch selbst eine auswählen.",
 "Pick one, and we’ll show you its craft beer spots. More cities are on the way.":"Wähl eine, und wir zeigen dir ihre Craft-Beer-Adressen. Weitere Städte sind unterwegs.",
 "Back to the start":"Zurück zum Start",
-"Latin America":"Lateinamerika"
+"Latin America":"Lateinamerika",
+"Wood- and barrel-aged sour beer":"Holz- und fassgereiftes Sauerbier",
+"Baltic porter":"Baltic Porter",
+"Strong porter":"Starkes Porter",
+"Strong smoked beer":"Starkes Rauchbier",
+"Belgian and continental style beer, bottle and can":"Belgische und kontinentale Bierstile, Flasche und Dose",
+"IPA, bottle and can":"IPA, Flasche und Dose",
+"Stout and porter, bottle and can":"Stout und Porter, Flasche und Dose",
+"Sour and wild ale, bottle and can":"Sour und Wild Ale, Flasche und Dose"
 });

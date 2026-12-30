@@ -150,5 +150,9 @@ WB.add({
 "Círculo de Bellas Artes":"Círculo de Bellas Artes",
 "An arts centre with one of the best rooftops in the city.":"Ein Kulturzentrum mit einer der schönsten Dachterrassen der Stadt.",
 "Matadero Madrid":"Matadero Madrid",
-"Art, cinema and theatre in a former slaughterhouse by the river.":"Kunst, Kino und Theater im ehemaligen Schlachthof am Fluss."
+"Art, cinema and theatre in a former slaughterhouse by the river.":"Kunst, Kino und Theater im ehemaligen Schlachthof am Fluss.",
+"Bee Beer’s second bar, near the Temple of Debod. Ten taps, most of them the house’s own recipes, from a mustard-seed IPA to a pistachio stout, with pizza to go with them.":"Die zweite Bar von Bee Beer, nahe dem Tempel von Debod. Zehn Hähne, die meisten mit eigenen Rezepten, vom IPA mit Senfkörnern bis zum Pistazien-Stout, dazu Pizza.",
+"10 taps, most of them Bee Beer’s own.":"10 Hähne, die meisten mit eigenen Bieren von Bee Beer.",
+"Tapas, pizza, torreznos and patatas bravas.":"Tapas, Pizza, Torreznos und Patatas bravas.",
+"Friday hours are our best guess, as Google only shows the New Year hours for that day right now.":"Die Zeiten für Freitag sind unsere beste Schätzung, denn Google zeigt für diesen Tag gerade nur die Neujahrszeiten."
 });

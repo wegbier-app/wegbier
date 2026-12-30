@@ -278,5 +278,21 @@ WB.add({
 "Rotating draught and canned craft beers.":"Artesanais rotativas na torneira e em lata.",
 "A bottle shop in East Dulwich that sells three things: craft beer (hops), hot sauce (burns) and vinyl records (black), with a big fridge of British and international cans and bottles.":"Uma loja de garrafas em East Dulwich que vende três coisas: cerveja artesanal (hops), molho de pimenta (burns) e discos de vinil (black), com uma geladeira grande de latas e garrafas britânicas e internacionais.",
 "A big fridge of British and international craft cans and bottles.":"Uma geladeira grande de latas e garrafas artesanais britânicas e internacionais.",
-"A Brockley pub, once the London Beer Dispensary, with craft beers on keg and cask.":"Um pub em Brockley, que já foi o London Beer Dispensary, com artesanais no barril e no cask."
+"A Brockley pub, once the London Beer Dispensary, with craft beers on keg and cask.":"Um pub em Brockley, que já foi o London Beer Dispensary, com artesanais no barril e no cask.",
+"Camden Market’s first brewery, independent and open since 2022, in a railway arch with a view of the canal. Come after a morning at the market and try the lager, a gold medal winner.":"A primeira cervejaria do Camden Market, independente e aberta desde 2022, num arco da ferrovia com vista para o canal. Vá depois de uma manhã no mercado e prove a lager, medalha de ouro.",
+"Orbit has brewed in the railway arches of Walworth since 2014, and its taproom is just across the road. Nine taps, a terrace, a yard and barbecue from the smoker, with roasts on Sundays.":"A Orbit faz cerveja nos arcos da ferrovia em Walworth desde 2014, e o taproom fica do outro lado da rua. São nove torneiras, terraço, quintal e churrasco defumado, com assado aos domingos.",
+"The Craft Beer Co. in west London, close to the Hammersmith Apollo. Twenty keg lines that keep changing, six hand pumps with cask ale from small UK breweries, and pizza brought to your table.":"A Craft Beer Co. no oeste de Londres, perto do Hammersmith Apollo. São vinte torneiras que mudam sempre, seis bombas manuais com cask ale de pequenas cervejarias britânicas e pizza servida na mesa.",
+"Two floors next to Brixton Market, part of the neighbourhood since 2012. Twenty keg lines, ten cask pumps and more than 200 bottles and cans, with live music on Thursdays and DJs on Fridays.":"Dois andares ao lado do Brixton Market, no bairro desde 2012. São vinte torneiras, dez bombas de cask ale e mais de 200 garrafas e latas, com música ao vivo às quintas e DJs às sextas.",
+"A brewery and taproom in the arches next to Battersea Power Station. The beer goes straight from the tanks to the tap, a good stop before or after a look around the old power plant.":"Uma cervejaria com taproom nos arcos ao lado da Battersea Power Station. A cerveja vai direto dos tanques para a torneira, uma boa parada antes ou depois de conhecer a antiga usina.",
+"House beers, from 3 Locks Lager to New England, West Coast and Hazy IPAs. The New Zealand Pale Ale is gluten-free.":"Cervejas da casa, da 3 Locks Lager às IPAs New England, West Coast e Hazy. A New Zealand Pale Ale é sem glúten.",
+"Nine taps of Orbit beers, such as Nico (Köln Lager), Ivo (Pale Ale) and Dead Wax (London Porter).":"Nove torneiras com cervejas da Orbit, como Nico (Köln Lager), Ivo (Pale Ale) e Dead Wax (London Porter).",
+"20 keg lines, 6 cask pumps and more than 50 bottles and cans.":"20 torneiras, 6 bombas de cask ale e mais de 50 garrafas e latas.",
+"20 keg lines, 10 cask pumps and more than 200 bottles and cans.":"20 torneiras, 10 bombas de cask ale e mais de 200 garrafas e latas.",
+"Battersea Brewery beers, straight from the tanks.":"Cervejas da Battersea Brewery, direto dos tanques.",
+"Smokehouse barbecue, burgers and tacos, and Sunday roasts from 13:00.":"Churrasco defumado, hambúrgueres e tacos, e assado de domingo a partir das 13:00.",
+"Toasties, hot wings and sausage rolls.":"Tostex, asinhas apimentadas e enroladinhos de linguiça.",
+"The brewery’s site shows later closing times than Google. We list the Google ones.":"O site da cervejaria mostra que fecha mais tarde do que diz o Google. Aqui está o horário do Google.",
+"Closed on Mondays and Tuesdays. Dogs are welcome.":"Fecha às segundas e terças. Cachorros são bem-vindos.",
+"Hours can change when there’s a show at the Apollo.":"O horário pode mudar em dia de show no Apollo.",
+"Closed on Sundays and Mondays, and from 3 to 5 January.":"Fecha aos domingos e segundas, e de 3 a 5 de janeiro."
 });

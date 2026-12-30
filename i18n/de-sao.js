@@ -187,5 +187,19 @@ WB.add({
 "Casa Museu Ema Klabin":"Casa Museu Ema Klabin",
 "A collector's house in Jardim Europa, full of art.":"Das Haus einer Sammlerin in Jardim Europa, voller Kunst.",
 "Igreja Achiropita":"Igreja Achiropita",
-"The church of Bixiga, the Italian quarter, with a famous August festa.":"Die Kirche von Bixiga, dem italienischen Viertel, mit berühmtem Fest im August."
+"The church of Bixiga, the Italian quarter, with a famous August festa.":"Die Kirche von Bixiga, dem italienischen Viertel, mit berühmtem Fest im August.",
+"A small Beer4U with 15 taps of craft beer and a few barrel tables outside. There’s a burger place next door sharing the space, and you can fill a growler to take home.":"Eine kleine Beer4U mit 15 Hähnen Craft-Bier und ein paar Fasstischen draußen. Nebenan teilt sich ein Burgerladen den Platz, und du kannst dir einen Growler zum Mitnehmen füllen lassen.",
+"The Beer4U between Higienópolis and Santa Cecília, with craft beer on tap and something to eat. An easy place to sit, talk and try something new, any day of the week.":"Die Beer4U zwischen Higienópolis und Santa Cecília, mit Craft-Bier vom Fass und etwas zu essen. Ein entspannter Ort zum Sitzen, Reden und Probieren, an jedem Tag der Woche.",
+"A neighbourhood brewery that makes its beer on site, so you can see part of the work from your table. Around ten house beers that change every week, with burgers and empanadas.":"Eine Nachbarschaftsbrauerei, die vor Ort braut, und du kannst dabei ein Stück weit zusehen. Rund zehn Hausbiere, die jede Woche wechseln, dazu Burger und Empanadas.",
+"A self-pour bar on Praça Roosevelt. Load a card, choose a tap and pour as little or as much as you like, starting with a small taste. Most of the 16 taps are craft beer.":"Eine Bar zum Selbstzapfen an der Praça Roosevelt. Karte aufladen, Hahn aussuchen und so viel oder wenig zapfen, wie du magst, am besten erst einen kleinen Schluck. Die meisten der 16 Hähne führen Craft-Bier.",
+"15 taps of craft beer, and growlers to go.":"15 Hähne mit Craft-Bier und Growler zum Mitnehmen.",
+"A varied choice of craft beer on tap.":"Eine bunte Auswahl an Craft-Bier vom Fass.",
+"Around 10 house beers, such as an IPA, a Red Ale and an ESB.":"Rund 10 Hausbiere, etwa IPA, Red Ale und ESB.",
+"16 self-pour taps, most of them craft beer, plus wine and gin and tonic.":"16 Hähne zum Selbstzapfen, meist Craft-Bier, dazu Wein und Gin Tonic.",
+"Snacks.":"Snacks.",
+"Burgers, fries and empanadas, with vegetarian options.":"Burger, Pommes und Empanadas, auch vegetarisch.",
+"Burgers, hot dogs and bar snacks.":"Burger, Hotdogs und Barsnacks.",
+"Closed on Mondays.":"Montags geschlossen.",
+"Thursday and Friday hours are our best guess, Google only shows holiday hours for those days right now.":"Die Zeiten für Donnerstag und Freitag sind unsere beste Schätzung, Google zeigt dafür gerade nur Feiertagszeiten.",
+"Closed on Mondays. There’s a tap with free drinking water.":"Montags geschlossen. An einem Hahn gibt es kostenloses Trinkwasser."
 });

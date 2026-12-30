@@ -148,5 +148,14 @@ WB.add({
 "Coulée verte René-Dumont":"Coulée verte René-Dumont",
 "A garden path on an old railway viaduct.":"Um caminho de jardins sobre um antigo viaduto de trem.",
 "Philharmonie de Paris":"Filarmônica de Paris",
-"A concert hall by Jean Nouvel. You can walk on the roof.":"Uma sala de concertos de Jean Nouvel. Dá para andar no telhado."
+"A concert hall by Jean Nouvel. You can walk on the roof.":"Uma sala de concertos de Jean Nouvel. Dá para andar no telhado.",
+"The name means “the barley rush”. Craft beer from all over the world between stone walls, with comfy chairs upstairs, a vaulted cellar below and a team that helps you choose.":"O nome quer dizer “a corrida da cevada”. Cerveja craft do mundo todo entre paredes de pedra, com poltronas confortáveis em cima, uma adega em arco embaixo e uma equipe que ajuda a escolher.",
+"A Montmartre microbrewery that brews right behind the bar. Twelve house beers on tap, with fermenters in the cellar and names that will make you smile, like Dunkel Kong.":"Uma microcervejaria de Montmartre que faz a cerveja atrás do balcão. São doze cervejas da casa na torneira, fermentadores no porão e nomes que fazem rir, como Dunkel Kong.",
+"A beer shop on the quieter side of Montmartre, from a team that has sold craft beer in Paris since 2013. Take something home, or open it right there.":"Uma loja de cervejas no lado mais tranquilo de Montmartre, de uma equipe que vende cerveja craft em Paris desde 2013. Leve para casa ou abra ali mesmo.",
+"Craft beer from France and around the world.":"Cerveja craft da França e do mundo.",
+"12 house beers, such as Montmartroise (English pale ale) and Ipatoche (IPA).":"12 cervejas da casa, como Montmartroise (English pale ale) e Ipatoche (IPA).",
+"Bottles and cans to take home or open there.":"Garrafas e latas para levar ou abrir ali.",
+"Snacks.":"Petiscos.",
+"Tasting workshops behind the tanks for 3 to 10 people. Book ahead.":"Tem oficina de degustação atrás dos tanques, para 3 a 10 pessoas. Reserve antes.",
+"Closed on Sundays and Mondays.":"Fecha aos domingos e segundas."
 });
