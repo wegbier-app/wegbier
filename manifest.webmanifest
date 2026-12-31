@@ -1,7 +1,7 @@
 {
   "name": "wegbier · explore the city through beer",
   "short_name": "wegbier",
-  "description": "Hand-picked craft beer spots, city by city. Build your crawl and we put it all on one route.",
+  "description": "Our selection of craft beer spots, city by city. Build your crawl and we put it all on one route.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
