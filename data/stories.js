@@ -1,6 +1,6 @@
 /* Bar gossip (pt: Fofoquinha): the stories behind our places. One entry per place, matched by the exact name in that city's list.
    c = city, p = place, w = the word on the right of the board, h = title, t = text (en, pt, de).
-   said:1 = a legend nobody can prove. The app then writes "Word has it" above it, so write the text as hearsay too.
+   said:1 = a legend nobody can prove. The app then writes "Reportedly" (pt: Há relatos) above it, so write the text as hearsay too.
    Sources, and what we never say: https://claude.ai/artifact/8sXdBAnfbUvxXGhX7Tjsf5
    Legends only. A plain fact we have not checked yet does not go in here, not even with said:1. */
 var STORIES=[
