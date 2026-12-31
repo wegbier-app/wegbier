@@ -677,6 +677,7 @@ body.intro-open{overflow:hidden}
 .tl-said{display:block;margin-top:5px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--board-muted)}
 .tl-x{padding:0 0 16px}
 .tl-x p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--board-ink)}
+.tl-x .tl-q{color:var(--board-muted)}
 .tl-x a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #5A5653;border-radius:3px;color:var(--board-ink);font-weight:800;text-decoration:none}
 .tl-row>button[aria-expanded=true] .tl-h{color:var(--board-ink);font-weight:700}
 .tl-all{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--board-ink);font:700 15px Chivo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -687,8 +688,6 @@ body.intro-open{overflow:hidden}
 .tl-col h2{margin:18px 0 8px;font-size:36px;font-weight:900;line-height:1;letter-spacing:-.035em}
 .tl-lead{margin:0;font-size:15px;line-height:1.45;color:var(--board-muted)}
 .tl-city{padding-top:30px}
-.tl-end{margin:26px 0 0;font:11px/1.65 var(--mono);color:var(--board-muted)}
-.tl-end b{display:block;margin-bottom:4px;font:800 15px Chivo,sans-serif;color:var(--amber-l)}
 .item .tl-in{margin-top:3px;font-size:14px;line-height:1.4;color:var(--board-ink)}
 header h1 a{color:inherit;text-decoration:none}
 #cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
@@ -6899,13 +6898,12 @@ document.getElementById('homelink').addEventListener('click',function(e){e.preve
 var talesEl=document.getElementById('tales'),talesFrom=null;
 function taleRow(s,i,home){
   return'<div class="tl-row"><button type="button" data-tale="'+i+'"'+(home?'':' aria-expanded="false" aria-controls="tl-'+i+'"')+'><span class="tl-n"><b>'+esc(s.p)+'</b><i></i><span>'+esc(home?tr(CITIES[s.c].name):taleTx(s.w))+'</span></span><span class="tl-h">'+esc(taleTx(s.h))+'</span>'+(s.said?'<span class="tl-said">'+tr('Reportedly')+'</span>':'')+'</button>'
-    +(home?'':'<div class="tl-x" id="tl-'+i+'" hidden><p>'+esc(taleTx(s.t))+'</p><a href="?city='+s.c+'&tale='+encodeURIComponent(s.p)+'">'+tr('See this place')+'</a></div>')+'</div>'}
+    +(home?'':'<div class="tl-x" id="tl-'+i+'" hidden><p>'+esc(taleTx(s.t))+'</p>'+(s.said?'<p class="tl-q">'+tr('Neither confirmed nor denied. Still a good way to start a conversation.')+'</p>':'')+'<a href="?city='+s.c+'&tale='+encodeURIComponent(s.p)+'">'+tr('See this place')+'</a></div>')+'</div>'}
 function renderTales(){
   var mine=NO_CITY?'':CITY.id,by={};TALES.forEach(function(s,i){(by[s.c]=by[s.c]||[]).push(i)});
   var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
-  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('Pull up a stool')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.')+'</p>'
-    +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('')
-    +'<p class="tl-end"><b>'+tr('Taste, don\'t chase.')+'</b>'+tr('“Reportedly” means neither confirmed nor denied. Still a good way to start a conversation.')+'</p>';
+  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('Sit down, we’ve got gossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.')+'</p>'
+    +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('');
 }
 function openTale(i,on){var x=document.getElementById('tl-'+i);if(!x)return;x.hidden=!on;talesEl.querySelector('[data-tale="'+i+'"]').setAttribute('aria-expanded',String(on))}
 function openTales(i){

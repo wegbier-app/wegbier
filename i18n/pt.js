@@ -671,10 +671,10 @@ WB.add({
 "Sit where the story happened":"Sente onde a história aconteceu",
 "Some of our places come with a good one.":"Alguns dos nossos lugares têm uma boa pra contar.",
 "Read them all":"Ver todas as histórias",
-"Pull up a stool":"Puxa um banquinho",
+"Sit down, we’ve got gossip":"Senta que lá vem fofoca",
 "Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.":"Presidentes, poetas e um cervejeiro rabugento. Toque numa história e depois vá conhecer o lugar.",
 "See this place":"Ver este lugar",
-"“Reportedly” means neither confirmed nor denied. Still a good way to start a conversation.":"“Há relatos” quer dizer: nem confirmado, nem desmentido. Mas rende uma boa conversa.",
+"Neither confirmed nor denied. Still a good way to start a conversation.":"Nem confirmado, nem desmentido. Mas rende uma boa conversa.",
 "Has a story to tell":"Tem fofoquinha",
 "Famous guests, odd names, good stories":"Gente famosa, nomes curiosos e boas histórias"
 });
