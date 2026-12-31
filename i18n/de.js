@@ -313,7 +313,7 @@ WB.add({
 "A new way to explore the city, one stop at a time.":"Eine neue Art, die Stadt zu entdecken, Stopp für Stopp.",
 "ON THE BOARD":"AUF DER TAFEL",
 "HOW IT WORKS":"SO GEHT’S",
-"Hand-picked stops":"Handverlesene Stopps",
+"Our selection":"Unsere Auswahl",
 "CRAFT ONLY":"NUR CRAFT",
 "Taprooms, brewpubs and beer bars we'd send a friend to.":"Taprooms, Brewpubs und Bierbars, in die wir auch Freunde schicken würden.",
 "Open now":"Jetzt offen",
