@@ -20,6 +20,8 @@ WB.add({
 "The 22 taps, under the board with today’s beers":"Die 22 Hähne, unter der Tafel mit den Bieren des Tages",
 "A few of the many cans":"Ein paar der vielen Dosen",
 "The front, with the neon sign":"Von außen, mit dem Neonschild",
+"Wooden tables outside, right by the big windows":"Holztische draußen, direkt an den großen Fenstern",
+"The front door, with the bar behind the glass":"Die Eingangstür, mit der Bar hinter dem Glas",
 "A cosy Friedrichshain taproom near Boxhagener Platz with its own tap list of handcrafted beers and limited releases, inspired by the international craft scene. A good first or last stop on a Friedrichshain crawl.":"Ein gemütlicher Taproom in Friedrichshain nahe dem Boxhagener Platz mit eigener Zapfliste aus handwerklichen Bieren und limitierten Abfüllungen, inspiriert von der internationalen Craft-Szene. Ein guter erster oder letzter Stopp einer Tour durch Friedrichshain.",
 "A rotating tap list of handcrafted beers and limited releases.":"Wechselnde Zapfliste mit handwerklichen Bieren und limitierten Abfüllungen.",
 "A small house brewery near Boxhagener Platz, brewing unfiltered beer since 2008. Pilsner, Bernstein, Dunkel and Weizen are always on, with rotating IPA, Pale Ale, Bock and Stout, plus a cask-matured cider. Football on the screens, no reservations.":"Eine kleine Hausbrauerei nahe dem Boxhagener Platz, die seit 2008 unfiltriertes Bier braut. Pilsner, Bernstein, Dunkel und Weizen gibt es immer, dazu wechselnd IPA, Pale Ale, Bock und Stout und einen fassgereiften Cider. Fußball auf den Bildschirmen, keine Reservierung.",
