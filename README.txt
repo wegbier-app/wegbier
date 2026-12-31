@@ -145,3 +145,7 @@ Berlin 17-24 (Das Lemke, Biermeisterei by Lemke, Schoppe Bräu Taproom, Straßen
 - Related: brand:{id:'Name'} in a city block groups bars and shops of one name that don't brew (Gollem, The Craft Beer Co., Bee Beer, Beer4U, À la bière comme à la bière, Johnny's Off License). house stays for breweries, because it shows the Brewery label.
 - Medals added for Lemke, Pravda (European Beer Star), Orbit and 3 Locks (SIBA South East).
 - Left out: HiB HierBier (Köln), mostly big brands; Taproom Madrid Ópera (Carol, look again in January 2027: two reviews say nobody was at the bar). Biergarten and seasonal hours need a new look in spring.
+
+Test link: https://wegbier.eu/test/ shows a version we are still trying out, to look at before it goes live. It is a copy of
+  the app in the folder test/, with its own saved data, no statistics and noindex, so the real app stays untouched.
+  Build it with: python3 tools/testlink.py <folder with the new version> test . Delete the folder when nobody is testing.
