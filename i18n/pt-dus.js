@@ -1,5 +1,9 @@
 /* Portuguese (Brazil), place and sight texts for city "dus". Left: the English text in index.html, word for word. Check with: node tools/i18n.js */
 WB.add({
+"The sign on Kurze Straße, dressed for Christmas":"A placa na Kurze Straße, enfeitada para o Natal",
+"The front on Liefergasse, with benches by the steps":"A fachada na Liefergasse, com bancos ao lado da escada",
+"The board by the door: twelve beers, always changing":"O quadro na porta: doze cervejas, sempre mudando",
+"Two house glasses on the wooden table":"Dois copos da casa na mesa de madeira",
 "A fresh beer on the wooden table":"Uma cerveja fresquinha na mesa de madeira",
 "The craft beer bar of the Altstadt, open since 2017 in a former pub by the Düssel. Twelve taps that keep rotating, with small breweries from the US, Scandinavia, Belgium and the Netherlands next to German ones, plus 60-odd cans and bottles. Order 0.1 L glasses or a five-beer flight and taste your way through, and watch for the tap takeovers with visiting breweries.":"O bar de cerveja artesanal da Altstadt, aberto desde 2017 num antigo pub à beira do Düssel. Doze torneiras que não param de mudar, com cervejarias pequenas dos EUA, da Escandinávia, da Bélgica e da Holanda ao lado das alemãs, e mais de 60 latas e garrafas. Peça copos de 0,1 L ou um flight de cinco cervejas, vá provando e fique de olho nos tap takeovers com cervejarias visitantes.",
 "Twelve rotating taps of small-brewery craft beer from the US, Scandinavia, Belgium, the Netherlands and Germany, plus over 60 cans and bottles. Five-beer flights.":"Doze torneiras rotativas de cervejarias pequenas dos EUA, da Escandinávia, da Bélgica, da Holanda e da Alemanha, além de mais de 60 latas e garrafas. Flights de cinco cervejas.",
