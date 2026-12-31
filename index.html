@@ -6147,13 +6147,13 @@ function picMerge(G){
 function picView(g,rows,geo,box){
   var P=geo.map(picXY),R=rows.map(function(v){return picXY([v.lat,v.lng])}),all=P.concat(R),x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   all.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
-  var W=PICW-112,H=box[1]-box[0]-58,s=Math.min(W/Math.max(x1-x0,1e-9),H/Math.max(y1-y0,1e-9),Math.pow(2,16.5)),cx=PICW/2-(x0+x1)/2*s,cy=(box[0]+box[1])/2-(y0+y1)/2*s;
+  var bx=box[2]||0,W=PICW-bx-(bx?64:112),H=box[1]-box[0]-(bx?48:58),s=Math.min(W/Math.max(x1-x0,1e-9),H/Math.max(y1-y0,1e-9),Math.pow(2,16.5)),cx=(bx+PICW)/2-(x0+x1)/2*s,cy=(box[0]+box[1])/2-(y0+y1)/2*s;
   function pr(q){return[q[0]*s+cx,q[1]*s+cy]}
   var pts=R.map(pr),G=picMerge(rows.map(function(v,i){return{x:pts[i][0],y:pts[i][1],sq:!!v.trad,i:[i+1]}}));
   var mem=G.filter(function(q){return q.i.length>1}).map(function(q){return{x:q.x,y:q.y,r:16+Math.max.apply(null,q.i.map(function(i){return Math.hypot(pts[i-1][0]-q.x,pts[i-1][1]-q.y)}))}});
   /* inside a shared pin the line goes to its middle */
   var line=P.map(pr).map(function(q){for(var k=0;k<mem.length;k++)if(Math.hypot(q[0]-mem[k].x,q[1]-mem[k].y)<mem[k].r)return[mem[k].x,mem[k].y];return q});
-  G.forEach(function(q){var w=picPinW(picNums(q.i))/2;q.x=Math.max(w+8,Math.min(PICW-w-8,q.x))});
+  G.forEach(function(q){var w=picPinW(picNums(q.i))/2;q.x=Math.max(bx+w+8,Math.min(PICW-w-8,q.x))});
   return{G:G,line:line,zoom:Math.log(s)/Math.LN2,c:picLL([(PICW/2-cx)/s,(PICH/2-cy)/s])};
 }
 /* the map itself, drawn once per view and colour in a hidden box */
@@ -6200,28 +6200,36 @@ function picDraw(){
 }
 /* the photo or the map on top, and the crawl on our tap board, as in My crawl */
 function picBoard(g,im,geo,run){
-  var X=PIC,R=X.rows,n=R.length,one=n===1,c=PIC_COL[X.col],m=PIC_MAP[c.map],M=24,W=PICW,st=im?X.style:'map',T=[one?R[0].name:CN],fs=46;
+  var X=PIC,R=X.rows,n=R.length,one=n===1,MX=196,c=PIC_COL[X.col],m=PIC_MAP[c.map],M=24,W=PICW,st=im?X.style:'map',T=[one?R[0].name:CN],fs=46;
   if(one)for(;fs>22;fs--){g.font=picFont(900,fs);T=picEven(g,R[0].name,300,-.05*fs);if(T.length<3&&T.every(function(t){return picWide(g,t,-.05*fs)<=300}))break}
   else fs=picFit(g,CN,300,46,24,.05);
-  var th=(T.length-1)*fs*.96,rh=one?0:n>8?22:n>6?26:n>3?34:39,top=Math.round(432-th-n*rh+(one?-14:0)),cut=st==='both'?Math.round(top*.56):0;
-  var v=st==='photo'?null:one?{G:[],line:[],zoom:16}:picView(g,R,geo,[cut?cut-2:64,top-(cut?0:14)]);
+  var th=(T.length-1)*fs*.96,rh=one?0:n>8?22:n>6?26:n>3?34:39,side=st==='both',f=n>8?15:n>6?16.5:19,L=null;
+  if(side){f=n>8?12.5:n>6?13.5:n>4?15:17;for(;;f-=.5){g.font=picFont(900,f);L=R.map(function(q){return picEven(g,q.name,MX-M-34,-.03*f)});if(f<9||L.every(function(l){return l.length<3&&l.every(function(t){return picWide(g,t,-.03*f)<=MX-M-34})}))break}
+    rh=Math.max(n>8?22:n>6?26:n>4?34:44,L.some(function(l){return l.length>1})?f*2+3:0)}
+  var h=side?Math.max(n*rh,172):n*rh,top=Math.round(432-th-h+(one?-14:0)),by=top+96+th;if(side)rh=Math.min(h/n,58);
+  var v=st==='photo'?null:one?{G:[],line:[],zoom:16}:picView(g,R,geo,side?[by,by+h,MX]:[64,top-14]);
   if(one&&v){var q=picXY([R[0].lat,R[0].lng]),s=65536,py=(top+40)/2;v.c=picLL([q[0],q[1]+(PICH/2-py)/s]);v.G=[{x:180,y:py,i:[],sq:!!R[0].trad}]}
   return (v?picMap(v,c.map):Promise.resolve(null)).then(function(map){
     if(run!==X.run)return;
     g.fillStyle=m.bg;g.fillRect(0,0,W,PICH);
-    if(v){if(map)g.drawImage(map,0,0,W,PICH);picRoute(g,v,m);if(map)picCredit(g,W-6,top-8,m.fg)}
-    if(st!=='map')picCover(g,im,0,0,W,cut||top+24,X.photo.y);
-    if(cut){g.fillStyle='#E3A7A1';g.fillRect(0,cut-1,W,2)}
+    if(v&&!side){if(map)g.drawImage(map,0,0,W,PICH);picRoute(g,v,m);if(map)picCredit(g,W-6,top-8,m.fg)}
+    if(st!=='map')picCover(g,im,0,0,W,top+24,X.photo.y);
     g.save();g.shadowColor='rgba(43,41,39,.32)';g.shadowBlur=36;g.fillStyle=c.bg;g.beginPath();g.moveTo(0,top+6);g.arcTo(0,top,6,top,6);g.lineTo(W-24,top);g.arcTo(W,top,W,top+24,24);g.lineTo(W,PICH);g.lineTo(0,PICH);g.closePath();g.fill();g.restore();
-    if(v){g.strokeStyle=c.sep;g.lineWidth=1.5;g.beginPath();g.moveTo(0,top+6);g.arcTo(0,top,6,top,6);g.lineTo(W-24,top);g.arcTo(W,top,W,top+24,24);g.stroke()}
+    if(v&&!side){g.strokeStyle=c.sep;g.lineWidth=1.5;g.beginPath();g.moveTo(0,top+6);g.arcTo(0,top,6,top,6);g.lineTo(W-24,top);g.arcTo(W,top,W,top+24,24);g.stroke()}
     var y=top+56;g.font=picFont(900,fs);T.forEach(function(t,k){g.fillStyle=c.title;picText(g,t,M,y+k*fs*.96,-.05*fs)});
     g.fillStyle=c.dot;picText(g,'.',M+picWide(g,T[T.length-1],-.05*fs)-.05*fs,y+th);y+=th;
     function label(t,x,col,right){t=t.toUpperCase();g.fillStyle=col;picText(g,t,right?x-picWide(g,t,1.4):x,y+28,1.4)}
     g.font=picFont(500,11.5,true);label(one?CN:tr('My crawl'),M,c.fg);label(one?R[0].hood||'':tr('{n} stops',{n:n}),W-M,c.quiet,true);
     g.fillStyle='#E3A7A1';g.fillRect(M,y+37,W-2*M,1.5);y+=40;
-    if(!one){var f=n>8?15:n>6?16.5:19;R.forEach(function(r){f=Math.min(f,picFit(g,r.name,W-2*M-32,f,11,.03))});
-      R.forEach(function(r,k){var b=y+rh*k+rh/2;g.font=picFont(700,f*.8,true);g.fillStyle=c.num;g.fillText((k<9?'0':'')+(k+1),M,b+f*.3);g.font=picFont(900,f);g.fillStyle=c.fg;picText(g,r.name,M+32,b+f*.34,-.03*f);
-        if(k<n-1){g.fillStyle=c.sep;g.fillRect(M,y+rh*(k+1)-.5,W-2*M,1)}})}
+    /* photo and map: the map melts into the right side of the board */
+    if(side){
+      if(map){var o=document.createElement('canvas'),q=o.getContext('2d'),x0=MX-34;o.width=W*3;o.height=PICH*3;q.scale(3,3);q.drawImage(map,0,0,W,PICH);q.globalCompositeOperation='destination-in';
+        [[x0,0,x0+44,0],[0,by-2,0,by+16],[0,by+h+14,0,by+h-10]].forEach(function(a){var gr=q.createLinearGradient(a[0],a[1],a[2],a[3]);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');q.fillStyle=gr;q.fillRect(0,0,W,PICH)});
+        g.drawImage(o,0,0,W,PICH);picCredit(g,W-6,by+h-10,m.fg)}
+      picRoute(g,v,m)}
+    if(!one){if(!side)R.forEach(function(r){f=Math.min(f,picFit(g,r.name,W-2*M-32,f,11,.03))});
+      R.forEach(function(r,k){var b=y+rh*k+rh/2;g.font=picFont(700,f*.8,true);g.fillStyle=c.num;g.fillText((k<9?'0':'')+(k+1),M,b+f*.3);g.font=picFont(900,f);g.fillStyle=c.fg;(side?L[k]:[r.name]).forEach(function(t,i,a){picText(g,t,M+(side?28:32),b+f*.34+(i-(a.length-1)/2)*f,-.03*f)});
+        if(k<n-1){g.fillStyle=c.sep;g.fillRect(M,y+rh*(k+1)-.5,side?MX-M-14:W-2*M,1)}})}
     picLogo(g,M,578,31,c.fg);g.font=picFont(700,12.5);g.fillText(tr('Explore the city through beer.'),M,598);
     g.textAlign='right';g.fillText(tr('Taste, don’t chase.'),W-M,578);g.font=picFont(500,11.5,true);g.fillStyle=c.quiet;g.fillText('wegbier.eu',W-M,598);g.textAlign='left';
     return true;
