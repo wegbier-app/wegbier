@@ -672,7 +672,7 @@ WB.add({
 "Some of our places come with a good one.":"Alguns dos nossos lugares têm uma boa pra contar.",
 "Read them all":"Ver todas as histórias",
 "#BarGossip":"#Fofoquinha",
-"Hemingway had his own table, Picasso covered the walls with his friends, and Clinton walked out saying he was a Kölsch. Pick a bar and get the rest.":"O Hemingway tinha mesa cativa, o Picasso forrou a parede com retratos dos amigos e o Clinton saiu dizendo que era uma Kölsch. Escolha um bar e descubra o resto.",
+"So, you know Hemingway? He had his own table at a bar in Madrid. Picasso, at 18, covered a café with his friends’ faces. And Clinton walked out of a brewery saying he was a Kölsch. We swear! And there’s more.":"Então, sabe o Hemingway? Tinha mesa cativa num bar de Madri. O Picasso, com 18 anos, forrou um café com a cara dos amigos. E o Clinton saiu de uma cervejaria dizendo que era uma Kölsch. Juro! E tem mais.",
 "See this place":"Ver este lugar",
 "Neither confirmed nor denied. Still a good way to start a conversation.":"Nem confirmado, nem desmentido. Mas rende uma boa conversa.",
 "Has a story to tell":"Tem fofoquinha",
