@@ -177,7 +177,7 @@ ${body}
 </main>
 <footer><div class="wrap">${t.checked}<nav>${alts.city?`<a href="../">${t.all}</a>`:''}${LANGS.filter(k=>k!==l).map(k=>`<a href="${up+alts[k]}" lang="${L[k].html}" hreflang="${L[k].html}">${L[k].name}</a>`).join('')}</nav></div></footer>
 <!-- visitor stats: GoatCounter, no cookies -->
-<script data-goatcounter="https://wegbier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://wegbier.goatcounter.com/count" data-goatcounter-settings="${e(JSON.stringify({title:'Page · '+title.replace(' | wegbier','')}))}" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 `}

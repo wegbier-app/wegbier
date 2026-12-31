@@ -99,6 +99,8 @@ Sharing, feedback, install, stats (Dec 2026)
   (/koe, /ber…), "/" when no city is chosen yet, and /about. Events: place-<city>-<id> (place page opened),
   crawl-add-<city>-<id>, crawl-start-<city>, crawl-done-<city>, crawl-first-<city>, crawl-again-<city>, share-crawl, share-place, feedback and suggest. No cookies.
   A link with ?ref=name (printed QR codes, a post) shows up under that name in the referrers.
+  Names in the dashboard start with the group: Page (visits), Place, Crawl, Share, App, Language, Feedback (events).
+  In its filter box, is:pageview shows only visits, is:event only events, and a group name only that group.
 
 Düsseldorf, Dec 21 2026 (Carol asked): added Sutton’s Irish Pub (Altstadt, Hunsrückenstraße 5; not on Untappd as verified), Markthalle Weinhalle Bankstraße 43 and Roßstraße 6 (market halls, beer range not listed online), and Carlsplatz Market. Labels via v.lab: Irish pub, Market hall, Market.
 
