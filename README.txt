@@ -49,6 +49,8 @@ Numbering: in each city the places are numbered 1, 2, 3… by distance from the 
 
 Wording: list header reads "Craft beer in <city>"; open state reads Open / Closed; "Nearby, for your next round" shows places within 1 km only; walking times only inside My crawl.
 
+Types: "Bar-restaurant" shows only where the food is confirmed (the food:{} list). Every other bar says "Bar". The type filter calls both "Bar".
+
 Berlin (ber): 24 places, zero point Brandenburger Tor. Thu/Fri hours for Biererei Bar and Muted Horn inferred from the rest of the week (Google showed only Christmas holiday hours).
 
 Traditional houses (Köln: Kölsch, Düsseldorf: Altbier; intro dates: top-fermented in Cologne since 1603, Kölsch named 1918, Schumacher since 1838, per Wikipedia and schumacher-alt.de): shown as "Local breweries" in their own section below the craft list, with a "Local breweries" switch (on by default) and an info card (Kölsch Tradition / Altbier Tradition). Düsseldorf also lists the Fortuna-Büdchen kiosk there, labelled "Kiosk": not a brewery, but a locals' favourite. They are numbered after the craft places and can be added to My crawl. Pins are rounded squares with the same white edge as the craft pins; orange open, grey closed. Data in trad:{} of each city block; hours from Google Maps (Dec 2026). Where Google only showed Christmas hours for Thu/Fri, the usual weekday pattern was used.
