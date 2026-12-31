@@ -89,8 +89,8 @@ Sharing, feedback, install, stats (Dec 2026)
   does the same for the app itself. The QR is drawn in the browser with qrcode-generator (cdnjs, cached
   by sw.js for offline). Events: share-app, and -send / -copy after any share event.
 - Share on a crawl, at the last stop and on a place page opens a picture first (dialog #idlg): 1080 x 1920 for a story, drawn in
-  the browser on a canvas (pic... functions). Crawl: map and list, map and names, or photo and map. Place: photo or map. Three colours;
-  on a photo only those people can read. A photo the person picks stays on their phone. "Share the picture" opens the phone's share
+  the browser on a canvas (pic... functions). On top: a photo or the map. Below: the tap board with the city and the stops, in navy or stone. "Photo and map" puts the small map on the board, beside the stops. The logo and its line stand alone; the address and the reminder are the quiet last line. Nothing goes below 596 of 640, because Instagram writes there. The person can drag and zoom the photo on the preview (picCrop, picTool).
+  One place on a photo is the exception: the name sits on the photo, in the letter colours people can read there. A photo the person picks stays on their phone. "Share the picture" opens the phone's share
   list with the image (Instagram, WhatsApp...); a website can't open Instagram Stories directly. Computers save the file.
   "Send the link" opens the QR code and link as before. The line on the picture goes straight from bar to bar.
   Events: share-crawl or share-place, with -pic (shared) or -save (saved). Keep the OpenStreetMap credit on the map, the licence asks for it.
