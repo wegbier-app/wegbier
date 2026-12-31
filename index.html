@@ -662,6 +662,34 @@ footer a{color:var(--ink)}
 .in-fine{margin:14px 0 0!important}
 .in-fine a{color:var(--board-ink)}
 body.intro-open{overflow:hidden}
+/* Bar talk: a few stories on Home, all of them on a page of their own (#tales), on the tap board by city */
+.in-t{padding-bottom:10px}
+.in-t h3{margin:16px 0 4px;font-size:26px;font-weight:900;line-height:1.05;letter-spacing:-.025em;color:var(--board-ink)}
+.in-t>p{margin:0 0 6px;font-size:14px;line-height:1.45;color:var(--board-muted)}
+.tl-row{border-bottom:1px solid var(--board-line)}
+.tl-row>button{display:block;width:100%;padding:13px 0;border:0;background:none;color:var(--board-ink);font:400 15px/1.4 Chivo,sans-serif;text-align:left;cursor:pointer}
+.tl-row>button:focus-visible,.tl-all:focus-visible,.tl-back:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.tl-n{display:flex;align-items:baseline;gap:8px}
+.tl-n b{font-size:16px;font-weight:800;line-height:1.25}
+.tl-n i{flex:1;min-width:12px;border-bottom:1.5px dotted #5A5653}
+.tl-n span{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--board-muted)}
+.tl-h{display:block;margin-top:3px;color:var(--board-muted)}
+.tl-said{display:block;margin-top:5px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.tl-x{padding:0 0 16px}
+.tl-x p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--board-ink)}
+.tl-x a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #5A5653;border-radius:3px;color:var(--board-ink);font-weight:800;text-decoration:none}
+.tl-row>button[aria-expanded=true] .tl-h{color:var(--board-ink);font-weight:700}
+.tl-all{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--board-ink);font:700 15px Chivo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#tales{position:fixed;inset:0;z-index:3010;overflow-y:auto;background:#2B2927;color:#EDE6DA;-webkit-overflow-scrolling:touch}
+#tales[hidden]{display:none}
+.tl-col{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 32px}
+.tl-back{width:44px;height:44px;border:1.5px solid #5A5653;border-radius:4px;background:none;color:var(--board-ink);font-size:18px;cursor:pointer}
+.tl-col h2{margin:18px 0 8px;font-size:36px;font-weight:900;line-height:1;letter-spacing:-.035em}
+.tl-lead{margin:0;font-size:15px;line-height:1.45;color:var(--board-muted)}
+.tl-city{padding-top:30px}
+.tl-end{margin:26px 0 0;font:11px/1.65 var(--mono);color:var(--board-muted)}
+.tl-end b{display:block;margin-bottom:4px;font:800 15px Chivo,sans-serif;color:var(--amber-l)}
+.item .tl-in{margin-top:3px;font-size:14px;line-height:1.4;color:var(--board-ink)}
 header h1 a{color:inherit;text-decoration:none}
 #cdlg{border:0;padding:0;background:#2B2927;color:#EDE6DA;border-radius:6px 24px 6px 6px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
 #cdlg::backdrop{background:rgba(43,41,39,.55)}
@@ -759,8 +787,9 @@ footer .getapp svg{width:14px;height:14px}
   .in-col{max-width:1280px;background:transparent;padding:0 24px}
   .in-top{padding:18px 0}
   .in-photo{height:clamp(320px,50vh,520px);border-radius:6px;object-position:center 25%}
-  .in-board{border-radius:6px 24px 6px 6px;padding:10px 40px 0;margin:-24px 16px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;grid-template-areas:"h h" "a b" "c b" "f f"}
+  .in-board{border-radius:6px 24px 6px 6px;padding:10px 40px 0;margin:-24px 16px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;grid-template-areas:"h h" "a b" "c b" "t t" "f f"}
   .in-board .handle{grid-area:h;justify-self:center;visibility:hidden}
+  .in-t{grid-area:t;padding-top:14px}
   .in-a{grid-area:a}.in-b{grid-area:b;padding-bottom:8px}.in-c{grid-area:c;align-self:end;padding-bottom:8px}.in-foot{grid-area:f}
   .in-def dd{font-size:19px}
   .in-c .in-go{margin-top:18px}
@@ -993,6 +1022,7 @@ footer a,footer .tdc{color:var(--board-ink)}
 .pk-ghost img{visibility:hidden}
 /* landing page: a tab of its own, the bar stays */
 #intro{z-index:2050;bottom:var(--navh)}
+#tales{z-index:2060;bottom:var(--navh)}
 /* the card that comes up when you tap a pin */
 .peeking #peek{display:block;position:fixed;z-index:12;left:12px;right:12px;bottom:calc(var(--navh) + 12px);border-radius:6px 24px 6px 6px;background:var(--board);color:var(--board-ink);box-shadow:0 8px 28px rgba(43,41,39,.45);overflow:hidden;animation:pkIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes pkIn{from{transform:translateY(40px);opacity:0}}
@@ -1061,6 +1091,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
     <li><div class="r"><b>Your crawl</b><i></i><span>SAVED</span></div><p>Pick the places you like and plan the route.</p></li>
     <li><div class="r"><b>Your way</b><i></i><span>FOOT · BIKE · TRAM</span></div><p>Take the long way round. That's the point.</p></li>
    </ul></div>
+   <div class="in-t" id="in-tales" hidden></div>
    <div class="in-c"><p class="in-local"><b>Live here?</b> <span>There's a corner of your own city you haven't tried yet.</span></p>
    <button type="button" class="in-go" id="in-go">Start exploring</button>
    <button type="button" class="in-city" id="in-city">Choose a city</button></div>
@@ -1068,6 +1099,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
   </div>
  </div>
 </section>
+<section id="tales" role="dialog" aria-modal="true" aria-labelledby="tl-t" hidden><div class="tl-col" id="tl-in"></div></section>
 <header>
   <h1><a href="./" id="homelink" aria-label="wegbier home">wegbier<span class="brand-dot">.</span></a></h1>
   <div class="hdr-r"><button class="langbtn" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">EN</button><button class="citybtn" id="city" type="button" aria-label="City: Barcelona">Barcelona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="crawlbtn" id="crawl" type="button" aria-pressed="false" aria-label="My crawl"><svg class="ht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/></svg><span class="n" id="ccount" hidden></span></button><button type="button" class="menubtn" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
@@ -1171,6 +1203,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
       <label class="opt"><input type="checkbox" name="food"><span class="ol">Serves food<small>Kitchen or snacks</small></span></label>
       <label class="opt"><input type="checkbox" name="top"><span class="ol">Google 4.5+<small>Rating checked Dec 2026</small></span></label>
       <label class="opt" id="optaward" hidden><input type="checkbox" name="award"><span class="ol">Award-winning<small>Brewery with a confirmed medal</small></span></label>
+      <label class="opt" id="opttale" hidden><input type="checkbox" name="tale"><span class="ol">Has a story to tell<small>Famous guests, odd names, good gossip</small></span></label>
     </fieldset>
     <button class="show" id="fshow" value="ok">Show places</button>
   </form>
@@ -1191,6 +1224,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
 
 <script>WB.page(document.body)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data/stories.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
@@ -4685,6 +4719,10 @@ var GOODTXT={"3": "Kitchen open until 23:00.", "5": "Book online at catbar.cat. 
 var ALSOTXT={"31": "A relaxed bar-and-shop where you can stay for a pint.", "32": "Home-brewing kits, ingredients and equipment, plus beer glassware.", "34": "Natural wines, plus beer-and-cheese tastings and events with other brewers.", "35": "Natural wines and craft ciders, plus tastings, pairings and workshops.", "42": "Tables on the square."};
 /* Tags from the Google Maps details (Dec 2026). */
 var TAGRULES=[['Terrace (warmer months)',/warmer months/i],['Terrace',/^(?![\s\S]*warmer months)[\s\S]*(outdoor seating|terrace|rooftop)/i],['Dogs welcome',/\bdogs?\b/i],['Vegan options',/vegan/i],['Takes reservations',/takes reservations|reserve for|reservations recommended|book via/i],['Walk-ins welcome',/no reservations|no bookings/i],['Live music',/live music|live performances|live piano/i],['Wheelchair accessible',/wheelchair/i],['Tastings',/tasting/i],['Delivery',/delivery/i]];
+/* Bar talk: the stories live in data/stories.js, each with its three languages */
+var TALES=typeof STORIES==='undefined'?[]:STORIES;
+function taleTx(o){return o[LANG]||o.en}
+function taleOf(v){return TALES.filter(function(s){return s.c===CITY.id&&s.p===v.name})[0]||null}
 function tagsOf(v){var t=(v.fx||'')+' '+(v.st||'')+' '+(SUM[v.n]||'');return TAGRULES.filter(function(r){return r[1].test(t)}).map(function(r){return r[0]})}
 function busyOf(v){var m=(v.fx||'').match(/(Busiest|Busy on)\s+([^.]*)/i);return m?tr('Busiest '+m[2].replace(/^on /,'')):''}
 /* Today's midday break, e.g. "Closed 15:00–16:30 today". */
@@ -4778,7 +4816,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function fmt(v){return v==null?'?':Number(v).toLocaleString('en')}
 function rating(v){return v.r?parseFloat(v.r):0}
 var ALLCATS=Object.keys(CATS);
-var state={types:ALLCATS.slice(),open:false,food:false,top:false,award:false,crawl:false,q:'',sort:'rating',sel:null,picks:{},trad:!!(CD&&CD.trad&&CD.trad.numbered)};
+var state={types:ALLCATS.slice(),open:false,food:false,top:false,award:false,tale:false,crawl:false,q:'',sort:'rating',sel:null,picks:{},trad:!!(CD&&CD.trad&&CD.trad.numbered)};
 var markers={};
 
 /* ---------- set-up ----------
@@ -4885,7 +4923,7 @@ function tradPop(t){
 }
 function renderTrad(){
   var el=document.getElementById('trad');
-  if(!TRAD||state.crawl||state.sv||state.nv){el.hidden=true;if(map.hasLayer(tradLayer))map.removeLayer(tradLayer);return}
+  if(!TRAD||state.crawl||state.sv||state.nv||state.tale){el.hidden=true;if(map.hasLayer(tradLayer))map.removeLayer(tradLayer);return}
   el.hidden=false;
   tradMk.forEach(function(m,i){m.setIcon(tradIcon(TRAD.list[i]))});
   if(state.trad&&!map.hasLayer(tradLayer))map.addLayer(tradLayer);
@@ -4919,7 +4957,7 @@ document.getElementById('trad').addEventListener('click',function(e){var s=e.tar
 document.getElementById('trad').addEventListener('keydown',function(e){var r=e.target.closest('.tr-row,.tr-item');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tradGo(+r.dataset.t)}});
 
 /* ---------- filtering ---------- */
-function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(state.food?1:0)+(state.top?1:0)+(state.award?1:0)}
+function activeFilterCount(){return(state.types.length<ALLCATS.length?1:0)+(state.food?1:0)+(state.top?1:0)+(state.award?1:0)+(state.tale?1:0)}
 function filtered(){
   if(state.nv&&!state.crawl)return navNear();
   if(state.sv&&!state.crawl)return state.saved.map(function(n){return BYN[n]}).filter(Boolean);
@@ -4927,12 +4965,13 @@ function filtered(){
   var a=VENUES.filter(function(v){
     if(walkOn()&&walk.direct)return v.n===walk.direct;
     if(state.crawl&&!state.picks[v.n])return false;
-    if(v.trad&&!state.crawl)return false;
+    if(v.trad&&!state.crawl&&!state.tale)return false;
     if(!v.trad&&state.types.indexOf(v.cat)<0)return false;
     if(state.open&&openState(v).state!=='open')return false;
     if(state.food&&!v.food)return false;
     if(state.top&&rating(v)<4.5)return false;
     if(state.award&&!awardsOf(v).length)return false;
+    if(state.tale&&!taleOf(v))return false;
     if(q&&(v.name+' '+v.addr+' '+v.hood+' '+(v.lab==='Bar'?'':CATS[v.cat].label+' '+CATS[v.cat].en+' ')+(v.lab?v.lab+' '+tr(v.lab)+' ':'')+(v.house||'')+' '+v.num).toLowerCase().indexOf(q)<0)return false;
     return true});
   var s=state.sort;
@@ -4983,7 +5022,7 @@ function renderList(fit){
     return '<div class="item'+(state.sel===v.n?' active':'')+(state.crawl?' stop':'')+'" data-n="'+v.n+'" role="button" tabindex="0" aria-label="'+esc(v.name)+'">'
       +'<span class="num" aria-hidden="true">'+(state.crawl?(i<9?'0':'')+(i+1):(v.num<10?'0':'')+v.num)+'</span>'
       +'<div class="nm"><b>'+esc(v.name)+'</b><i class="ldr"></i><span class="rt">'+right+'</span></div>'
-      +'<div class="meta">'+meta+'</div>'
+      +'<div class="meta">'+meta+'</div>'+(state.tale&&taleOf(v)?'<div class="tl-in">'+esc(taleTx(taleOf(v).h))+'</div>':'')
       +'<div class="foot"><span class="'+(o.state==='open'?'open':o.state==='unknown'?'unk':'closed')+'">'+nb(o.label)+'</span></div>'
       +'<button type="button" class="star'+(on?' on':'')+'" data-star="'+v.n+'" aria-pressed="'+!!on+'" aria-label="'+tr(on?'Remove {s} from my crawl':'Add {s} to my crawl',{s:esc(v.name)})+'">'+(on?TICK:PLUS)+'</button>'
       +'</div>';
@@ -5702,6 +5741,7 @@ function sheetHtml(v){
   if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(tr(v.status))+'</div>';
   var tg=tagsOf(v),bz=busyOf(v),br=breakToday(v);
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>'+tr('Summary')+'</h3><p>'+esc(tr(SUM[v.n]||v.note))+'</p></div>'}
+  var tale=taleOf(v);if(tale)h+='<div class="sec"><h3>'+tr(tale.said?'Bar talk · word has it':'Bar talk')+'</h3><p><b>'+esc(taleTx(tale.h))+'</b> '+esc(taleTx(tale.t))+'</p></div>';
   if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(tr(t))+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
     +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+tr('away'):userPos?'<b>–</b>'+tr('You are not in {c}',{c:CN}):'<b>–</b>'+tr('Tap Near me'))+'</div>'
@@ -5925,19 +5965,20 @@ var dlg=document.getElementById('fdlg'),form=document.getElementById('fform');
   var counts={};VENUES.forEach(function(v){counts[v.cat]=(counts[v.cat]||0)+1});
   document.getElementById('ftypes').insertAdjacentHTML('beforeend',ALLCATS.map(function(k){return'<label class="opt"><input type="checkbox" name="type" value="'+k+'"><span class="sw" style="background:'+CATS[k].color+'"></span>'+(k==='bar'?tr('Bar'):CATS[k].label)+'<small>'+(counts[k]||0)+'</small></label>'}).join(''));
 })();
+document.getElementById('opttale').hidden=!VENUES.some(taleOf);
 document.getElementById('optaward').hidden=!VENUES.some(function(v){return !v.trad&&awardsOf(v).length});
 function formState(){
   var types=[].slice.call(form.querySelectorAll('input[name=type]:checked')).map(function(i){return i.value});
-  return{types:types.length?types:ALLCATS.slice(),open:form.elements.open.checked,food:form.elements.food.checked,top:form.elements.top.checked,award:form.elements.award.checked};
+  return{types:types.length?types:ALLCATS.slice(),open:form.elements.open.checked,food:form.elements.food.checked,top:form.elements.top.checked,award:form.elements.award.checked,tale:form.elements.tale.checked};
 }
 function previewCount(){
-  var keep={types:state.types,open:state.open,food:state.food,top:state.top,award:state.award},f=formState();
+  var keep={types:state.types,open:state.open,food:state.food,top:state.top,award:state.award,tale:state.tale},f=formState();
   Object.assign(state,f);var n=filtered().length;Object.assign(state,keep);
   document.getElementById('fshow').textContent=pl(n,'Show {n} place','Show {n} places');
 }
 document.getElementById('filters').addEventListener('click',function(){
   form.querySelectorAll('input[name=type]').forEach(function(i){i.checked=state.types.length<ALLCATS.length&&state.types.indexOf(i.value)>-1});
-  form.elements.open.checked=state.open;form.elements.food.checked=state.food;form.elements.top.checked=state.top;form.elements.award.checked=state.award;
+  form.elements.open.checked=state.open;form.elements.food.checked=state.food;form.elements.top.checked=state.top;form.elements.award.checked=state.award;form.elements.tale.checked=state.tale;
   previewCount();
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
 });
@@ -6790,6 +6831,9 @@ shEl('morex').addEventListener('click',function(){setTab('explore')});
 
 /* a shared link: ?place= opens that page, ?crawl= offers that crawl */
 var LINK_PLACE=(location.search.match(/[?&]place=(\d+)/)||[])[1],LINK_CRAWL=(location.search.match(/[?&]crawl=([\d.]+)/)||[])[1];
+/* ?tale=U Fleků opens the place of that story: a place's number can change, its name doesn't */
+(function(){var m=location.search.match(/[?&]tale=([^&]+)/);if(!m)return;var p;try{p=decodeURIComponent(m[1])}catch(e){return}
+  var v=VENUES.filter(function(x){return x.name===p})[0];if(v)LINK_PLACE=String(v.n)})();
 if(LINK_PLACE&&!BYN[LINK_PLACE])LINK_PLACE=null;
 if(LINK_CRAWL){
   var sharedIds=LINK_CRAWL.split('.').filter(function(n){return BYN[n]}).map(Number).filter(function(n,i,a){return a.indexOf(n)===i});
@@ -6849,12 +6893,50 @@ document.getElementById('in-go').addEventListener('click',function(){closeIntro(
 document.getElementById('in-city').addEventListener('click',function(e){e.stopPropagation();closeIntro();if(NO_CITY)return;if(isPhone()&&shell.tab!=='explore')setTab('explore');var cb=document.getElementById('city');cb.click();var first=document.querySelector('#citymenu a');if(first)first.focus()});
 introEl.addEventListener('keydown',function(e){if(e.key==='Escape'){closeIntro()}});
 document.getElementById('homelink').addEventListener('click',function(e){e.preventDefault();openIntro()});
+
+/* ---------- bar talk ----------
+   Home shows three stories; #tales has them all, by city, with the person's city first. ?tales=1 opens the page directly. */
+var talesEl=document.getElementById('tales'),talesFrom=null;
+function taleRow(s,i,home){
+  return'<div class="tl-row"><button type="button" data-tale="'+i+'"'+(home?'':' aria-expanded="false" aria-controls="tl-'+i+'"')+'><span class="tl-n"><b>'+esc(s.p)+'</b><i></i><span>'+esc(home?tr(CITIES[s.c].name):taleTx(s.w))+'</span></span><span class="tl-h">'+esc(taleTx(s.h))+'</span>'+(s.said?'<span class="tl-said">'+tr('Word has it')+'</span>':'')+'</button>'
+    +(home?'':'<div class="tl-x" id="tl-'+i+'" hidden><p>'+esc(taleTx(s.t))+'</p><a href="?city='+s.c+'&tale='+encodeURIComponent(s.p)+'">'+tr('See this place')+'</a></div>')+'</div>'}
+function renderTales(){
+  var mine=NO_CITY?'':CITY.id,by={};TALES.forEach(function(s,i){(by[s.c]=by[s.c]||[]).push(i)});
+  var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
+  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('Pull up a stool')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.')+'</p>'
+    +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('')
+    +'<p class="tl-end"><b>'+tr('Taste, don\'t chase.')+'</b>'+tr('“Word has it” means it’s a legend. We love it, but we can’t prove it.')+'</p>';
+}
+function openTale(i,on){var x=document.getElementById('tl-'+i);if(!x)return;x.hidden=!on;talesEl.querySelector('[data-tale="'+i+'"]').setAttribute('aria-expanded',String(on))}
+function openTales(i){
+  talesFrom=document.activeElement;renderTales();talesEl.hidden=false;talesEl.scrollTop=0;
+  if(isPhone())talesEl.removeAttribute('aria-modal');
+  talesEl.querySelector('.tl-back').focus({preventScroll:true});
+  if(i!=null){openTale(i,true);talesEl.querySelector('[data-tale="'+i+'"]').scrollIntoView({block:'center'})}
+  if(window.count)count('tales');
+}
+function closeTales(){if(talesEl.hidden)return;talesEl.hidden=true;if(talesFrom&&talesFrom.focus)talesFrom.focus({preventScroll:true})}
+talesEl.addEventListener('click',function(e){
+  if(e.target.closest('.tl-back')){closeTales();return}
+  var b=e.target.closest('[data-tale]');if(b)openTale(b.dataset.tale,b.getAttribute('aria-expanded')!=='true')});
+talesEl.addEventListener('keydown',function(e){if(e.key==='Escape')closeTales()});
+document.getElementById('tabs').addEventListener('click',closeTales,true);
+(function(){
+  if(!TALES.length)return;
+  var el=document.getElementById('in-tales'),pick=NO_CITY?[]:TALES.filter(function(s){return s.c===CITY.id}).slice(0,1);
+  ['Cervecería Alemana','U Zlatého tygra','Els 4Gats'].forEach(function(n){var s=TALES.filter(function(x){return x.p===n})[0];if(s&&pick.length<3&&pick.indexOf(s)<0)pick.push(s)});
+  el.innerHTML='<div class="in-head"><b>'+tr('BAR TALK')+'</b><span>'+tr('{n} STORIES',{n:TALES.length})+'</span></div><h3>'+tr('Sit where the story happened')+'<span class="brand-dot">.</span></h3><p>'+tr('Some of our places come with a good one.')+'</p>'
+    +pick.map(function(s){return taleRow(s,TALES.indexOf(s),true)}).join('')+'<button type="button" class="tl-all">'+tr('Read them all')+'</button>';
+  el.hidden=false;
+  el.addEventListener('click',function(e){var b=e.target.closest('[data-tale]');if(b)openTales(+b.dataset.tale);else if(e.target.closest('.tl-all'))openTales()});
+})();
 if(SHOW_INTRO){
   openIntro();
 }else{
   if(NO_CITY)showCityList();
   setTimeout(function(){locate(!NEAR_ON_LOAD)},400);
 }
+if(/[?&]tales=1/.test(location.search))openTales();
 if(LINK_PLACE)setTimeout(function(){openSheet(Number(LINK_PLACE),true)},450);
 setTimeout(refine,1500);
 setTimeout(function(){map.invalidateSize()},200);
