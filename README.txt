@@ -88,6 +88,12 @@ Sharing, feedback, install, stats (Dec 2026)
   from there "Send the link" (the phone's share sheet) or "Copy link". "Share wegbier" in the footer
   does the same for the app itself. The QR is drawn in the browser with qrcode-generator (cdnjs, cached
   by sw.js for offline). Events: share-app, and -send / -copy after any share event.
+- Share on a crawl, at the last stop and on a place page opens a picture first (dialog #idlg): 1080 x 1920 for a story, drawn in
+  the browser on a canvas (pic... functions). Crawl: map and list, map and names, or photo and map. Place: photo or map. Three colours;
+  on a photo only those people can read. A photo the person picks stays on their phone. "Share the picture" opens the phone's share
+  list with the image (Instagram, WhatsApp...); a website can't open Instagram Stories directly. Computers save the file.
+  "Send the link" opens the QR code and link as before. The line on the picture goes straight from bar to bar.
+  Events: share-crawl or share-place, with -pic (shared) or -save (saved). Keep the OpenStreetMap credit on the map, the licence asks for it.
 - Link previews (WhatsApp etc.) use img/og.jpg and the og: tags in the head.
 - Feedback: set FEEDBACK_URL in index.html to the Tally form. Each place page then shows
   "Something wrong here?" and the footer shows "Suggest it". The link fills hidden fields
