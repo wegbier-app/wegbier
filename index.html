@@ -1203,7 +1203,7 @@ body.peeking:not(:has(#sheet.show)) #toast{bottom:calc(var(--navh) + var(--sheet
       <label class="opt"><input type="checkbox" name="food"><span class="ol">Serves food<small>Kitchen or snacks</small></span></label>
       <label class="opt"><input type="checkbox" name="top"><span class="ol">Google 4.5+<small>Rating checked Dec 2026</small></span></label>
       <label class="opt" id="optaward" hidden><input type="checkbox" name="award"><span class="ol">Award-winning<small>Brewery with a confirmed medal</small></span></label>
-      <label class="opt" id="opttale" hidden><input type="checkbox" name="tale"><span class="ol">Has a story to tell<small>Famous guests, odd names, good gossip</small></span></label>
+      <label class="opt" id="opttale" hidden><input type="checkbox" name="tale"><span class="ol">Has a story to tell<small>Famous guests, odd names, good stories</small></span></label>
     </fieldset>
     <button class="show" id="fshow" value="ok">Show places</button>
   </form>
@@ -5741,7 +5741,7 @@ function sheetHtml(v){
   if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(tr(v.status))+'</div>';
   var tg=tagsOf(v),bz=busyOf(v),br=breakToday(v);
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>'+tr('Summary')+'</h3><p>'+esc(tr(SUM[v.n]||v.note))+'</p></div>'}
-  var tale=taleOf(v);if(tale)h+='<div class="sec"><h3>'+tr(tale.said?'Bar talk · word has it':'Bar talk')+'</h3><p><b>'+esc(taleTx(tale.h))+'</b> '+esc(taleTx(tale.t))+'</p></div>';
+  var tale=taleOf(v);if(tale)h+='<div class="sec"><h3>'+tr(tale.said?'Bar gossip · word has it':'Bar gossip')+'</h3><p><b>'+esc(taleTx(tale.h))+'</b> '+esc(taleTx(tale.t))+'</p></div>';
   if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(tr(t))+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
     +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+tr('away'):userPos?'<b>–</b>'+tr('You are not in {c}',{c:CN}):'<b>–</b>'+tr('Tap Near me'))+'</div>'
@@ -6905,7 +6905,7 @@ function renderTales(){
   var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
   document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('Pull up a stool')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.')+'</p>'
     +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('')
-    +'<p class="tl-end"><b>'+tr('Taste, don\'t chase.')+'</b>'+tr('“Word has it” means it’s a legend. We love it, but we can’t prove it.')+'</p>';
+    +'<p class="tl-end"><b>'+tr('Taste, don\'t chase.')+'</b>'+tr('“Word has it” means it’s a legend we can’t prove. The others come with a source.')+'</p>';
 }
 function openTale(i,on){var x=document.getElementById('tl-'+i);if(!x)return;x.hidden=!on;talesEl.querySelector('[data-tale="'+i+'"]').setAttribute('aria-expanded',String(on))}
 function openTales(i){
@@ -6925,7 +6925,7 @@ document.getElementById('tabs').addEventListener('click',closeTales,true);
   if(!TALES.length)return;
   var el=document.getElementById('in-tales'),pick=NO_CITY?[]:TALES.filter(function(s){return s.c===CITY.id}).slice(0,1);
   ['Cervecería Alemana','U Zlatého tygra','Els 4Gats'].forEach(function(n){var s=TALES.filter(function(x){return x.p===n})[0];if(s&&pick.length<3&&pick.indexOf(s)<0)pick.push(s)});
-  el.innerHTML='<div class="in-head"><b>'+tr('BAR TALK')+'</b><span>'+tr('{n} STORIES',{n:TALES.length})+'</span></div><h3>'+tr('Sit where the story happened')+'<span class="brand-dot">.</span></h3><p>'+tr('Some of our places come with a good one.')+'</p>'
+  el.innerHTML='<div class="in-head"><b>'+tr('BAR GOSSIP')+'</b><span>'+tr('{n} STORIES',{n:TALES.length})+'</span></div><h3>'+tr('Sit where the story happened')+'<span class="brand-dot">.</span></h3><p>'+tr('Some of our places come with a good one.')+'</p>'
     +pick.map(function(s){return taleRow(s,TALES.indexOf(s),true)}).join('')+'<button type="button" class="tl-all">'+tr('Read them all')+'</button>';
   el.hidden=false;
   el.addEventListener('click',function(e){var b=e.target.closest('[data-tale]');if(b)openTales(+b.dataset.tale);else if(e.target.closest('.tl-all'))openTales()});

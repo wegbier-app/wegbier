@@ -663,9 +663,9 @@ WB.add({
 "That didn’t work. Save the picture and post it from your photos.":"Não deu certo. Salve a imagem e poste pela sua galeria.",
 "We can’t open this photo. Try another one.":"Não conseguimos abrir essa foto. Tente outra.",
 "Back":"Voltar",
-"Bar talk":"Papo de balcão",
-"Bar talk · word has it":"Papo de balcão · dizem por aí",
-"BAR TALK":"PAPO DE BALCÃO",
+"Bar gossip":"Fofoquinha",
+"Bar gossip · word has it":"Fofoquinha · dizem por aí",
+"BAR GOSSIP":"FOFOQUINHA",
 "{n} STORIES":"{n} HISTÓRIAS",
 "Word has it":"Dizem por aí",
 "Sit where the story happened":"Sente onde a história aconteceu",
@@ -674,7 +674,7 @@ WB.add({
 "Pull up a stool":"Puxa um banquinho",
 "Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.":"Presidentes, poetas e um cervejeiro rabugento. Toque numa história e depois vá conhecer o lugar.",
 "See this place":"Ver este lugar",
-"“Word has it” means it’s a legend. We love it, but we can’t prove it.":"“Dizem por aí” quer dizer que é lenda. A gente adora, mas não tem como provar.",
-"Has a story to tell":"Tem história pra contar",
-"Famous guests, odd names, good gossip":"Gente famosa, nomes curiosos e uma boa fofoca"
+"“Word has it” means it’s a legend we can’t prove. The others come with a source.":"“Dizem por aí” quer dizer que é lenda e a gente não tem como provar. As outras têm fonte.",
+"Has a story to tell":"Tem fofoquinha",
+"Famous guests, odd names, good stories":"Gente famosa, nomes curiosos e boas histórias"
 });

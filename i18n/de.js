@@ -663,9 +663,9 @@ WB.add({
 "That didn’t work. Save the picture and post it from your photos.":"Das hat nicht geklappt. Speichere das Bild und poste es aus deinen Fotos.",
 "We can’t open this photo. Try another one.":"Dieses Foto lässt sich nicht öffnen. Nimm ein anderes.",
 "Back":"Zurück",
-"Bar talk":"Thekengeschichten",
-"Bar talk · word has it":"Thekengeschichten · man erzählt sich",
-"BAR TALK":"THEKENGESCHICHTEN",
+"Bar gossip":"Tratsch am Tresen",
+"Bar gossip · word has it":"Tratsch am Tresen · man erzählt sich",
+"BAR GOSSIP":"TRATSCH AM TRESEN",
 "{n} STORIES":"{n} GESCHICHTEN",
 "Word has it":"Man erzählt sich",
 "Sit where the story happened":"Setz dich dahin, wo es passiert ist",
@@ -674,7 +674,7 @@ WB.add({
 "Pull up a stool":"Zieh dir einen Hocker ran",
 "Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.":"Präsidenten, Dichter und ein grantiger Brauer. Tipp eine Geschichte an und schau dir dann den Ort an.",
 "See this place":"Zu diesem Ort",
-"“Word has it” means it’s a legend. We love it, but we can’t prove it.":"„Man erzählt sich“ heißt: Das ist eine Legende. Wir lieben sie, können sie aber nicht beweisen.",
+"“Word has it” means it’s a legend we can’t prove. The others come with a source.":"„Man erzählt sich“ heißt: Das ist eine Legende, die wir nicht beweisen können. Die anderen haben eine Quelle.",
 "Has a story to tell":"Hat was zu erzählen",
-"Famous guests, odd names, good gossip":"Berühmte Gäste, kuriose Namen, guter Klatsch"
+"Famous guests, odd names, good stories":"Berühmte Gäste, kuriose Namen, gute Geschichten"
 });
