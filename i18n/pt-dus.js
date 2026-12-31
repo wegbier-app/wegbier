@@ -12,6 +12,7 @@ WB.add({
 "The front, with three flags on the roof":"A frente, com três bandeiras no telhado",
 "Füchschen Alt at the table outside":"Füchschen Alt na mesa do lado de fora",
 "Fortuna’s F95 badge under the star":"O escudo F95 do Fortuna sob a estrela",
+"Tables outside, red under the heaters":"Mesas do lado de fora, no vermelho dos aquecedores",
 "A fresh beer on the wooden table":"Uma cerveja fresquinha na mesa de madeira",
 "The craft beer bar of the Altstadt, open since 2017 in a former pub by the Düssel. Twelve taps that keep rotating, with small breweries from the US, Scandinavia, Belgium and the Netherlands next to German ones, plus 60-odd cans and bottles. Order 0.1 L glasses or a five-beer flight and taste your way through, and watch for the tap takeovers with visiting breweries.":"O bar de cerveja artesanal da Altstadt, aberto desde 2017 num antigo pub à beira do Düssel. Doze torneiras que não param de mudar, com cervejarias pequenas dos EUA, da Escandinávia, da Bélgica e da Holanda ao lado das alemãs, e mais de 60 latas e garrafas. Peça copos de 0,1 L ou um flight de cinco cervejas, vá provando e fique de olho nos tap takeovers com cervejarias visitantes.",
 "Twelve rotating taps of small-brewery craft beer from the US, Scandinavia, Belgium, the Netherlands and Germany, plus over 60 cans and bottles. Five-beer flights.":"Doze torneiras rotativas de cervejarias pequenas dos EUA, da Escandinávia, da Bélgica, da Holanda e da Alemanha, além de mais de 60 latas e garrafas. Flights de cinco cervejas.",
