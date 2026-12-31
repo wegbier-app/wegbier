@@ -28,6 +28,9 @@ How to use
   Live in every city (Köln, Düsseldorf, Berlin, Barcelona, Hamburg, London, Amsterdam, Porto Alegre; big cities keep their top 50). The detour a sight may cost depends on its fame within its city.
   "Start the crawl" guides you stop by stop on our map: next turn in words (OSRM steps), the sight
   coming up, I'm here to check in, then Next stop. It keeps the screen on while walking.
+  The arrow sits on the route while you are within 25 to 50 m of it (more with a weak signal), so it never jumps across the street.
+  Two fixes off the route, or walking back along it, and it plans again from where you are, in the direction you walk
+  (a point 150 m ahead), unless that is much longer. Turns a few metres apart (changing pavement) count as one.
 
 - "Get the app" (footer, always there until installed): Android/Chrome installs in one tap; iPhone shows the two taps
   (Share, Add to Home Screen); inside WhatsApp, Instagram and other in-app browsers it asks to open the page in the browser first.

@@ -1,0 +1,4 @@
+{"_note":"Hand-picked extras the Wikidata script misses (streets and districts). Inserted by rank position into SIGHTS_KOE.",
+"extras":[
+ {"pos": 5, "name": "Rheinpromenade", "lat": 50.93879, "lng": 6.96301, "links": 20, "line": "Along the Rhine below the old town, with colourful houses on one side and boats on the other."}
+]}

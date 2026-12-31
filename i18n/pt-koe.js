@@ -194,5 +194,7 @@ WB.add({
 "Cold from the fridge: Delirium Tremens, Duvel, Chouffe, Orval, Westmalle Tripel, St. Bernardus, Rochefort 10, Vedett IPA, Delta IPA, Lindemans Kriek and Zappes Pils from Cologne.":"Geladas, direto da geladeira: Delirium Tremens, Duvel, Chouffe, Orval, Westmalle Tripel, St. Bernardus, Rochefort 10, Vedett IPA, Delta IPA, Lindemans Kriek e Zappes Pils de Colônia.",
 "Pitstop: a kiosk, not a bar. Cold beer from the fridge.":"Parada rápida: um quiosque, não um bar. Cerveja gelada da geladeira.",
 "The kiosk front in the evening":"A fachada do quiosque à noite",
-"The fridge, with a lot of Belgian beer":"A geladeira, com muita cerveja belga"
+"The fridge, with a lot of Belgian beer":"A geladeira, com muita cerveja belga",
+"Rheinpromenade":"Rheinpromenade",
+"Along the Rhine below the old town, with colourful houses on one side and boats on the other.":"Na beira do Reno, abaixo da cidade antiga: casas coloridas de um lado, barcos do outro."
 });
