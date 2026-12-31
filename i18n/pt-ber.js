@@ -15,7 +15,7 @@ WB.add({
 "Hours change over the holidays, check before you go.":"O horário muda nos feriados, confira antes de ir.",
 "An independent beer bar and bottle shop in Neukölln, with brick walls and 22 taps in a long row: crisp lagers, sours, hazy and West Coast IPAs, big stouts and barrel-aged beers. The cans alone are worth a look, there are loads of them. And if someone in your group isn’t in the mood for beer, there are cocktails and wine too.":"Um bar e loja de garrafas independente em Neukölln, com paredes de tijolo e 22 torneiras enfileiradas: lagers secas, sours, hazy e West Coast IPAs, stouts potentes e envelhecidas em barril. Só as latas já valem a visita, são inúmeras. E se alguém do grupo não estiver a fim de cerveja, também tem drinks e vinhos.",
 "22 taps across lagers, sours, IPAs, stouts and barrel-aged beers, plus a big choice of cans. On our visit: cans from Dieu du Ciel! and Four Winds in Canada, and Beak in England.":"22 torneiras entre lagers, sours, IPAs, stouts e envelhecidas em barril, além de muitas opções em lata. Na nossa visita, tinha latas da Dieu du Ciel! e da Four Winds, do Canadá, e da Beak, da Inglaterra.",
-"Cocktails and wine, a bottle shop and pub quiz nights.":"Drinks e vinhos, loja de garrafas e noites de pub quiz.",
+"Cocktails and wine, a bottle shop, and a pub quiz on Wednesdays.":"Drinks e vinhos, loja de garrafas e pub quiz às quartas.",
 "No kitchen, just bar snacks. You can bring your own food.":"Não tem cozinha, só petiscos de bar. Dá para levar a sua própria comida.",
 "The brick wall, the board and the 22 taps":"A parede de tijolos, o quadro e as 22 torneiras",
 "A few of the many cans":"Algumas das muitas latas",

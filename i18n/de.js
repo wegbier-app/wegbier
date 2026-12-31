@@ -1,5 +1,6 @@
 /* German, the app's own words. Left: the English text in index.html, word for word. Check with: node tools/i18n.js */
 WB.add({
+"Bar":"Bar",
 "Bar-restaurant":"Bar-Restaurant",
 "Brewpub":"Brewpub",
 "Taproom":"Taproom",
