@@ -687,6 +687,7 @@ body.intro-open{overflow:hidden}
 .tl-back{width:44px;height:44px;border:1.5px solid #5A5653;border-radius:4px;background:none;color:var(--board-ink);font-size:18px;cursor:pointer}
 .tl-col h2{margin:18px 0 8px;font-size:36px;font-weight:900;line-height:1;letter-spacing:-.035em}
 .tl-lead{margin:0;font-size:15px;line-height:1.45;color:var(--board-muted)}
+.tl-lead+.tl-lead{margin-top:10px}
 .tl-city{padding-top:30px}
 .item .tl-in{margin-top:3px;font-size:14px;line-height:1.4;color:var(--board-ink)}
 header h1 a{color:inherit;text-decoration:none}
@@ -6902,7 +6903,7 @@ function taleRow(s,i,home){
 function renderTales(){
   var mine=NO_CITY?'':CITY.id,by={};TALES.forEach(function(s,i){(by[s.c]=by[s.c]||[]).push(i)});
   var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
-  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('#BarGossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Ever thought of sitting at Hemingway’s table? Or having a coffee where Picasso had his first solo show? There’s even the brewery where Clinton declared himself a Kölsch. wegbier doesn’t live on picking bars alone. We also do content of the very highest quality. Or almost.')+'</p>'
+  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('#BarGossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Ever thought of sitting at Hemingway’s table? Or having a coffee where Picasso had his first solo show? There’s even the brewery where Clinton declared himself a Kölsch.')+'</p><p class="tl-lead">'+tr('wegbier doesn’t live on picking bars alone. We also do content of the very highest quality. Or almost.')+'</p>'
     +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('');
 }
 function openTale(i,on){var x=document.getElementById('tl-'+i);if(!x)return;x.hidden=!on;talesEl.querySelector('[data-tale="'+i+'"]').setAttribute('aria-expanded',String(on))}
