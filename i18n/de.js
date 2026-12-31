@@ -675,6 +675,7 @@ WB.add({
 "Ever thought of sitting at Hemingway’s table? Or having a coffee where Picasso had his first solo show? There’s even the brewery where Clinton declared himself a Kölsch.":"Schon mal überlegt, an Hemingways Tisch zu sitzen? Oder einen Kaffee zu trinken, wo Picasso seine erste Einzelausstellung hatte? Es gibt sogar das Brauhaus, in dem Clinton sich zum Kölsch erklärte.",
 "wegbier doesn’t live on picking bars alone. We also do content of the very highest quality. Or almost.":"wegbier lebt nicht von der Bar-Auswahl allein. Bei uns gibt’s auch Inhalte von allerhöchster Qualität. Oder fast.",
 "See this place":"Zu diesem Ort",
+"Listen on Spotify":"Auf Spotify hören",
 "Neither confirmed nor denied. Still a good way to start a conversation.":"Weder bestätigt noch dementiert. Aber ein guter Gesprächsstoff.",
 "Has a story to tell":"Hat was zu erzählen",
 "Famous guests, odd names, good stories":"Berühmte Gäste, kuriose Namen, gute Geschichten"

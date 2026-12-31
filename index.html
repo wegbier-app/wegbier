@@ -679,6 +679,8 @@ body.intro-open{overflow:hidden}
 .tl-x p{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--board-ink)}
 .tl-x .tl-q{color:var(--board-muted)}
 .tl-x a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #5A5653;border-radius:3px;color:var(--board-ink);font-weight:800;text-decoration:none}
+.tl-x .tl-m{margin-left:8px}
+.sec .tl-m{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-underline-offset:4px}
 .tl-row>button[aria-expanded=true] .tl-h{color:var(--board-ink);font-weight:700}
 .tl-all{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--board-ink);font:700 15px Chivo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #tales{position:fixed;inset:0;z-index:3010;overflow-y:auto;background:#2B2927;color:#EDE6DA;-webkit-overflow-scrolling:touch}
@@ -5741,7 +5743,7 @@ function sheetHtml(v){
   if(TEMP_CLOSED[v.n]&&v.status)h+='<div class="warn">'+esc(tr(v.status))+'</div>';
   var tg=tagsOf(v),bz=busyOf(v),br=breakToday(v);
   if(SUM[v.n]||v.note){h+='<div class="sec"><h3>'+tr('Summary')+'</h3><p>'+esc(tr(SUM[v.n]||v.note))+'</p></div>'}
-  var tale=taleOf(v);if(tale)h+='<div class="sec"><h3>'+tr(tale.said?'Bar gossip · reportedly':'Bar gossip')+'</h3><p><b>'+esc(taleTx(tale.h))+'</b> '+esc(taleTx(tale.t))+'</p></div>';
+  var tale=taleOf(v);if(tale)h+='<div class="sec"><h3>'+tr(tale.said?'Bar gossip · reportedly':'Bar gossip')+'</h3><p><b>'+esc(taleTx(tale.h))+'</b> '+esc(taleTx(tale.t))+'</p>'+taleSong(tale)+'</div>';
   if(tg.length)h+='<div class="tags soft" style="margin-top:12px">'+tg.map(function(t){return'<span class="tag">'+esc(tr(t))+'</span>'}).join('')+'</div>';
   h+='<div class="facts">'
     +'<div>'+(near(v)?'<b>'+fmtKm(dist(v))+'</b>'+tr('away'):userPos?'<b>–</b>'+tr('You are not in {c}',{c:CN}):'<b>–</b>'+tr('Tap Near me'))+'</div>'
@@ -6897,9 +6899,10 @@ document.getElementById('homelink').addEventListener('click',function(e){e.preve
 /* ---------- bar talk ----------
    Home shows three stories; #tales has them all, by city, with the person's city first. ?tales=1 opens the page directly. */
 var talesEl=document.getElementById('tales'),talesFrom=null;
+function taleSong(s){return s.m?'<a class="tl-m" href="'+esc(s.m)+'" target="_blank" rel="noopener">'+tr('Listen on Spotify')+'</a>':''}
 function taleRow(s,i,home){
   return'<div class="tl-row"><button type="button" data-tale="'+i+'"'+(home?'':' aria-expanded="false" aria-controls="tl-'+i+'"')+'><span class="tl-n"><b>'+esc(s.p)+'</b><i></i><span>'+esc(home?tr(CITIES[s.c].name):taleTx(s.w))+'</span></span><span class="tl-h">'+esc(taleTx(s.h))+'</span>'+(s.said?'<span class="tl-said">'+tr('Reportedly')+'</span>':'')+'</button>'
-    +(home?'':'<div class="tl-x" id="tl-'+i+'" hidden><p>'+esc(taleTx(s.t))+'</p>'+(s.said?'<p class="tl-q">'+tr('Neither confirmed nor denied. Still a good way to start a conversation.')+'</p>':'')+'<a href="?city='+s.c+'&tale='+encodeURIComponent(s.p)+'">'+tr('See this place')+'</a></div>')+'</div>'}
+    +(home?'':'<div class="tl-x" id="tl-'+i+'" hidden><p>'+esc(taleTx(s.t))+'</p>'+(s.said?'<p class="tl-q">'+tr('Neither confirmed nor denied. Still a good way to start a conversation.')+'</p>':'')+'<a href="?city='+s.c+'&tale='+encodeURIComponent(s.p)+'">'+tr('See this place')+'</a>'+taleSong(s)+'</div>')+'</div>'}
 function renderTales(){
   var mine=NO_CITY?'':CITY.id,by={};TALES.forEach(function(s,i){(by[s.c]=by[s.c]||[]).push(i)});
   var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
