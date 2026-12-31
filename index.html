@@ -725,7 +725,7 @@ footer .getapp svg{width:14px;height:14px}
 .id-ph button{flex:none}
 .id-ph button[data-ph]{width:44px;padding:0;background-size:cover;background-position:center}
 .id-col button{width:44px;padding:0}
-.id-col .c-light{background:#F6F1E8}.id-col .c-dark{background:#6E6A66}.id-col .c-pink{background:#E3A7A1}
+.id-col .c-light{background:#F6F1E8}.id-col .c-dark{background:#6E6A66}.id-col .c-pink{background:#E3A7A1}.id-col .c-navy{background:#1D3541;border-color:#E3A7A1}.id-col .c-stone{background:#EDE6DA}
 .id-col button[aria-pressed=true]{border-color:#2B2927;box-shadow:0 0 0 2px var(--rosa)}
 #idlg-msg{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--board-ink)}#idlg-msg:empty{display:none}
 #idlg .ad-go:disabled{opacity:.5;cursor:default}
@@ -6083,13 +6083,18 @@ document.getElementById('shareapp').addEventListener('click',function(){shareOut
 document.getElementById('in-share').addEventListener('click',function(){shareOut(this,'wegbier.',tr('wegbier · explore the city through beer.'),appUrl(),'share-app')});
 
 /* ---------- share as a picture (Dec 2026) ----------
-   A 1080 × 1920 picture for a story: the route on our map with the names of the bars, with or without a photo.
+   A 1080 × 1920 picture for a story: a photo, our map or both on top, and the bars on our tap board below.
    It is drawn in the browser. A photo the person picks never leaves their phone. */
 var idlg=document.getElementById('idlg'),PIC=null,PICW=360,PICH=640;
+/* the tap board of a crawl: navy with pink, or stone with navy.
+   Navy is a print colour. It is allowed here because the picture leaves the app like a poster. */
+var PIC_MAP={
+  navy:{bg:'#1D3541',water:'#142630',green:'#1D3541',big:'#4A6470',small:'#2B4552',line:'#E3A7A1',fg:'#EDE6DA'},
+  stone:{bg:'#EDE6DA',water:'#CFC9BF',green:'#E1DBCB',big:'#FFFFFF',small:'#F7F3EC',line:'#2B2927',fg:'#2B2927'}
+};
 var PIC_COL={
-  light:{bg:'#EDE6DA',fg:'#2B2927',water:'#D2CDC4',green:'#E1DBCB',big:'#FFFFFF',small:'#F7F3EC'},
-  dark:{bg:'#F6F1E8',fg:'#2B2927',water:'#DDD7CD',green:'#EEE8DD',big:'#A19990',small:'#CCC5BB'},
-  pink:{bg:'#F6F1E8',fg:'#2B2927',water:'#F1D9D3',green:'#F3E9DF',big:'#E3A7A1',small:'#EDC8C2'}
+  navy:{bg:'#1D3541',fg:'#EDE6DA',title:'#E3A7A1',dot:'#EDE6DA',num:'#E3A7A1',quiet:'#B5AEA6',sep:'#33505E',map:'navy'},
+  stone:{bg:'#EDE6DA',fg:'#1D3541',title:'#1D3541',dot:'#E3A7A1',num:'#1D3541',quiet:'#6E6A66',sep:'#D6CEC1',map:'stone'}
 };
 function picStyle(c){
   var s=JSON.parse(JSON.stringify(NAVSTYLE));
@@ -6118,15 +6123,19 @@ function picWrap(g,t,w,ls){var out=[],cur='';t.split(' ').forEach(function(p){va
 function picEven(g,t,w,ls){var L=picWrap(g,t,w,ls),n=L.length,k=w;if(n>1)while(k>60){var M=picWrap(g,t,k-=6,ls);if(M.length>n||M.some(function(x){return picWide(g,x,ls)>k}))break;L=M}return L}
 function picRound(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function picCover(g,im,x,y,w,h,fy){var iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;g.drawImage(im,(iw-sw)/2,(ih-sh)*(fy==null?.5:fy/100),sw,sh,x,y,w,h)}
+/* the stops on a shared pin: 1·2, or 1–4 for a longer row */
+function picNums(L){var o=[],i=0;while(i<L.length){var j=i;while(L[j+1]===L[j]+1)j++;if(j-i>1){o.push(L[i]+'–'+L[j]);i=j+1}else o.push(L[i++])}return o.join('·')}
+function picPinW(t){return t.length>2?17+t.length*9.2:30}
 function picPin(g,x,y,t,sq,ring){
-  var w=t.length>2?16+t.split('·').length*15:30;g.fillStyle='#D98A2B';picRound(g,x-w/2,y-15,w,30,sq?6:15);g.fill();g.lineWidth=2;g.strokeStyle='#F6F1E8';g.stroke();
+  var w=picPinW(t);g.fillStyle='#D98A2B';picRound(g,x-w/2,y-15,w,30,sq?6:15);g.fill();g.lineWidth=2;g.strokeStyle='#F6F1E8';g.stroke();
   if(ring){g.lineWidth=4;g.strokeStyle='#2B2927';picRound(g,x-w/2-3,y-18,w+6,36,18);g.stroke()}
   if(t){g.fillStyle='#2B2927';g.font=picFont(700,14,true);g.textAlign='center';g.fillText(t,x,y+5);g.textAlign='left'}
 }
 /* pins that touch become one. Two pins side by side at the end of a long line do too: that shape looks like something else */
-function picMerge(G,near){
+function picMerge(G){
+  function half(q){return picPinW(picNums(q.i))/2}
   function join(a,b,x,y){var A=G[a],B=G[b];G[a]={x:x,y:y,sq:A.sq&&B.sq,i:A.i.concat(B.i).sort(function(p,q){return p-q})};G.splice(b,1)}
-  for(var on=true;on;){on=false;for(var a=0;a<G.length&&!on;a++)for(var b=a+1;b<G.length;b++)if(Math.hypot(G[a].x-G[b].x,G[a].y-G[b].y)<near){join(a,b,(G[a].x+G[b].x)/2,(G[a].y+G[b].y)/2);on=true;break}}
+  for(var on=true;on;){on=false;for(var a=0;a<G.length&&!on;a++)for(var b=a+1;b<G.length;b++)if(Math.abs(G[a].x-G[b].x)<half(G[a])+half(G[b])+4&&Math.abs(G[a].y-G[b].y)<34){join(a,b,(G[a].x+G[b].x)/2,(G[a].y+G[b].y)/2);on=true;break}}
   for(on=G.length>2;on;){on=false;for(a=0;a<G.length&&!on;a++)for(b=a+1;b<G.length;b++){
     var A=G[a],B=G[b],q=Math.hypot(A.x-B.x,A.y-B.y);if(q>95)continue;
     var cx=(A.x+B.x)/2,cy=(A.y+B.y)/2,f=null;G.forEach(function(z){if(z!==A&&z!==B){var h=Math.hypot(z.x-cx,z.y-cy);if(!f||h>f.h)f={z:z,h:h}}});
@@ -6134,34 +6143,18 @@ function picMerge(G,near){
     if(Math.abs((B.x-A.x)*(f.z.x-cx)+(B.y-A.y)*(f.z.y-cy))/(q*f.h)<.68){join(a,b,cx,cy);on=G.length>2;break}}}
   return G;
 }
-/* the best view of the route inside a box: as big as possible, with a free spot for every name */
-function picView(g,rows,geo,box,names){
-  var P=geo.map(picXY),R=rows.map(function(v){return picXY([v.lat,v.lng])}),all=P.concat(R);
-  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;all.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
-  var best=null,meas={};g.font=picFont(900,17);
-  function size(q,mw){var k=q.i.join()+mw;if(!meas[k]){var L=[],w=0;q.i.forEach(function(i){picWrap(g,rows[i-1].name,mw,-.42).forEach(function(t,j){L.push({t:t,gap:j===0&&L.length?4:0});w=Math.max(w,picWide(g,t,-.42))})});var h=0;L.forEach(function(l){h+=18+l.gap});meas[k]={L:L,w:w,h:h}}return meas[k]}
-  (names?[[46,46],[46,120],[120,46],[80,80],[36,150],[150,36]]:[[56,56]]).forEach(function(pad){(names?[[34,34],[56,34],[34,56],[80,40]]:[[34,40]]).forEach(function(tb){
-    var W=PICW-pad[0]-pad[1],H=box[1]-box[0]-tb[0]-tb[1],s=Math.min(W/Math.max(x1-x0,1e-9),H/Math.max(y1-y0,1e-9),Math.pow(2,16.5));
-    var cx=pad[0]+W/2-(x0+x1)/2*s,cy=box[0]+tb[0]+H/2-(y0+y1)/2*s,pr=function(q){return[q[0]*s+cx,q[1]*s+cy]};
-    var pts=R.map(pr),G=picMerge(rows.map(function(v,i){return{x:pts[i][0],y:pts[i][1],sq:!!v.trad,i:[i+1]}}),names?44:33);
-    var mem=G.filter(function(q){return q.i.length>1}).map(function(q){return{x:q.x,y:q.y,r:16+Math.max.apply(null,q.i.map(function(i){return Math.hypot(pts[i-1][0]-q.x,pts[i-1][1]-q.y)}))}});
-    var line=P.map(pr).map(function(q){for(var k=0;k<mem.length;k++)if(Math.hypot(q[0]-mem[k].x,q[1]-mem[k].y)<mem[k].r)return[mem[k].x,mem[k].y];return q});
-    var hit=0,cost=0;
-    if(names){
-      var den=[];for(var i=1;i<line.length;i++){var a=line[i-1],b=line[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5));for(var j=0;j<n;j++)den.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}
-      var busy=G.map(function(q){q.w=q.i.length>1?16+q.i.length*15:30;return[q.x-q.w/2-2,q.y-17,q.w+4,34]});
-      G.forEach(function(q){var F=null;[250,125].forEach(function(mw){var z=size(q,mw),w=z.w,h=z.h,o=q.w/2+7;
-        [[q.x+o,q.y-h/2,0],[q.x-o-w,q.y-h/2,1],[q.x-w/2,q.y-20-h,.5],[q.x-w/2,q.y+20,.5],[q.x-6,q.y-20-h,0],[q.x+6-w,q.y-20-h,1],[q.x-6,q.y+20,0],[q.x+6-w,q.y+20,1],[q.x+o,q.y-h+4,0],[q.x+o,q.y-4,0],[q.x-o-w,q.y-h+4,1],[q.x-o-w,q.y-4,1]].forEach(function(c,i){
-          var v=i*.25+(mw<200?1:0);if(c[0]<14||c[0]+w>342||c[1]<box[0]+6||c[1]+h>box[1]-6)v+=400;
-          busy.forEach(function(b){if(c[0]<b[0]+b[2]&&c[0]+w>b[0]&&c[1]<b[1]+b[3]&&c[1]+h>b[1])v+=400});
-          den.forEach(function(r){if(r[0]>c[0]-4&&r[0]<c[0]+w+4&&r[1]>c[1]-2&&r[1]<c[1]+h+2)v+=12});
-          if(!F||v<F.v)F={v:v,c:c,z:z}})});
-        if(F.v>=36)hit++;cost+=Math.min(F.v,60);q.l=F;busy.push([F.c[0],F.c[1],F.z.w,F.z.h])});
-    }
-    var v=hit*50+cost*.05-Math.log(s)/Math.LN2*3;
-    if(!best||v<best.v)best={v:v,hit:hit,G:G,line:line,zoom:Math.log(s)/Math.LN2,c:picLL([(PICW/2-cx)/s,(PICH/2-cy)/s])};
-  })});
-  return best;
+/* the best view of the route inside a box: as big as possible, with room for the pins */
+function picView(g,rows,geo,box){
+  var P=geo.map(picXY),R=rows.map(function(v){return picXY([v.lat,v.lng])}),all=P.concat(R),x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  all.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
+  var W=PICW-112,H=box[1]-box[0]-58,s=Math.min(W/Math.max(x1-x0,1e-9),H/Math.max(y1-y0,1e-9),Math.pow(2,16.5)),cx=PICW/2-(x0+x1)/2*s,cy=(box[0]+box[1])/2-(y0+y1)/2*s;
+  function pr(q){return[q[0]*s+cx,q[1]*s+cy]}
+  var pts=R.map(pr),G=picMerge(rows.map(function(v,i){return{x:pts[i][0],y:pts[i][1],sq:!!v.trad,i:[i+1]}}));
+  var mem=G.filter(function(q){return q.i.length>1}).map(function(q){return{x:q.x,y:q.y,r:16+Math.max.apply(null,q.i.map(function(i){return Math.hypot(pts[i-1][0]-q.x,pts[i-1][1]-q.y)}))}});
+  /* inside a shared pin the line goes to its middle */
+  var line=P.map(pr).map(function(q){for(var k=0;k<mem.length;k++)if(Math.hypot(q[0]-mem[k].x,q[1]-mem[k].y)<mem[k].r)return[mem[k].x,mem[k].y];return q});
+  G.forEach(function(q){var w=picPinW(picNums(q.i))/2;q.x=Math.max(w+8,Math.min(PICW-w-8,q.x))});
+  return{G:G,line:line,zoom:Math.log(s)/Math.LN2,c:picLL([(PICW/2-cx)/s,(PICH/2-cy)/s])};
 }
 /* the map itself, drawn once per view and colour in a hidden box */
 var picMapQ=Promise.resolve();
@@ -6173,7 +6166,7 @@ function picMap(view,col){
     var box=document.getElementById('picmap'),m,t,done=false;
     function end(im){if(done)return;done=true;clearTimeout(t);try{m&&m.remove()}catch(e){}ok(im)}
     function shot(){var c=document.createElement('canvas');c.width=PICW*3;c.height=PICH*3;try{c.getContext('2d').drawImage(m.getCanvas(),0,0,c.width,c.height);end(c)}catch(e){end(null)}}
-    try{m=new maplibregl.Map({container:box,style:picStyle(PIC_COL[col]),center:[view.c[1],view.c[0]],zoom:view.zoom,interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:3,preserveDrawingBuffer:true})}catch(e){end(null);return}
+    try{m=new maplibregl.Map({container:box,style:picStyle(PIC_MAP[col]),center:[view.c[1],view.c[0]],zoom:view.zoom,interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:3,preserveDrawingBuffer:true})}catch(e){end(null);return}
     t=setTimeout(shot,9000);m.once('idle',shot);
   })});
   picMapQ=job;PIC.maps[key]=job;job.then(function(im){if(!im&&PIC)delete PIC.maps[key]});
@@ -6188,58 +6181,57 @@ function picGeo(rows){
 }
 function picLogo(g,x,y,s,fg){var ls=-.05*s;g.font=picFont(900,s);g.fillStyle=fg;picText(g,'wegbier',x,y,ls);var w=picWide(g,'wegbier',ls)+ls;g.fillStyle=fg==='#E3A7A1'?'#F6F1E8':'#E3A7A1';picText(g,'.',x+w,y);g.fillStyle=fg}
 function picFoot(g,fg){g.fillStyle=fg;g.font=picFont(500,12,true);g.fillText('wegbier.eu',24,606);g.font=picFont(700,13);g.textAlign='right';g.fillText(tr('Taste, don’t chase.'),336,606);g.textAlign='left'}
-function picCity(g,label,fg){g.fillStyle=fg;var s=picFit(g,CN,312,40,20,.05);picText(g,CN,24,570,-.05*s);g.font=picFont(700,15);g.fillText(label,24,570-s*.8-7)}
-function picFade(g,bg,y0,y1,up){var gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(up?1:0,bg+'00');gr.addColorStop(up?0:1,bg);g.fillStyle=gr;g.fillRect(0,y0,PICW,y1-y0)}
 /* how bright the photo is where the text goes, 0 to 255 */
 function picLight(im,fy){var c=document.createElement('canvas');c.width=18;c.height=32;var g=c.getContext('2d',{willReadFrequently:true});picCover(g,im,0,0,18,32,fy);var d=g.getImageData(1,19,15,10).data,s=0;for(var i=0;i<d.length;i+=4)s+=.3*d[i]+.59*d[i+1]+.11*d[i+2];return s/(d.length/4)}
 function picDraw(){
-  var X=PIC,one=X.rows.length===1,st=X.style,col=X.col,photo=(st==='photo'),run=++X.run,cv=document.createElement('canvas'),g=cv.getContext('2d');
+  var X=PIC,one=X.rows.length===1,photo=X.style!=='map',run=++X.run,cv=document.createElement('canvas'),g=cv.getContext('2d');
   cv.width=PICW*3;cv.height=PICH*3;g.scale(3,3);g.textBaseline='alphabetic';
   var go=document.getElementById('idlg-go');go.disabled=true;document.getElementById('idlg-save').disabled=true;document.getElementById('idlg-pic').classList.add('wait');X.blob=null;
   var fonts=document.fonts&&document.fonts.load?Promise.all(['900 40px Chivo','700 15px Chivo','500 12px "Chivo Mono"','700 14px "Chivo Mono"'].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve();
   Promise.all([X.geo,fonts,photo?picImg(X.photo.u).catch(function(){return null}):null]).then(function(res){
     if(run!==X.run)return;var geo=res[0],im=res[2];
     if(photo&&one&&im)return picPlace(g,im);
-    var c=PIC_COL[col],v,top=124,bot=508,list=false,n=X.rows.length;
-    if(photo){top=288}
-    if(one)v={zoom:16,G:[],line:[],c:null};
-    else{
-      if(st!=='list')v=picView(g,X.rows,geo,[top,bot],true);
-      if(st==='list'||v.hit){list=true;top=photo?232:112;bot=photo?392:n>5?500-Math.ceil(n/2)*30:500-n*32;v=picView(g,X.rows,geo,[top,bot],false)}
-    }
-    if(one){var q=picXY([X.rows[0].lat,X.rows[0].lng]),s=65536,py=photo?350:270;v.c=picLL([q[0],q[1]+(PICH/2-py)/s]);v.py=py}
-    return picMap(v,col).then(function(map){
-      if(run!==X.run)return;
-      g.fillStyle=c.bg;g.fillRect(0,0,PICW,PICH);if(map)g.drawImage(map,0,0,PICW,PICH);
-      g.fillStyle=c.bg;g.fillRect(0,0,PICW,102);picFade(g,c.bg,102,166,true);
-      var fb=list?bot-26:478;picFade(g,c.bg,fb,fb+66);g.fillStyle=c.bg;g.fillRect(0,fb+65,PICW,PICH);
-      if(photo&&im)picCover(g,im,0,112,PICW,(list?232:288)-112,X.photo.y);
-      if(v.line.length>1){g.lineCap=g.lineJoin='round';[[9,c.bg],[5,c.fg]].forEach(function(w){g.lineWidth=w[0];g.strokeStyle=w[1];g.beginPath();v.line.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()})}
-      if(!list)v.G.forEach(function(q){g.font=picFont(900,17);var y=q.l.c[1];q.l.z.L.forEach(function(l){y+=l.gap;var w=picWide(g,l.t,-.42),x=q.l.c[0]+(q.l.z.w-w)*q.l.c[2];
-        g.save();g.shadowColor=c.bg;g.shadowBlur=15;g.fillStyle=c.fg;for(var k=0;k<4;k++)picText(g,l.t,x,y+14,-.42);g.restore();g.fillStyle=c.fg;picText(g,l.t,x,y+14,-.42);y+=18})});
-      v.G.forEach(function(q){picPin(g,q.x,q.y,q.i.join('·'),q.sq)});
-      if(one){picPin(g,180,v.py,'',!!X.rows[0].trad,true);var fs=photo?34:42,nm=X.rows[0].name,L;for(;fs>20;fs--){g.font=picFont(900,fs);L=picEven(g,nm,312,-.045*fs);if(L.length<3&&L.every(function(t){return picWide(g,t,-.045*fs)<=312}))break}
-        g.fillStyle=c.fg;L.forEach(function(t,i){picText(g,t,180-picWide(g,t,-.045*fs)/2,v.py+44+fs*.75+i*fs*.98,-.045*fs)})}
-      if(list){
-        var two=n>(photo?3:5),cols=two?2:1,per=Math.ceil(n/cols),y0=bot+(photo?18:22),rh=Math.min(32,(506-y0)/per),cw=two?150:312,d=Math.min(24,rh-3),nw=cw-d-10,top1=two?15.5:Math.min(21,rh*.68),fs=top1;
-        X.rows.forEach(function(r){fs=Math.min(fs,picFit(g,r.name,nw,top1,two?14:12,.03))}); /* all names in one size; a long one takes two lines */
-        X.rows.forEach(function(r,i){var x=24+Math.floor(i/per)*(cw+12),y=y0+(i%per)*rh+rh/2-4;
-          g.fillStyle='#D98A2B';picRound(g,x,y-d/2,d,d,r.trad?5:d/2);g.fill();g.fillStyle=c.fg;g.font=picFont(700,d*.54,true);g.textAlign='center';g.fillText(i+1,x+d/2,y+d*.19);g.textAlign='left';
-          g.font=picFont(900,fs);if(picWide(g,r.name,-.03*fs)<=nw){picText(g,r.name,x+d+10,y+fs*.35,-.03*fs);return}
-          var f2=12.5,T;for(;f2>8;f2-=.5){g.font=picFont(900,f2);T=picWrap(g,r.name,nw,-.03*f2);if(T.length<3&&T.every(function(t){return picWide(g,t,-.03*f2)<=nw}))break}
-          T.forEach(function(t,k){picText(g,t,x+d+10,y+f2*.35+(k-(T.length-1)/2)*f2*1.02,-.03*f2)})});
-      }
-      picLogo(g,24,81,38,c.fg);g.font=picFont(700,14);g.fillText(tr('Explore the city through beer.'),24,105);
-      picCity(g,tr(one?'My stop in':'My crawl in'),c.fg);picFoot(g,c.fg);
-      if(map){g.save();g.translate(351,list?bot-24:440);g.rotate(-Math.PI/2);g.fillStyle=c.fg;g.globalAlpha=.7;g.font=picFont(400,5.5,true);g.fillText('© OpenMapTiles © OpenStreetMap',0,0);g.restore()}
-      return true;
-    });
+    return picBoard(g,im,geo,run);
   }).then(function(ok){
     if(!ok||run!==X.run)return;
     cv.toBlob(function(b){if(run!==X.run||!b)return;X.blob=b;if(X.url)URL.revokeObjectURL(X.url);X.url=URL.createObjectURL(b);
       var im=document.getElementById('idlg-pic');im.onload=function(){im.classList.remove('wait')};im.src=X.url;go.disabled=false;document.getElementById('idlg-save').disabled=false},'image/jpeg',.92);
   }).catch(function(){if(run===X.run)document.getElementById('idlg-msg').textContent=tr('We couldn’t make the picture. You can still send the link.')});
 }
+/* the photo or the map on top, and the crawl on our tap board, as in My crawl */
+function picBoard(g,im,geo,run){
+  var X=PIC,R=X.rows,n=R.length,one=n===1,c=PIC_COL[X.col],m=PIC_MAP[c.map],M=24,W=PICW,st=im?X.style:'map',T=[one?R[0].name:CN],fs=46;
+  if(one)for(;fs>22;fs--){g.font=picFont(900,fs);T=picEven(g,R[0].name,300,-.05*fs);if(T.length<3&&T.every(function(t){return picWide(g,t,-.05*fs)<=300}))break}
+  else fs=picFit(g,CN,300,46,24,.05);
+  var th=(T.length-1)*fs*.96,rh=one?0:n>8?22:n>6?26:n>3?34:39,top=Math.round(432-th-n*rh+(one?-14:0)),cut=st==='both'?Math.round(top*.56):0;
+  var v=st==='photo'?null:one?{G:[],line:[],zoom:16}:picView(g,R,geo,[cut?cut-2:64,top-(cut?0:14)]);
+  if(one&&v){var q=picXY([R[0].lat,R[0].lng]),s=65536,py=(top+40)/2;v.c=picLL([q[0],q[1]+(PICH/2-py)/s]);v.G=[{x:180,y:py,i:[],sq:!!R[0].trad}]}
+  return (v?picMap(v,c.map):Promise.resolve(null)).then(function(map){
+    if(run!==X.run)return;
+    g.fillStyle=m.bg;g.fillRect(0,0,W,PICH);
+    if(v){if(map)g.drawImage(map,0,0,W,PICH);picRoute(g,v,m);if(map)picCredit(g,W-6,top-8,m.fg)}
+    if(st!=='map')picCover(g,im,0,0,W,cut||top+24,X.photo.y);
+    if(cut){g.fillStyle='#E3A7A1';g.fillRect(0,cut-1,W,2)}
+    g.save();g.shadowColor='rgba(43,41,39,.32)';g.shadowBlur=36;g.fillStyle=c.bg;g.beginPath();g.moveTo(0,top+6);g.arcTo(0,top,6,top,6);g.lineTo(W-24,top);g.arcTo(W,top,W,top+24,24);g.lineTo(W,PICH);g.lineTo(0,PICH);g.closePath();g.fill();g.restore();
+    if(v){g.strokeStyle=c.sep;g.lineWidth=1.5;g.beginPath();g.moveTo(0,top+6);g.arcTo(0,top,6,top,6);g.lineTo(W-24,top);g.arcTo(W,top,W,top+24,24);g.stroke()}
+    var y=top+56;g.font=picFont(900,fs);T.forEach(function(t,k){g.fillStyle=c.title;picText(g,t,M,y+k*fs*.96,-.05*fs)});
+    g.fillStyle=c.dot;picText(g,'.',M+picWide(g,T[T.length-1],-.05*fs)-.05*fs,y+th);y+=th;
+    function label(t,x,col,right){t=t.toUpperCase();g.fillStyle=col;picText(g,t,right?x-picWide(g,t,1.4):x,y+28,1.4)}
+    g.font=picFont(500,11.5,true);label(one?CN:tr('My crawl'),M,c.fg);label(one?R[0].hood||'':tr('{n} stops',{n:n}),W-M,c.quiet,true);
+    g.fillStyle='#E3A7A1';g.fillRect(M,y+37,W-2*M,1.5);y+=40;
+    if(!one){var f=n>8?15:n>6?16.5:19;R.forEach(function(r){f=Math.min(f,picFit(g,r.name,W-2*M-32,f,11,.03))});
+      R.forEach(function(r,k){var b=y+rh*k+rh/2;g.font=picFont(700,f*.8,true);g.fillStyle=c.num;g.fillText((k<9?'0':'')+(k+1),M,b+f*.3);g.font=picFont(900,f);g.fillStyle=c.fg;picText(g,r.name,M+32,b+f*.34,-.03*f);
+        if(k<n-1){g.fillStyle=c.sep;g.fillRect(M,y+rh*(k+1)-.5,W-2*M,1)}})}
+    picLogo(g,M,578,31,c.fg);g.font=picFont(700,12.5);g.fillText(tr('Explore the city through beer.'),M,598);
+    g.textAlign='right';g.fillText(tr('Taste, don’t chase.'),W-M,578);g.font=picFont(500,11.5,true);g.fillStyle=c.quiet;g.fillText('wegbier.eu',W-M,598);g.textAlign='left';
+    return true;
+  });
+}
+function picRoute(g,v,m){
+  if(v.line.length>1){g.lineCap=g.lineJoin='round';[[9.5,m.bg],[5,m.line]].forEach(function(w){g.lineWidth=w[0];g.strokeStyle=w[1];g.beginPath();v.line.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()})}
+  v.G.forEach(function(q){picPin(g,q.x,q.y,picNums(q.i),q.sq)});
+}
+function picCredit(g,x,y,fg){g.save();g.translate(x,y);g.rotate(-Math.PI/2);g.fillStyle=fg;g.globalAlpha=.7;g.font=picFont(400,5.5,true);g.fillText('© OpenMapTiles © OpenStreetMap',0,0);g.restore()}
 /* one place on a photo: the bar first, then the city, then us */
 function picPlace(g,im){
   var X=PIC,L=picLight(im,X.photo.y),cols=['light'].concat(L<120?['pink']:[],L>135?['dark']:[]);
@@ -6256,12 +6248,14 @@ function picPlace(g,im){
   g.shadowBlur=0;g.shadowColor='transparent';var py=562-(T.length*fs*.96+100)+fs*.46;g.beginPath();g.arc(37,py,11.5,0,7);g.fillStyle='#D98A2B';g.fill();g.lineWidth=3;g.strokeStyle=fg;g.stroke();
   return true;
 }
+/* on a photo of one place: only the letter colours people can read. Otherwise the two boards */
+function picCols(){var X=PIC,L=X.rows.length===1&&X.style==='photo'?X.cols:['navy','stone'];if(L.indexOf(X.col)<0)X.col=L[0];return L}
 function picOpts(){
   var X=PIC,one=X.rows.length===1,h='';
   function chip(k,v,on,t){return'<button type="button" data-'+k+'="'+v+'" aria-pressed="'+on+'">'+t+'</button>'}
-  h+='<div class="id-row" role="group" aria-label="'+tr('Style')+'">'+(one?[['photo',tr('Photo')],['names',tr('Map')]]:[['list',tr('Map and list')],['names',tr('Map and names')],['photo',tr('Photo and map')]]).map(function(s){return chip('st',s[0],X.style===s[0],s[1])}).join('')+'</div>';
-  if(X.style==='photo')h+='<div class="id-row id-ph" role="group" aria-label="'+tr('Photo')+'">'+chip('up','1',false,tr('Your photo'))+X.photos.map(function(p,i){return'<button type="button" data-ph="'+i+'" aria-pressed="'+(X.photo===p)+'" aria-label="'+esc(p.name)+'" style="background-image:url(&quot;'+esc(p.u)+'&quot;)"></button>'}).join('')+'</div>';
-  h+='<div class="id-row id-col" role="group" aria-label="'+tr('Colour')+'">'+(one&&X.style==='photo'?X.cols:['light','dark','pink']).map(function(c){return'<button type="button" class="c-'+c+'" data-col="'+c+'" aria-pressed="'+(X.col===c)+'" aria-label="'+tr({light:'Light',dark:'Dark',pink:'Pink'}[c])+'"></button>'}).join('')+'</div>';
+  h+='<div class="id-row" role="group" aria-label="'+tr('Style')+'">'+(one?[['photo',tr('Photo')],['map',tr('Map')]]:[['photo',tr('Photo')],['map',tr('Map')],['both',tr('Photo and map')]]).map(function(s){return chip('st',s[0],X.style===s[0],s[1])}).join('')+'</div>';
+  if(X.style!=='map')h+='<div class="id-row id-ph" role="group" aria-label="'+tr('Photo')+'">'+chip('up','1',false,tr('Your photo'))+X.photos.map(function(p,i){return'<button type="button" data-ph="'+i+'" aria-pressed="'+(X.photo===p)+'" aria-label="'+esc(p.name)+'" style="background-image:url(&quot;'+esc(p.u)+'&quot;)"></button>'}).join('')+'</div>';
+  h+='<div class="id-row id-col" role="group" aria-label="'+tr('Colour')+'">'+picCols().map(function(c){return'<button type="button" class="c-'+c+'" data-col="'+c+'" aria-pressed="'+(X.col===c)+'" aria-label="'+tr({light:'Light',dark:'Dark',pink:'Pink',navy:'Navy and pink',stone:'Light'}[c])+'"></button>'}).join('')+'</div>';
   document.getElementById('idlg-opts').innerHTML=h;
 }
 function picOpen(rows,link){
@@ -6269,7 +6263,7 @@ function picOpen(rows,link){
   var ps=[];rows.forEach(function(v){(PHOTOS[v.n]||[]).forEach(function(p,i){if(rows.length===1||i===0)ps.push({u:p.u,y:p.y,name:v.name})})});
   if(PIC&&PIC.url)URL.revokeObjectURL(PIC.url);
   var one=rows.length===1;
-  PIC={rows:rows,link:link,photos:ps.slice(0,8),photo:ps[0]||null,style:one?(ps.length?'photo':'names'):'list',col:'light',cols:['light'],maps:{},imgs:{},run:0,geo:null,blob:null,url:null};
+  PIC={rows:rows,link:link,photos:ps.slice(0,8),photo:ps[0]||null,style:ps.length?'photo':'map',col:'navy',cols:['light'],maps:{},imgs:{},run:0,geo:null,blob:null,url:null};
   PIC.geo=picGeo(rows);
   document.getElementById('idlg-t').textContent=one?rows[0].name:tr('My crawl');
   document.getElementById('idlg-msg').textContent='';document.getElementById('idlg-pic').removeAttribute('src');
@@ -6290,11 +6284,11 @@ document.getElementById('idlg-save').addEventListener('click',picSave);
 document.getElementById('idlg-link').addEventListener('click',function(){var l=PIC.link;idlg.close();shareOut(this,l.title,l.text,l.url,l.ev)});
 document.getElementById('idlg-file').addEventListener('change',function(){
   var f=this.files&&this.files[0];this.value='';if(!f||!PIC)return;var p={u:URL.createObjectURL(f),y:50,name:tr('Your photo')};
-  picImg(p.u).then(function(){PIC.photos=[p].concat(PIC.photos.filter(function(q){return!/^blob:/.test(q.u)}));PIC.photo=p;PIC.style='photo';document.getElementById('idlg-msg').textContent='';picOpts();picDraw()},function(){document.getElementById('idlg-msg').textContent=tr('We can’t open this photo. Try another one.')});
+  picImg(p.u).then(function(){PIC.photos=[p].concat(PIC.photos.filter(function(q){return!/^blob:/.test(q.u)}));PIC.photo=p;if(PIC.style==='map')PIC.style=PIC.want||'photo';document.getElementById('idlg-msg').textContent='';picOpts();picDraw()},function(){document.getElementById('idlg-msg').textContent=tr('We can’t open this photo. Try another one.')});
 });
 document.getElementById('idlg-opts').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||!PIC)return;var d=b.dataset;
-  if(d.up||(d.st==='photo'&&!PIC.photo)){document.getElementById('idlg-file').click();return}
+  if(d.up||(d.st&&d.st!=='map'&&!PIC.photo)){PIC.want=d.st;document.getElementById('idlg-file').click();return}
   if(d.st)PIC.style=d.st;else if(d.ph)PIC.photo=PIC.photos[+d.ph];else if(d.col)PIC.col=d.col;
   var k=d.st?'st':d.ph?'ph':'col',val=d[k];picOpts();var nb=document.querySelector('#idlg-opts [data-'+k+'="'+val+'"]');if(nb)nb.focus();picDraw();
 });
