@@ -1213,6 +1213,8 @@ var CITIES={
   cps:{id:'cps',name:'Campinas',tz:'America/Sao_Paulo',center:[-22.88,-47.06],zoom:13,zero:[-22.875274,-47.052192],zeroName:'Lagoa do Taquaral',cc:'br',vb:'-47.20,-22.78,-46.90,-23.00'},
   bue:{id:'bue',name:'Buenos Aires',tz:'America/Argentina/Buenos_Aires',center:[-34.592,-58.42],zoom:13,zero:[-34.60376,-58.38162],zeroName:'Obelisco',cc:'ar',vb:'-58.54,-34.52,-58.33,-34.71'}
 };
+/* where a marked link came from (?ref=qr, ?ref=share-place…); read now, because the address is tidied up before the counter loads */
+var LINK_REF=(location.search.match(/[?&]ref=([\w-]+)/)||[])[1]||'';
 var CITY_IN_URL=/[?&]city=\w+/.test(location.search),CITY_GUESSED=false;
 /* An address with a city we don't have (or no longer have): start again without it, so nobody lands in the wrong city. */
 (function(){var q=(location.search.match(/[?&]city=(\w+)/)||[])[1];if(q&&!CITIES[q])location.replace(location.pathname)})();
@@ -6050,7 +6052,8 @@ function qrSvg(url){
   return'<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2927" d="'+d+'"/></svg>';
 }
 function shareOut(btn,title,text,url,ev){
-  count(ev);
+  if(btn.id!=='idlg-link'&&!btn.dataset.qr)count(ev); /* from the picture screen the tap is already counted; the second try is not a new tap */
+  if(!/[?&]ref=/.test(url))url+=(url.indexOf('?')<0?'?':'&')+'ref='+ev; /* so the stats show the visits a shared link brings */
   /* phones: straight to the phone's own share list (WhatsApp, Messages...), which also offers a QR code in Chrome.
      Computers, or if that fails: our window with the QR code and Copy link. */
   var phone=false;try{phone=window.matchMedia('(pointer: coarse)').matches}catch(e){}
@@ -6262,6 +6265,7 @@ function picOpts(){
   document.getElementById('idlg-opts').innerHTML=h;
 }
 function picOpen(rows,link){
+  count(link.ev);
   var ps=[];rows.forEach(function(v){(PHOTOS[v.n]||[]).forEach(function(p,i){if(rows.length===1||i===0)ps.push({u:p.u,y:p.y,name:v.name})})});
   if(PIC&&PIC.url)URL.revokeObjectURL(PIC.url);
   var one=rows.length===1;
@@ -6810,7 +6814,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cou
 if(GOATCOUNTER&&location.protocol==='https:'){
   window.goatcounter={no_onload:true};
   var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';
-  gs.onload=function(){try{window.goatcounter.count(CITY_GUESSED?{path:'/',title:'Page · Start, no city chosen'}:{path:'/'+CITY.id,title:'Page · '+CITY.name});countQ.splice(0).forEach(function(ev){window.goatcounter.count(ev)})}catch(e){}};
+  gs.onload=function(){try{
+    if(LINK_REF){var gd=window.goatcounter.get_data;window.goatcounter.get_data=function(v){var d=gd(v);d.q='?ref='+LINK_REF;return d}}
+    window.goatcounter.count(CITY_GUESSED?{path:'/',title:'Page · Start, no city chosen'}:{path:'/'+CITY.id,title:'Page · '+CITY.name});countQ.splice(0).forEach(function(ev){window.goatcounter.count(ev)})}catch(e){}};
   document.head.appendChild(gs);
 }
 

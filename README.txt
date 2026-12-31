@@ -105,6 +105,8 @@ Sharing, feedback, install, stats (Dec 2026)
   (/koe, /ber…), "/" when no city is chosen yet, and /about. Events: place-<city>-<id> (place page opened),
   crawl-add-<city>-<id>, crawl-start-<city>, crawl-done-<city>, crawl-first-<city>, crawl-again-<city>, share-crawl, share-place, feedback and suggest. No cookies.
   A link with ?ref=name (printed QR codes, a post) shows up under that name in the referrers.
+  Shared links carry ref=share-place, share-crawl or share-app by themselves, so their visits show up there too.
+  Events for sharing: share-<app|place|crawl> (Share tapped), then -pic (picture shared), -save (picture saved), -send (link sent), -copy (link copied).
   Names in the dashboard start with the group: Page (visits), Place, Crawl, Share, App, Language, Feedback (events).
   In its filter box, is:pageview shows only visits, is:event only events, and a group name only that group.
 
