@@ -6902,7 +6902,7 @@ function taleRow(s,i,home){
 function renderTales(){
   var mine=NO_CITY?'':CITY.id,by={};TALES.forEach(function(s,i){(by[s.c]=by[s.c]||[]).push(i)});
   var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
-  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('#BarGossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('So, you know Hemingway? He had his own table at a bar in Madrid. Picasso, at 18, covered a café with his friends’ faces. And Clinton walked out of a brewery saying he was a Kölsch. We swear! And there’s more.')+'</p>'
+  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('#BarGossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Everyone comes home with photos. Come home with gossip. Ever thought of sitting at Hemingway’s table? Or having a coffee where Picasso had his first solo show? There’s even the brewery where Clinton declared himself a Kölsch. Will it change your life? Probably not. But it’ll keep you talking until the next stop.')+'</p>'
     +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('');
 }
 function openTale(i,on){var x=document.getElementById('tl-'+i);if(!x)return;x.hidden=!on;talesEl.querySelector('[data-tale="'+i+'"]').setAttribute('aria-expanded',String(on))}

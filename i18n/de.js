@@ -672,7 +672,7 @@ WB.add({
 "Some of our places come with a good one.":"Manche unserer Adressen haben eine gute auf Lager.",
 "Read them all":"Alle Geschichten lesen",
 "#BarGossip":"#Tresentratsch",
-"So, you know Hemingway? He had his own table at a bar in Madrid. Picasso, at 18, covered a café with his friends’ faces. And Clinton walked out of a brewery saying he was a Kölsch. We swear! And there’s more.":"Also, du kennst doch Hemingway? Der hatte in einer Bar in Madrid seinen festen Tisch. Picasso hat mit 18 ein Café mit den Gesichtern seiner Freunde vollgehängt. Und Clinton kam aus einem Brauhaus und meinte, er sei ein Kölsch. Ehrlich! Und es gibt noch mehr.",
+"Everyone comes home with photos. Come home with gossip. Ever thought of sitting at Hemingway’s table? Or having a coffee where Picasso had his first solo show? There’s even the brewery where Clinton declared himself a Kölsch. Will it change your life? Probably not. But it’ll keep you talking until the next stop.":"Fotos bringen alle von der Reise mit. Bring Tratsch mit. Schon mal überlegt, an Hemingways Tisch zu sitzen? Oder einen Kaffee zu trinken, wo Picasso seine erste Einzelausstellung hatte? Es gibt sogar das Brauhaus, in dem Clinton sich zum Kölsch erklärte. Verändert das dein Leben? Wohl kaum. Aber es reicht als Gesprächsstoff bis zum nächsten Stopp.",
 "See this place":"Zu diesem Ort",
 "Neither confirmed nor denied. Still a good way to start a conversation.":"Weder bestätigt noch dementiert. Aber ein guter Gesprächsstoff.",
 "Has a story to tell":"Hat was zu erzählen",
