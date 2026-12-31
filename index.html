@@ -6902,7 +6902,7 @@ function taleRow(s,i,home){
 function renderTales(){
   var mine=NO_CITY?'':CITY.id,by={};TALES.forEach(function(s,i){(by[s.c]=by[s.c]||[]).push(i)});
   var ks=Object.keys(by).sort(function(a,b){return(b===mine)-(a===mine)||tr(CITIES[a].name).localeCompare(tr(CITIES[b].name),LANG)});
-  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('Sit down, we’ve got gossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Presidents, poets and a grumpy brewer. Tap a story, then go and see the place.')+'</p>'
+  document.getElementById('tl-in').innerHTML='<button type="button" class="tl-back" aria-label="'+tr('Back')+'">←</button><h2 id="tl-t">'+tr('#BarGossip')+'<span class="brand-dot">.</span></h2><p class="tl-lead">'+tr('Hemingway had his own table, Picasso covered the walls with his friends, and Clinton walked out saying he was a Kölsch. Pick a bar and get the rest.')+'</p>'
     +ks.map(function(k){return'<div class="in-head tl-city"><b>'+esc(tr(CITIES[k].name)).toUpperCase()+'</b><span>'+by[k].length+'</span></div>'+by[k].map(function(i){return taleRow(TALES[i],i)}).join('')}).join('');
 }
 function openTale(i,on){var x=document.getElementById('tl-'+i);if(!x)return;x.hidden=!on;talesEl.querySelector('[data-tale="'+i+'"]').setAttribute('aria-expanded',String(on))}
